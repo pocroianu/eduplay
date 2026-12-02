@@ -1,13 +1,25 @@
 .workspace {
   background: var(--color-surface);
   color: var(--color-on-surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 .workspaceBody {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-height: 0;
   min-width: 0;
+}
+
+/* Journal: the workspace is exactly viewport height; the roster and the feed scroll on their own. */
+@media (min-width: 768px) {
+  .workspaceJournal {
+    height: 100dvh;
+    overflow: hidden;
+  }
 }
 
 .classSettingsButton:focus-visible,

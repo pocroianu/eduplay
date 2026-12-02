@@ -301,7 +301,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
   ]
 
   return (
-    <div data-testid="class-workspace" className={classes.workspace}>
+    <div data-testid="class-workspace" className={`${classes.workspace} ${isJournal ? classes.workspaceJournal : ''}`}>
       <div className={classes.workspaceBody}>
         <header className={classes.classHeader}>
           <div className={classes.classHeaderInner}>
@@ -398,7 +398,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
                 </Link>
               ))}
             </nav>
-            <div className="grid grid-cols-2 gap-2 border-t border-outline-variant p-3">
+            <div className="grid grid-cols-1 gap-2 border-t border-outline-variant p-3">
               <Button
                 href={ROUTES.TEACHER.CLASS_STUDENT_NEW(classData.id)}
                 variant="secondary"
@@ -421,7 +421,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
           </aside>
           ) : null}
 
-          <section className="flex min-w-0 flex-1 flex-col">
+          <section className="flex min-h-0 min-w-0 flex-1 flex-col">
             {isJournal ? (
             <div className={classes.feedFilterBar}>
               <p className={classes.feedFilterLabel}>{t('classes.detail.journal.feedFilter')}</p>
