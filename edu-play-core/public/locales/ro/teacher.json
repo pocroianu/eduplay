@@ -352,8 +352,9 @@
         "journal": "Jurnal",
         "activities": "Activități",
         "gradebook": "Catalog",
-        "notifications": "Notificări",
-        "settings": "Setări"
+        "settings": "Setări",
+        "review": "De revizuit",
+        "reviewCount": "{{count}} lucrări de revizuit"
       },
       "addStudentsCard": {
         "title": "Adaugă elevi în clasă",
@@ -388,24 +389,53 @@
       },
       "activities": {
         "bulkArchive": "Arhivează activități în masă",
-        "pullToRefresh": "Trage pentru reîmprospătare",
-        "title": "Activități active",
-        "description": "Activități active pentru {{name}}. Deschide o activitate ca să vezi acțiunile disponibile.",
-        "assignedToAll": "Atribuită tuturor elevilor și grupurilor",
-        "completed": "Finalizate",
-        "waitingForReview": "Așteaptă revizuire",
-        "drafts": "Ciorne",
-        "notStarted": "Neîncepute",
-        "start": "Pornește",
-        "viewResponses": "Vezi răspunsurile",
-        "realAssignmentsTitle": "Asignări reale",
-        "realAssignmentsDescription": "Pentru creare și asignare completă, folosește biblioteca profesorului.",
+        "title": "Activități",
         "viewAssignments": "Vezi asignările",
-        "classFallbackName": "Clasa",
-        "classFallbackUsername": "clasă",
-        "fallbackTitle": "Activitate de portofoliu",
         "subjectLiteracy": "Alfabetizare timpurie",
-        "subjectCharacter": "Dezvoltare socio-emoțională"
+        "subjectCharacter": "Dezvoltare socio-emoțională",
+        "assign": "Atribuie activitate",
+        "empty": "Nu ai atribuit încă nicio activitate acestei clase.",
+        "filterEmpty": "Nicio activitate în această vizualizare.",
+        "today": "Azi",
+        "yesterday": "Ieri",
+        "due": "Termen: {{date}}",
+        "noDue": "Fără termen",
+        "meanScore": "scor mediu {{score}}%",
+        "pathStepsOne": "{{count}} pas",
+        "pathStepsOther": "{{count}} pași",
+        "pathProgress": "progres clasă {{percent}}%",
+        "pathProgressAria": "Progres mediu al clasei: {{percent}}%",
+        "kind": {
+          "freeResponse": "Răspuns liber",
+          "game": "Joc",
+          "path": "Traseu"
+        },
+        "target": {
+          "wholeClass": "Toată clasa",
+          "studentsOne": "{{count}} elev",
+          "studentsOther": "{{count}} elevi"
+        },
+        "action": {
+          "reviewOne": "Revizuiește {{count}}",
+          "reviewOther": "Revizuiește {{count}}",
+          "results": "Vezi rezultate"
+        },
+        "filter": {
+          "ariaLabel": "Filtrează activitățile",
+          "active": "Active",
+          "dueThisWeek": "Cu termen săptămâna asta",
+          "needsReview": "Necesită revizuire",
+          "ended": "Încheiate"
+        },
+        "stat": {
+          "approved": "aprobate",
+          "toReview": "de revizuit",
+          "needsRevision": "de refăcut",
+          "inProgress": "în lucru",
+          "notStarted": "neîncepute",
+          "completed": "finalizate",
+          "noneAssigned": "Niciun elev atribuit"
+        }
       },
       "gradebook": {
         "eyebrow": "Catalog",
@@ -428,6 +458,31 @@
         "hoursAgo": "acum {{count}} ore",
         "daysAgo": "acum {{count}} zile",
         "weeklyDigest": "Săptămâna aceasta în EduPlay pentru {{name}}"
+      },
+      "review": {
+        "regionLabel": "Revizuire lucrări",
+        "progress": "{{current}} din {{total}}",
+        "previous": "Lucrarea anterioară",
+        "next": "Lucrarea următoare",
+        "keyboardHint": "Tastele ← și → schimbă lucrarea.",
+        "pending": "În așteptare",
+        "reviewed": "Revizuită",
+        "attemptOne": "Încercarea {{count}}",
+        "submittedAt": "Trimis pe {{date}}",
+        "doneTitle": "Gata, ai revizuit tot!",
+        "doneBodyOne": "Ai dat feedback la {{count}} lucrare.",
+        "doneBodyOther": "Ai dat feedback la {{count}} lucrări.",
+        "emptyTitle": "Nimic de revizuit",
+        "emptyBody": "Lucrările trimise de elevi vor apărea aici.",
+        "backToActivities": "Înapoi la activități"
+      },
+      "reviewBanner": {
+        "region": "Lucrări care așteaptă feedback",
+        "titleOne": "{{count}} lucrare așteaptă feedback",
+        "titleOther": "{{count}} lucrări așteaptă feedback",
+        "oldest": "Cea mai veche: {{name}} · {{when}}",
+        "someone": "un elev",
+        "cta": "Revizuiește pe rând"
       }
     }
   },

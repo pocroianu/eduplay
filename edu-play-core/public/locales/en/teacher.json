@@ -371,8 +371,9 @@
         "journal": "Journal",
         "activities": "Activities",
         "gradebook": "Gradebook",
-        "notifications": "Notifications",
-        "settings": "Settings"
+        "settings": "Settings",
+        "review": "To review",
+        "reviewCount": "{{count}} submissions to review"
       },
       "addStudentsCard": {
         "title": "Add students to class",
@@ -407,24 +408,53 @@
       },
       "activities": {
         "bulkArchive": "Bulk Archive Activities",
-        "pullToRefresh": "Pull to refresh",
-        "title": "Active Activities",
-        "description": "Active activities for {{name}}. Open an activity to view the available actions.",
-        "assignedToAll": "Assigned to All Students and Groups",
-        "completed": "Completed",
-        "waitingForReview": "Waiting for Review",
-        "drafts": "Drafts",
-        "notStarted": "Not Started",
-        "start": "Start",
-        "viewResponses": "View Responses",
-        "realAssignmentsTitle": "Real assignments",
-        "realAssignmentsDescription": "Use the teacher library for complete creation and assignment.",
+        "title": "Activities",
         "viewAssignments": "View assignments",
-        "classFallbackName": "Class",
-        "classFallbackUsername": "class",
-        "fallbackTitle": "Portfolio activity",
         "subjectLiteracy": "Early Literacy",
-        "subjectCharacter": "Character Building"
+        "subjectCharacter": "Character Building",
+        "assign": "Assign activity",
+        "empty": "You have not assigned any activities to this class yet.",
+        "filterEmpty": "No activities in this view.",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "due": "Due: {{date}}",
+        "noDue": "No due date",
+        "meanScore": "mean score {{score}}%",
+        "pathStepsOne": "{{count}} step",
+        "pathStepsOther": "{{count}} steps",
+        "pathProgress": "class progress {{percent}}%",
+        "pathProgressAria": "Mean class progress: {{percent}}%",
+        "kind": {
+          "freeResponse": "Free response",
+          "game": "Game",
+          "path": "Path"
+        },
+        "target": {
+          "wholeClass": "Whole class",
+          "studentsOne": "{{count}} student",
+          "studentsOther": "{{count}} students"
+        },
+        "action": {
+          "reviewOne": "Review {{count}}",
+          "reviewOther": "Review {{count}}",
+          "results": "View results"
+        },
+        "filter": {
+          "ariaLabel": "Filter activities",
+          "active": "Active",
+          "dueThisWeek": "Due this week",
+          "needsReview": "Needs review",
+          "ended": "Ended"
+        },
+        "stat": {
+          "approved": "approved",
+          "toReview": "to review",
+          "needsRevision": "needs revision",
+          "inProgress": "in progress",
+          "notStarted": "not started",
+          "completed": "completed",
+          "noneAssigned": "No students assigned"
+        }
       },
       "gradebook": {
         "eyebrow": "Gradebook",
@@ -447,6 +477,31 @@
         "hoursAgo": "{{count}} hours ago",
         "daysAgo": "{{count}} days ago",
         "weeklyDigest": "This week in EduPlay for {{name}}"
+      },
+      "review": {
+        "regionLabel": "Review submissions",
+        "progress": "{{current}} of {{total}}",
+        "previous": "Previous submission",
+        "next": "Next submission",
+        "keyboardHint": "Use the ← and → keys to switch submissions.",
+        "pending": "Pending",
+        "reviewed": "Reviewed",
+        "attemptOne": "Attempt {{count}}",
+        "submittedAt": "Submitted {{date}}",
+        "doneTitle": "All caught up!",
+        "doneBodyOne": "You gave feedback on {{count}} submission.",
+        "doneBodyOther": "You gave feedback on {{count}} submissions.",
+        "emptyTitle": "Nothing to review",
+        "emptyBody": "Submissions from students will show up here.",
+        "backToActivities": "Back to activities"
+      },
+      "reviewBanner": {
+        "region": "Submissions awaiting feedback",
+        "titleOne": "{{count}} submission awaits feedback",
+        "titleOther": "{{count}} submissions await feedback",
+        "oldest": "Oldest: {{name}} · {{when}}",
+        "someone": "a student",
+        "cta": "Review one by one"
       }
     }
   },
