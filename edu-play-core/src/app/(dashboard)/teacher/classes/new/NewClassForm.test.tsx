@@ -17,7 +17,7 @@ vi.mock('@/lib/supabase/client', () => ({
   }),
 }))
 
-import NewClassPage from './page'
+import NewClassForm from './NewClassForm'
 
 const resources = {
   en: {
@@ -53,7 +53,7 @@ const resources = {
 
 describe('/teacher/classes/new', () => {
   it('shows an alert when saving fails', async () => {
-    render(<MantineProvider><I18nProvider lang="en" resources={resources}><NewClassPage /></I18nProvider></MantineProvider>)
+    render(<MantineProvider><I18nProvider lang="en" resources={resources}><NewClassForm /></I18nProvider></MantineProvider>)
     fireEvent.change(screen.getByRole('textbox', { name: 'Class Name' }), { target: { value: 'Clasa mea' } })
     fireEvent.click(screen.getByRole('button', { name: 'Create Class' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Nu am putut salva. Încearcă din nou.')
@@ -62,7 +62,7 @@ describe('/teacher/classes/new', () => {
     render(
       <MantineProvider>
         <I18nProvider lang="en" resources={resources}>
-          <NewClassPage />
+          <NewClassForm />
         </I18nProvider>
       </MantineProvider>,
     )
