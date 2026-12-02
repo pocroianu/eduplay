@@ -345,6 +345,7 @@ function AssignmentCard({
   onToggleArchive,
   tileVariants,
 }: AssignmentCardProps) {
+  const { t } = useTranslation('teacher')
   const isOverdue = assignmentIsOverdue(assignment, now)
 
   return (
@@ -383,7 +384,11 @@ function AssignmentCard({
               </Badge>
             ) : null}
             {assignment.activity?.category ? (
-              <Badge tone="info">{assignment.activity.category}</Badge>
+              <Badge tone="info">
+                {t(`activities.filters.categories.${assignment.activity.category}`, {
+                  defaultValue: assignment.activity.category,
+                })}
+              </Badge>
             ) : null}
           </div>
 
