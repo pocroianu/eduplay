@@ -19,7 +19,9 @@
       "title": "Nicio temă creată",
       "description": "Creează prima temă pentru a atribui activități elevilor sau claselor.",
       "filtered": "Nicio temă în această categorie",
-      "filteredDescription": "Modifică filtrele pentru a vedea alte teme."
+      "filteredDescription": "Modifică filtrele pentru a vedea alte teme.",
+      "archivedTitle": "Nicio temă arhivată",
+      "archivedDescription": "Temele arhivate apar aici și pot fi dezarhivate oricând."
     },
     "unknownActivity": "Activitate necunoscută",
     "mandatory": "Obligatoriu",
@@ -55,6 +57,18 @@
       "saving": "Se salvează…",
       "cancel": "Anulează",
       "genericError": "A apărut o eroare. Încearcă din nou."
+    },
+    "view": {
+      "label": "Vezi temele",
+      "active": "Active",
+      "archived": "Arhivate"
+    },
+    "archive": "Arhivează tema",
+    "unarchive": "Dezarhivează tema",
+    "toast": {
+      "archived": "„{{title}}” a fost arhivată.",
+      "unarchived": "„{{title}}” a fost dezarhivată.",
+      "error": "Nu am putut actualiza tema."
     }
   },
   "dashboard": {

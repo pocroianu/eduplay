@@ -19,7 +19,9 @@
       "title": "No assignments created",
       "description": "Create your first assignment to assign activities to students or classes.",
       "filtered": "No assignments in this category",
-      "filteredDescription": "Change the filters to see other assignments."
+      "filteredDescription": "Change the filters to see other assignments.",
+      "archivedTitle": "No archived assignments",
+      "archivedDescription": "Archived assignments show up here and can be restored any time."
     },
     "unknownActivity": "Unknown Activity",
     "mandatory": "Mandatory",
@@ -74,6 +76,18 @@
         "studentCount_other": "{{count}} students selected",
         "status": "Status"
       }
+    },
+    "view": {
+      "label": "View assignments",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "archive": "Archive assignment",
+    "unarchive": "Unarchive assignment",
+    "toast": {
+      "archived": "“{{title}}” was archived.",
+      "unarchived": "“{{title}}” was unarchived.",
+      "error": "Couldn't update the assignment."
     }
   },
   "dashboard": {

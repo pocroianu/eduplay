@@ -112,7 +112,8 @@ export async function deleteAssignment(
 
 const archiveAssignmentSchema = z.object({
   assignmentId: z.string().uuid(),
-  classId: z.string().uuid(),
+  /** Omitted for assignments targeting a single student. */
+  classId: z.string().uuid().optional(),
 })
 
 async function setAssignmentArchived(
@@ -142,7 +143,7 @@ async function setAssignmentArchived(
   }
 
   revalidatePath(ROUTES.TEACHER.ASSIGNMENTS)
-  revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
+  if (parsed.data.classId) revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
   return { success: true, data: { id: parsed.data.assignmentId } }
 }
 
@@ -181,7 +182,7 @@ async function setPathAssignmentArchived(
   }
 
   revalidatePath(ROUTES.TEACHER.ASSIGNMENTS)
-  revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
+  if (parsed.data.classId) revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
   return { success: true, data: { id: parsed.data.assignmentId } }
 }
 

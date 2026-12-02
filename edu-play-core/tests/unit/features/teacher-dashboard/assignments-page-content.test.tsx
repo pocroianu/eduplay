@@ -6,6 +6,8 @@ import { join } from 'node:path'
 import type { ReactElement } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { ToastProvider } from '@/shared/components/ui/kit'
+
 import { AssignmentsPageContent } from '@/features/teacher-dashboard/components/AssignmentsPageContent'
 import type { AssignmentRow } from '@/features/teacher-dashboard/queries'
 
@@ -15,6 +17,8 @@ vi.mock('@/features/teacher-dashboard/components/TeacherActivityPicker', () => (
 
 vi.mock('@/features/teacher-dashboard/actions/assignment-actions', () => ({
   deleteAssignment: vi.fn().mockResolvedValue({ success: true }),
+  archiveAssignment: vi.fn().mockResolvedValue({ success: true }),
+  unarchiveAssignment: vi.fn().mockResolvedValue({ success: true }),
 }))
 
 const componentSource = readFileSync(
@@ -23,7 +27,11 @@ const componentSource = readFileSync(
 )
 
 function renderWithMantine(element: ReactElement) {
-  return render(<MantineProvider>{element}</MantineProvider>)
+  return render(
+    <MantineProvider>
+      <ToastProvider>{element}</ToastProvider>
+    </MantineProvider>,
+  )
 }
 
 function makeAssignment(overrides: Partial<AssignmentRow> = {}): AssignmentRow {
@@ -60,7 +68,6 @@ describe('AssignmentsPageContent', () => {
       <AssignmentsPageContent
         profile={{ id: 'teacher-1', full_name: 'Ana', email: 'ana@example.test', role: 'teacher' }}
         assignments={[makeAssignment()]}
-        totalCount={1}
         classes={[{ id: 'class-1', name: 'Clasa 1A' }]}
       />,
     )
@@ -85,7 +92,6 @@ describe('AssignmentsPageContent', () => {
             activity: { ...makeAssignment().activity!, title: 'Activitate obligatorie' },
           }),
         ]}
-        totalCount={2}
         classes={[{ id: 'class-1', name: 'Clasa 1A' }]}
       />,
     )
@@ -101,7 +107,6 @@ describe('AssignmentsPageContent', () => {
       <AssignmentsPageContent
         profile={{ id: 'teacher-1', full_name: 'Ana', email: 'ana@example.test', role: 'teacher' }}
         assignments={[makeAssignment()]}
-        totalCount={1}
         classes={[{ id: 'class-1', name: 'Clasa 1A' }]}
       />,
     )
