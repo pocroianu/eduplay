@@ -8,6 +8,7 @@ import {
   countByFilter,
   EMPTY_REVIEW_SUMMARY,
   filterActivityCards,
+  isOverdue,
   groupCardsByDay,
   summarizeReview,
   type ClassActivityCard,
@@ -101,14 +102,23 @@ describe('filters and grouping', () => {
     card({ id: 'later', dueDate: '2026-12-20T12:00:00.000Z' }),
     card({ id: 'past', dueDate: '2026-11-30T12:00:00.000Z' }),
     card({ id: 'review', reviewCount: 2 }),
+    card({ id: 'shelved', archivedAt: '2026-12-01T10:00:00.000Z', reviewCount: 3, dueDate: '2026-12-04T12:00:00.000Z' }),
   ]
 
   it('filters', () => {
-    expect(filterActivityCards(cards, 'active', now).map((c) => c.id)).toEqual(['open', 'soon', 'later', 'review'])
+    // Past-due cards stay in Active until archived.
+    expect(filterActivityCards(cards, 'active', now).map((c) => c.id)).toEqual(['open', 'soon', 'later', 'past', 'review'])
     expect(filterActivityCards(cards, 'dueThisWeek', now).map((c) => c.id)).toEqual(['soon'])
     expect(filterActivityCards(cards, 'needsReview', now).map((c) => c.id)).toEqual(['review'])
-    expect(filterActivityCards(cards, 'ended', now).map((c) => c.id)).toEqual(['past'])
-    expect(countByFilter([], now)).toEqual({ active: 0, dueThisWeek: 0, needsReview: 0, ended: 0 })
+    expect(filterActivityCards(cards, 'archived', now).map((c) => c.id)).toEqual(['shelved'])
+    expect(countByFilter(cards, now)).toEqual({ active: 5, dueThisWeek: 1, needsReview: 1, archived: 1 })
+    expect(countByFilter([], now)).toEqual({ active: 0, dueThisWeek: 0, needsReview: 0, archived: 0 })
+  })
+
+  it('flags only unarchived past-due cards as overdue', () => {
+    expect(isOverdue(cards[3], now)).toBe(true)
+    expect(isOverdue(cards[0], now)).toBe(false)
+    expect(isOverdue({ ...cards[3], archivedAt: '2026-12-01T10:00:00.000Z' }, now)).toBe(false)
   })
 
   it('groups newest first by Bucharest day', () => {

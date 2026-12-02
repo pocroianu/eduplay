@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { MantineProvider } from '@mantine/core'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { ToastProvider } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 import { ClassTabContent } from './ClassDetailContent'
 import type { ClassDetailData } from '../server'
@@ -90,9 +91,9 @@ const classDetailData: ClassDetailData = {
 describe('<ClassTabContent />', () => {
   const renderClassTab = (activeTab: Parameters<typeof ClassTabContent>[0]['activeTab']) =>
     render(
-      <MantineProvider>
+      <MantineProvider><ToastProvider>
         <ClassTabContent data={classDetailData} activeTab={activeTab} />
-      </MantineProvider>,
+      </ToastProvider></MantineProvider>,
     )
 
   it('renders shared EduPlay class workspace chrome', () => {
@@ -158,7 +159,7 @@ describe('<ClassTabContent />', () => {
 
   it('shows the review banner and tab badge when submissions await review', () => {
     render(
-      <MantineProvider>
+      <MantineProvider><ToastProvider>
         <ClassTabContent
           data={{
             ...classDetailData,
@@ -172,7 +173,7 @@ describe('<ClassTabContent />', () => {
           }}
           activeTab="journal"
         />
-      </MantineProvider>,
+      </ToastProvider></MantineProvider>,
     )
 
     const banner = screen.getByRole('region', { name: 'Lucrări care așteaptă feedback' })

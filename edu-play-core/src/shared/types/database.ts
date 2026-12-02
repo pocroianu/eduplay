@@ -754,6 +754,7 @@ export type Database = {
       assignments: {
         Row: {
           activity_id: string
+          archived_at: string | null
           class_id: string | null
           created_at: string | null
           due_date: string | null
@@ -766,6 +767,7 @@ export type Database = {
         }
         Insert: {
           activity_id: string
+          archived_at?: string | null
           class_id?: string | null
           created_at?: string | null
           due_date?: string | null
@@ -778,6 +780,7 @@ export type Database = {
         }
         Update: {
           activity_id?: string
+          archived_at?: string | null
           class_id?: string | null
           created_at?: string | null
           due_date?: string | null

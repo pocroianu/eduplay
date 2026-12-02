@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
@@ -8,14 +8,17 @@ import { useTranslation } from 'react-i18next'
 import { formatDateLong, formatDateShort } from '@/lib/i18n/formatters'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
-import { Button, Card, FilterChipGroup, Pill } from '@/shared/components/ui/kit'
+import { ActionMenu, Button, Card, FilterChipGroup, Pill, useToast } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
+
+import { archiveAssignment, unarchiveAssignment } from '../actions/assignment-actions'
 
 import {
   bucharestDayKey,
   countByFilter,
   filterActivityCards,
   groupCardsByDay,
+  isOverdue,
   type ActivityStats,
   type ClassActivityCard,
   type ClassActivityFilter,
@@ -95,7 +98,7 @@ function ActivityThumbnail({ card }: { card: ClassActivityCard }) {
           sizes="150px"
           unoptimized
           className="object-cover"
-          onError={() => setFailedUrl(card.thumbnailUrl)}
+          onError={() => setFailedUrl(card.thumbnailUrl ?? null)}
         />
       ) : (
         <Icon name={tile.icon} size="xl" />
@@ -104,8 +107,21 @@ function ActivityThumbnail({ card }: { card: ClassActivityCard }) {
   )
 }
 
-function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId: string }) {
+function ActivityCardItem({
+  card,
+  classId,
+  overdue,
+  pending,
+  onToggleArchive,
+}: {
+  card: ClassActivityCard
+  classId: string
+  overdue: boolean
+  pending: boolean
+  onToggleArchive: (card: ClassActivityCard) => void
+}) {
   const { t } = useTranslation('teacher')
+  const archived = Boolean(card.archivedAt)
   const { stats } = card
 
   const segments = segmentsFor(stats, t)
@@ -142,7 +158,7 @@ function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId:
 
   return (
     <li>
-      <Card padding="md">
+      <Card padding="md" aria-busy={pending || undefined} className={pending ? 'opacity-60' : undefined}>
         {/* Mantine Card forces flex-direction: column, so the row lives in an inner div. */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           <ActivityThumbnail card={card} />
@@ -170,11 +186,29 @@ function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId:
             )}
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-2 md:w-[170px] md:items-end">
-            <p className="text-xs font-bold text-on-surface-variant">
-              {card.dueDate
-                ? t('classes.detail.activities.due', { date: formatDateShort(card.dueDate) })
-                : t('classes.detail.activities.noDue')}
-            </p>
+            <div className="flex items-center gap-2 md:justify-end">
+              {overdue ? <Pill tone="neutral">{t('classes.detail.activities.overdue')}</Pill> : null}
+              <p className="text-xs font-bold text-on-surface-variant">
+                {card.dueDate
+                  ? t('classes.detail.activities.due', { date: formatDateShort(card.dueDate) })
+                  : t('classes.detail.activities.noDue')}
+              </p>
+              {card.kind !== 'path' ? (
+                <ActionMenu
+                  triggerLabel={t('classes.detail.activities.menu.label', { title: card.title })}
+                  triggerSize={36}
+                  items={[
+                    {
+                      key: 'archive',
+                      icon: 'Archive',
+                      label: archived ? t('classes.detail.activities.menu.unarchive') : t('classes.detail.activities.menu.archive'),
+                      disabled: pending,
+                      onSelect: () => onToggleArchive(card),
+                    },
+                  ]}
+                />
+              ) : null}
+            </div>
             <Button href={action.href} variant={action.primary ? 'primary' : 'secondary'} size="md" className="min-h-11 justify-center">
               {action.label}
             </Button>
@@ -187,7 +221,7 @@ function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId:
 
 export function ClassActivitiesPanel({
   classId,
-  cards,
+  cards: serverCards,
   now,
 }: {
   classId: string
@@ -196,7 +230,44 @@ export function ClassActivitiesPanel({
   now?: Date
 }) {
   const { t } = useTranslation('teacher')
+  const { toast } = useToast()
+  const [, startTransition] = useTransition()
   const [filter, setFilter] = useState<ClassActivityFilter>('active')
+  // Optimistic archive state keyed by assignment id (card.refId); null = unarchived.
+  const [archivedOverrides, setArchivedOverrides] = useState<Record<string, string | null>>({})
+  const [pendingIds, setPendingIds] = useState<ReadonlySet<string>>(new Set())
+  const cards = serverCards.map((card) =>
+    card.refId in archivedOverrides && card.kind !== 'path' ? { ...card, archivedAt: archivedOverrides[card.refId] } : card,
+  )
+
+  function setPending(id: string, on: boolean) {
+    setPendingIds((current) => {
+      const next = new Set(current)
+      if (on) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }
+
+  function toggleArchive(card: ClassActivityCard) {
+    const wasArchived = Boolean(card.archivedAt)
+    const id = card.refId
+    setArchivedOverrides((current) => ({ ...current, [id]: wasArchived ? null : new Date().toISOString() }))
+    setPending(id, true)
+    startTransition(async () => {
+      const result = await (wasArchived ? unarchiveAssignment : archiveAssignment)({ assignmentId: id, classId })
+      setPending(id, false)
+      if (result.success) {
+        toast({
+          variant: 'success',
+          message: t(wasArchived ? 'classes.detail.activities.toast.unarchived' : 'classes.detail.activities.toast.archived', { title: card.title }),
+        })
+      } else {
+        setArchivedOverrides((current) => ({ ...current, [id]: wasArchived ? (card.archivedAt ?? null) : null }))
+        toast({ variant: 'error', message: result.error ?? t('classes.detail.activities.toast.error') })
+      }
+    })
+  }
   const reference = now ?? new Date()
   const assignHref = `${ROUTES.TEACHER.ACTIVITIES}?classId=${classId}`
 
@@ -218,7 +289,7 @@ export function ClassActivitiesPanel({
   }
 
   const counts = countByFilter(cards, reference)
-  const filterOrder: ClassActivityFilter[] = ['active', 'dueThisWeek', 'needsReview', 'ended']
+  const filterOrder: ClassActivityFilter[] = ['active', 'dueThisWeek', 'needsReview', 'archived']
   const items = filterOrder.map((value) => {
     const label = t(`classes.detail.activities.filter.${value}`)
     return { value, label, count: counts[value], ariaLabel: `${label}, ${counts[value]}` }
@@ -256,7 +327,7 @@ export function ClassActivitiesPanel({
       />
       {groups.length === 0 ? (
         <p className="rounded-md border border-outline-variant bg-surface-container-lowest p-4 text-sm font-semibold text-on-surface-variant">
-          {t('classes.detail.activities.filterEmpty')}
+          {t(filter === 'archived' ? 'classes.detail.activities.filterEmptyArchived' : 'classes.detail.activities.filterEmpty')}
         </p>
       ) : (
         groups.map((group) => (
@@ -264,7 +335,14 @@ export function ClassActivitiesPanel({
             <h3 className="text-sm font-bold text-on-surface-variant">{dayLabel(group.dayKey, group.cards[0].createdAt)}</h3>
             <ul className="space-y-3">
               {group.cards.map((card) => (
-                <ActivityCardItem key={card.id} card={card} classId={classId} />
+                <ActivityCardItem
+                  key={card.id}
+                  card={card}
+                  classId={classId}
+                  overdue={isOverdue(card, reference)}
+                  pending={pendingIds.has(card.refId)}
+                  onToggleArchive={toggleArchive}
+                />
               ))}
             </ul>
           </div>

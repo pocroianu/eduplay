@@ -425,7 +425,7 @@
           "active": "Active",
           "dueThisWeek": "Cu termen săptămâna asta",
           "needsReview": "Necesită revizuire",
-          "ended": "Încheiate"
+          "archived": "Arhivate"
         },
         "stat": {
           "approved": "aprobate",
@@ -435,7 +435,19 @@
           "notStarted": "neîncepute",
           "completed": "finalizate",
           "noneAssigned": "Niciun elev atribuit"
-        }
+        },
+        "overdue": "Termen depășit",
+        "menu": {
+          "label": "Acțiuni pentru {{title}}",
+          "archive": "Arhivează",
+          "unarchive": "Dezarhivează"
+        },
+        "toast": {
+          "archived": "„{{title}}” a fost arhivată.",
+          "unarchived": "„{{title}}” a fost dezarhivată.",
+          "error": "Nu am putut actualiza activitatea."
+        },
+        "filterEmptyArchived": "Nu ai nicio activitate arhivată."
       },
       "gradebook": {
         "eyebrow": "Catalog",

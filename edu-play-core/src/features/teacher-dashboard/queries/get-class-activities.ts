@@ -27,6 +27,7 @@ interface AssignmentJoinRow {
   student_id: string | null
   due_date: string | null
   created_at: string | null
+  archived_at: string | null
   activity: { id: string; title: string | null; template: string | null; thumbnail_url: string | null } | null
 }
 
@@ -43,22 +44,24 @@ interface PathAssignmentRow {
   created_at: string
 }
 
-/** Assignment ids that target this class: class-wide or one of its students. */
+/** Assignments that target this class (class-wide or one of its students); archived ones only on request. */
 async function getClassAssignments(
   supabase: SupabaseClient,
   teacherId: string,
   classId: string,
   studentIds: string[],
+  { includeArchived = false }: { includeArchived?: boolean } = {},
 ): Promise<AssignmentJoinRow[]> {
   const targetFilter = studentIds.length > 0
     ? `class_id.eq.${classId},student_id.in.(${studentIds.join(',')})`
     : `class_id.eq.${classId}`
-  const { data, error } = await supabase
+  let query = supabase
     .from('assignments')
-    .select('id, activity_id, class_id, student_id, due_date, created_at, activity:activities!assignments_activity_id_fkey(id, title, template, thumbnail_url)')
+    .select('id, activity_id, class_id, student_id, due_date, created_at, archived_at, activity:activities!assignments_activity_id_fkey(id, title, template, thumbnail_url)')
     .eq('teacher_id', teacherId)
     .or(targetFilter)
-    .order('created_at', { ascending: false })
+  if (!includeArchived) query = query.is('archived_at', null)
+  const { data, error } = await query.order('created_at', { ascending: false })
   if (error) {
     console.error('getClassAssignments error:', error)
     return []
@@ -183,7 +186,7 @@ export async function getClassActivityCards(
   studentIds: string[],
 ): Promise<ClassActivityCard[]> {
   const [assignments, pathCards] = await Promise.all([
-    getClassAssignments(supabase, teacherId, classId, studentIds),
+    getClassAssignments(supabase, teacherId, classId, studentIds, { includeArchived: true }),
     getPathCards(supabase, classId, studentIds),
   ])
 
@@ -234,6 +237,7 @@ export async function getClassActivityCards(
         reviewCount: stats.kind === 'free-response' ? stats.submitted : 0,
         stats,
         refId: assignment.id,
+        archivedAt: assignment.archived_at,
       } satisfies ClassActivityCard
     })
   }

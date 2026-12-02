@@ -444,7 +444,7 @@
           "active": "Active",
           "dueThisWeek": "Due this week",
           "needsReview": "Needs review",
-          "ended": "Ended"
+          "archived": "Archived"
         },
         "stat": {
           "approved": "approved",
@@ -454,7 +454,19 @@
           "notStarted": "not started",
           "completed": "completed",
           "noneAssigned": "No students assigned"
-        }
+        },
+        "overdue": "Overdue",
+        "menu": {
+          "label": "Actions for {{title}}",
+          "archive": "Archive",
+          "unarchive": "Unarchive"
+        },
+        "toast": {
+          "archived": "“{{title}}” was archived.",
+          "unarchived": "“{{title}}” was unarchived.",
+          "error": "Could not update the activity."
+        },
+        "filterEmptyArchived": "No archived activities."
       },
       "gradebook": {
         "eyebrow": "Gradebook",

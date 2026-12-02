@@ -4,7 +4,7 @@
  */
 
 export type ClassActivityKind = 'free-response' | 'game' | 'path'
-export type ClassActivityFilter = 'active' | 'dueThisWeek' | 'needsReview' | 'ended'
+export type ClassActivityFilter = 'active' | 'dueThisWeek' | 'needsReview' | 'archived'
 
 export interface SubmissionStatusRow {
   student_id: string
@@ -62,6 +62,8 @@ export interface ClassActivityCard {
   stats: ActivityStats
   /** assignment id (activities) or path id (paths). */
   refId: string
+  /** Set when the teacher archived the assignment; always null for paths. */
+  archivedAt?: string | null
 }
 
 export function computeFreeResponseStats(
@@ -192,6 +194,12 @@ function dueTime(card: ClassActivityCard): number | null {
   return Number.isNaN(time) ? null : time
 }
 
+/** Past its due date and still not archived. */
+export function isOverdue(card: ClassActivityCard, now: Date = new Date()): boolean {
+  const due = dueTime(card)
+  return !card.archivedAt && due !== null && due < now.getTime()
+}
+
 export function filterActivityCards(
   cards: readonly ClassActivityCard[],
   filter: ClassActivityFilter,
@@ -199,16 +207,17 @@ export function filterActivityCards(
 ): ClassActivityCard[] {
   const nowMs = now.getTime()
   return cards.filter((card) => {
+    const archived = Boolean(card.archivedAt)
+    if (filter === 'archived') return archived
+    if (archived) return false
     const due = dueTime(card)
     switch (filter) {
       case 'active':
-        return due === null || due >= nowMs
+        return true
       case 'dueThisWeek':
         return due !== null && due >= nowMs && due <= nowMs + WEEK_MS
       case 'needsReview':
         return card.reviewCount > 0
-      case 'ended':
-        return due !== null && due < nowMs
     }
   })
 }
@@ -221,7 +230,7 @@ export function countByFilter(
     active: filterActivityCards(cards, 'active', now).length,
     dueThisWeek: filterActivityCards(cards, 'dueThisWeek', now).length,
     needsReview: filterActivityCards(cards, 'needsReview', now).length,
-    ended: filterActivityCards(cards, 'ended', now).length,
+    archived: filterActivityCards(cards, 'archived', now).length,
   }
 }
 
