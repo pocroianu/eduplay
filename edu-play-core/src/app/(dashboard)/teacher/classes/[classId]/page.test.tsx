@@ -106,6 +106,8 @@ const classDetailData = {
     },
   ],
   leaderboard: [],
+  review: { count: 0, oldestSubmittedAt: null, oldestStudentName: null, students: [], extraStudents: 0 },
+  activityCards: [],
 } as const
 
 beforeEach(() => {

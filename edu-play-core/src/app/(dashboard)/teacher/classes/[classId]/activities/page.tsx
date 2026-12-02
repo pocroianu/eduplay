@@ -11,7 +11,7 @@ export default async function ClassActivitiesPage({
   params: Promise<{ classId: string }>
 }) {
   const { classId } = await params
-  const data = await getClassDetailData(classId)
+  const data = await getClassDetailData(classId, { withActivities: true })
 
   if (!data) {
     redirect(ROUTES.AUTH.LOGIN)

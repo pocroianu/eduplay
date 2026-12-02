@@ -20,6 +20,7 @@ export const ROUTES = {
     CLASS_ACTIVITIES: (id: string) => `/teacher/classes/${id}/activities` as const,
     CLASS_GRADEBOOK: (id: string) => `/teacher/classes/${id}/gradebook` as const,
     CLASS_NOTIFICATIONS: (id: string) => `/teacher/classes/${id}/notifications` as const,
+    CLASS_REVIEW: (id: string) => `/teacher/classes/${id}/review` as const,
     CLASS_FAMILIES: (id: string) => `/teacher/classes/${id}/families` as const,
     CLASS_JOURNAL_NEW: (id: string) => `/teacher/classes/${id}/journal/new` as const,
     CLASS_JOURNAL_NOTE_NEW: (id: string) => `/teacher/classes/${id}/journal/new/note` as const,
