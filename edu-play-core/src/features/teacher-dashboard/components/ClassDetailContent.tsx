@@ -398,12 +398,13 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
                 </Link>
               ))}
             </nav>
-            <div className="grid grid-cols-1 gap-2 border-t border-outline-variant p-3">
+            <div className="flex flex-col gap-3 border-t border-outline-variant p-4">
               <Button
                 href={ROUTES.TEACHER.CLASS_STUDENT_NEW(classData.id)}
                 variant="secondary"
                 size="md"
-                className="justify-center"
+                fullWidth
+                className="min-h-11 justify-center px-4"
               >
                 <Icon name="PlusCircle" size="sm" aria-hidden />
                 {t('classes.detail.actions.addStudents')}
@@ -412,7 +413,8 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
                 href={ROUTES.TEACHER.CLASS_FAMILIES(classData.id)}
                 variant="secondary"
                 size="md"
-                className="justify-center"
+                fullWidth
+                className="min-h-11 justify-center px-4"
               >
                 <Icon name="Users" size="sm" aria-hidden />
                 {t('settingsHome.inviteFamilies')}
