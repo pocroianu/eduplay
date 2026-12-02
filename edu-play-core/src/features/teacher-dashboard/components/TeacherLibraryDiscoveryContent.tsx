@@ -70,7 +70,7 @@ export function TeacherLibraryDiscoveryContent() {
         <PageHeader
           eyebrow="Biblioteca EduPlay"
           title="Explorează biblioteci"
-          subtitle="Găsește activități gata de predat, colecții și idei pentru jurnalul clasei."
+          subtitle="Activități pregătite, colecții și idei pentru jurnalul clasei."
           action={
             <Button component={Link} href={ROUTES.TEACHER.ACTIVITY_CREATE} color="purple" size="md" leftSection={<Icon name="Plus" size="sm" weight="bold" aria-hidden />}>
               Creează activitate

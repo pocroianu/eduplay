@@ -131,7 +131,7 @@ describe('TeacherDashboardContent', () => {
     )
     expect(within(actions).queryByRole('link', { name: /mesaje/i })).not.toBeInTheDocument()
 
-    const discovery = screen.getByRole('region', { name: /activități gata de predat/i })
+    const discovery = screen.getByRole('region', { name: /activități pregătite/i })
     expect(
       within(discovery).getByRole('heading', {
         name: /activități pregătite pentru/i,
