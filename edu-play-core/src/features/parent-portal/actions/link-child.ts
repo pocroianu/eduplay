@@ -7,7 +7,7 @@ import {
   checkLoginRateLimit,
   clearLoginAttempts,
   recordFailedLogin,
-} from '@/features/auth/utils/login-rate-limit';
+} from '@/features/auth/server';
 import { linkChildSchema, type LinkChildResult } from '../schemas/link-child.schema';
 import { ROUTES } from '@/shared/lib/constants';
 
