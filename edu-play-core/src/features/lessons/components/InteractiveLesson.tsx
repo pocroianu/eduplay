@@ -316,7 +316,7 @@ export function InteractiveLesson({
                 onClick={dismiss}
               >
                 <Icon name="House" size={20} />
-                Înapoi la tablou
+                Înapoi la panou
               </Button>
               <Button
                 mode="kid"

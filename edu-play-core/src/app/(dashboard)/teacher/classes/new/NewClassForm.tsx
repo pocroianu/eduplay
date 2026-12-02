@@ -127,8 +127,6 @@ export default function NewClassForm() {
                 </p>
               </div>
 
-              <p className="text-center text-xs font-semibold text-on-surface-variant">{t('createClass.importNote')}</p>
-
               <TextField
                 label={t('createClass.name')}
                 placeholder="Ex: Grupa Mare A"

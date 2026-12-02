@@ -155,7 +155,7 @@ describe('/teacher/classes/[classId]/journal', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Clasa Buburuzelor' })).toBeInTheDocument()
-    expect(screen.getByText('Filtru flux elevi')).toBeInTheDocument()
+    expect(screen.getByText('Filtrează după elev')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Jurnalul clasei' })).toBeInTheDocument()
     expect(screen.getAllByText('Andrei Popescu').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Ioana Marin').length).toBeGreaterThan(0)

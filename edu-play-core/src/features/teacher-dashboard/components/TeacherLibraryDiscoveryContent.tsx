@@ -70,12 +70,12 @@ export function TeacherLibraryDiscoveryContent() {
     >
       <Stack maw="var(--breakpoint-2xl)" mx="auto" gap={24} px={{ base: 16, md: 24, lg: 32 }} py={16}>
         <PageHeader
-          eyebrow="Biblioteca EduPlay"
-          title="Explorează biblioteci"
+          eyebrow={t('activities.library.discovery.eyebrow')}
+          title={t('activities.library.discovery.title')}
           subtitle={t('activities.library.discoverySubtitle')}
           action={
             <Button component={Link} href={ROUTES.TEACHER.ACTIVITY_CREATE} color="purple" size="md" leftSection={<Icon name="Plus" size="sm" weight="bold" aria-hidden />}>
-              Creează activitate
+              {t('activities.library.discovery.createCta')}
             </Button>
           }
         />
@@ -87,14 +87,14 @@ export function TeacherLibraryDiscoveryContent() {
                 id="library-search"
                 type="search"
                 role="searchbox"
-                label="Caută activități"
-                placeholder="Caută după subiect, clasă sau standard"
+                label={t('activities.library.discovery.searchLabel')}
+                placeholder={t('activities.library.discovery.searchPlaceholder')}
                 leftSection={<Icon name="MagnifyingGlass" size="sm" className="text-on-surface-variant" aria-hidden />}
               />
 
               <Group justify="flex-end">
                 <FilterChipGroup
-                  ariaLabel="Filtre bibliotecă"
+                  ariaLabel={t('activities.library.discovery.filtersAria')}
                   items={tabs.map((tab) => ({ value: tab, label: tab }))}
                   value={activeTab}
                   onChange={(value) => setActiveTab(value as (typeof tabs)[number])}
@@ -102,15 +102,15 @@ export function TeacherLibraryDiscoveryContent() {
               </Group>
             </SimpleGrid>
 
-            <Group aria-label="Filtre clasă și limbă" gap="xs" align="center">
+            <Group aria-label={t('activities.library.discovery.gradeLanguageAria')} gap="xs" align="center">
               <FilterChipGroup
-                ariaLabel="Filtre clasă"
+                ariaLabel={t('activities.library.discovery.gradeFiltersAria')}
                 items={gradeFilters.map((grade) => ({ value: grade, label: grade }))}
                 value={activeGrade}
                 onChange={(value) => setActiveGrade(value as (typeof gradeFilters)[number])}
               />
               <FilterChipGroup
-                ariaLabel="Filtre limbă"
+                ariaLabel={t('activities.library.discovery.languageFiltersAria')}
                 items={languageFilters.map((language) => ({ value: language, label: language }))}
                 value={activeLanguage}
                 onChange={(value) => setActiveLanguage(value as (typeof languageFilters)[number])}
@@ -119,11 +119,11 @@ export function TeacherLibraryDiscoveryContent() {
           </Stack>
         </Card>
 
-        <Stack component="section" aria-label="Colecții recomandate" gap={12}>
+        <Stack component="section" aria-label={t('activities.library.featuredTitle')} gap={12}>
           <Group justify="space-between" gap="sm">
-            <Title order={2} size="h3" c="var(--color-on-surface)">Colecții recomandate</Title>
+            <Title order={2} size="h3" c="var(--color-on-surface)">{t('activities.library.featuredTitle')}</Title>
             <Button component={Link} href={ROUTES.TEACHER.LIBRARY} variant="subtle" color="purple" size="sm">
-              Biblioteca mea
+              {t('activities.library.discovery.myLibrary')}
             </Button>
           </Group>
           <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
@@ -144,11 +144,11 @@ export function TeacherLibraryDiscoveryContent() {
           </SimpleGrid>
         </Stack>
 
-        <Stack component="section" aria-label="Activități populare" gap={12}>
+        <Stack component="section" aria-label={t('activities.library.popularTitle')} gap={12}>
           <Group justify="space-between" gap="sm">
-            <Title order={2} size="h3" c="var(--color-on-surface)">Activități populare</Title>
+            <Title order={2} size="h3" c="var(--color-on-surface)">{t('activities.library.popularTitle')}</Title>
             <Button component={Link} href={ROUTES.TEACHER.LIBRARIES_EXPLORE} variant="light" color="purple" size="sm">
-              Vezi toate
+              {t('activities.library.discovery.viewAll')}
             </Button>
           </Group>
           <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">

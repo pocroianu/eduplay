@@ -164,7 +164,7 @@
       "cta": "Află mai multe",
       "teachers": {
         "title": "Profesorii văd progresul fără rapoarte complicate",
-        "description": "Creează clase, trimite activități potrivite și urmărește ce copil are nevoie de sprijin, într-un flux simplu pentru ora de la clasă.",
+        "description": "Creează clase, trimite activități potrivite și urmărește ce copil are nevoie de sprijin, într-un mod simplu, potrivit pentru ora de la clasă.",
         "proof": "Planificare, teme și progres într-un singur loc"
       },
       "students": {
@@ -227,13 +227,13 @@
       },
       "romanian": {
         "title": "Română de la început",
-        "description": "Textele, fluxurile și explicațiile sunt concepute pentru profesori, elevi și familii din România."
+        "description": "Textele, pașii și explicațiile sunt concepute pentru profesori, elevi și familii din România."
       }
     },
     "band": {
       "eyebrow": "Încredere pentru școli și familii",
       "title": "Confidențialitate, context și progres explicat clar.",
-      "description": "Banda de dovadă mută accentul de la promisiuni generale la semnale concrete: cine vede datele, cum se urmărește progresul și de ce familiile pot avea încredere în flux.",
+      "description": "Aici contează faptele, nu promisiunile: cine vede datele, cum se urmărește progresul și de ce pot avea familiile încredere în EduPlay.",
       "primaryCta": "Creează cont de profesor",
       "secondaryCta": "Vezi platforma"
     }
@@ -315,7 +315,7 @@
     },
     "benefits": {
       "unified": {
-        "description": "Clase, elevi, jocuri și progres într-un flux coerent pentru ciclul primar."
+        "description": "Clase, elevi, jocuri și progres într-un singur loc, pentru ciclul primar."
       },
       "progress": {
         "description": "Profesorii pot vedea rapid progresul și pot alege următoarea activitate potrivită."
@@ -330,7 +330,7 @@
       "title": "Tot ce contează, la vedere",
       "weeklyActivity": "Activitate săptămânală",
       "live": "Exemplu",
-      "note": "Profesorii pot trimite activități, elevii lucrează intuitiv, iar familiile primesc context fără să schimbe fluxul clasei.",
+      "note": "Profesorii pot trimite activități, elevii lucrează intuitiv, iar familiile primesc context fără să schimbe ritmul clasei.",
       "primaryCta": "Începe gratuit",
       "secondaryCta": "Intră în cont",
       "rows": {
@@ -347,7 +347,7 @@
           "value": "87%"
         }
       },
-      "illustrationNote": "Exemplu de tablou pentru o clasă. Cifrele sunt doar ilustrative."
+      "illustrationNote": "Exemplu de panou pentru o clasă. Cifrele sunt doar ilustrative."
     }
   }
 }

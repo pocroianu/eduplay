@@ -122,10 +122,10 @@ export function AdminPlaceholderPage({
           </span>
           <div>
             <h2 className="font-headline text-lg font-bold text-on-surface">
-              În pregătire
+              În curând
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-on-surface-variant">
-              Această pagină este încă în lucru. Navigarea funcționează deja pentru a păstra continuitatea consolei.
+              Această secțiune va fi disponibilă în curând.
             </p>
           </div>
         </div>

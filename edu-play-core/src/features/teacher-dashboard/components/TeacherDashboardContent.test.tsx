@@ -164,7 +164,7 @@ describe('TeacherDashboardContent', () => {
     const resources = screen.getByRole('region', { name: /resurse pentru profesori/i })
     expect(within(resources).getAllByRole('link')).toHaveLength(4)
 
-    expect(screen.queryByRole('region', { name: /flux clasă/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /clasa azi/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/reușite recente/i)).not.toBeInTheDocument()
   })
 

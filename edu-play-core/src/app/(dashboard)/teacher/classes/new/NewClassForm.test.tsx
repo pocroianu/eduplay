@@ -28,8 +28,6 @@ const resources = {
         eyebrow: 'Create Class',
         heading: 'Create Your Class',
         subtitle: 'Set up the basics for your class before adding students.',
-        importGoogle: 'Import from Google Classroom',
-        importNote: 'Reference-only visual option; EduPlay does not connect Google Classroom yet.',
         or: 'or',
         gradeTitle: 'Choose Your Grade Level',
         name: 'Class Name',
@@ -75,7 +73,7 @@ describe('/teacher/classes/new', () => {
 
     expect(screen.getByRole('heading', { name: 'Create Your Class', level: 1 })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Back/i })).toHaveAttribute('href', '/teacher/classes')
-    expect(screen.getByText('Reference-only visual option; EduPlay does not connect Google Classroom yet.')).toBeInTheDocument()
+    expect(screen.queryByText(/Google Classroom/)).not.toBeInTheDocument()
     expect(screen.getByText('Choose Your Grade Level')).toBeInTheDocument()
     expect(screen.getByText('Class Name')).toBeInTheDocument()
     expect(screen.queryByText('Description')).not.toBeInTheDocument()

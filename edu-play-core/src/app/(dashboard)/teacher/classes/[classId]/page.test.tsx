@@ -149,7 +149,7 @@ describe('/teacher/classes/[classId]', () => {
     const tabNav = screen.getByRole('navigation', { name: 'Filele clasei Clasa Buburuzelor' })
     expect(within(tabNav).getByRole('link', { name: /jurnal/i })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('heading', { name: 'Jurnalul clasei' })).toBeInTheDocument()
-    expect(screen.getByText('Filtru flux elevi')).toBeInTheDocument()
+    expect(screen.getByText('Filtrează după elev')).toBeInTheDocument()
     expect(screen.queryByText('Total elevi')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^Adaugă$/ })).toHaveAttribute(
       'href',

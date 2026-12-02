@@ -19,7 +19,7 @@ export default function NewClassStudentError({ error, reset }: ErrorProps) {
     <div className="flex min-h-screen items-center justify-center bg-surface p-6">
       <Card className="w-full max-w-md text-center" padding="lg">
         <Icon name="Warning" size="xl" className="mx-auto text-error" aria-hidden />
-        <h2 className="mt-4 text-lg font-bold text-on-surface">Eroare la încărcarea fluxului de elevi</h2>
+        <h2 className="mt-4 text-lg font-bold text-on-surface">Eroare la încărcarea listei de elevi</h2>
         <p className="mt-2 text-sm text-on-surface-variant">
           A apărut o eroare neașteptată. Încearcă din nou sau revino la clase.
         </p>

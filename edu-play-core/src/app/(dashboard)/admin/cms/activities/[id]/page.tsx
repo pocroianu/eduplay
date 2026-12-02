@@ -92,7 +92,7 @@ export default async function AdminCmsActivityEditorPage({
       <PageHeader
         eyebrow="Administrare CMS"
         title={activity.title}
-        description="Previzualizează draftul, publică activitatea și verifică istoricul versiunilor înainte să ajungă în fluxul elevilor."
+        description="Previzualizează draftul, publică activitatea și verifică istoricul versiunilor înainte să ajungă la elevi."
       />
 
       <AdminActivityEditor

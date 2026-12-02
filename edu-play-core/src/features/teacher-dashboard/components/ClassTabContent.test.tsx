@@ -189,7 +189,7 @@ describe('<ClassTabContent />', () => {
     renderClassTab('journal')
 
     expectActiveClassTab(/jurnal/i)
-    expect(screen.getByText('Filtru flux elevi')).toBeInTheDocument()
+    expect(screen.getByText('Filtrează după elev')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Jurnalul clasei' })).toBeInTheDocument()
     expect(screen.getAllByText('Sample Student').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Grasu').length).toBeGreaterThan(0)
@@ -210,11 +210,11 @@ describe('<ClassTabContent />', () => {
     renderClassTab('gradebook')
 
     expectActiveClassTab(/catalog/i)
-    expect(screen.getByRole('heading', { name: 'Tablou de progres' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Progresul clasei' })).toBeInTheDocument()
     expect(screen.getByText(/Vezi cine a terminat fiecare activitate/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /activează catalogul/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /află mai multe/i })).not.toBeInTheDocument()
-    expect(screen.getByText(/notele nu se salvează încă/i)).toBeInTheDocument()
+    expect(screen.getByText(/notele și evaluările vor fi disponibile în curând/i)).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 
@@ -222,7 +222,7 @@ describe('<ClassTabContent />', () => {
     renderClassTab(tab)
 
     expect(screen.queryByRole('navigation', { name: 'Elevi jurnal' })).not.toBeInTheDocument()
-    expect(screen.queryByText('Filtru flux elevi')).not.toBeInTheDocument()
+    expect(screen.queryByText('Filtrează după elev')).not.toBeInTheDocument()
     // Roster actions stay reachable from the class header.
     expect(screen.getByRole('link', { name: /Adaugă elevi/i })).toHaveAttribute(
       'href',
