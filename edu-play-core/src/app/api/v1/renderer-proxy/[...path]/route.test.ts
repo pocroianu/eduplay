@@ -75,4 +75,34 @@ describe('renderer proxy route', () => {
     expect(response.headers.get('content-type')).toBe('application/json; charset=utf-8');
     expect(response.headers.get('cache-control')).toBe('no-store, max-age=0');
   });
+  it.each([
+    ['another bucket', ['assets', 'secret.html']],
+    ['a bare bucket', ['activity-renderers']],
+    ['parent traversal', ['activity-renderers', '..', 'avatars', 'x.png']],
+    ['encoded slash', ['activity-renderers', 'a/b']],
+    ['query injection', ['activity-renderers', 'index.html?x=1']],
+    ['percent escapes', ['activity-renderers', '%2e%2e', 'x']],
+  ])('rejects %s without contacting storage', async (_name, path) => {
+    const fetchMock = vi.fn<typeof fetch>();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await GET(
+      new Request('http://localhost/api/v1/renderer-proxy/x'),
+      context(path),
+    );
+
+    expect(response.status).toBe(404);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('does not send a wildcard CORS header', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValueOnce(new Response('x', { status: 200 })));
+
+    const response = await GET(
+      new Request('http://localhost/api/v1/renderer-proxy/x'),
+      context(['activity-renderers', 'activity-host', 'assets', 'a.js']),
+    );
+
+    expect(response.headers.get('access-control-allow-origin')).toBeNull();
+  });
 });

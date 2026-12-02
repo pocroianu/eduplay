@@ -13,7 +13,9 @@ export interface RequestPasswordResetResult {
 }
 
 function getResetBaseUrl(origin: string | null): string | null {
-  return (process.env.NEXT_PUBLIC_APP_URL || origin)?.replace(/\/$/, '') ?? null;
+  // The Origin header is attacker-controlled; only trust it outside production.
+  const base = process.env.NEXT_PUBLIC_APP_URL || (process.env.NODE_ENV === 'production' ? null : origin);
+  return base?.replace(/\/$/, '') ?? null;
 }
 
 export async function requestPasswordReset(

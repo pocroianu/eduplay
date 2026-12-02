@@ -37,13 +37,23 @@ function getContentType(path: string): string {
   return CONTENT_TYPES[ext] || 'application/octet-stream';
 }
 
+const ALLOWED_BUCKET = 'activity-renderers';
+// Segments are already URL-decoded by Next.js, so reject anything that could
+// climb out of the bucket or alter the upstream URL.
+const UNSAFE_SEGMENT = /^\.{1,2}$|[\\/?#%\u0000-\u001f]/;
+
+function isSafeAssetPath(segments: string[] | undefined): boolean {
+  if (!segments || segments.length < 2 || segments[0] !== ALLOWED_BUCKET) return false;
+  return segments.every((segment) => segment !== '' && !UNSAFE_SEGMENT.test(segment));
+}
+
 const handler = handleRoute(async (_request, context) => {
   const params = (await context?.params) as { path?: string[] } | undefined;
-  const requestedPath = params?.path?.join('/');
 
-  if (!requestedPath) {
+  if (!isSafeAssetPath(params?.path)) {
     throw ApiError.notFound('Renderer asset');
   }
+  const requestedPath = params!.path!.join('/');
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!supabaseUrl) {
@@ -88,7 +98,7 @@ async function proxyResponse(response: Response, storagePath: string): Promise<N
     headers: {
       'Content-Type': contentType,
       'Cache-Control': cacheControl(storagePath),
-      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
     },
   });
 }

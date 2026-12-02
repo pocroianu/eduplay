@@ -16,6 +16,8 @@ import { BatchState, BatchProgress, WebSocketMessage, WebSocketMessageType } fro
 export interface StatusServerOptions {
   /** Server port */
   port: number;
+  /** Interface to bind; loopback by default so the status feed is not exposed to the network */
+  host: string;
   /** Heartbeat interval (ms) */
   heartbeatInterval: number;
   /** Client timeout (ms) */
@@ -27,9 +29,24 @@ export interface StatusServerOptions {
  */
 const DEFAULT_OPTIONS: StatusServerOptions = {
   port: 3001,
+  host: '127.0.0.1',
   heartbeatInterval: 30000, // 30 seconds
   clientTimeout: 60000 // 60 seconds
 };
+
+/**
+ * Browsers always send Origin; reject cross-site pages (WebSocket hijacking).
+ * Non-browser clients send no Origin and are allowed.
+ */
+function isAllowedOrigin(origin: string | undefined): boolean {
+  if (!origin) return true;
+  try {
+    const { hostname } = new URL(origin);
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Client connection info
@@ -75,7 +92,11 @@ export class StatusServer extends EventEmitter {
 
     return new Promise((resolve, reject) => {
       try {
-        this.wss = new WebSocketServer({ port: this.options.port });
+        this.wss = new WebSocketServer({
+          port: this.options.port,
+          host: this.options.host,
+          verifyClient: ({ origin }) => isAllowedOrigin(origin)
+        });
 
         this.wss.on('listening', () => {
           this.isRunning = true;

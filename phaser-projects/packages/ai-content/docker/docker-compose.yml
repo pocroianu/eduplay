@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: edu-comfyui
     ports:
-      - "8188:8188"
+      - "127.0.0.1:8188:8188"
     volumes:
       # Reuse the local ComfyUI Desktop model cache; do not download or copy
       # large model files into this repo. Override COMFYUI_MODELS_DIR when needed.
@@ -38,7 +38,7 @@ services:
     image: ollama/ollama:latest
     container_name: edu-ollama
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     volumes:
       - ollama-models:/root/.ollama
     environment:
@@ -63,7 +63,7 @@ services:
       dockerfile: Dockerfile
     container_name: edu-piper
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     environment:
       - PIPER_VOICE_EN=en_US-lessac-medium
       - PIPER_VOICE_RO=ro_RO-mihai-medium
@@ -80,7 +80,7 @@ services:
       dockerfile: Dockerfile
     container_name: edu-f5-romanian
     ports:
-      - "5001:5001"
+      - "127.0.0.1:5001:5001"
     volumes:
       - f5-romanian-models:/app/models
       - ../.runtime/f5-romanian/reference:/app/reference:ro
@@ -108,7 +108,7 @@ services:
     image: redis:7-alpine
     container_name: edu-redis
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis-data:/data
     command: redis-server --appendonly yes

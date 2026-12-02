@@ -107,6 +107,9 @@ export const POST = handleRoute(async (req) => {
       email,
       password: studentPinToAuthPassword(body.password),
       email_confirm: true,
+      // Only app_metadata is trusted by the handle_new_user trigger for the
+      // student role; clients cannot write it.
+      app_metadata: { role: 'student' },
       user_metadata: {
         full_name: body.fullName,
         role: 'student',
