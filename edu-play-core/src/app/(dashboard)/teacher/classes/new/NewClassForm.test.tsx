@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MantineProvider } from '@mantine/core'
 import { describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
@@ -39,12 +39,18 @@ const resources = {
         cancel: 'Cancel',
         submit: 'Create Class',
         submitting: 'Creating...',
-        option: {
-          select: 'Select grade level',
-          preschool: 'PK-TK',
-          kindergarten: 'K',
-          grade1: '1st',
-          grade2: '2nd',
+        option: { select: 'Select grade level' },
+      },
+      classes: {
+        gradeLevel: {
+          'grupa-mica': 'Small group',
+          'grupa-mijlocie': 'Middle group',
+          'grupa-mare': 'Big group',
+          'clasa-pregatitoare': 'Preparatory class',
+          'grade-1': 'Grade 1',
+          'grade-2': 'Grade 2',
+          'grade-3': 'Grade 3',
+          'grade-4': 'Grade 4',
         },
       },
     },
@@ -76,5 +82,20 @@ describe('/teacher/classes/new', () => {
     expect(screen.queryByText('Grade Level')).not.toBeInTheDocument()
     expect(screen.queryByRole('textbox', { name: 'School Year' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create Class' })).toBeInTheDocument()
+  })
+
+  it('offers the Romanian grupa and clasa levels', () => {
+    render(
+      <MantineProvider>
+        <I18nProvider lang="en" resources={resources}>
+          <NewClassForm />
+        </I18nProvider>
+      </MantineProvider>,
+    )
+
+    const group = screen.getAllByRole('group', { name: 'Choose Your Grade Level' }).at(-1) as HTMLElement
+    expect(within(group).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Small group', 'Middle group', 'Big group', 'Preparatory class', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4',
+    ])
   })
 })

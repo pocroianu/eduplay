@@ -3,6 +3,7 @@
 import { Box, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, ThemeIcon, Title } from '@mantine/core'
 import Link from 'next/link'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ActivityCard, FilterChipGroup, PageHeader } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { ROUTES } from '@/shared/lib/constants'
@@ -54,6 +55,7 @@ const popularActivities = [
 ]
 
 export function TeacherLibraryDiscoveryContent() {
+  const { t } = useTranslation('teacher')
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>('Toate')
   const [activeGrade, setActiveGrade] = useState<(typeof gradeFilters)[number]>('Clasa I')
   const [activeLanguage, setActiveLanguage] = useState<(typeof languageFilters)[number]>('Română')
@@ -70,7 +72,7 @@ export function TeacherLibraryDiscoveryContent() {
         <PageHeader
           eyebrow="Biblioteca EduPlay"
           title="Explorează biblioteci"
-          subtitle="Activități pregătite, colecții și idei pentru jurnalul clasei."
+          subtitle={t('activities.library.discoverySubtitle')}
           action={
             <Button component={Link} href={ROUTES.TEACHER.ACTIVITY_CREATE} color="purple" size="md" leftSection={<Icon name="Plus" size="sm" weight="bold" aria-hidden />}>
               Creează activitate

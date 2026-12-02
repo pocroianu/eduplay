@@ -11,13 +11,7 @@ import { Icon } from '@/shared/components/ui/Icon'
 import { createClient } from '@/lib/supabase/client'
 import { createClassSchema, type CreateClassFormData } from '@/features/teacher-management'
 import { ROUTES } from '@/shared/lib/constants'
-
-const GRADE_OPTIONS = [
-  { value: 'preschool', labelKey: 'createClass.option.preschool', shortLabel: 'PK-TK' },
-  { value: 'kindergarten', labelKey: 'createClass.option.kindergarten', shortLabel: 'K' },
-  { value: 'grade-1', labelKey: 'createClass.option.grade1', shortLabel: '1' },
-  { value: 'grade-2', labelKey: 'createClass.option.grade2', shortLabel: '2' },
-] as const
+import { CLASS_GRADE_LEVELS } from '@/shared/lib/constants/grade-levels'
 
 function getCurrentSchoolYear(date = new Date()) {
   const calendarYear = date.getFullYear()
@@ -93,11 +87,10 @@ export default function NewClassForm() {
 
   const selectedGrade = form.values.gradeLevel ?? ''
   const { error: _nameError, ...nameInputProps } = form.getInputProps('name')
-  const gradeItems = GRADE_OPTIONS.map((option) => ({
-    value: option.value,
-    label: option.shortLabel,
-    ariaLabel: t(option.labelKey),
-  }))
+  const gradeItems = CLASS_GRADE_LEVELS.map((level) => {
+    const label = t(`classes.gradeLevel.${level}`)
+    return { value: level, label, ariaLabel: label }
+  })
 
   return (
     <div className="min-h-screen bg-surface-container text-on-surface">
@@ -160,7 +153,7 @@ export default function NewClassForm() {
                   styles={{
                     root: {
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                       width: '100%',
                     },
                     chip: {

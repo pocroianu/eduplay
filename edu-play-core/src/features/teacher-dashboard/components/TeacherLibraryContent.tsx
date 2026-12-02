@@ -163,8 +163,8 @@ export function TeacherLibraryContent({
             })}
             <LibraryActivityCard
               href={ROUTES.TEACHER.LIBRARIES_EXPLORE}
-              title="Răsfoiește biblioteca comunității"
-              creator="Ai nevoie de idei?"
+              title="Descoperă activități în biblioteca comunității"
+              creator="Ai nevoie de inspirație?"
               variant="ideas"
               thumbnailTone="purple"
             />

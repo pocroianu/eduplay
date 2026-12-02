@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const gradeLevels = ['preschool', 'kindergarten', 'grade-1', 'grade-2'] as const;
+import { GRADE_LEVELS as gradeLevels } from '@/shared/lib/constants/grade-levels';
 
 export const createClassSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name must be at most 100 characters'),

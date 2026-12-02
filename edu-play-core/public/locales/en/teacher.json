@@ -262,8 +262,14 @@
     "gradeLevel": {
       "preschool": "Preschool",
       "kindergarten": "Kindergarten",
+      "grupa-mica": "Small group (ages 3–4)",
+      "grupa-mijlocie": "Middle group (ages 4–5)",
+      "grupa-mare": "Big group (ages 5–6)",
+      "clasa-pregatitoare": "Preparatory class",
       "grade-1": "Grade 1",
-      "grade-2": "Grade 2"
+      "grade-2": "Grade 2",
+      "grade-3": "Grade 3",
+      "grade-4": "Grade 4"
     },
     "empty": {
       "noClasses": {
@@ -410,8 +416,8 @@
         "bulkArchive": "Bulk Archive Activities",
         "title": "Activities",
         "viewAssignments": "View assignments",
-        "subjectLiteracy": "Early Literacy",
-        "subjectCharacter": "Character Building",
+        "subjectLiteracy": "Romanian language and communication",
+        "subjectCharacter": "Personal development",
         "assign": "Assign activity",
         "empty": "You have not assigned any activities to this class yet.",
         "filterEmpty": "No activities in this view.",
@@ -472,17 +478,17 @@
         "eyebrow": "Gradebook",
         "title": "Progress Dashboard",
         "description": "See who finished each activity and how every child is growing from one week to the next.",
-        "preview": "Preview for {{name}}, without persistence or a real subscription.",
-        "getGradebook": "Turn on gradebook",
-        "learnMore": "Learn More"
+        "preview": "Preview for {{name}}. Grades are not saved yet.",
+        "getGradebook": "Open the class register",
+        "learnMore": "See how it works"
       },
       "notifications": {
         "title": "Notifications",
         "loading": "Loading...",
         "refresh": "Refresh",
-        "tapHere": "Tap here",
-        "unapprovedOne": "{{count}} unapproved item in your class.",
-        "unapprovedOther": "{{count}} unapproved items in your class.",
+        "tapHere": "See details",
+        "unapprovedOne": "One post is waiting for your approval.",
+        "unapprovedOther": "{{count}} posts are waiting for your approval.",
         "studentFallback": "Student",
         "commentRequest": "{{name}} wants to add a comment on {{owner}}'s item: \"{{title}}\"",
         "itemRequest": "{{name}} wants to add an item.",
@@ -577,7 +583,8 @@
       "activityCount_one": "{{count}} activity",
       "activityCount_other": "{{count}} activities",
       "featuredTitle": "Recommended collections",
-      "popularTitle": "Popular activities"
+      "popularTitle": "Popular activities",
+      "discoverySubtitle": "Ready-made activities, collections and ideas for the class journal."
     },
     "activitiesOwned": {
       "eyebrow": "My Library",
@@ -598,8 +605,8 @@
       "emptyBody": "Create a free response activity, save it as a draft, and it will appear here.",
       "createCardTitle": "Create an Activity or Auto-graded Assessment",
       "createCardBody": "Start from scratch or use the EduPlay generator.",
-      "needIdeas": "Need Ideas?",
-      "browseCommunity": "Browse the Community Library!",
+      "needIdeas": "Looking for inspiration?",
+      "browseCommunity": "Discover activities in the community library",
       "collections": "My Collections (0)",
       "notInCollection": "Activities not in a collection",
       "createCollection": "Create"
@@ -624,11 +631,7 @@
     "submit": "Create Class",
     "submitting": "Creating...",
     "option": {
-      "select": "Select grade level",
-      "preschool": "PK-TK",
-      "kindergarten": "K",
-      "grade1": "1st",
-      "grade2": "2nd"
+      "select": "Select grade level"
     }
   },
   "settingsHome": {
@@ -646,7 +649,7 @@
     "sectionFamilies": "Families",
     "enableFamilyAccess": "Enable Family Access",
     "inviteFamiliesLabel": "Invite Families",
-    "familyMessaging": "Family Messaging",
+    "familyMessaging": "Messages to families",
     "studentSignInMode": "Student Sign-in Mode",
     "studentGroups": "Student Groups",
     "studentGroupsDescription": "Organize students into groups",

@@ -243,8 +243,14 @@
     "gradeLevel": {
       "preschool": "Preșcolar",
       "kindergarten": "Grădiniță",
+      "grupa-mica": "Grupa mică",
+      "grupa-mijlocie": "Grupa mijlocie",
+      "grupa-mare": "Grupa mare",
+      "clasa-pregatitoare": "Clasa pregătitoare",
       "grade-1": "Clasa I",
-      "grade-2": "Clasa a II-a"
+      "grade-2": "Clasa a II-a",
+      "grade-3": "Clasa a III-a",
+      "grade-4": "Clasa a IV-a"
     },
     "empty": {
       "noClasses": {
@@ -384,15 +390,15 @@
         "showMore": "Arată mai multe",
         "inResponseTo": "Ca răspuns la: {{title}}",
         "newActivity": "Activitate nouă",
-        "addedNewItem": "A adăugat un element nou.",
+        "addedNewItem": "A adăugat o postare nouă.",
         "noPosts": "Nicio postare din jurnal nu corespunde filtrelor selectate."
       },
       "activities": {
         "bulkArchive": "Arhivează activități în masă",
         "title": "Activități",
         "viewAssignments": "Vezi asignările",
-        "subjectLiteracy": "Alfabetizare timpurie",
-        "subjectCharacter": "Dezvoltare socio-emoțională",
+        "subjectLiteracy": "Comunicare în limba română",
+        "subjectCharacter": "Dezvoltare personală",
         "assign": "Atribuie activitate",
         "empty": "Nu ai atribuit încă nicio activitate acestei clase.",
         "filterEmpty": "Nicio activitate în această vizualizare.",
@@ -453,20 +459,20 @@
         "eyebrow": "Catalog",
         "title": "Tablou de progres",
         "description": "Vezi cine a terminat fiecare activitate și cum evoluează fiecare copil de la o săptămână la alta.",
-        "preview": "Previzualizare pentru {{name}}, fără persistență sau abonament real.",
-        "getGradebook": "Activează catalogul",
-        "learnMore": "Află mai multe"
+        "preview": "Previzualizare pentru {{name}}. Notele nu se salvează încă.",
+        "getGradebook": "Deschide catalogul clasei",
+        "learnMore": "Vezi cum funcționează"
       },
       "notifications": {
         "title": "Notificări",
         "loading": "Se încarcă...",
         "refresh": "Reîmprospătează",
-        "tapHere": "Apasă aici",
-        "unapprovedOne": "{{count}} element neaprobat în clasa ta.",
-        "unapprovedOther": "{{count}} elemente neaprobate în clasa ta.",
+        "tapHere": "Vezi detalii",
+        "unapprovedOne": "O postare așteaptă aprobarea ta.",
+        "unapprovedOther": "{{count}} postări așteaptă aprobarea ta.",
         "studentFallback": "Elev",
-        "commentRequest": "{{name}} vrea să adauge un comentariu la elementul lui {{owner}}: „{{title}}”",
-        "itemRequest": "{{name}} vrea să adauge un element.",
+        "commentRequest": "{{name}} vrea să adauge un comentariu la postarea lui {{owner}}: „{{title}}”",
+        "itemRequest": "{{name}} vrea să adauge o postare.",
         "hoursAgo": "acum {{count}} ore",
         "daysAgo": "acum {{count}} zile",
         "weeklyDigest": "Săptămâna aceasta în EduPlay pentru {{name}}"
@@ -558,7 +564,8 @@
       "activityCount_one": "{{count}} activitate",
       "activityCount_other": "{{count}} activități",
       "featuredTitle": "Colecții recomandate",
-      "popularTitle": "Activități populare"
+      "popularTitle": "Activități populare",
+      "discoverySubtitle": "Activități pregătite, colecții și idei pentru jurnalul clasei."
     },
     "activitiesOwned": {
       "eyebrow": "Biblioteca mea",
@@ -579,8 +586,8 @@
       "emptyBody": "Creează o activitate cu răspuns liber, salveaz-o ca ciornă și o vei vedea aici.",
       "createCardTitle": "Creează o activitate sau o evaluare automată",
       "createCardBody": "Pornește de la zero sau folosește generatorul EduPlay.",
-      "needIdeas": "Ai nevoie de idei?",
-      "browseCommunity": "Răsfoiește biblioteca comunității!",
+      "needIdeas": "Ai nevoie de inspirație?",
+      "browseCommunity": "Descoperă activități în biblioteca comunității",
       "collections": "Colecțiile mele (0)",
       "notInCollection": "Activități care nu sunt într-o colecție",
       "createCollection": "Creează"
@@ -592,7 +599,7 @@
     "setupBadge": "Configurare clasă",
     "eyebrow": "Creează clasă",
     "heading": "Creează clasa ta",
-    "subtitle": "Configurează elementele de bază pentru clasă înainte să adaugi elevi.",
+    "subtitle": "Completează datele de bază ale clasei înainte să adaugi elevi.",
     "importGoogle": "Importă din Google Classroom",
     "importNote": "Opțiune vizuală de referință; EduPlay nu conectează încă Google Classroom.",
     "or": "sau",
@@ -605,11 +612,7 @@
     "submit": "Creează clasa",
     "submitting": "Se creează...",
     "option": {
-      "select": "Selectează nivelul",
-      "preschool": "PK-TK",
-      "kindergarten": "K",
-      "grade1": "1st",
-      "grade2": "2nd"
+      "select": "Selectează nivelul"
     }
   },
   "settingsHome": {
@@ -623,11 +626,11 @@
     "manageStudents": "Gestionează elevii",
     "sharedDevices": "Cod de clasă — dispozitive partajate",
     "likesComments": "Aprecieri și comentarii ale elevilor",
-    "itemEditing": "Editarea elementelor",
+    "itemEditing": "Editarea postărilor",
     "sectionFamilies": "Familii",
     "enableFamilyAccess": "Activează accesul familiei",
     "inviteFamiliesLabel": "Invită familii",
-    "familyMessaging": "Mesagerie familie",
+    "familyMessaging": "Mesaje către familii",
     "studentSignInMode": "Mod de conectare elevi",
     "studentGroups": "Grupuri de elevi",
     "studentGroupsDescription": "Organizează elevii pe grupuri",

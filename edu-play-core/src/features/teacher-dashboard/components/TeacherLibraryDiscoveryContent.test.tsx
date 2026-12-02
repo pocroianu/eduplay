@@ -11,6 +11,7 @@ it('renders EduPlay library search, filters, and activity rails', () => {
   )
 
   expect(screen.getByRole('heading', { name: /explorează biblioteci/i })).toBeInTheDocument()
+  expect(screen.getByText('Activități pregătite, colecții și idei pentru jurnalul clasei.')).toBeInTheDocument()
   expect(screen.getByRole('searchbox', { name: /caută activități/i })).toBeInTheDocument()
 
   const filters = screen.getByRole('group', { name: /filtre bibliotecă/i })
