@@ -357,7 +357,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
                   {item.tab === 'review' && review.count > 0 ? (
                     <span
                       aria-label={t('classes.detail.tabs.reviewCount', { count: review.count })}
-                      className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-xs font-bold text-on-error"
+                      className={classes.tabBadge}
                     >
                       {review.count}
                     </span>
