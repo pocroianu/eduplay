@@ -85,6 +85,8 @@ export async function getActivePathForStudent(
     .from('learning_path_assignments')
     .select('path_id, created_at')
     .or(orFilter)
+    // Archived assignments leave the student's map; progress rows stay as history.
+    .is('archived_at', null)
     .order('created_at', { ascending: false });
 
   if (assignmentError) {

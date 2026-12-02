@@ -109,6 +109,6 @@ describe('HomePage', () => {
 
     expect(screen.getByText('Exemplu')).toBeInTheDocument()
     expect(screen.queryByText('Live')).not.toBeInTheDocument()
-    expect(screen.getByText(/Exemplu de tablou pentru o clasă/)).toBeInTheDocument()
+    expect(screen.getByText(/Exemplu de panou pentru o clasă/)).toBeInTheDocument()
   })
 })

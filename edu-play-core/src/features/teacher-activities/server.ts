@@ -272,11 +272,15 @@ async function signedUrlsForArtifacts(supabase: SupabaseClient, artifacts: Artif
 export async function getTeacherReviewQueue(
   supabase: SupabaseClient,
   _teacherId: string,
+  options: { assignmentIds?: string[] } = {},
 ): Promise<TeacherReviewQueueItem[]> {
-  const { data, error } = await supabase
+  if (options.assignmentIds && options.assignmentIds.length === 0) return []
+  let query = supabase
     .from('activity_submissions')
     .select('id, assignment_id, student_id, activity_id, latest_attempt_id, latest_attempt_number, latest_response, submitted_at, updated_at')
     .eq('status', 'submitted')
+  if (options.assignmentIds) query = query.in('assignment_id', options.assignmentIds)
+  const { data, error } = await query
     .order('submitted_at', { ascending: true, nullsFirst: false })
 
   if (error) {

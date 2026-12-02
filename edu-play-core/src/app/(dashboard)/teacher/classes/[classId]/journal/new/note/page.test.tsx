@@ -139,9 +139,8 @@ describe('/teacher/classes/[classId]/journal/new/note', () => {
     expect(textbox).toHaveAttribute('maxlength', '5000')
     expect(screen.getByRole('heading', { name: 'Choose Audience' })).toBeInTheDocument()
     expect(screen.getByText('Andrei Popescu')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /publish/i })).toHaveAttribute(
-      'href',
-      ROUTES.TEACHER.CLASS('class-1'),
-    )
+    // Publishing is not implemented yet: the control must not pretend to work.
+    expect(screen.getByRole('button', { name: /publish/i })).toBeDisabled()
+    expect(screen.queryByRole('link', { name: /publish/i })).not.toBeInTheDocument()
   })
 })

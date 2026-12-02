@@ -55,7 +55,8 @@ export async function getStudentDashboardData(): Promise<StudentDashboardData | 
           version:activity_versions!assignments_version_id_fkey (activity_id),
           activities:activity_id (*)`,
         )
-        .or(`student_id.eq.${user.id},class_id.eq.${classId || EMPTY_CLASS_ID}`),
+        .or(`student_id.eq.${user.id},class_id.eq.${classId || EMPTY_CLASS_ID}`)
+        .is('archived_at', null),
       supabase
         .from('activity_progress')
         .select('*')

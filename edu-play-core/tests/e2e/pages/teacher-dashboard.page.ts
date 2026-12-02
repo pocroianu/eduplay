@@ -29,7 +29,7 @@ export class TeacherDashboardPage extends BasePage {
 
     // Sidebar navigation
     this.sidebar = page.locator('[data-testid="sidebar"]');
-    this.dashboardLink = page.getByRole('link', { name: /tablou de bord|dashboard/i });
+    this.dashboardLink = page.getByRole('link', { name: /panou|dashboard/i });
     this.classesLink = page.getByRole('link', { name: /clase/i });
     this.studentsLink = page.getByRole('link', { name: /elevi/i });
     this.gamesLink = page.getByRole('link', { name: /jocuri/i });

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { Language } from '@/lib/i18n/config';
+import { getGradeLevelLabeler } from '@/lib/i18n/grade-level';
 import { getServerLanguage, getServerTranslation } from '@/lib/i18n/server';
 import { createClient } from '@/lib/supabase/server';
 import { ROUTES } from '@/shared/lib/constants/routes';
@@ -247,6 +248,7 @@ function interpolate(template: string, values: Record<string, string>) {
 export default async function TeacherAccountSchoolPage() {
   const [{ classes }, lang] = await Promise.all([getTeacherSchool(), getServerLanguage()]);
   const copy = await getSchoolCopy(lang);
+  const gradeLevelLabel = await getGradeLevelLabeler(lang);
   const activeClassCount = classes.filter((classRow) => classRow.is_active !== false).length;
   const classSummaryTemplate = activeClassCount === 1 ? copy.classSummaryOne : copy.classSummaryOther;
   const classSummary = interpolate(classSummaryTemplate, { count: String(activeClassCount) });
@@ -300,7 +302,7 @@ export default async function TeacherAccountSchoolPage() {
                     <span>
                       <span className="block text-sm font-semibold text-on-surface">{classRow.name}</span>
                       <span className="mt-0.5 block text-sm text-on-surface-variant">
-                        {[classRow.grade_level, classRow.school_year].filter(Boolean).join(' · ') || copy.empty}
+                        {[gradeLevelLabel(classRow.grade_level), classRow.school_year].filter(Boolean).join(' · ') || copy.empty}
                       </span>
                     </span>
                     <span className="text-sm font-semibold text-on-surface-variant">

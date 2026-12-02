@@ -19,7 +19,9 @@
       "title": "Nicio temă creată",
       "description": "Creează prima temă pentru a atribui activități elevilor sau claselor.",
       "filtered": "Nicio temă în această categorie",
-      "filteredDescription": "Modifică filtrele pentru a vedea alte teme."
+      "filteredDescription": "Modifică filtrele pentru a vedea alte teme.",
+      "archivedTitle": "Nicio temă arhivată",
+      "archivedDescription": "Temele arhivate apar aici și pot fi dezarhivate oricând."
     },
     "unknownActivity": "Activitate necunoscută",
     "mandatory": "Obligatoriu",
@@ -33,7 +35,7 @@
     },
     "composer": {
       "createTitle": "Temă nouă",
-      "createDescription": "Alege activitatea, publicul și termenul fără să părăsești fluxul de atribuire.",
+      "createDescription": "Alege activitatea, publicul și termenul fără să părăsești pagina.",
       "editTitle": "Editează tema",
       "editDescription": "Actualizează termenul și regulile temei deja trimise.",
       "activity": "Activitate",
@@ -55,10 +57,22 @@
       "saving": "Se salvează…",
       "cancel": "Anulează",
       "genericError": "A apărut o eroare. Încearcă din nou."
+    },
+    "view": {
+      "label": "Vezi temele",
+      "active": "Active",
+      "archived": "Arhivate"
+    },
+    "archive": "Arhivează tema",
+    "unarchive": "Dezarhivează tema",
+    "toast": {
+      "archived": "„{{title}}” a fost arhivată.",
+      "unarchived": "„{{title}}” a fost dezarhivată.",
+      "error": "Nu am putut actualiza tema."
     }
   },
   "dashboard": {
-    "topAppBarTitle": "Tablou de bord",
+    "topAppBarTitle": "Panou",
     "header": {
       "ariaLabel": "Panou profesor",
       "brandSuffix": "Clasele tale",
@@ -73,8 +87,8 @@
       "sendLessonCta": "Creează activitate"
     },
     "feed": {
-      "eyebrow": "Flux clasă · azi",
-      "filterAria": "Filtrează fluxul",
+      "eyebrow": "Clasa azi",
+      "filterAria": "Filtrează postările",
       "filterAll": "Toate · {{count}}",
       "filterAttention": "Atenție · {{count}}",
       "empty": {
@@ -85,7 +99,7 @@
         "noStudentsBody": "Creează o clasă și adaugă elevi pentru a vedea activitatea lor aici.",
         "noStudentsCta": "Creează prima clasă",
         "attentionClearedTitle": "Niciun elev nu are nevoie de atenție acum",
-        "attentionClearedBody": "Comută pe „Toate\" pentru a vedea fluxul complet al clasei."
+        "attentionClearedBody": "Comută pe „Toate\" pentru a vedea toate postările clasei."
       },
       "card": {
         "noScore": "În progres",
@@ -137,11 +151,11 @@
     "addMenu": {
       "button": "Adaugă",
       "heading": "Adaugă sau atribuie",
-      "ariaLabel": "Adaugă din tabloul profesorului",
+      "ariaLabel": "Adaugă din panou",
       "createActivity": "Creează activitate",
-      "createActivityDescription": "Construiește o activitate cu răspunsuri multimedia.",
+      "createActivityDescription": "Construiește o activitate la care elevii răspund cu text, poze sau voce.",
       "generateWithAi": "Generează cu AI",
-      "generateWithAiDescription": "Pornește de la o resursă, un subiect sau un videoclip.",
+      "generateWithAiDescription": "Descrie lecția și primești o activitate gata de folosit.",
       "createClass": "Creează clasă",
       "createClassDescription": "Configurează o clasă nouă pentru elevii tăi.",
       "addStudent": "Adaugă elev",
@@ -152,23 +166,23 @@
     "home": {
       "actions": {
         "ariaLabel": "Acțiuni rapide",
-        "title": "Adaugă postare sau atribuie activitate",
+        "title": "Ce facem azi la clasă?",
         "postJournal": {
-          "title": "Postează în jurnal",
-          "body": "Un portofoliu cu poze, video și notițe"
+          "title": "Adaugă în jurnalul clasei",
+          "body": "Poze, filmulețe și notițe din timpul orei"
         },
         "createActivity": {
-          "title": "Creează activitate",
-          "body": "Cu răspunsuri multimedia captivante"
+          "title": "Construiește o activitate",
+          "body": "Elevii răspund cu text, poze sau voce"
         },
         "generateActivity": {
-          "title": "Generează activitate",
-          "body": "Pornește rapid cu EduPlay AI"
+          "title": "Generează cu AI",
+          "body": "Spune-i EduPlay AI ce predai azi"
         }
       },
       "library": {
         "ariaLabel": "Activități gata de predat",
-        "title": "Găsește activități gata de predat pentru {{grade}}",
+        "title": "Activități pregătite pentru {{grade}}",
         "gradeFallback": "clasa ta",
         "searchPlaceholder": "Caută activități pentru citire, matematică, științe",
         "popularTitle": "Activități din biblioteca EduPlay",
@@ -243,8 +257,14 @@
     "gradeLevel": {
       "preschool": "Preșcolar",
       "kindergarten": "Grădiniță",
+      "grupa-mica": "Grupa mică",
+      "grupa-mijlocie": "Grupa mijlocie",
+      "grupa-mare": "Grupa mare",
+      "clasa-pregatitoare": "Clasa pregătitoare",
       "grade-1": "Clasa I",
-      "grade-2": "Clasa a II-a"
+      "grade-2": "Clasa a II-a",
+      "grade-3": "Clasa a III-a",
+      "grade-4": "Clasa a IV-a"
     },
     "empty": {
       "noClasses": {
@@ -352,27 +372,28 @@
         "journal": "Jurnal",
         "activities": "Activități",
         "gradebook": "Catalog",
-        "notifications": "Notificări",
-        "settings": "Setări"
+        "settings": "Setări",
+        "review": "De revizuit",
+        "reviewCount": "{{count}} lucrări de revizuit"
       },
       "addStudentsCard": {
         "title": "Adaugă elevi în clasă",
-        "description": "Deschide fluxul clasei pentru nume lipite, rânduri manuale și coduri de conectare."
+        "description": "Deschide pagina clasei pentru nume lipite, rânduri manuale și coduri de conectare."
       },
       "journal": {
         "classJournal": "Jurnalul clasei",
         "postCountOne": "{{count}} postare",
         "postCountOther": "{{count}} postări",
-        "feedFilter": "Filtru flux elevi",
+        "feedFilter": "Filtrează după elev",
         "studentNavAria": "Elevi jurnal",
         "addPostOrAssign": "Adaugă postare",
         "dateFilter": "Dată",
         "folders": "Dosare",
         "review": "Revizuire",
-        "reviewUnapprovedPosts": "Revizuiește postările neaprobate",
-        "unapprovedPostsOne": "{{count}} postare neaprobată",
-        "unapprovedPostsOther": "{{count}} postări neaprobate",
-        "feedTitle": "Fluxul jurnalului clasei",
+        "reviewUnapprovedPosts": "Postări care așteaptă aprobarea ta",
+        "unapprovedPostsOne": "{{count}} postare în așteptare",
+        "unapprovedPostsOther": "{{count}} postări în așteptare",
+        "feedTitle": "Jurnalul clasei",
         "everyone": "Toată lumea",
         "pendingApproval": "Așteaptă aprobare",
         "seenBy": "Văzut de:",
@@ -383,51 +404,117 @@
         "showMore": "Arată mai multe",
         "inResponseTo": "Ca răspuns la: {{title}}",
         "newActivity": "Activitate nouă",
-        "addedNewItem": "A adăugat un element nou.",
+        "addedNewItem": "A adăugat o postare nouă.",
         "noPosts": "Nicio postare din jurnal nu corespunde filtrelor selectate."
       },
       "activities": {
         "bulkArchive": "Arhivează activități în masă",
-        "pullToRefresh": "Trage pentru reîmprospătare",
-        "title": "Activități active",
-        "description": "Activități active pentru {{name}}. Deschide o activitate ca să vezi acțiunile disponibile.",
-        "assignedToAll": "Atribuită tuturor elevilor și grupurilor",
-        "completed": "Finalizate",
-        "waitingForReview": "Așteaptă revizuire",
-        "drafts": "Ciorne",
-        "notStarted": "Neîncepute",
-        "start": "Pornește",
-        "viewResponses": "Vezi răspunsurile",
-        "realAssignmentsTitle": "Asignări reale",
-        "realAssignmentsDescription": "Pentru creare și asignare completă, folosește biblioteca profesorului.",
+        "title": "Activități",
         "viewAssignments": "Vezi asignările",
-        "classFallbackName": "Clasa",
-        "classFallbackUsername": "clasă",
-        "fallbackTitle": "Activitate de portofoliu",
-        "subjectLiteracy": "Alfabetizare timpurie",
-        "subjectCharacter": "Dezvoltare socio-emoțională"
+        "subjectLiteracy": "Comunicare în limba română",
+        "subjectCharacter": "Dezvoltare personală",
+        "assign": "Atribuie activitate",
+        "empty": "Nu ai atribuit încă nicio activitate acestei clase.",
+        "filterEmpty": "Nicio activitate în această vizualizare.",
+        "today": "Azi",
+        "yesterday": "Ieri",
+        "due": "Termen: {{date}}",
+        "noDue": "Fără termen",
+        "meanScore": "scor mediu {{score}}%",
+        "pathStepsOne": "{{count}} pas",
+        "pathStepsOther": "{{count}} pași",
+        "pathProgress": "progres clasă {{percent}}%",
+        "pathProgressAria": "Progres mediu al clasei: {{percent}}%",
+        "kind": {
+          "freeResponse": "Răspuns liber",
+          "game": "Joc",
+          "path": "Traseu"
+        },
+        "target": {
+          "wholeClass": "Toată clasa",
+          "studentsOne": "{{count}} elev",
+          "studentsOther": "{{count}} elevi"
+        },
+        "action": {
+          "reviewOne": "Revizuiește {{count}}",
+          "reviewOther": "Revizuiește {{count}}",
+          "results": "Vezi rezultate"
+        },
+        "filter": {
+          "ariaLabel": "Filtrează activitățile",
+          "active": "Active",
+          "dueThisWeek": "Cu termen săptămâna asta",
+          "needsReview": "Necesită revizuire",
+          "archived": "Arhivate"
+        },
+        "stat": {
+          "approved": "aprobate",
+          "toReview": "de revizuit",
+          "needsRevision": "de refăcut",
+          "inProgress": "în lucru",
+          "notStarted": "neîncepute",
+          "completed": "finalizate",
+          "noneAssigned": "Niciun elev atribuit"
+        },
+        "overdue": "Termen depășit",
+        "menu": {
+          "label": "Acțiuni pentru {{title}}",
+          "archive": "Arhivează",
+          "unarchive": "Dezarhivează"
+        },
+        "toast": {
+          "archived": "„{{title}}” a fost arhivată.",
+          "unarchived": "„{{title}}” a fost dezarhivată.",
+          "error": "Nu am putut actualiza activitatea."
+        },
+        "filterEmptyArchived": "Nu ai nicio activitate arhivată."
       },
       "gradebook": {
         "eyebrow": "Catalog",
-        "title": "Tablou de progres",
-        "description": "Vezi cine a finalizat activitățile. Etichetează activitățile cu standarde pentru a urmări progresul elevilor în timp.",
-        "preview": "Previzualizare pentru {{name}}, fără persistență sau abonament real.",
-        "getGradebook": "Activează catalogul",
-        "learnMore": "Află mai multe"
+        "title": "Progresul clasei",
+        "description": "Vezi cine a terminat fiecare activitate și cum evoluează fiecare copil de la o săptămână la alta.",
+        "preview": "Notele și evaluările vor fi disponibile în curând. Până atunci vezi progresul fiecărui elev.",
+        "getGradebook": "Deschide catalogul clasei",
+        "learnMore": "Vezi cum funcționează"
       },
       "notifications": {
         "title": "Notificări",
         "loading": "Se încarcă...",
         "refresh": "Reîmprospătează",
-        "tapHere": "Apasă aici",
-        "unapprovedOne": "{{count}} element neaprobat în clasa ta.",
-        "unapprovedOther": "{{count}} elemente neaprobate în clasa ta.",
+        "tapHere": "Vezi detalii",
+        "unapprovedOne": "O postare așteaptă aprobarea ta.",
+        "unapprovedOther": "{{count}} postări așteaptă aprobarea ta.",
         "studentFallback": "Elev",
-        "commentRequest": "{{name}} vrea să adauge un comentariu la elementul lui {{owner}}: „{{title}}”",
-        "itemRequest": "{{name}} vrea să adauge un element.",
+        "commentRequest": "{{name}} vrea să adauge un comentariu la postarea lui {{owner}}: „{{title}}”",
+        "itemRequest": "{{name}} vrea să adauge o postare.",
         "hoursAgo": "acum {{count}} ore",
         "daysAgo": "acum {{count}} zile",
         "weeklyDigest": "Săptămâna aceasta în EduPlay pentru {{name}}"
+      },
+      "review": {
+        "regionLabel": "Revizuire lucrări",
+        "progress": "{{current}} din {{total}}",
+        "previous": "Lucrarea anterioară",
+        "next": "Lucrarea următoare",
+        "keyboardHint": "Tastele ← și → schimbă lucrarea.",
+        "pending": "În așteptare",
+        "reviewed": "Revizuită",
+        "attemptOne": "Încercarea {{count}}",
+        "submittedAt": "Trimis pe {{date}}",
+        "doneTitle": "Gata! Ai dat feedback la toate lucrările.",
+        "doneBodyOne": "Ai răspuns la {{count}} lucrare. Elevii îți mulțumesc!",
+        "doneBodyOther": "Ai răspuns la {{count}} lucrări. Elevii îți mulțumesc!",
+        "emptyTitle": "Nimic de revizuit",
+        "emptyBody": "Lucrările trimise de elevi vor apărea aici.",
+        "backToActivities": "Înapoi la activități"
+      },
+      "reviewBanner": {
+        "region": "Lucrări care așteaptă feedback",
+        "titleOne": "{{count}} lucrare așteaptă feedback",
+        "titleOther": "{{count}} lucrări așteaptă feedback",
+        "oldest": "Cea mai veche: {{name}} · {{when}}",
+        "someone": "un elev",
+        "cta": "Revizuiește pe rând"
       }
     }
   },
@@ -491,7 +578,51 @@
       "activityCount_one": "{{count}} activitate",
       "activityCount_other": "{{count}} activități",
       "featuredTitle": "Colecții recomandate",
-      "popularTitle": "Activități populare"
+      "popularTitle": "Activități populare",
+      "discoverySubtitle": "Activități pregătite, colecții și idei pentru jurnalul clasei.",
+      "discovery": {
+        "eyebrow": "Biblioteca EduPlay",
+        "title": "Explorează biblioteci",
+        "createCta": "Creează activitate",
+        "searchLabel": "Caută activități",
+        "searchPlaceholder": "Caută după subiect, clasă sau standard",
+        "filtersAria": "Filtre bibliotecă",
+        "gradeFiltersAria": "Filtre clasă",
+        "languageFiltersAria": "Filtre limbă",
+        "gradeLanguageAria": "Filtre clasă și limbă",
+        "myLibrary": "Biblioteca mea",
+        "viewAll": "Vezi toate"
+      },
+      "mine": {
+        "contentAria": "Conținut Biblioteca mea",
+        "status": {
+          "draft": "Ciornă",
+          "published": "Gata de atribuit",
+          "archived": "Arhivată",
+          "in_review": "În revizuire"
+        },
+        "assign": "Atribuie",
+        "continue": "Continuă",
+        "uncollected_one": "{{count}} activitate fără colecție",
+        "uncollected_few": "{{count}} activități fără colecție",
+        "uncollected_other": "{{count}} activități fără colecție",
+        "allClasses": "Toate clasele",
+        "allSubjects": "Toate subiectele",
+        "allLanguages": "Toate limbile",
+        "searchAria": "Caută",
+        "searchPlaceholder": "Caută",
+        "searchButton": "Caută",
+        "recentAria": "Activitățile mele recente",
+        "recentTitle": "Activitățile mele recente",
+        "viewAllRecent": "Vezi toate activitățile recente ({{count}})",
+        "createTitle": "Creează o activitate sau evaluare automată",
+        "createdByYou": "Creată de tine",
+        "exploreTitle": "Descoperă activități în biblioteca comunității",
+        "exploreCreator": "Ai nevoie de inspirație?",
+        "collectionsAria": "Colecțiile mele",
+        "collectionsTitle": "Colecțiile mele (0)",
+        "collectionsSoon": "Colecțiile vin în curând."
+      }
     },
     "activitiesOwned": {
       "eyebrow": "Biblioteca mea",
@@ -512,8 +643,8 @@
       "emptyBody": "Creează o activitate cu răspuns liber, salveaz-o ca ciornă și o vei vedea aici.",
       "createCardTitle": "Creează o activitate sau o evaluare automată",
       "createCardBody": "Pornește de la zero sau folosește generatorul EduPlay.",
-      "needIdeas": "Ai nevoie de idei?",
-      "browseCommunity": "Răsfoiește biblioteca comunității!",
+      "needIdeas": "Ai nevoie de inspirație?",
+      "browseCommunity": "Descoperă activități în biblioteca comunității",
       "collections": "Colecțiile mele (0)",
       "notInCollection": "Activități care nu sunt într-o colecție",
       "createCollection": "Creează"
@@ -525,9 +656,7 @@
     "setupBadge": "Configurare clasă",
     "eyebrow": "Creează clasă",
     "heading": "Creează clasa ta",
-    "subtitle": "Configurează elementele de bază pentru clasă înainte să adaugi elevi.",
-    "importGoogle": "Importă din Google Classroom",
-    "importNote": "Opțiune vizuală de referință; EduPlay nu conectează încă Google Classroom.",
+    "subtitle": "Completează datele de bază ale clasei înainte să adaugi elevi.",
     "or": "sau",
     "gradeTitle": "Alege nivelul clasei",
     "name": "Numele clasei",
@@ -538,11 +667,7 @@
     "submit": "Creează clasa",
     "submitting": "Se creează...",
     "option": {
-      "select": "Selectează nivelul",
-      "preschool": "PK-TK",
-      "kindergarten": "K",
-      "grade1": "1st",
-      "grade2": "2nd"
+      "select": "Selectează nivelul"
     }
   },
   "settingsHome": {
@@ -556,11 +681,11 @@
     "manageStudents": "Gestionează elevii",
     "sharedDevices": "Cod de clasă — dispozitive partajate",
     "likesComments": "Aprecieri și comentarii ale elevilor",
-    "itemEditing": "Editarea elementelor",
+    "itemEditing": "Editarea postărilor",
     "sectionFamilies": "Familii",
     "enableFamilyAccess": "Activează accesul familiei",
     "inviteFamiliesLabel": "Invită familii",
-    "familyMessaging": "Mesagerie familie",
+    "familyMessaging": "Mesaje către familii",
     "studentSignInMode": "Mod de conectare elevi",
     "studentGroups": "Grupuri de elevi",
     "studentGroupsDescription": "Organizează elevii pe grupuri",
@@ -622,12 +747,12 @@
       "notSet": "Nu este setat",
       "active": "Activă",
       "archived": "Arhivată",
-      "editNotConnectedTitle": "Editarea clasei nu este conectată încă",
-      "editNotConnectedDescription": "Păstrăm acest ecran ca detaliu real pentru rândul „Setări clasă”, fără să promitem salvări inexistente.",
+      "editNotConnectedTitle": "Editarea clasei vine în curând",
+      "editNotConnectedDescription": "Deocamdată poți vedea aici datele clasei. Modificarea lor va fi disponibilă în curând.",
       "manageStudentsIntro": "Elevii au un cont cu nume de utilizator. Folosește „Adaugă elev” pentru conturi noi, apoi verifică elevii din clasă aici.",
       "addStudent": "Adaugă elev",
       "noStudentsTitle": "Nu există elevi în această clasă. Adaugă elevi folosind butonul de mai sus.",
-      "noStudentsDescription": "Adaugă elevi din fluxul existent al clasei.",
+      "noStudentsDescription": "Adaugă elevi în clasă.",
       "studentActive": "Activ",
       "studentNeedsHelp": "Necesită ajutor",
       "studentInactive": "Inactiv",
@@ -658,7 +783,7 @@
       "familiesTitle": "Familii",
       "familiesDescription": "Pregătește accesul familiei după crearea elevilor.",
       "existingAccount": "Cont existent",
-      "existingAccountDescription": "Elevii cu username pot continua să folosească fluxul actual de conectare.",
+      "existingAccountDescription": "Elevii cu username pot continua să se conecteze ca până acum.",
       "classSummary": "Rezumat clasă",
       "classSettings": "Setări clasă",
       "addPeopleTitle": "Adaugă persoane în clasă"
@@ -668,10 +793,10 @@
     "back": "Înapoi la setări",
     "heading": "Invită părinți și familii",
     "loading": "Pregătește invitații pentru fiecare elev.",
-    "connectTitle": "Ajută familiile să se conecteze la învățarea copilului!",
+    "connectTitle": "Părinții merg mai departe cu tine, pas cu pas",
     "benefit1": "Familiile văd toate postările din jurnalul copilului lor",
     "benefit2": "Familiile primesc notificări despre postări noi",
-    "benefit3": "Familiile primesc un flux clar de conectare",
+    "benefit3": "Familiile primesc pași clari de conectare",
     "benefit4": "Familiile pot urmări de acasă noutățile despre învățare.",
     "turnOn": "Pornește accesul familiilor",
     "learnMore": "Află mai multe",
@@ -687,15 +812,15 @@
     "picker": {
       "back": "Înapoi la jurnalul clasei",
       "heading": "Postează lucrările elevilor",
-      "description": "Alege un instrument pentru această clasă. Fluxul rămâne doar previzualizare.",
+      "description": "Alege cum adaugi o lucrare în jurnalul clasei.",
       "classActive": "Clasă activă",
       "classArchived": "Clasă arhivată",
       "toolsTitle": "Alege instrumentul",
       "toolsDescription": "Alege cum adaugi o lucrare: Fotografie, Desen, Video, Încărcare, Notiță și Link.",
       "contextTitle": "Context jurnal",
-      "contextDescription": "Date reale din clasă, fără acțiuni de publicare.",
-      "noPersistenceTitle": "Fără persistență",
-      "noPersistenceDescription": "Acest flux completează doar interfața de referință. Pentru siguranță, nu salvează și nu publică nimic.",
+      "contextDescription": "Informații despre clasa ta.",
+      "noPersistenceTitle": "În curând",
+      "noPersistenceDescription": "Postarea în jurnalul clasei va fi disponibilă în curând.",
       "preview": "Previzualizare",
       "photo": "Fotografie",
       "photoDescription": "Adaugă o imagine sau o captură din clasă.",
@@ -714,32 +839,32 @@
       "back": "Înapoi la instrumente",
       "headingLabel": "Scrie o notiță",
       "heading": "Scrie o notiță",
-      "description": "Scrie o notiță pentru această clasă. Câmpurile rămân doar previzualizare, fără publicare.",
-      "draft": "Ciornă indisponibilă",
-      "publish": "Publicare indisponibilă",
+      "description": "Scrie o notiță pentru această clasă.",
+      "draft": "Ciornă în curând",
+      "publish": "Publicarea vine în curând",
       "editorTitle": "Notiță pentru jurnal",
-      "editorDescription": "Spațiu text care urmărește editorul capturat.",
+      "editorDescription": "Scrie liber, ca într-un caiet.",
       "editorPreview": "Previzualizare editor",
       "textbox": "Notiță pentru jurnal",
-      "textboxPlaceholder": "Scrie o notiță pentru elevi sau familii. Nimic din ce introduci aici nu se salvează.",
-      "textboxHelp": "Nu există acțiune de publicare conectată în această implementare.",
+      "textboxPlaceholder": "Scrie o notiță pentru elevi sau familii.",
+      "textboxHelp": "Publicarea notițelor în jurnal va fi disponibilă în curând.",
       "previewTitle": "Previzualizare postare",
       "teacherLabel": "Profesor",
       "previewPlaceholder": "Textul notiței va apărea aici înainte de publicare.",
-      "confirmation": "Necesită confirmare reală",
+      "confirmation": "Necesită confirmare",
       "audience": "Alege audiența",
-      "audienceDescription": "Lista folosește elevii reali din clasă.",
+      "audienceDescription": "Alege cui îi este adresată notița.",
       "noStudents": "Nu există elevi în această clasă încă.",
-      "noPersistenceTitle": "Fără persistență",
-      "noPersistenceDescription": "Această pagină completează doar fluxul vizual de referință. Pentru siguranță, nu modifică jurnalul clasei."
+      "noPersistenceTitle": "În curând",
+      "noPersistenceDescription": "Publicarea notițelor în jurnal va fi disponibilă în curând."
     },
     "side": {
       "foldersTitle": "Dosare etichetate",
-      "foldersDescription": "Dosarele se aleg înainte de publicarea reală.",
+      "foldersDescription": "Alege dosarul în care apare postarea.",
       "foldersValue": "Niciun dosar selectat",
       "scheduleTitle": "Programare",
-      "scheduleDescription": "Publicarea programată nu este conectată încă.",
-      "scheduleValue": "Publicare manuală indisponibilă"
+      "scheduleDescription": "Programarea postărilor va fi disponibilă în curând.",
+      "scheduleValue": "În curând"
     }
   },
   "generateActivity": {
@@ -747,8 +872,8 @@
     "back": "Înapoi la creare activitate",
     "heading": "Generează activitate",
     "aiBadge": "AI",
-    "trialNotice": "Primești o previzualizare a acestor funcții. Începe o probă gratuită pentru acces complet.",
-    "startTrial": "Începe proba gratuită",
+    "trialNotice": "Generarea de activități cu AI vine în curând. Vezi ce include planul premium.",
+    "startTrial": "Vezi planul",
     "convert": {
       "title": "Convertește resursă",
       "description": "Încarcă orice resursă de predare"
@@ -786,7 +911,7 @@
     },
     "settings": {
       "metadataTitle": "Setări cont · EduPlay",
-      "back": "Înapoi la tabloul profesorului",
+      "back": "Înapoi la panou",
       "eyebrow": "Cont profesor",
       "heading": "Setări cont",
       "profile": "Profil",
@@ -832,7 +957,7 @@
     },
     "school": {
       "metadataTitle": "Școala mea · EduPlay",
-      "back": "Înapoi la tabloul profesorului",
+      "back": "Înapoi la panou",
       "eyebrow": "Cont profesor",
       "heading": "Școala mea",
       "currentSchool": "Școala curentă",
@@ -857,7 +982,7 @@
     },
     "device": {
       "metadataTitle": "Informații dispozitiv · EduPlay",
-      "back": "Înapoi la tabloul profesorului",
+      "back": "Înapoi la panou",
       "eyebrow": "Cont profesor",
       "heading": "Informații dispozitiv",
       "browserLine": "Folosești {{browser}} {{version}}.",
@@ -939,9 +1064,9 @@
       "noCard": "Nu este necesar cardul",
       "learnMore": "Află mai multe despre planuri",
       "close": "Închide",
-      "unavailableNote": "Activarea probei premium este indisponibilă deoarece nu există încă un flux de abonare conectat.",
-      "startUnavailable": "Probă indisponibilă",
-      "learnMoreUnavailable": "Detalii plan indisponibile"
+      "unavailableNote": "Te anunțăm când proba gratuită este disponibilă.",
+      "startUnavailable": "Proba gratuită vine în curând.",
+      "learnMoreUnavailable": "Mergi la pagina principală"
     },
     "language": {
       "metadataTitle": "Selectare limbă · EduPlay",

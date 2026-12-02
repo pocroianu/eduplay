@@ -181,7 +181,7 @@ export default function NewStudentPage() {
                 <div>
                   <h3 className="font-headline text-lg font-bold text-on-surface">Date elev</h3>
                   <p className="mt-1 text-sm text-on-surface-variant">
-                    Completează câmpurile curente pentru un elev; fluxul de creare și acreditările generate rămân neschimbate.
+                    Completează câmpurile curente pentru un elev; procesul de creare și datele de conectare generate rămân neschimbate.
                   </p>
                 </div>
               </div>

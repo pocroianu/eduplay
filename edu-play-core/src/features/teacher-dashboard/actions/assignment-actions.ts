@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import {
   createAssignmentSchema,
@@ -107,4 +108,88 @@ export async function deleteAssignment(
 
   revalidatePath(ROUTES.TEACHER.ASSIGNMENTS)
   return { success: true, data: { id: assignmentId } }
+}
+
+const archiveAssignmentSchema = z.object({
+  assignmentId: z.string().uuid(),
+  /** Omitted for assignments targeting a single student. */
+  classId: z.string().uuid().optional(),
+})
+
+async function setAssignmentArchived(
+  input: unknown,
+  archived: boolean,
+): Promise<AssignmentActionResult> {
+  const parsed = archiveAssignmentSchema.safeParse(input)
+  if (!parsed.success) return { success: false, error: 'Date invalide' }
+
+  const auth = await getTeacherUser()
+  if (!auth) return { success: false, error: 'Nu ești autentificat ca profesor' }
+
+  const { supabase, userId } = auth
+  const { data, error } = await supabase
+    .from('assignments')
+    .update({ archived_at: archived ? new Date().toISOString() : null })
+    .eq('id', parsed.data.assignmentId)
+    .eq('teacher_id', userId)
+    .select('id')
+
+  if (error || !data || data.length === 0) {
+    if (error) console.error('setAssignmentArchived error:', error)
+    return {
+      success: false,
+      error: archived ? 'Nu am putut arhiva activitatea.' : 'Nu am putut dezarhiva activitatea.',
+    }
+  }
+
+  revalidatePath(ROUTES.TEACHER.ASSIGNMENTS)
+  if (parsed.data.classId) revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
+  return { success: true, data: { id: parsed.data.assignmentId } }
+}
+
+export async function archiveAssignment(input: unknown): Promise<AssignmentActionResult> {
+  return setAssignmentArchived(input, true)
+}
+
+export async function unarchiveAssignment(input: unknown): Promise<AssignmentActionResult> {
+  return setAssignmentArchived(input, false)
+}
+
+async function setPathAssignmentArchived(
+  input: unknown,
+  archived: boolean,
+): Promise<AssignmentActionResult> {
+  // Same shape as assignments: `assignmentId` is the learning_path_assignments row id.
+  const parsed = archiveAssignmentSchema.safeParse(input)
+  if (!parsed.success) return { success: false, error: 'Date invalide' }
+
+  const auth = await getTeacherUser()
+  if (!auth) return { success: false, error: 'Nu ești autentificat ca profesor' }
+
+  // Ownership is enforced by the "Teachers manage own learning_path_assignments" RLS policy.
+  const { data, error } = await auth.supabase
+    .from('learning_path_assignments')
+    .update({ archived_at: archived ? new Date().toISOString() : null })
+    .eq('id', parsed.data.assignmentId)
+    .select('id')
+
+  if (error || !data || data.length === 0) {
+    if (error) console.error('setPathAssignmentArchived error:', error)
+    return {
+      success: false,
+      error: archived ? 'Nu am putut arhiva parcursul.' : 'Nu am putut dezarhiva parcursul.',
+    }
+  }
+
+  revalidatePath(ROUTES.TEACHER.ASSIGNMENTS)
+  if (parsed.data.classId) revalidatePath(ROUTES.TEACHER.CLASS(parsed.data.classId), 'layout')
+  return { success: true, data: { id: parsed.data.assignmentId } }
+}
+
+export async function archivePathAssignment(input: unknown): Promise<AssignmentActionResult> {
+  return setPathAssignmentArchived(input, true)
+}
+
+export async function unarchivePathAssignment(input: unknown): Promise<AssignmentActionResult> {
+  return setPathAssignmentArchived(input, false)
 }

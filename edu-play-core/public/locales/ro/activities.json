@@ -14,24 +14,24 @@
       "exit": "Ieșire"
     },
     "gate": {
-      "backToDashboard": "Înapoi la tabloul de bord",
+      "backToDashboard": "Înapoi la panou",
       "consent": {
         "title": "Avem nevoie de permisiune",
-        "body": "Întoarce-te la tabloul de bord și roagă pe cineva mare să dea acordul pentru această activitate.",
+        "body": "Întoarce-te la panou și roagă pe cineva mare să dea acordul pentru această activitate.",
         "audioRecordingBody": "Vocea ta e specială — avem nevoie de acordul cuiva mare înainte să o înregistrăm."
       },
       "gradeLocked": {
         "title": "Nu e pentru clasa ta încă",
-        "body": "Această activitate va fi disponibilă mai târziu. Întoarce-te la tabloul de bord și încearcă altceva."
+        "body": "Această activitate va fi disponibilă mai târziu. Întoarce-te la panou și încearcă altceva."
       },
       "classDisabled": {
         "title": "Activitatea e închisă acum",
-        "body": "Doamna a închis această activitate pentru clasa ta. Întoarce-te la tabloul de bord și alege alta."
+        "body": "Doamna a închis această activitate pentru clasa ta. Întoarce-te la panou și alege alta."
       }
     },
     "invalidConfig": {
       "title": "Hopa, ceva nu e în regulă",
-      "body": "Această activitate are nevoie de o mică reglare din partea profesorului tău. Întoarce-te la tabloul de bord și încearcă o altă activitate."
+      "body": "Această activitate are nevoie de o mică reglare din partea profesorului tău. Întoarce-te la panou și încearcă o altă activitate."
     },
     "notReady": {
       "title": "În curând",

@@ -1,4 +1,5 @@
 export { createTeacherAssignment } from './assignments/create-assignment'
+export { getClassAssignmentIds } from './queries/get-class-activities'
 import { createClient } from '@/lib/supabase/server'
 import { getPublishedGames } from '@/features/games/server'
 import type { TeacherDashboardContentProps } from './components/TeacherDashboardContent'
@@ -12,6 +13,8 @@ import {
   buildWeeklyActivity,
   buildSubjectSnapshot,
 } from './queries'
+import { getClassActivityCards, getClassReviewSummary } from './queries/get-class-activities'
+import type { ClassActivityCard, ClassReviewSummary } from './queries/class-activity-stats'
 import type { ProgressRow, AssignmentRow } from './queries'
 
 export async function getTeacherDashboardData(): Promise<TeacherDashboardContentProps | null> {
@@ -128,9 +131,16 @@ export interface ClassDetailData {
   }
   studentRoster: ClassDetailStudent[]
   leaderboard: LeaderboardEntry[]
+  /** Submissions awaiting review; drives the banner on every class tab. */
+  review: ClassReviewSummary
+  /** Only loaded when requested with `{ withActivities: true }`; otherwise empty. */
+  activityCards: ClassActivityCard[]
 }
 
-export async function getClassDetailData(classId: string): Promise<ClassDetailData | null | 'not-found'> {
+export async function getClassDetailData(
+  classId: string,
+  options: { withActivities?: boolean } = {},
+): Promise<ClassDetailData | null | 'not-found'> {
   const supabase = await createClient()
   const {
     data: { user },
@@ -240,6 +250,14 @@ export async function getClassDetailData(classId: string): Promise<ClassDetailDa
       totalScore: s.totalScore,
     }))
 
+  const rosterRefs = studentRoster.map((s) => ({ id: s.id, name: s.fullName, avatarUrl: s.avatarUrl }))
+  const [review, activityCards] = await Promise.all([
+    getClassReviewSummary(supabase, user.id, classId, rosterRefs),
+    options.withActivities
+      ? getClassActivityCards(supabase, user.id, classId, rosterRefs.map((s) => s.id))
+      : Promise.resolve([]),
+  ])
+
   return {
     profile: {
       id: profile.id,
@@ -264,6 +282,8 @@ export async function getClassDetailData(classId: string): Promise<ClassDetailDa
     },
     studentRoster,
     leaderboard,
+    review,
+    activityCards,
   }
 }
 

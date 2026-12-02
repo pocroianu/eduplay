@@ -184,7 +184,8 @@ export async function getTodayMissions(
         )
       `,
       )
-      .or(`student_id.eq.${studentId},class_id.eq.${classFilter}`),
+      .or(`student_id.eq.${studentId},class_id.eq.${classFilter}`)
+      .is('archived_at', null),
     supabase
       .from('activity_progress')
       .select('activity_id, status')

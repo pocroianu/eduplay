@@ -205,6 +205,6 @@ describe('/teacher dashboard', () => {
       ROUTES.TEACHER.CLASS('class-1'),
     )
     expect(screen.getByRole('region', { name: /resurse pentru profesori/i })).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: /flux clasă/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /clasa azi/i })).not.toBeInTheDocument()
   })
 })

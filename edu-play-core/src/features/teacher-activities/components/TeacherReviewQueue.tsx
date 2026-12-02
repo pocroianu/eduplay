@@ -44,7 +44,15 @@ const reviewTextareaStyles = {
   },
 } as const
 
-function ReviewActions({ submissionId, shareWithFamilyOnApproval }: { submissionId: string; shareWithFamilyOnApproval: boolean }) {
+export function ReviewActions({
+  submissionId,
+  shareWithFamilyOnApproval,
+  onReviewed,
+}: {
+  submissionId: string
+  shareWithFamilyOnApproval: boolean
+  onReviewed?: () => void
+}) {
   const [isPending, startTransition] = useTransition()
   const { toast } = useToast()
 
@@ -58,6 +66,7 @@ function ReviewActions({ submissionId, shareWithFamilyOnApproval }: { submission
       })
       if (result.success) {
         toast({ message: 'Răspunsul a fost aprobat.', variant: 'success' })
+        onReviewed?.()
       } else {
         toast({ message: result.error ?? 'Nu am putut aproba răspunsul.', variant: 'error' })
       }
@@ -78,6 +87,7 @@ function ReviewActions({ submissionId, shareWithFamilyOnApproval }: { submission
       })
       if (result.success) {
         toast({ message: 'Cererea de revizuire a fost trimisă.', variant: 'success' })
+        onReviewed?.()
       } else {
         toast({ message: result.error ?? 'Nu am putut trimite cererea.', variant: 'error' })
       }
@@ -133,9 +143,43 @@ function ReviewActions({ submissionId, shareWithFamilyOnApproval }: { submission
   )
 }
 
-function ReviewQueueItemCard({ item }: { item: TeacherReviewQueueItem }) {
+export function SubmissionResponse({ item }: { item: TeacherReviewQueueItem }) {
   const voiceDuration = durationLabel(item.voiceDurationMs)
 
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="rounded-md border border-outline-variant bg-surface p-4">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary-deep">Răspuns</p>
+        {item.text ? (
+          <p className="mt-3 whitespace-pre-wrap text-base font-semibold leading-7 text-on-surface">{item.text}</p>
+        ) : (
+          <p className="mt-3 text-sm font-semibold text-on-surface-variant">Elevul a trimis media fără text.</p>
+        )}
+      </div>
+
+      <div className="space-y-3">
+        {item.drawingUrl ? (
+          <div className="rounded-md border border-outline-variant bg-surface-container-lowest p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={item.drawingUrl} alt="Desen trimis" className="h-40 w-full rounded-md object-contain" />
+          </div>
+        ) : null}
+
+        {item.voiceUrl ? (
+          <div className="rounded-md border border-outline-variant bg-gold-soft p-3">
+            <div className="mb-2 flex items-center gap-2 text-sm font-bold text-gold-deep">
+              <Icon name="SpeakerSimpleHigh" size={18} aria-hidden />
+              Înregistrare audio{voiceDuration ? ` · ${voiceDuration}` : ''}
+            </div>
+            <audio aria-label="Înregistrare audio trimisă" controls src={item.voiceUrl} className="w-full" />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function ReviewQueueItemCard({ item }: { item: TeacherReviewQueueItem }) {
   return (
     <Card padding="none" shadow={false} className="overflow-hidden border border-outline-variant bg-surface-container-lowest">
       <div className="flex flex-col gap-4 p-4 md:p-5">
@@ -159,35 +203,7 @@ function ReviewQueueItemCard({ item }: { item: TeacherReviewQueueItem }) {
           <p className="text-sm font-bold text-on-surface-variant">{submittedLabel(item.submittedAt)}</p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="rounded-md border border-outline-variant bg-surface p-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary-deep">Răspuns</p>
-            {item.text ? (
-              <p className="mt-3 whitespace-pre-wrap text-base font-semibold leading-7 text-on-surface">{item.text}</p>
-            ) : (
-              <p className="mt-3 text-sm font-semibold text-on-surface-variant">Elevul a trimis media fără text.</p>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            {item.drawingUrl ? (
-              <div className="rounded-md border border-outline-variant bg-surface-container-lowest p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.drawingUrl} alt="Desen trimis" className="h-40 w-full rounded-md object-contain" />
-              </div>
-            ) : null}
-
-            {item.voiceUrl ? (
-              <div className="rounded-md border border-outline-variant bg-gold-soft p-3">
-                <div className="mb-2 flex items-center gap-2 text-sm font-bold text-gold-deep">
-                  <Icon name="SpeakerSimpleHigh" size={18} aria-hidden />
-                  Înregistrare audio{voiceDuration ? ` · ${voiceDuration}` : ''}
-                </div>
-                <audio aria-label="Înregistrare audio trimisă" controls src={item.voiceUrl} className="w-full" />
-              </div>
-            ) : null}
-          </div>
-        </div>
+        <SubmissionResponse item={item} />
       </div>
 
       <ReviewActions submissionId={item.submissionId} shareWithFamilyOnApproval={item.shareWithFamilyOnApproval} />

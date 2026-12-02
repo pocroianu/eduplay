@@ -5,16 +5,16 @@ const eduPlayPurple: MantineColorsTuple = [
   // Keep this tuple aligned with the canonical EduPlay Purple direction in
   // src/app/globals.css. Mantine requires concrete palette values at theme
   // creation time, so CSS variables cannot be used for the color scale here.
-  '#F7F1FF',
-  '#F3EBFF',
-  '#E8DDFD',
-  '#D7C4FB',
-  '#BFA2F8',
-  '#7B4AC4',
-  '#5F2FA8',
-  '#4F248D',
-  '#330072',
-  '#24104F',
+  '#F7F6FF',
+  '#F1EFFE',
+  '#E2DFFC',
+  '#CBC6F8',
+  '#A39BF0',
+  '#6E60E2',
+  '#4A3AD4',
+  '#3B2DB0',
+  '#261A7A',
+  '#180F55',
 ];
 
 export const eduPlayMantineTheme = createTheme({

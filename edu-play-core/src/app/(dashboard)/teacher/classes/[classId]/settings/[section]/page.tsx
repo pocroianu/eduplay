@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getClassDetailData, type ClassDetailData, type ClassDetailStudent, type StudentStatus } from '@/features/teacher-dashboard/server'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
 import type { Language } from '@/lib/i18n/config'
+import { getGradeLevelLabeler } from '@/lib/i18n/grade-level'
 import { getServerLanguage, getServerTranslation, preloadNamespaces } from '@/lib/i18n/server'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
@@ -116,6 +117,7 @@ export default async function ClassSettingsSectionPage({
   const lang = await getServerLanguage()
   const resources = await preloadNamespaces(lang, ['teacher'])
   const copy = await getSettingsSectionCopy(lang)
+  const gradeLevelLabel = (await getGradeLevelLabeler(lang))(data.classData.grade_level)
 
   return (
     <I18nProvider lang={lang} resources={resources}>
@@ -123,6 +125,7 @@ export default async function ClassSettingsSectionPage({
         data={data}
         section={{ ...definition, ...copy.sections[definition.slug] }}
         copy={copy}
+        gradeLevelLabel={gradeLevelLabel}
       />
     </I18nProvider>
   )
@@ -132,10 +135,12 @@ function ClassSettingsSectionContent({
   data,
   section,
   copy,
+  gradeLevelLabel,
 }: {
   data: SettingsSectionData
   section: ResolvedSection
   copy: SettingsSectionCopy
+  gradeLevelLabel: string | null
 }) {
   const { classData } = data
 
@@ -192,7 +197,7 @@ function ClassSettingsSectionContent({
             </div>
             <div className="bg-surface-container p-4 md:p-6">
               <div className="mx-auto max-w-3xl">
-                {renderSection(section.slug, data, copy.body)}
+                {renderSection(section.slug, data, copy.body, gradeLevelLabel)}
               </div>
             </div>
           </Card>
@@ -235,10 +240,10 @@ function SettingsNavigation({ classId, activeSlug, copy }: { classId: string; ac
   )
 }
 
-function renderSection(slug: SectionSlug, data: SettingsSectionData, body: Record<BodyKey, string>) {
+function renderSection(slug: SectionSlug, data: SettingsSectionData, body: Record<BodyKey, string>, gradeLevelLabel: string | null) {
   switch (slug) {
     case 'class-info':
-      return <ClassInfoSection data={data} body={body} />
+      return <ClassInfoSection data={data} body={body} gradeLevelLabel={gradeLevelLabel} />
     case 'manage-students':
       return <ManageStudentsSection data={data} body={body} />
     case 'manage-teachers':
@@ -248,7 +253,7 @@ function renderSection(slug: SectionSlug, data: SettingsSectionData, body: Recor
   }
 }
 
-function ClassInfoSection({ data, body }: { data: SettingsSectionData; body: Record<BodyKey, string> }) {
+function ClassInfoSection({ data, body, gradeLevelLabel }: { data: SettingsSectionData; body: Record<BodyKey, string>; gradeLevelLabel: string | null }) {
   const { classData, stats } = data
 
   return (
@@ -262,7 +267,7 @@ function ClassInfoSection({ data, body }: { data: SettingsSectionData; body: Rec
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <ReadonlySetting label={body.schoolYear} value={classData.school_year ?? body.notSet} />
-        <ReadonlySetting label={body.level} value={classData.grade_level ?? body.notSet} />
+        <ReadonlySetting label={body.level} value={gradeLevelLabel ?? body.notSet} />
         <ReadonlySetting label={body.students} value={String(stats.totalStudents)} />
         <ReadonlySetting label={body.status} value={classData.is_active ? body.active : body.archived} />
       </div>

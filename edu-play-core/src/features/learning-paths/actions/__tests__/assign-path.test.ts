@@ -36,6 +36,7 @@ const ASSIGNMENT_ROW = {
 interface InsertCapture {
   table?: string;
   payload?: Record<string, unknown>;
+  updatePayload?: Record<string, unknown>;
 }
 
 interface FakeQuery {
@@ -47,6 +48,7 @@ function fakeAssignSupabase(
   pathRes: FakeQuery,
   insertRes: FakeQuery,
   capture: InsertCapture = {},
+  updateRes: FakeQuery = { data: null, error: null },
 ) {
   return {
     from: vi.fn((table: string) => {
@@ -64,9 +66,16 @@ function fakeAssignSupabase(
           capture.payload = payload;
           return builder;
         });
+        builder.update = vi.fn((payload: Record<string, unknown>) => {
+          capture.updatePayload = payload;
+          return builder;
+        });
+        builder.not = vi.fn(() => builder);
         builder.select = vi.fn(() => builder);
         builder.eq = vi.fn(() => builder);
-        builder.maybeSingle = vi.fn(() => Promise.resolve(insertRes));
+        builder.maybeSingle = vi.fn(() =>
+          Promise.resolve(capture.updatePayload ? updateRes : insertRes),
+        );
         return builder;
       }
       throw new Error(`unexpected table ${table}`);
@@ -265,6 +274,29 @@ describe("assignPath", () => {
       path_id: PATH_ID,
       class_id: CLASS_ID,
     });
+  });
+
+  it("unarchives an archived assignment when the path is assigned again", async () => {
+    const capture: InsertCapture = {};
+    const supabase = fakeAssignSupabase(
+      {
+        data: { status: "published", owner_kind: "teacher", created_by: ACTOR_ID },
+        error: null,
+      },
+      { data: null, error: { code: "23505", message: "duplicate key" } },
+      capture,
+      { data: ASSIGNMENT_ROW, error: null },
+    );
+    requireRoleMock.mockResolvedValueOnce({
+      user: { id: ACTOR_ID, email: "t@example.com" },
+      profile: { id: ACTOR_ID, role: "teacher", full_name: "T" },
+      supabase,
+    });
+
+    const result = await assignPath({ pathId: PATH_ID, classId: CLASS_ID });
+
+    expect(result.success).toBe(true);
+    expect(capture.updatePayload).toMatchObject({ archived_at: null });
   });
 
   it("inserts a student assignment with due date", async () => {

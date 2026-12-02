@@ -36,12 +36,12 @@ html .mantine-focus-auto:focus-visible {
     --radius-pill: 999px;
     --default-font-family: var(--font-lexend), "Lexend", system-ui, sans-serif;
     --default-mono-font-family: var(--font-mono);
-    --color-primary:       #5F2FA8;
+    --color-primary:       #4A3AD4;
     --ep-purple-600: var(--color-primary);
-    --color-primary-dim: #4F248D;
-    --color-primary-deep: #330072;
-    --color-primary-soft: #E8DDFD;
-    --color-primary-wash: #F3EBFF;
+    --color-primary-dim: #3B2DB0;
+    --color-primary-deep: #261A7A;
+    --color-primary-soft: #E2DFFC;
+    --color-primary-wash: #F1EFFE;
     --color-on-primary: #FFFFFF;
     --color-gold: #FFB400;
     --color-gold-dim: #D4A012;

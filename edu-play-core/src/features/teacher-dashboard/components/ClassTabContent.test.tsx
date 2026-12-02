@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { MantineProvider } from '@mantine/core'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { ToastProvider } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 import { ClassTabContent } from './ClassDetailContent'
 import type { ClassDetailData } from '../server'
@@ -19,6 +20,14 @@ function expectActiveClassTab(name: RegExp) {
   expect(within(tabNav).getByRole('link', { name })).toHaveAttribute('aria-current', 'page')
 
   return tabNav
+}
+
+const emptyReview: ClassDetailData['review'] = {
+  count: 0,
+  oldestSubmittedAt: null,
+  oldestStudentName: null,
+  students: [],
+  extraStudents: 0,
 }
 
 const classDetailData: ClassDetailData = {
@@ -75,21 +84,23 @@ const classDetailData: ClassDetailData = {
       totalScore: 80,
     },
   ],
+  review: emptyReview,
+  activityCards: [],
 }
 
 describe('<ClassTabContent />', () => {
   const renderClassTab = (activeTab: Parameters<typeof ClassTabContent>[0]['activeTab']) =>
     render(
-      <MantineProvider>
+      <MantineProvider><ToastProvider>
         <ClassTabContent data={classDetailData} activeTab={activeTab} />
-      </MantineProvider>,
+      </ToastProvider></MantineProvider>,
     )
 
   it('renders shared EduPlay class workspace chrome', () => {
     renderClassTab('journal')
 
     expect(screen.getByTestId('class-workspace')).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Navigare EduPlay', hidden: true })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Navigare EduPlay', hidden: true })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Bradiceni' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^Adaugă$/ })).toHaveAttribute(
       'href',
@@ -109,9 +120,9 @@ describe('<ClassTabContent />', () => {
       'href',
       ROUTES.TEACHER.CLASS_GRADEBOOK('class-1'),
     )
-    expect(within(tabNav).getByRole('link', { name: /notificări/i })).toHaveAttribute(
+    expect(within(tabNav).getByRole('link', { name: /de revizuit/i })).toHaveAttribute(
       'href',
-      ROUTES.TEACHER.CLASS_NOTIFICATIONS('class-1'),
+      ROUTES.TEACHER.CLASS_REVIEW('class-1'),
     )
 
     const rosterNav = screen.getByRole('navigation', { name: 'Elevi jurnal' })
@@ -129,34 +140,56 @@ describe('<ClassTabContent />', () => {
     )
   })
 
-  it('renders the class activities tab like the EduPlay class-activities reference flow', () => {
+  it('renders an honest empty Activities tab with one CTA and no fake numbers', () => {
     renderClassTab('activities')
 
     expect(screen.getByRole('heading', { name: 'Bradiceni' })).toBeInTheDocument()
     expectActiveClassTab(/activități/i)
-    expect(screen.getByRole('link', { name: /^Adaugă$/ })).toHaveAttribute(
+    expect(screen.getByRole('heading', { name: 'Activități' })).toBeInTheDocument()
+    expect(screen.getByText('Nu ai atribuit încă nicio activitate acestei clase.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Atribuie activitate/ })).toHaveAttribute(
       'href',
-      ROUTES.TEACHER.CLASS_JOURNAL_NEW('class-1'),
+      `${ROUTES.TEACHER.ACTIVITIES}?classId=class-1`,
     )
-    expect(screen.getByText('Trage pentru reîmprospătare')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /vezi asignările/i })).toHaveAttribute(
+    expect(screen.queryByText(/Finalizate/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Așteaptă revizuire/)).not.toBeInTheDocument()
+    expect(screen.queryByText('Activitate de portofoliu')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Lucrări care așteaptă feedback' })).not.toBeInTheDocument()
+  })
+
+  it('shows the review banner and tab badge when submissions await review', () => {
+    render(
+      <MantineProvider><ToastProvider>
+        <ClassTabContent
+          data={{
+            ...classDetailData,
+            review: {
+              count: 7,
+              oldestSubmittedAt: '2026-11-01T10:00:00.000Z',
+              oldestStudentName: 'Ana M.',
+              students: [{ id: 's1', name: 'Ana M.', avatarUrl: null }],
+              extraStudents: 2,
+            },
+          }}
+          activeTab="journal"
+        />
+      </ToastProvider></MantineProvider>,
+    )
+
+    const banner = screen.getByRole('region', { name: 'Lucrări care așteaptă feedback' })
+    expect(within(banner).getByText('7 lucrări așteaptă feedback')).toBeInTheDocument()
+    expect(within(banner).getByRole('link', { name: /Revizuiește pe rând/ })).toHaveAttribute(
       'href',
-      ROUTES.TEACHER.ASSIGNMENTS,
+      ROUTES.TEACHER.CLASS_REVIEW('class-1'),
     )
-    expect(screen.getByRole('heading', { name: 'Activități active' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Introduction - "Long a" Sound-Spelling Board' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Practice - Feelings' })).toBeInTheDocument()
-    expect(screen.queryByText('Vezi răspunsurile')).not.toBeInTheDocument()
-    expect(screen.getByText('1 Finalizate')).toBeInTheDocument()
-    expect(screen.getByText('1 Așteaptă revizuire')).toBeInTheDocument()
-    expect(screen.getAllByText('Atribuită tuturor elevilor și grupurilor')).toHaveLength(2)
+    expect(screen.getByLabelText('7 lucrări de revizuit')).toBeInTheDocument()
   })
 
   it('renders the class journal like the EduPlay class-journal reference flow', () => {
     renderClassTab('journal')
 
     expectActiveClassTab(/jurnal/i)
-    expect(screen.getByText('Filtru flux elevi')).toBeInTheDocument()
+    expect(screen.getByText('Filtrează după elev')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Jurnalul clasei' })).toBeInTheDocument()
     expect(screen.getAllByText('Sample Student').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Grasu').length).toBeGreaterThan(0)
@@ -177,21 +210,27 @@ describe('<ClassTabContent />', () => {
     renderClassTab('gradebook')
 
     expectActiveClassTab(/catalog/i)
-    expect(screen.getByRole('heading', { name: 'Tablou de progres' })).toBeInTheDocument()
-    expect(screen.getByText(/Vezi cine a finalizat activitățile/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Progresul clasei' })).toBeInTheDocument()
+    expect(screen.getByText(/Vezi cine a terminat fiecare activitate/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /activează catalogul/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /află mai multe/i })).not.toBeInTheDocument()
-    expect(screen.getByText(/fără persistență/i)).toBeInTheDocument()
+    expect(screen.getByText(/notele și evaluările vor fi disponibile în curând/i)).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 
-  it('renders notifications like the EduPlay class-notifications reference flow', () => {
-    renderClassTab('notifications')
+  it.each(['activities', 'gradebook', 'review'] as const)('hides journal-only chrome on the %s tab', (tab) => {
+    renderClassTab(tab)
 
-    expectActiveClassTab(/notificări/i)
-    expect(screen.getByRole('heading', { name: 'Notificări' })).toBeInTheDocument()
-    expect(screen.getByText('Notificările nu sunt disponibile încă.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /reîmprospătează/i })).not.toBeInTheDocument()
-    expect(screen.queryByText('marți, 28 aprilie')).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Elevi jurnal' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Filtrează după elev')).not.toBeInTheDocument()
+    // Roster actions stay reachable from the class header.
+    expect(screen.getByRole('link', { name: /Adaugă elevi/i })).toHaveAttribute(
+      'href',
+      ROUTES.TEACHER.CLASS_STUDENT_NEW('class-1'),
+    )
+    expect(screen.getByRole('link', { name: /Invită familii/i })).toHaveAttribute(
+      'href',
+      ROUTES.TEACHER.CLASS_FAMILIES('class-1'),
+    )
   })
 })

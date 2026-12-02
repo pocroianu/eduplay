@@ -106,7 +106,7 @@ describe('<ActivityPlayer /> gate', () => {
     expect(screen.queryByTestId('renderer')).not.toBeInTheDocument();
     expect(screen.getByText(/permisiune/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /înapoi la tabloul de bord/i }),
+      screen.getByRole('button', { name: /înapoi la panou/i }),
     ).toBeInTheDocument();
   });
 
@@ -123,7 +123,7 @@ describe('<ActivityPlayer /> gate', () => {
     expect(screen.queryByTestId('renderer')).not.toBeInTheDocument();
     expect(screen.getByText(/clasa ta/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /înapoi la tabloul de bord/i }),
+      screen.getByRole('button', { name: /înapoi la panou/i }),
     ).toBeInTheDocument();
   });
 
