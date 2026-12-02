@@ -32,4 +32,17 @@ describe('dashboard content landmark', () => {
     expect(within(main).getByText('Conținut')).toBeInTheDocument()
     expect(screen.getAllByRole('main')).toHaveLength(1)
   })
+
+  it('drops the page-title bar on class routes but keeps the sidebar', async () => {
+    pathname.value = '/teacher/classes/class-1/review'
+    render(await DashboardLayout({ children: <p>Conținut</p> }))
+    expect(screen.getByText('Navigation')).toBeInTheDocument()
+    expect(screen.queryByText('Header')).not.toBeInTheDocument()
+  })
+
+  it('keeps the page-title bar on the class list', async () => {
+    pathname.value = '/teacher/classes'
+    render(await DashboardLayout({ children: <p>Conținut</p> }))
+    expect(screen.getByText('Header')).toBeInTheDocument()
+  })
 })

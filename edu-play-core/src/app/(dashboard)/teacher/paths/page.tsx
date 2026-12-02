@@ -157,7 +157,7 @@ export default async function TeacherPathsPage() {
                       Status clasă
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-on-surface">
-                      Flux de publicare
+                      Publicare
                     </h2>
                   </div>
                   <div className="divide-y divide-outline-variant text-sm font-semibold">

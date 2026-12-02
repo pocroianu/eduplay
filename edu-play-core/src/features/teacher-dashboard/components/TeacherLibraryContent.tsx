@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import { Anchor, Badge, Box, Button, Group, Input, Text, UnstyledButton } from '@mantine/core';
 import type {
   TeacherActivitiesStatusFilter,
   TeacherOwnedActivity,
-  TeacherOwnedActivityStatus,
 } from '@/features/teacher-activities';
 import { LibraryActivityCard } from '@/shared/components/ui/kit';
 import type { LibraryActivityCardTone } from '@/shared/components/ui/kit';
@@ -21,13 +21,6 @@ export interface TeacherLibraryContentProps {
   sortBy: OwnedActivitySort;
   searchQuery: string;
 }
-
-const STATUS_LABELS: Record<TeacherOwnedActivityStatus, string> = {
-  draft: 'Ciornă',
-  published: 'Gata de atribuit',
-  archived: 'Arhivată',
-  in_review: 'În revizuire',
-};
 
 const ACTIVITY_TONES: readonly LibraryActivityCardTone[] = ['green', 'blue', 'pink', 'gold', 'purple'];
 
@@ -54,32 +47,30 @@ function buildHref(status: TeacherActivitiesStatusFilter, sort: OwnedActivitySor
   return serialized ? `${ROUTES.TEACHER.LIBRARY}?${serialized}` : ROUTES.TEACHER.LIBRARY;
 }
 
-function activityMeta(activity: TeacherOwnedActivity) {
-  if (activity.template === 'free-response') return STATUS_LABELS[activity.status];
-  return `${STATUS_LABELS[activity.status]} · ${activity.template}`;
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+function activityMeta(activity: TeacherOwnedActivity, t: Translate) {
+  const status = t(`activities.library.mine.status.${activity.status}`);
+  if (activity.template === 'free-response') return status;
+  return `${status} · ${activity.template}`;
 }
 
-function activityAction(activity: TeacherOwnedActivity) {
+function activityAction(activity: TeacherOwnedActivity, t: Translate) {
   if (activity.status === 'published') {
     return {
       href: `${ROUTES.TEACHER.ASSIGNMENT_NEW}?activityId=${activity.id}`,
-      label: 'Atribuie',
+      label: t('activities.library.mine.assign'),
     };
   }
 
   if (activity.status === 'draft') {
     return {
       href: ROUTES.TEACHER.ACTIVITY_EDIT(activity.id),
-      label: 'Continuă',
+      label: t('activities.library.mine.continue'),
     };
   }
 
   return null;
-}
-
-function activitiesWithoutCollectionLabel(count: number) {
-  if (count === 1) return '1 activitate fără colecție';
-  return `${count} activități fără colecție`;
 }
 
 function StaticFilterBadge({ label }: { label: string }) {
@@ -102,58 +93,59 @@ export function TeacherLibraryContent({
   sortBy,
   searchQuery,
 }: TeacherLibraryContentProps) {
+  const { t } = useTranslation('teacher');
   const listHref = buildHref(statusFilter, sortBy, searchQuery);
 
   return (
     <Box component="div" data-testid="teacher-library-content" className={`${classes.teacherScrollPage} teacher-scroll-page`} style={pageStyle}>
-      <Box component="section" aria-label="Conținut Biblioteca mea" className={classes.libraryColumn}>
+      <Box component="section" aria-label={t('activities.library.mine.contentAria')} className={classes.libraryColumn}>
         <Box component="form" action={ROUTES.TEACHER.LIBRARY} role="search" className={classes.libraryToolbar}>
-          <StaticFilterBadge label="Toate clasele" />
-          <StaticFilterBadge label="Toate subiectele" />
-          <StaticFilterBadge label="Toate limbile" />
+          <StaticFilterBadge label={t('activities.library.mine.allClasses')} />
+          <StaticFilterBadge label={t('activities.library.mine.allSubjects')} />
+          <StaticFilterBadge label={t('activities.library.mine.allLanguages')} />
           <Box component="span" className={searchSurfaceInteractiveClassName}>
             <Input
-              aria-label="Caută"
+              aria-label={t('activities.library.mine.searchAria')}
               name="q"
               type="search"
               defaultValue={searchQuery}
-              placeholder="Caută"
+              placeholder={t('activities.library.mine.searchPlaceholder')}
               variant="unstyled"
               classNames={{ input: classes.librarySearchInput }}
             />
             <input type="hidden" name="status" value={statusFilter === 'all' ? '' : statusFilter} />
             <input type="hidden" name="sort" value={sortBy === 'newest' ? '' : sortBy} />
             <Button type="submit" variant="transparent" className={searchActionInteractiveClassName}>
-              Caută
+              {t('activities.library.mine.searchButton')}
             </Button>
           </Box>
         </Box>
 
-        <Box component="section" aria-label="Activitățile mele recente">
+        <Box component="section" aria-label={t('activities.library.mine.recentAria')}>
           <Group className={classes.librarySectionHeader} justify="space-between" wrap="nowrap">
             <Text component="h2" className={classes.librarySectionHeading}>
-              Activitățile mele recente
+              {t('activities.library.mine.recentTitle')}
             </Text>
             <Anchor component={Link} href={listHref} className={classes.libraryViewAll}>
-              Vezi toate activitățile recente ({collectionCount})
+              {t('activities.library.mine.viewAllRecent', { count: collectionCount })}
             </Anchor>
           </Group>
           <Box className={classes.libraryActivityGrid}>
             <LibraryActivityCard
               href={ROUTES.TEACHER.ACTIVITY_CREATE}
-              title="Creează o activitate sau evaluare automată"
+              title={t('activities.library.mine.createTitle')}
               variant="create"
             />
             {recentActivities.map((activity, index) => {
-              const action = activityAction(activity);
+              const action = activityAction(activity, t);
 
               return (
                 <LibraryActivityCard
                   key={activity.id}
                   href={ROUTES.TEACHER.ACTIVITY_EDIT(activity.id)}
                   title={activity.title}
-                  creator="Creată de tine"
-                  meta={activityMeta(activity)}
+                  creator={t('activities.library.mine.createdByYou')}
+                  meta={activityMeta(activity, t)}
                   actionHref={action?.href}
                   actionLabel={action?.label}
                   actionClassName={actionInteractiveClassName}
@@ -163,25 +155,25 @@ export function TeacherLibraryContent({
             })}
             <LibraryActivityCard
               href={ROUTES.TEACHER.LIBRARIES_EXPLORE}
-              title="Răsfoiește biblioteca comunității"
-              creator="Ai nevoie de idei?"
+              title={t('activities.library.mine.exploreTitle')}
+              creator={t('activities.library.mine.exploreCreator')}
               variant="ideas"
               thumbnailTone="purple"
             />
           </Box>
         </Box>
 
-        <Box component="section" aria-label="Colecțiile mele" className={classes.libraryCollections}>
+        <Box component="section" aria-label={t('activities.library.mine.collectionsAria')} className={classes.libraryCollections}>
           <Text component="h2" className={classes.librarySectionHeading}>
-            Colecțiile mele (0)
+            {t('activities.library.mine.collectionsTitle')}
           </Text>
           <UnstyledButton component={Link} href={listHref} className={collectionRowInteractiveClassName}>
             <Box component="span" className={classes.libraryCollectionCount}>
               {collectionCount}
             </Box>
-            <Text component="span">{activitiesWithoutCollectionLabel(collectionCount)}</Text>
+            <Text component="span">{t('activities.library.mine.uncollected', { count: collectionCount })}</Text>
           </UnstyledButton>
-          <Text className="text-sm text-on-surface-variant">Crearea colecțiilor nu este disponibilă încă.</Text>
+          <Text className="text-sm text-on-surface-variant">{t('activities.library.mine.collectionsSoon')}</Text>
         </Box>
       </Box>
     </Box>

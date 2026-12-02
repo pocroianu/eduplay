@@ -155,7 +155,7 @@ export async function runRecordChildArtifact(
     } else if (input.kind === 'audio') {
       error = 'Înregistrarea audio este invalidă sau prea mare';
     } else {
-      error = 'Tipul de artefact nu este acceptat pentru acest flux';
+      error = 'Tipul de artefact nu este acceptat aici';
     }
     return { success: false, error };
   }

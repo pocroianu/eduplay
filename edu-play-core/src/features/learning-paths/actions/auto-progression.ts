@@ -94,7 +94,9 @@ async function getAssignedPathIds(
   const classId = (student as StudentClassRow | null)?.class_id ?? null;
   const assignmentQuery = supabase
     .from('learning_path_assignments')
-    .select('path_id');
+    .select('path_id')
+    // Archived path assignments never advance (history is kept, no new progress).
+    .is('archived_at', null);
 
   const { data: assignments, error: assignmentError } = classId
     ? await assignmentQuery.or(`student_id.eq.${studentId},class_id.eq.${classId}`)

@@ -125,16 +125,16 @@ describe('TeacherDashboardContent', () => {
     const actions = screen.getByRole('region', { name: /acțiuni rapide/i })
     expect(within(actions).queryByRole('heading', { name: /acțiuni rapide/i })).not.toBeInTheDocument()
     expect(within(actions).getAllByRole('link')).toHaveLength(3)
-    expect(within(actions).getByRole('link', { name: /postează în jurnal/i })).toHaveAttribute(
+    expect(within(actions).getByRole('link', { name: /adaugă în jurnalul clasei/i })).toHaveAttribute(
       'href',
       ROUTES.TEACHER.CLASS_JOURNAL_NEW('class-1'),
     )
     expect(within(actions).queryByRole('link', { name: /mesaje/i })).not.toBeInTheDocument()
 
-    const discovery = screen.getByRole('region', { name: /activități gata de predat/i })
+    const discovery = screen.getByRole('region', { name: /activități pregătite/i })
     expect(
       within(discovery).getByRole('heading', {
-        name: /găsește activități gata de predat/i,
+        name: /activități pregătite pentru/i,
       }),
     ).toBeInTheDocument()
     expect(
@@ -164,7 +164,7 @@ describe('TeacherDashboardContent', () => {
     const resources = screen.getByRole('region', { name: /resurse pentru profesori/i })
     expect(within(resources).getAllByRole('link')).toHaveLength(4)
 
-    expect(screen.queryByRole('region', { name: /flux clasă/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /clasa azi/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/reușite recente/i)).not.toBeInTheDocument()
   })
 

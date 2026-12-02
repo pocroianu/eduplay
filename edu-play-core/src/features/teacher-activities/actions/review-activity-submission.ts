@@ -59,5 +59,6 @@ export async function reviewActivitySubmission(input: unknown): Promise<ReviewAc
 
   revalidatePath(ROUTES.TEACHER.ACTIVITY_REVIEW)
   revalidatePath(ROUTES.TEACHER.ACTIVITIES)
+  revalidatePath('/teacher/classes/[classId]', 'layout')
   return { success: true }
 }

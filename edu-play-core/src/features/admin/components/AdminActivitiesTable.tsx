@@ -221,7 +221,7 @@ export function AdminActivitiesTable({
     if (failed.length === 0) {
       toast({
         message: 'Activități publicate',
-        description: `${publishedCount} activități sunt acum vizibile în fluxul de conținut.`,
+        description: `${publishedCount} activități sunt acum vizibile în catalog.`,
         variant: 'success',
       });
       return;
@@ -534,7 +534,7 @@ export function AdminActivitiesTable({
         title="Arhivezi activitatea?"
         body={
           archiveCandidate
-            ? `Activitatea "${archiveCandidate.title}" va fi retrasă din fluxul activ. O poți vedea în filtrul Arhivate.`
+            ? `Activitatea "${archiveCandidate.title}" va fi retrasă din lista activă. O poți vedea în filtrul Arhivate.`
             : undefined
         }
         confirmLabel="Arhivează"

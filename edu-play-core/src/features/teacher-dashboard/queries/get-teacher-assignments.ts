@@ -11,6 +11,8 @@ export interface AssignmentRow {
   is_mandatory: boolean | null
   created_at: string | null
   updated_at: string | null
+  /** Set when the teacher archived the assignment. */
+  archived_at?: string | null
   activity: {
     id: string
     title: string | null
@@ -38,8 +40,23 @@ const ASSIGNMENT_SELECT = `
   *,
   activity:activities!assignments_activity_id_fkey(id, title, category, difficulty, thumbnail_url),
   class:classes!assignments_class_id_fkey(id, name),
-  student:students!assignments_student_id_fkey(id, username, display_name)
+  student:students!assignments_student_id_fkey(id, username, profile:profiles!students_id_fkey(full_name))
 `
+
+// `students` has no display_name column; the name lives on the student's profile.
+type RawAssignmentRow = Omit<AssignmentRow, 'student'> & {
+  student: { id: string; username: string; profile: { full_name: string | null } | null } | null
+}
+
+function toAssignmentRow(row: RawAssignmentRow): AssignmentRow {
+  const { student } = row
+  return {
+    ...row,
+    student: student
+      ? { id: student.id, username: student.username, display_name: student.profile?.full_name ?? null }
+      : null,
+  }
+}
 
 export async function getTeacherAssignments(
   supabase: SupabaseClient,
@@ -52,7 +69,7 @@ export async function getTeacherAssignments(
     .order('created_at', { ascending: false })
 
   return {
-    assignments: (data as AssignmentRow[] | null) ?? [],
+    assignments: ((data as RawAssignmentRow[] | null) ?? []).map(toAssignmentRow),
     totalCount: count ?? 0,
   }
 }
@@ -69,5 +86,5 @@ export async function getAssignmentById(
     .eq('teacher_id', teacherId)
     .single()
 
-  return (data as AssignmentRow | null) ?? null
+  return data ? toAssignmentRow(data as RawAssignmentRow) : null
 }

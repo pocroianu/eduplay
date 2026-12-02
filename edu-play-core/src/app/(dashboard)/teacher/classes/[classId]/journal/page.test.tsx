@@ -104,6 +104,8 @@ const classDetailData = {
     },
   ],
   leaderboard: [],
+  review: { count: 0, oldestSubmittedAt: null, oldestStudentName: null, students: [], extraStudents: 0 },
+  activityCards: [],
 } as const
 
 beforeEach(() => {
@@ -113,11 +115,10 @@ beforeEach(() => {
 })
 
 describe('/teacher/classes/[classId]/journal', () => {
-  it('shows an honest unavailable state for notifications', async () => {
-    getClassDetailDataMock.mockResolvedValue(classDetailData)
-    render(<MantineProvider>{await ClassNotificationsPage({ params: Promise.resolve({ classId: 'class-1' }) })}</MantineProvider>)
-    expect(screen.getByText('Notificările nu sunt disponibile încă.')).toBeInTheDocument()
-    expect(screen.queryByText(/28 apr/)).not.toBeInTheDocument()
+  it('redirects the retired notifications tab to the review queue', async () => {
+    await expect(
+      ClassNotificationsPage({ params: Promise.resolve({ classId: 'class-1' }) }),
+    ).rejects.toThrowError(/NEXT_REDIRECT:\/teacher\/classes\/class-1\/review/)
   })
   it('adds teacher class tab route constants', () => {
     expect(ROUTES.TEACHER.CLASS_JOURNAL('class-1')).toBe('/teacher/classes/class-1/journal')
@@ -154,7 +155,7 @@ describe('/teacher/classes/[classId]/journal', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Clasa Buburuzelor' })).toBeInTheDocument()
-    expect(screen.getByText('Filtru flux elevi')).toBeInTheDocument()
+    expect(screen.getByText('Filtrează după elev')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Jurnalul clasei' })).toBeInTheDocument()
     expect(screen.getAllByText('Andrei Popescu').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Ioana Marin').length).toBeGreaterThan(0)
@@ -176,9 +177,9 @@ describe('/teacher/classes/[classId]/journal', () => {
       'href',
       ROUTES.TEACHER.CLASS_GRADEBOOK('class-1'),
     )
-    expect(within(tabNavigation).getByRole('link', { name: /notificări/i })).toHaveAttribute(
+    expect(within(tabNavigation).getByRole('link', { name: /de revizuit/i })).toHaveAttribute(
       'href',
-      ROUTES.TEACHER.CLASS_NOTIFICATIONS('class-1'),
+      ROUTES.TEACHER.CLASS_REVIEW('class-1'),
     )
     expect(screen.getByRole('link', { name: /^adaugă$/i })).toHaveAttribute(
       'href',

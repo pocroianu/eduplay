@@ -212,7 +212,7 @@ function ResponseTemplateSection({
           active={!isInteractiveTemplateSelected}
           icon="PencilSimple"
           label="Creează de la zero"
-          meta="Fluxul EduPlay activ"
+          meta="Disponibil acum"
           onClick={onFreeResponseSelected}
         />
         <TemplateCard
@@ -276,8 +276,7 @@ function InteractiveTypesSection({
     <section aria-label="Jocuri interactive" className="space-y-4 rounded-lg bg-surface-container p-4">
       <h2 className="font-headline text-lg font-bold text-on-surface">Jocuri interactive</h2>
       <p className="text-sm font-semibold leading-6 text-on-surface-variant">
-        Constructorul pentru jocuri interactive nu este conectat încă. Alege „Creează de la zero” pentru a salva o
-        ciornă, sau revino aici când autoratul interactiv este disponibil.
+        Jocurile interactive vin în curând. Până atunci, alege „Creează de la zero” ca să salvezi o ciornă.
       </p>
       <div className="grid gap-3 md:grid-cols-2">
         {interactiveTypes.map((activityType) => (
@@ -572,7 +571,7 @@ export function CreateActivityWizard({ interactiveTypes, initialDraft }: CreateA
       <PageHeader
         title="Creează activitate"
         eyebrow="Atelier profesor"
-        subtitle={isEditing ? 'Actualizează ciorna și păstrează același flux de publicare.' : 'Construiește o activitate pentru spațiul elevilor.'}
+        subtitle={isEditing ? 'Actualizează ciorna și păstrează aceeași ciornă.' : 'Construiește o activitate pentru spațiul elevilor.'}
         action={
           <Button type="submit" form={FORM_ID} variant="primary" isPending={isPending} disabled={isInteractiveTemplateSelected}>
             <Icon name="CheckCircle" size="sm" weight="bold" aria-hidden />

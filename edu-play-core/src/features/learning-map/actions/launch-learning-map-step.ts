@@ -166,6 +166,7 @@ async function getAssignmentOwner(
     .select('assigned_by')
     .eq('path_id', activePath.path.id)
     .or(assignmentFilter)
+    .is('archived_at', null)
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();

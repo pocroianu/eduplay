@@ -170,7 +170,7 @@ export default async function AdminCmsActivitiesPage() {
       label: 'Publicate',
       value: statusCounts.published,
       icon: 'Eye',
-      hint: 'Disponibile în fluxul de conținut',
+      hint: 'Disponibile în catalog',
     },
     {
       key: 'archived',

@@ -71,6 +71,7 @@ export const GET = handleRoute(async (req) => {
       .from('assignments')
       .select(ASSIGNMENT_SELECT, { count: 'exact' })
       .or(`student_id.eq.${ctx.user.id},class_id.eq.${classId}`)
+      .is('archived_at', null)
       .order('created_at', { ascending: false })
       .range(from, to);
 

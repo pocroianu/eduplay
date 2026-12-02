@@ -20,7 +20,7 @@ export default async function AssignmentsPage() {
       <AssignmentsPageContent
         profile={data.profile}
         assignments={data.assignments}
-        totalCount={data.totalCount}
+       
         classes={data.classes}
       />
     </I18nProvider>

@@ -331,7 +331,7 @@ export function JournalNoteEditorContent({ data, copy }: { data: JournalFlowData
           </h1>
           <Button
             mode="standard"
-            href={ROUTES.TEACHER.CLASS(classData.id)}
+            disabled
             className="absolute right-4 md:right-6"
             aria-label={copy.note.publish}
           >

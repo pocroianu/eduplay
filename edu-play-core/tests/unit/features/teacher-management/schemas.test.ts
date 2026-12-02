@@ -126,7 +126,7 @@ describe('createClassSchema', () => {
     });
 
     it('should accept all valid gradeLevel values', () => {
-      const levels = ['preschool', 'kindergarten', 'grade-1', 'grade-2'] as const;
+      const levels = ['preschool', 'kindergarten', 'grupa-mica', 'grupa-mijlocie', 'grupa-mare', 'clasa-pregatitoare', 'grade-1', 'grade-2', 'grade-3', 'grade-4'] as const;
       for (const gradeLevel of levels) {
         const result = createClassSchema.safeParse({ name: 'Test Class', gradeLevel });
         expect(result.success).toBe(true);

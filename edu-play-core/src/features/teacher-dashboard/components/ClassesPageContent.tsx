@@ -11,7 +11,6 @@ import { ROUTES } from '@/shared/lib/constants'
 import classes from './ClassesPageContent.module.css'
 
 type FilterKey = 'all' | 'active' | 'archived'
-type GradeLevelKey = 'preschool' | 'kindergarten' | 'grade-1' | 'grade-2'
 
 interface ClassItem {
   id: string
@@ -34,13 +33,6 @@ interface ClassesPageContentProps {
   countByClass: Record<string, number>
 }
 
-const GRADE_LEVEL_KEYS: ReadonlySet<GradeLevelKey> = new Set([
-  'preschool',
-  'kindergarten',
-  'grade-1',
-  'grade-2',
-])
-
 const searchInputStyles = {
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',
@@ -50,10 +42,6 @@ const searchInputStyles = {
     minHeight: 44,
   },
 } as const
-
-function isGradeLevelKey(value: string): value is GradeLevelKey {
-  return (GRADE_LEVEL_KEYS as ReadonlySet<string>).has(value)
-}
 
 export function ClassesPageContent({ classes, countByClass }: ClassesPageContentProps) {
   const { t } = useTranslation('teacher')
@@ -209,8 +197,8 @@ function ClassCard({ cls, studentCount, reduceMotion, index }: ClassCardProps) {
       ? t('classes.card.studentsOne', { count: studentCount })
       : t('classes.card.studentsOther', { count: studentCount })
   const gradeLabel =
-    cls.grade_level && isGradeLevelKey(cls.grade_level)
-      ? t(`classes.gradeLevel.${cls.grade_level}`)
+    cls.grade_level
+      ? t(`classes.gradeLevel.${cls.grade_level}`, { defaultValue: cls.grade_level })
       : cls.grade_level
 
   return (

@@ -58,7 +58,7 @@ test.describe('Voice-recording activity (EDU-295)', () => {
       // seeded voice-recording instance with `students.consents` having
       // `audio_recording !== true`.
       // Step 2 — assert the `Avem nevoie de permisiune` empty state renders
-      // and the `Înapoi la tabloul de bord` CTA is visible.
+      // and the `Înapoi la panou` CTA is visible.
       // Step 3 — instrument `MediaRecorder` via page.addInitScript and assert
       // the constructor was never invoked.
     });

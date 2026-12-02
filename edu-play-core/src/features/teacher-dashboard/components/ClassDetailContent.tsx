@@ -2,7 +2,7 @@
 
 
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 
 import { useTranslation } from 'react-i18next'
@@ -15,6 +15,8 @@ import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button, Card, FilterChipGroup, Pill, StatCard } from '@/shared/components/ui/kit'
 
 import { StudentRosterTable } from './StudentRosterTable'
+import { ClassActivitiesPanel } from './ClassActivitiesPanel'
+import { ClassReviewBanner } from './ClassReviewBanner'
 
 import { QuickActionsPanel } from './QuickActionsPanel'
 import classes from './ClassDetailContent.module.css'
@@ -245,11 +247,13 @@ export function ClassDetailContent({
 }
 
 
-type ClassTab = 'activities' | 'journal' | 'gradebook' | 'notifications'
+type ClassTab = 'activities' | 'journal' | 'gradebook' | 'review'
 
 interface ClassTabContentProps {
   data: ClassDetailData
   activeTab: ClassTab
+  /** Review-mode UI, supplied by the route so this feature stays independent of teacher-activities. */
+  children?: ReactNode
 }
 
 const classTabItems: Array<{
@@ -277,19 +281,19 @@ const classTabItems: Array<{
     href: ROUTES.TEACHER.CLASS_GRADEBOOK,
   },
   {
-    tab: 'notifications',
-    labelKey: 'classes.detail.tabs.notifications',
-    icon: 'Bell',
-    href: ROUTES.TEACHER.CLASS_NOTIFICATIONS,
+    tab: 'review',
+    labelKey: 'classes.detail.tabs.review',
+    icon: 'ClipboardText',
+    href: ROUTES.TEACHER.CLASS_REVIEW,
   },
 ]
 
-export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
+export function ClassTabContent({ data, activeTab, children }: ClassTabContentProps) {
   const { t } = useTranslation('teacher')
-  const { classData, studentRoster, stats } = data
+  const { classData, studentRoster, review } = data
   const [feedFilter, setFeedFilter] = useState('class')
-  const attentionCount = studentRoster.filter((student) => student.status === 'needs_help').length
   const tabNavLabel = t('classes.detail.tabs.ariaLabel', { name: classData.name })
+  const isJournal = activeTab === 'journal'
   const feedFilterItems = [
     { value: 'class', icon: 'BookOpen' as const, label: t('classes.detail.journal.classJournal') },
     { value: 'date', icon: 'Calendar' as const, label: t('classes.detail.journal.dateFilter') },
@@ -297,28 +301,7 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
   ]
 
   return (
-    <div data-testid="class-workspace" className={classes.workspace}>
-      <aside className={classes.workspaceRail}>
-        <Link
-          href={ROUTES.TEACHER.DASHBOARD}
-          aria-label="EP EduPlay"
-          className={classes.railBrand}
-        >
-          EP
-        </Link>
-        <nav aria-label="Navigare EduPlay" className={classes.railNav}>
-          <RailLink href={ROUTES.TEACHER.DASHBOARD} label={t('dashboard.topAppBarTitle')} icon="House" />
-          <RailLink href={ROUTES.TEACHER.CLASSES} label={t('classes.topBarTitle')} icon="Users" />
-          <RailLink href={ROUTES.TEACHER.ACTIVITIES} label={t('activities.title')} icon="Lightbulb" />
-          <RailLink href={ROUTES.TEACHER.LIBRARY} label={t('dashboard.home.classes.title')} icon="Star" />
-          <RailClassLink
-            href={ROUTES.TEACHER.CLASS(classData.id)}
-            label={classData.name}
-            initials={classInitials(classData.name)}
-          />
-        </nav>
-      </aside>
-
+    <div data-testid="class-workspace" className={`${classes.workspace} ${isJournal ? classes.workspaceJournal : ''}`}>
       <div className={classes.workspaceBody}>
         <header className={classes.classHeader}>
           <div className={classes.classHeaderInner}>
@@ -337,6 +320,18 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
               >
                 <Icon name="Wrench" size="md" aria-hidden />
               </Link>
+              {isJournal ? null : (
+                <div className="hidden md:contents">
+                  <Button href={ROUTES.TEACHER.CLASS_STUDENT_NEW(classData.id)} variant="secondary" size="md">
+                    <Icon name="PlusCircle" size="sm" aria-hidden />
+                    {t('classes.detail.actions.addStudents')}
+                  </Button>
+                  <Button href={ROUTES.TEACHER.CLASS_FAMILIES(classData.id)} variant="secondary" size="md">
+                    <Icon name="Users" size="sm" aria-hidden />
+                    {t('settingsHome.inviteFamilies')}
+                  </Button>
+                </div>
+              )}
               <Button
                 href={ROUTES.TEACHER.CLASS_JOURNAL_NEW(classData.id)}
               >
@@ -359,6 +354,14 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
                 >
                   <Icon name={item.icon} size="sm" weight={isActive ? 'fill' : 'regular'} aria-hidden />
                   {t(item.labelKey)}
+                  {item.tab === 'review' && review.count > 0 ? (
+                    <span
+                      aria-label={t('classes.detail.tabs.reviewCount', { count: review.count })}
+                      className={classes.tabBadge}
+                    >
+                      {review.count}
+                    </span>
+                  ) : null}
                 </Link>
               )
             })}
@@ -366,6 +369,7 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
         </header>
 
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+          {isJournal ? (
           <aside className={`${classes.journalSidebar} flex shrink-0 flex-col border-b border-outline bg-surface-container-lowest md:border-b-0 md:border-r`}>
             <nav aria-label={t('classes.detail.journal.studentNavAria')} className="min-h-0 flex-1 overflow-y-auto">
               <Link
@@ -394,12 +398,13 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
                 </Link>
               ))}
             </nav>
-            <div className="grid grid-cols-2 gap-2 border-t border-outline-variant p-3">
+            <div className="flex flex-col gap-3 border-t border-outline-variant p-4">
               <Button
                 href={ROUTES.TEACHER.CLASS_STUDENT_NEW(classData.id)}
                 variant="secondary"
                 size="md"
-                className="justify-center"
+                fullWidth
+                className="min-h-11 justify-center px-4"
               >
                 <Icon name="PlusCircle" size="sm" aria-hidden />
                 {t('classes.detail.actions.addStudents')}
@@ -408,15 +413,18 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
                 href={ROUTES.TEACHER.CLASS_FAMILIES(classData.id)}
                 variant="secondary"
                 size="md"
-                className="justify-center"
+                fullWidth
+                className="min-h-11 justify-center px-4"
               >
                 <Icon name="Users" size="sm" aria-hidden />
                 {t('settingsHome.inviteFamilies')}
               </Button>
             </div>
           </aside>
+          ) : null}
 
-          <section className="flex min-w-0 flex-1 flex-col">
+          <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+            {isJournal ? (
             <div className={classes.feedFilterBar}>
               <p className={classes.feedFilterLabel}>{t('classes.detail.journal.feedFilter')}</p>
               <FilterChipGroup
@@ -430,57 +438,28 @@ export function ClassTabContent({ data, activeTab }: ClassTabContentProps) {
                 className={classes.feedFilterGroup}
               />
             </div>
+            ) : null}
 
             <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-5">
+              {activeTab !== 'review' ? <ClassReviewBanner classId={classData.id} review={review} /> : null}
               {activeTab === 'journal' ? (
                 <JournalPanel />
               ) : null}
 
               {activeTab === 'activities' ? (
-                <ActivitiesPanel
-                  className={classData.name}
-                  students={studentRoster}
-                  completedCount={stats.awardsToday || 1}
-                  reviewCount={Math.max(attentionCount, 1)}
-                />
+                <ClassActivitiesPanel classId={classData.id} cards={data.activityCards} />
               ) : null}
 
               {activeTab === 'gradebook' ? (
                 <GradebookPanel className={classData.name} students={studentRoster} />
               ) : null}
 
-              {activeTab === 'notifications' ? (
-                <NotificationsPanel />
-              ) : null}
+              {activeTab === 'review' ? children : null}
             </div>
           </section>
         </div>
       </div>
     </div>
-  )
-}
-
-function RailLink({ href, label, icon }: { href: string; label: string; icon: IconName }) {
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className={classes.railLink}
-    >
-      <Icon name={icon} size="md" aria-hidden />
-    </Link>
-  )
-}
-
-function RailClassLink({ href, label, initials }: { href: string; label: string; initials: string }) {
-  return (
-    <Link
-      href={href}
-      aria-label={`${initials} ${label}`}
-      className={classes.railClassLink}
-    >
-      {initials}
-    </Link>
   )
 }
 
@@ -490,70 +469,6 @@ function JournalPanel() {
     <section aria-labelledby="class-journal-title" className="space-y-4">
       <h2 id="class-journal-title" className="font-headline text-xl font-bold text-on-surface">{t('classes.detail.journal.classJournal')}</h2>
       <p className="rounded-md border border-outline bg-surface-container-lowest p-5 text-sm font-semibold text-on-surface-variant">{t('classes.detail.journal.noPosts')}</p>
-    </section>
-  )
-}
-
-function ActivitiesPanel({
-  className,
-  students,
-  completedCount,
-  reviewCount,
-}: {
-  className: string
-  students: ClassDetailStudent[]
-  completedCount: number
-  reviewCount: number
-}) {
-  const { t } = useTranslation('teacher')
-  const fallbackRow: ClassDetailStudent = {
-    id: 'class',
-    fullName: t('classes.detail.activities.classFallbackName'),
-    username: t('classes.detail.activities.classFallbackUsername'),
-    avatarUrl: null,
-    status: 'offline',
-    recentGameTitle: t('classes.detail.activities.fallbackTitle'),
-    recentGameTime: null,
-    lessonProgress: 0,
-    totalScore: 0,
-  }
-  const activityRows = students.length > 0
-    ? students
-    : [fallbackRow]
-
-  return (
-    <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
-      <div className="rounded-md border border-outline bg-surface-container-lowest p-5 shadow-soft-sm">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-on-surface-variant">{t('classes.detail.activities.pullToRefresh')}</p>
-            <h2 className="mt-1 font-headline text-xl font-bold text-on-surface">{t('classes.detail.activities.title')}</h2>
-            <p className="mt-1 text-sm text-on-surface-variant">
-              {t('classes.detail.activities.description', { name: className })}
-            </p>
-          </div>
-        </div>
-        <ul className="space-y-3">
-          {activityRows.map((student) => (
-            <li key={student.id} className="rounded-md border border-outline-variant bg-surface p-4">
-              <h3 className="font-headline text-lg font-bold text-on-surface">
-                {student.recentGameTitle ?? t('classes.detail.activities.fallbackTitle')}
-              </h3>
-              <p className="mt-1 text-sm font-semibold text-on-surface-variant">{t('classes.detail.activities.assignedToAll')}</p>
-              <p className="mt-2 text-sm text-on-surface-variant">{student.fullName}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <aside className="rounded-md border border-outline bg-surface-container-lowest p-5 shadow-soft-sm">
-        <Link href={ROUTES.TEACHER.ASSIGNMENTS} className="font-semibold text-primary hover:text-primary-dim">
-          {t('classes.detail.activities.viewAssignments')}
-        </Link>
-        <div className="mt-4 space-y-2 text-sm font-semibold text-on-surface">
-          <p>{completedCount} {t('classes.detail.activities.completed')}</p>
-          <p>{reviewCount} {t('classes.detail.activities.waitingForReview')}</p>
-        </div>
-      </aside>
     </section>
   )
 }
@@ -579,16 +494,6 @@ function GradebookPanel({ className, students }: { className: string; students: 
           ))}
         </ul>
       ) : null}
-    </section>
-  )
-}
-
-function NotificationsPanel() {
-  const { t } = useTranslation('teacher')
-  return (
-    <section className="rounded-md border border-outline bg-surface-container-lowest p-5 shadow-soft-sm">
-      <h2 className="font-headline text-xl font-bold text-on-surface">{t('classes.detail.notifications.title')}</h2>
-      <p className="mt-4 text-sm text-on-surface-variant">Notificările nu sunt disponibile încă.</p>
     </section>
   )
 }

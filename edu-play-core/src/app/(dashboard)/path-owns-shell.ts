@@ -15,8 +15,16 @@ const SHELL_OWNING_EXACT = new Set<string>([
 ])
 const SHELL_OWNING_PATTERNS = [
   /^\/student\/activities\/[^/]+\/play$/,
-  /^\/teacher\/classes\/[^/]+(?:\/(?:journal|activities|gradebook|notifications))?$/,
 ] as const
+
+// Class workspace routes (`/teacher/classes/[id]` and every subroute). They use
+// the layout SideNavBar, but the class header is the page header, so the layout
+// drops the TopAppBar page title. `/teacher/classes/new` is not a class.
+const CLASS_WORKSPACE_PATTERN = /^\/teacher\/classes\/(?!new(?:\/|$))[^/]+(?:\/|$)/
+
+export function pathIsClassWorkspace(pathname: string | null | undefined): boolean {
+  return !!pathname && CLASS_WORKSPACE_PATTERN.test(pathname)
+}
 
 export function pathOwnsShell(pathname: string | null | undefined): boolean {
   if (!pathname) return false

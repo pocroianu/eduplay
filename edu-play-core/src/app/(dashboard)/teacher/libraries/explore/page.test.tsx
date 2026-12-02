@@ -326,7 +326,7 @@ describe('/teacher/library page', () => {
       'href',
       '/teacher/assignments/new?activityId=activity-1',
     )
-    expect(within(recent).getByRole('link', { name: /răsfoiește biblioteca comunității/i })).toHaveAttribute(
+    expect(within(recent).getByRole('link', { name: /descoperă activități în biblioteca comunității/i })).toHaveAttribute(
       'href',
       '/teacher/libraries/explore',
     )
@@ -336,7 +336,7 @@ describe('/teacher/library page', () => {
     expect(within(collections).getByRole('link', { name: /1 activitate fără colecție/i })).toHaveClass(
       'mantine-UnstyledButton-root',
     )
-    expect(within(collections).getByText('Crearea colecțiilor nu este disponibilă încă.')).toBeInTheDocument()
+    expect(within(collections).getByText('Colecțiile vin în curând.')).toBeInTheDocument()
     expect(within(collections).queryByRole('button', { name: 'Creează' })).not.toBeInTheDocument()
     expect(content.querySelector('[class*="ep-library"]')).toBeNull()
     expect(container.querySelectorAll('.teacher-library-interactive').length).toBeGreaterThanOrEqual(4)

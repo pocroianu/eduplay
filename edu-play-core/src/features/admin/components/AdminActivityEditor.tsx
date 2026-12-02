@@ -148,7 +148,7 @@ export function AdminActivityEditor({
       setFeedback({
         kind: 'success',
         title: 'Publicarea este gata',
-        body: 'Activitatea este vizibilă în fluxul elevilor.',
+        body: 'Activitatea este vizibilă pentru elevi.',
       });
       toast({ message: 'Activitate publicată', variant: 'success' });
       router.refresh();

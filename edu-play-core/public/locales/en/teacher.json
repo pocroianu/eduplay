@@ -19,7 +19,9 @@
       "title": "No assignments created",
       "description": "Create your first assignment to assign activities to students or classes.",
       "filtered": "No assignments in this category",
-      "filteredDescription": "Change the filters to see other assignments."
+      "filteredDescription": "Change the filters to see other assignments.",
+      "archivedTitle": "No archived assignments",
+      "archivedDescription": "Archived assignments show up here and can be restored any time."
     },
     "unknownActivity": "Unknown Activity",
     "mandatory": "Mandatory",
@@ -74,6 +76,18 @@
         "studentCount_other": "{{count}} students selected",
         "status": "Status"
       }
+    },
+    "view": {
+      "label": "View assignments",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "archive": "Archive assignment",
+    "unarchive": "Unarchive assignment",
+    "toast": {
+      "archived": "“{{title}}” was archived.",
+      "unarchived": "“{{title}}” was unarchived.",
+      "error": "Couldn't update the assignment."
     }
   },
   "dashboard": {
@@ -158,9 +172,9 @@
       "heading": "Add or assign",
       "ariaLabel": "Add from teacher dashboard",
       "createActivity": "Create activity",
-      "createActivityDescription": "Build an activity with multimedia responses.",
+      "createActivityDescription": "Build an activity children answer with text, photos, or voice.",
       "generateWithAi": "Generate with AI",
-      "generateWithAiDescription": "Start from a resource, subject, or video.",
+      "generateWithAiDescription": "Describe your lesson and get an activity ready to use.",
       "createClass": "Create class",
       "createClassDescription": "Set up a new class for your students.",
       "addStudent": "Add student",
@@ -171,23 +185,23 @@
     "home": {
       "actions": {
         "ariaLabel": "Quick actions",
-        "title": "Add Post or Assign Activity",
+        "title": "What are we doing in class today?",
         "postJournal": {
-          "title": "Post to Journal",
-          "body": "A portfolio with photos, video, and notes"
+          "title": "Add to the class journal",
+          "body": "Photos, short videos, and notes from the lesson"
         },
         "createActivity": {
-          "title": "Create Activity",
-          "body": "With engaging multimedia responses"
+          "title": "Build an activity",
+          "body": "Children answer with text, photos, or voice"
         },
         "generateActivity": {
-          "title": "Generate Activity",
-          "body": "Start quickly with EduPlay AI"
+          "title": "Generate with AI",
+          "body": "Tell EduPlay AI what you are teaching today"
         }
       },
       "library": {
         "ariaLabel": "Ready-to-teach activities",
-        "title": "Find ready-to-teach activities for {{grade}}",
+        "title": "Activities ready for {{grade}}",
         "gradeFallback": "your class",
         "searchPlaceholder": "Search activities for reading, math, science",
         "popularTitle": "Activities from the EduPlay library",
@@ -262,8 +276,14 @@
     "gradeLevel": {
       "preschool": "Preschool",
       "kindergarten": "Kindergarten",
+      "grupa-mica": "Small group (ages 3–4)",
+      "grupa-mijlocie": "Middle group (ages 4–5)",
+      "grupa-mare": "Big group (ages 5–6)",
+      "clasa-pregatitoare": "Preparatory class",
       "grade-1": "Grade 1",
-      "grade-2": "Grade 2"
+      "grade-2": "Grade 2",
+      "grade-3": "Grade 3",
+      "grade-4": "Grade 4"
     },
     "empty": {
       "noClasses": {
@@ -371,8 +391,9 @@
         "journal": "Journal",
         "activities": "Activities",
         "gradebook": "Gradebook",
-        "notifications": "Notifications",
-        "settings": "Settings"
+        "settings": "Settings",
+        "review": "To review",
+        "reviewCount": "{{count}} submissions to review"
       },
       "addStudentsCard": {
         "title": "Add students to class",
@@ -388,9 +409,9 @@
         "dateFilter": "Date",
         "folders": "Folders",
         "review": "Review",
-        "reviewUnapprovedPosts": "Review unapproved posts",
-        "unapprovedPostsOne": "{{count}} unapproved post",
-        "unapprovedPostsOther": "{{count}} unapproved posts",
+        "reviewUnapprovedPosts": "Posts waiting for your approval",
+        "unapprovedPostsOne": "{{count}} post waiting",
+        "unapprovedPostsOther": "{{count}} posts waiting",
         "feedTitle": "Class Journal Feed",
         "everyone": "Everyone",
         "pendingApproval": "Pending Approval",
@@ -407,46 +428,112 @@
       },
       "activities": {
         "bulkArchive": "Bulk Archive Activities",
-        "pullToRefresh": "Pull to refresh",
-        "title": "Active Activities",
-        "description": "Active activities for {{name}}. Open an activity to view the available actions.",
-        "assignedToAll": "Assigned to All Students and Groups",
-        "completed": "Completed",
-        "waitingForReview": "Waiting for Review",
-        "drafts": "Drafts",
-        "notStarted": "Not Started",
-        "start": "Start",
-        "viewResponses": "View Responses",
-        "realAssignmentsTitle": "Real assignments",
-        "realAssignmentsDescription": "Use the teacher library for complete creation and assignment.",
+        "title": "Activities",
         "viewAssignments": "View assignments",
-        "classFallbackName": "Class",
-        "classFallbackUsername": "class",
-        "fallbackTitle": "Portfolio activity",
-        "subjectLiteracy": "Early Literacy",
-        "subjectCharacter": "Character Building"
+        "subjectLiteracy": "Romanian language and communication",
+        "subjectCharacter": "Personal development",
+        "assign": "Assign activity",
+        "empty": "You have not assigned any activities to this class yet.",
+        "filterEmpty": "No activities in this view.",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "due": "Due: {{date}}",
+        "noDue": "No due date",
+        "meanScore": "mean score {{score}}%",
+        "pathStepsOne": "{{count}} step",
+        "pathStepsOther": "{{count}} steps",
+        "pathProgress": "class progress {{percent}}%",
+        "pathProgressAria": "Mean class progress: {{percent}}%",
+        "kind": {
+          "freeResponse": "Free response",
+          "game": "Game",
+          "path": "Path"
+        },
+        "target": {
+          "wholeClass": "Whole class",
+          "studentsOne": "{{count}} student",
+          "studentsOther": "{{count}} students"
+        },
+        "action": {
+          "reviewOne": "Review {{count}}",
+          "reviewOther": "Review {{count}}",
+          "results": "View results"
+        },
+        "filter": {
+          "ariaLabel": "Filter activities",
+          "active": "Active",
+          "dueThisWeek": "Due this week",
+          "needsReview": "Needs review",
+          "archived": "Archived"
+        },
+        "stat": {
+          "approved": "approved",
+          "toReview": "to review",
+          "needsRevision": "needs revision",
+          "inProgress": "in progress",
+          "notStarted": "not started",
+          "completed": "completed",
+          "noneAssigned": "No students assigned"
+        },
+        "overdue": "Overdue",
+        "menu": {
+          "label": "Actions for {{title}}",
+          "archive": "Archive",
+          "unarchive": "Unarchive"
+        },
+        "toast": {
+          "archived": "“{{title}}” was archived.",
+          "unarchived": "“{{title}}” was unarchived.",
+          "error": "Could not update the activity."
+        },
+        "filterEmptyArchived": "No archived activities."
       },
       "gradebook": {
         "eyebrow": "Gradebook",
         "title": "Progress Dashboard",
-        "description": "See who has completed activities. Tag activities with standards to see student progress over time.",
-        "preview": "Preview for {{name}}, without persistence or a real subscription.",
-        "getGradebook": "Get Gradebook",
-        "learnMore": "Learn More"
+        "description": "See who finished each activity and how every child is growing from one week to the next.",
+        "preview": "Preview for {{name}}. Grades are not saved yet.",
+        "getGradebook": "Open the class register",
+        "learnMore": "See how it works"
       },
       "notifications": {
         "title": "Notifications",
         "loading": "Loading...",
         "refresh": "Refresh",
-        "tapHere": "Tap here",
-        "unapprovedOne": "{{count}} unapproved item in your class.",
-        "unapprovedOther": "{{count}} unapproved items in your class.",
+        "tapHere": "See details",
+        "unapprovedOne": "One post is waiting for your approval.",
+        "unapprovedOther": "{{count}} posts are waiting for your approval.",
         "studentFallback": "Student",
         "commentRequest": "{{name}} wants to add a comment on {{owner}}'s item: \"{{title}}\"",
         "itemRequest": "{{name}} wants to add an item.",
         "hoursAgo": "{{count}} hours ago",
         "daysAgo": "{{count}} days ago",
         "weeklyDigest": "This week in EduPlay for {{name}}"
+      },
+      "review": {
+        "regionLabel": "Review submissions",
+        "progress": "{{current}} of {{total}}",
+        "previous": "Previous submission",
+        "next": "Next submission",
+        "keyboardHint": "Use the ← and → keys to switch submissions.",
+        "pending": "Pending",
+        "reviewed": "Reviewed",
+        "attemptOne": "Attempt {{count}}",
+        "submittedAt": "Submitted {{date}}",
+        "doneTitle": "All done! You gave feedback on every submission.",
+        "doneBodyOne": "You gave feedback on {{count}} submission.",
+        "doneBodyOther": "You gave feedback on {{count}} submissions.",
+        "emptyTitle": "Nothing to review",
+        "emptyBody": "Submissions from students will show up here.",
+        "backToActivities": "Back to activities"
+      },
+      "reviewBanner": {
+        "region": "Submissions awaiting feedback",
+        "titleOne": "{{count}} submission awaits feedback",
+        "titleOther": "{{count}} submissions await feedback",
+        "oldest": "Oldest: {{name}} · {{when}}",
+        "someone": "a student",
+        "cta": "Review one by one"
       }
     }
   },
@@ -510,7 +597,50 @@
       "activityCount_one": "{{count}} activity",
       "activityCount_other": "{{count}} activities",
       "featuredTitle": "Recommended collections",
-      "popularTitle": "Popular activities"
+      "popularTitle": "Popular activities",
+      "discoverySubtitle": "Ready-made activities, collections and ideas for the class journal.",
+      "discovery": {
+        "eyebrow": "EduPlay Library",
+        "title": "Explore libraries",
+        "createCta": "Create activity",
+        "searchLabel": "Search activities",
+        "searchPlaceholder": "Search by subject, grade or standard",
+        "filtersAria": "Library filters",
+        "gradeFiltersAria": "Grade filters",
+        "languageFiltersAria": "Language filters",
+        "gradeLanguageAria": "Grade and language filters",
+        "myLibrary": "My library",
+        "viewAll": "View all"
+      },
+      "mine": {
+        "contentAria": "My library content",
+        "status": {
+          "draft": "Draft",
+          "published": "Ready to assign",
+          "archived": "Archived",
+          "in_review": "In review"
+        },
+        "assign": "Assign",
+        "continue": "Continue",
+        "uncollected_one": "{{count}} activity without a collection",
+        "uncollected_other": "{{count}} activities without a collection",
+        "allClasses": "All classes",
+        "allSubjects": "All subjects",
+        "allLanguages": "All languages",
+        "searchAria": "Search",
+        "searchPlaceholder": "Search",
+        "searchButton": "Search",
+        "recentAria": "My recent activities",
+        "recentTitle": "My recent activities",
+        "viewAllRecent": "View all recent activities ({{count}})",
+        "createTitle": "Create an activity or auto-graded assessment",
+        "createdByYou": "Created by you",
+        "exploreTitle": "Discover activities in the community library",
+        "exploreCreator": "Need inspiration?",
+        "collectionsAria": "My collections",
+        "collectionsTitle": "My collections (0)",
+        "collectionsSoon": "Collections are coming soon."
+      }
     },
     "activitiesOwned": {
       "eyebrow": "My Library",
@@ -531,8 +661,8 @@
       "emptyBody": "Create a free response activity, save it as a draft, and it will appear here.",
       "createCardTitle": "Create an Activity or Auto-graded Assessment",
       "createCardBody": "Start from scratch or use the EduPlay generator.",
-      "needIdeas": "Need Ideas?",
-      "browseCommunity": "Browse the Community Library!",
+      "needIdeas": "Looking for inspiration?",
+      "browseCommunity": "Discover activities in the community library",
       "collections": "My Collections (0)",
       "notInCollection": "Activities not in a collection",
       "createCollection": "Create"
@@ -557,11 +687,7 @@
     "submit": "Create Class",
     "submitting": "Creating...",
     "option": {
-      "select": "Select grade level",
-      "preschool": "PK-TK",
-      "kindergarten": "K",
-      "grade1": "1st",
-      "grade2": "2nd"
+      "select": "Select grade level"
     }
   },
   "settingsHome": {
@@ -579,7 +705,7 @@
     "sectionFamilies": "Families",
     "enableFamilyAccess": "Enable Family Access",
     "inviteFamiliesLabel": "Invite Families",
-    "familyMessaging": "Family Messaging",
+    "familyMessaging": "Messages to families",
     "studentSignInMode": "Student Sign-in Mode",
     "studentGroups": "Student Groups",
     "studentGroupsDescription": "Organize students into groups",
@@ -641,7 +767,7 @@
       "notSet": "Not set",
       "active": "Active",
       "archived": "Archived",
-      "editNotConnectedTitle": "Class editing is not connected yet",
+      "editNotConnectedTitle": "Class editing is coming soon",
       "editNotConnectedDescription": "This screen is a read-only detail view for the \"Class settings\" row; it does not promise saves that do not exist.",
       "manageStudentsIntro": "Students have an account with a username. Use \"Add student\" for new accounts, then review the class students here.",
       "addStudent": "Add student",
@@ -687,7 +813,7 @@
     "back": "Back to settings",
     "heading": "Invite Parents and Families",
     "loading": "Prepare family invitations for each student.",
-    "connectTitle": "Help families connect to their child's learning!",
+    "connectTitle": "Parents can follow along, step by step",
     "benefit1": "Families see all posts in their child's journal",
     "benefit2": "Families get notified about new posts",
     "benefit3": "Families get a clear connection setup flow",
@@ -706,15 +832,15 @@
     "picker": {
       "back": "Back to class journal",
       "heading": "Post Student Work",
-      "description": "Choose a tool for this class. This remains a preview only.",
+      "description": "Choose how to add a piece of work to the class journal.",
       "classActive": "Active class",
       "classArchived": "Archived class",
       "toolsTitle": "Choose Tool",
       "toolsDescription": "Choose how to add student work: Photo, Drawing, Video, Upload, Note, and Link.",
       "contextTitle": "Journal Context",
-      "contextDescription": "Real class data, no publishing actions.",
-      "noPersistenceTitle": "No persistence",
-      "noPersistenceDescription": "This flow completes the reference UI only. For safety, it does not save or publish anything.",
+      "contextDescription": "Details about your class.",
+      "noPersistenceTitle": "Coming soon",
+      "noPersistenceDescription": "Posting to the class journal will be available soon.",
       "preview": "Preview",
       "photo": "Photo",
       "photoDescription": "Add an image or classroom capture.",
@@ -733,32 +859,32 @@
       "back": "Back to tools",
       "headingLabel": "Type a Note",
       "heading": "Type a Note",
-      "description": "Write a note for this class. Fields remain preview-only with no publishing.",
-      "draft": "Draft unavailable",
-      "publish": "Publish unavailable",
+      "description": "Write a note for this class.",
+      "draft": "Drafts coming soon",
+      "publish": "Publishing coming soon",
       "editorTitle": "Journal Note",
-      "editorDescription": "Text space matching the captured editor.",
+      "editorDescription": "Write freely, like in a notebook.",
       "editorPreview": "Editor preview",
       "textbox": "Journal Note",
-      "textboxPlaceholder": "Type a note for students or families. Nothing entered here is saved.",
-      "textboxHelp": "No publish action is connected in this implementation.",
+      "textboxPlaceholder": "Type a note for students or families.",
+      "textboxHelp": "Publishing notes to the journal will be available soon.",
       "previewTitle": "Post Preview",
       "teacherLabel": "Teacher",
       "previewPlaceholder": "Your note text will appear here before publishing.",
-      "confirmation": "Needs real confirmation",
+      "confirmation": "Needs confirmation",
       "audience": "Choose Audience",
-      "audienceDescription": "The list uses real students from the class.",
+      "audienceDescription": "Choose who the note is for.",
       "noStudents": "There are no students in this class yet.",
-      "noPersistenceTitle": "No persistence",
-      "noPersistenceDescription": "This page completes the reference visual flow only. For safety, it does not change the class journal."
+      "noPersistenceTitle": "Coming soon",
+      "noPersistenceDescription": "Publishing notes to the journal will be available soon."
     },
     "side": {
       "foldersTitle": "Tagged Folders",
-      "foldersDescription": "Folders are chosen before real publishing.",
+      "foldersDescription": "Choose the folder the post appears in.",
       "foldersValue": "No folder selected",
       "scheduleTitle": "Schedule",
-      "scheduleDescription": "Scheduled publishing is not connected yet.",
-      "scheduleValue": "Manual publishing unavailable"
+      "scheduleDescription": "Scheduling posts will be available soon.",
+      "scheduleValue": "Coming soon"
     }
   },
   "generateActivity": {

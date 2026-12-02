@@ -30,6 +30,10 @@ function makeBuilder<T>(result: { data: T | null; error?: unknown }) {
       calls.push('or')
       return builder
     }),
+    is: vi.fn(() => {
+      calls.push('is')
+      return builder
+    }),
     limit: vi.fn(() => {
       calls.push('limit')
       return builder

@@ -258,8 +258,8 @@ describe('<TeacherActivitiesHub />', () => {
       '/teacher/activities/create',
     )
     expect(screen.getByRole('link', { name: /vezi tot/i })).toHaveAttribute('href', '/teacher/activities?tab=my&view=all')
-    expect(screen.getByText(/ai nevoie de idei/i)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /răsfoiește biblioteca comunității/i })).toHaveAttribute('href', '/teacher/libraries/explore')
+    expect(screen.getByText(/ai nevoie de inspirație/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /descoperă activități în biblioteca comunității/i })).toHaveAttribute('href', '/teacher/libraries/explore')
     expect(screen.getByText(/colecțiile mele \(0\)/i)).toBeInTheDocument()
     expect(screen.getByText('Activități care nu sunt într-o colecție')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^creează$/i })).toBeDisabled()
