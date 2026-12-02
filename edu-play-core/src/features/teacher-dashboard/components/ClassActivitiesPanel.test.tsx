@@ -1,5 +1,5 @@
 import { MantineProvider } from '@mantine/core'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { ROUTES } from '@/shared/lib/constants'
@@ -51,6 +51,14 @@ describe('<ClassActivitiesPanel />', () => {
     expect(within(group).getByRole('button', { name: 'Necesită revizuire, 1' })).toBeInTheDocument()
     expect(within(group).getByRole('button', { name: 'Cu termen săptămâna asta, 1' })).toBeInTheDocument()
     expect(within(group).queryByRole('button', { name: /Arhivate/ })).not.toBeInTheDocument()
+  })
+
+  it('renders the thumbnail and falls back to the kind tile when it fails to load', () => {
+    const { container } = renderPanel([{ ...cards[0], thumbnailUrl: '/thumbnails/missing.png' }])
+    const image = container.querySelector('img')
+    expect(image).toHaveAttribute('src', expect.stringContaining('/thumbnails/missing.png'))
+    fireEvent.error(image as HTMLImageElement)
+    expect(container.querySelector('img')).toBeNull()
   })
 
   it('shows one sentence and one CTA when empty', () => {

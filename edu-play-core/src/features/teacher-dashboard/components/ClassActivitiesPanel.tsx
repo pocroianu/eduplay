@@ -80,13 +80,23 @@ const KIND_TILE: Record<ClassActivityCard['kind'], { icon: IconName; className: 
 
 function ActivityThumbnail({ card }: { card: ClassActivityCard }) {
   const tile = KIND_TILE[card.kind]
+  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const showImage = card.thumbnailUrl && card.thumbnailUrl !== failedUrl
   return (
     <div
       aria-hidden
       className={`relative flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-md md:w-[150px] ${tile.className}`}
     >
-      {card.thumbnailUrl ? (
-        <Image src={card.thumbnailUrl} alt="" fill sizes="150px" unoptimized className="object-cover" />
+      {showImage ? (
+        <Image
+          src={card.thumbnailUrl as string}
+          alt=""
+          fill
+          sizes="150px"
+          unoptimized
+          className="object-cover"
+          onError={() => setFailedUrl(card.thumbnailUrl)}
+        />
       ) : (
         <Icon name={tile.icon} size="xl" />
       )}
