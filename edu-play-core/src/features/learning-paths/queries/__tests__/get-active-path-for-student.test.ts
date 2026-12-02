@@ -23,6 +23,7 @@ interface SupabaseScript {
 
 interface FilterCapture {
   assignmentsFilter?: string;
+  archivedFilter?: [string, unknown];
 }
 
 function fakeSupabase(
@@ -43,6 +44,10 @@ function fakeSupabase(
         builder.select = vi.fn(() => builder);
         builder.or = vi.fn((filter: string) => {
           capture.assignmentsFilter = filter;
+          return builder;
+        });
+        builder.is = vi.fn((column: string, value: unknown) => {
+          capture.archivedFilter = [column, value];
           return builder;
         });
         builder.order = vi.fn(() => Promise.resolve(script.assignments));
@@ -151,6 +156,8 @@ describe('getActivePathForStudent', () => {
     expect(capture.assignmentsFilter).toContain(`student_id.eq.${STUDENT}`);
     expect(capture.assignmentsFilter).toContain(`class_id.in.(${CLASS})`);
     expect(capture.assignmentsFilter).not.toContain('class_id.not.is.null');
+    // Archived path assignments must never reach the student's map.
+    expect(capture.archivedFilter).toEqual(['archived_at', null]);
   });
 
   it('omits the class branch when the student has no class', async () => {

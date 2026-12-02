@@ -10,7 +10,11 @@ import type { ClassActivityCard } from '../queries/class-activity-stats'
 
 const archiveMock = vi.fn()
 const unarchiveMock = vi.fn()
+const archivePathMock = vi.fn()
+const unarchivePathMock = vi.fn()
 vi.mock('../actions/assignment-actions', () => ({
+  archivePathAssignment: (input: unknown) => archivePathMock(input),
+  unarchivePathAssignment: (input: unknown) => unarchivePathMock(input),
   archiveAssignment: (input: unknown) => archiveMock(input),
   unarchiveAssignment: (input: unknown) => unarchiveMock(input),
 }))
@@ -108,5 +112,49 @@ describe('<ClassActivitiesPanel />', () => {
 
     expect(await screen.findByText('Nu am putut arhiva activitatea.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Desenează familia ta' })).toBeInTheDocument()
+  })
+
+  describe('learning-path cards', () => {
+    const pathCard: ClassActivityCard = {
+      id: 'path-lpa1', kind: 'path', title: 'Povestea literelor', targetsWholeClass: true, targetCount: 22,
+      dueDate: null, createdAt: '2026-12-02T08:00:00.000Z', reviewCount: 0, refId: 'path-1', assignmentId: 'lpa1',
+      stats: { kind: 'path', meanProgress: 40, completed: 2, notStarted: 10, totalSteps: 5 },
+    }
+
+    it('archives a path card with the path-assignment id, optimistically, and toasts', async () => {
+      archivePathMock.mockResolvedValue({ success: true })
+      renderPanel([pathCard])
+
+      await userEvent.click(screen.getByRole('button', { name: 'Acțiuni pentru Povestea literelor' }))
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Arhivează' }))
+
+      expect(archivePathMock).toHaveBeenCalledWith({ assignmentId: 'lpa1', classId: 'class-1' })
+      expect(archiveMock).not.toHaveBeenCalled()
+      await waitFor(() => expect(screen.queryByRole('heading', { name: 'Povestea literelor' })).not.toBeInTheDocument())
+      expect(await screen.findByText('„Povestea literelor” a fost arhivată.')).toBeInTheDocument()
+    })
+
+    it('unarchives an archived path card from the Arhivate filter', async () => {
+      unarchivePathMock.mockResolvedValue({ success: true })
+      renderPanel([{ ...pathCard, archivedAt: '2026-12-01T10:00:00.000Z' }])
+
+      await userEvent.click(screen.getByRole('button', { name: 'Arhivate, 1' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Acțiuni pentru Povestea literelor' }))
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Dezarhivează' }))
+
+      expect(unarchivePathMock).toHaveBeenCalledWith({ assignmentId: 'lpa1', classId: 'class-1' })
+      expect(await screen.findByText('„Povestea literelor” a fost dezarhivată.')).toBeInTheDocument()
+    })
+
+    it('rolls a path card back when archiving fails', async () => {
+      archivePathMock.mockResolvedValue({ success: false, error: 'Nu am putut arhiva parcursul.' })
+      renderPanel([pathCard])
+
+      await userEvent.click(screen.getByRole('button', { name: 'Acțiuni pentru Povestea literelor' }))
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Arhivează' }))
+
+      expect(await screen.findByText('Nu am putut arhiva parcursul.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Povestea literelor' })).toBeInTheDocument()
+    })
   })
 })

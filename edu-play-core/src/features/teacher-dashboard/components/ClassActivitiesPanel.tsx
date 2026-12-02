@@ -11,7 +11,12 @@ import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { ActionMenu, Button, Card, FilterChipGroup, Pill, useToast } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 
-import { archiveAssignment, unarchiveAssignment } from '../actions/assignment-actions'
+import {
+  archiveAssignment,
+  archivePathAssignment,
+  unarchiveAssignment,
+  unarchivePathAssignment,
+} from '../actions/assignment-actions'
 
 import {
   bucharestDayKey,
@@ -193,21 +198,19 @@ function ActivityCardItem({
                   ? t('classes.detail.activities.due', { date: formatDateShort(card.dueDate) })
                   : t('classes.detail.activities.noDue')}
               </p>
-              {card.kind !== 'path' ? (
-                <ActionMenu
-                  triggerLabel={t('classes.detail.activities.menu.label', { title: card.title })}
-                  triggerSize={36}
-                  items={[
-                    {
-                      key: 'archive',
-                      icon: 'Archive',
-                      label: archived ? t('classes.detail.activities.menu.unarchive') : t('classes.detail.activities.menu.archive'),
-                      disabled: pending,
-                      onSelect: () => onToggleArchive(card),
-                    },
-                  ]}
-                />
-              ) : null}
+              <ActionMenu
+                triggerLabel={t('classes.detail.activities.menu.label', { title: card.title })}
+                triggerSize={36}
+                items={[
+                  {
+                    key: 'archive',
+                    icon: 'Archive',
+                    label: archived ? t('classes.detail.activities.menu.unarchive') : t('classes.detail.activities.menu.archive'),
+                    disabled: pending,
+                    onSelect: () => onToggleArchive(card),
+                  },
+                ]}
+              />
             </div>
             <Button href={action.href} variant={action.primary ? 'primary' : 'secondary'} size="md" className="min-h-11 justify-center">
               {action.label}
@@ -233,11 +236,11 @@ export function ClassActivitiesPanel({
   const { toast } = useToast()
   const [, startTransition] = useTransition()
   const [filter, setFilter] = useState<ClassActivityFilter>('active')
-  // Optimistic archive state keyed by assignment id (card.refId); null = unarchived.
+  // Optimistic archive state keyed by card id; null = unarchived.
   const [archivedOverrides, setArchivedOverrides] = useState<Record<string, string | null>>({})
   const [pendingIds, setPendingIds] = useState<ReadonlySet<string>>(new Set())
   const cards = serverCards.map((card) =>
-    card.refId in archivedOverrides && card.kind !== 'path' ? { ...card, archivedAt: archivedOverrides[card.refId] } : card,
+    card.id in archivedOverrides ? { ...card, archivedAt: archivedOverrides[card.id] } : card,
   )
 
   function setPending(id: string, on: boolean) {
@@ -251,11 +254,15 @@ export function ClassActivitiesPanel({
 
   function toggleArchive(card: ClassActivityCard) {
     const wasArchived = Boolean(card.archivedAt)
-    const id = card.refId
+    const id = card.id
+    const assignmentId = card.assignmentId ?? card.refId
+    const action = card.kind === 'path'
+      ? (wasArchived ? unarchivePathAssignment : archivePathAssignment)
+      : (wasArchived ? unarchiveAssignment : archiveAssignment)
     setArchivedOverrides((current) => ({ ...current, [id]: wasArchived ? null : new Date().toISOString() }))
     setPending(id, true)
     startTransition(async () => {
-      const result = await (wasArchived ? unarchiveAssignment : archiveAssignment)({ assignmentId: id, classId })
+      const result = await action({ assignmentId, classId })
       setPending(id, false)
       if (result.success) {
         toast({
@@ -340,7 +347,7 @@ export function ClassActivitiesPanel({
                   card={card}
                   classId={classId}
                   overdue={isOverdue(card, reference)}
-                  pending={pendingIds.has(card.refId)}
+                  pending={pendingIds.has(card.id)}
                   onToggleArchive={toggleArchive}
                 />
               ))}

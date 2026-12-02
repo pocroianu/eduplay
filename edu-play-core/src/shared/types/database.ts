@@ -1186,6 +1186,7 @@ export type Database = {
       }
       learning_path_assignments: {
         Row: {
+          archived_at: string | null
           assigned_by: string
           class_id: string | null
           created_at: string
@@ -1195,6 +1196,7 @@ export type Database = {
           student_id: string | null
         }
         Insert: {
+          archived_at?: string | null
           assigned_by: string
           class_id?: string | null
           created_at?: string
@@ -1204,6 +1206,7 @@ export type Database = {
           student_id?: string | null
         }
         Update: {
+          archived_at?: string | null
           assigned_by?: string
           class_id?: string | null
           created_at?: string

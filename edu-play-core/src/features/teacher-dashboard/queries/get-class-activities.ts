@@ -42,6 +42,7 @@ interface PathAssignmentRow {
   student_id: string | null
   due_date: string | null
   created_at: string
+  archived_at: string | null
 }
 
 /** Assignments that target this class (class-wide or one of its students); archived ones only on request. */
@@ -121,7 +122,7 @@ async function getPathCards(
     : `class_id.eq.${classId}`
   const { data, error } = await supabase
     .from('learning_path_assignments')
-    .select('id, path_id, class_id, student_id, due_date, created_at')
+    .select('id, path_id, class_id, student_id, due_date, created_at, archived_at')
     .or(targetFilter)
     .order('created_at', { ascending: false })
   if (error) {
@@ -171,6 +172,8 @@ async function getPathCards(
       reviewCount: 0,
       stats: computePathStats(targets, progressByPath.get(assignment.path_id) ?? [], steps, steps.size),
       refId: assignment.path_id,
+      assignmentId: assignment.id,
+      archivedAt: assignment.archived_at,
     }
   })
 }
@@ -237,6 +240,7 @@ export async function getClassActivityCards(
         reviewCount: stats.kind === 'free-response' ? stats.submitted : 0,
         stats,
         refId: assignment.id,
+        assignmentId: assignment.id,
         archivedAt: assignment.archived_at,
       } satisfies ClassActivityCard
     })

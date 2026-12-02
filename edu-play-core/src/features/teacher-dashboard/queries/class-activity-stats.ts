@@ -62,7 +62,9 @@ export interface ClassActivityCard {
   stats: ActivityStats
   /** assignment id (activities) or path id (paths). */
   refId: string
-  /** Set when the teacher archived the assignment; always null for paths. */
+  /** Row id of the assignment (assignments or learning_path_assignments), used by archive actions. */
+  assignmentId?: string
+  /** Set when the teacher archived the assignment. */
   archivedAt?: string | null
 }
 

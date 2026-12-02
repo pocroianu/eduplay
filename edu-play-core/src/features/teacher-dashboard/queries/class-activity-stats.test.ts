@@ -115,6 +115,15 @@ describe('filters and grouping', () => {
     expect(countByFilter([], now)).toEqual({ active: 0, dueThisWeek: 0, needsReview: 0, archived: 0 })
   })
 
+  it('sends archived learning-path cards to Arhivate only', () => {
+    const pathCards = [
+      card({ id: 'path-live', kind: 'path' }),
+      card({ id: 'path-shelved', kind: 'path', archivedAt: '2026-12-01T10:00:00.000Z' }),
+    ]
+    expect(filterActivityCards(pathCards, 'active', now).map((c) => c.id)).toEqual(['path-live'])
+    expect(filterActivityCards(pathCards, 'archived', now).map((c) => c.id)).toEqual(['path-shelved'])
+  })
+
   it('flags only unarchived past-due cards as overdue', () => {
     expect(isOverdue(cards[3], now)).toBe(true)
     expect(isOverdue(cards[0], now)).toBe(false)
