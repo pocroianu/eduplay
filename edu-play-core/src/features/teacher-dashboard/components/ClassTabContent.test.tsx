@@ -178,7 +178,7 @@ describe('<ClassTabContent />', () => {
 
     expectActiveClassTab(/catalog/i)
     expect(screen.getByRole('heading', { name: 'Tablou de progres' })).toBeInTheDocument()
-    expect(screen.getByText(/Vezi cine a finalizat activitățile/i)).toBeInTheDocument()
+    expect(screen.getByText(/Vezi cine a terminat fiecare activitate/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /activează catalogul/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /află mai multe/i })).not.toBeInTheDocument()
     expect(screen.getByText(/fără persistență/i)).toBeInTheDocument()

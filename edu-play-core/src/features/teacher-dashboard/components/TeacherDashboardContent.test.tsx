@@ -125,7 +125,7 @@ describe('TeacherDashboardContent', () => {
     const actions = screen.getByRole('region', { name: /acțiuni rapide/i })
     expect(within(actions).queryByRole('heading', { name: /acțiuni rapide/i })).not.toBeInTheDocument()
     expect(within(actions).getAllByRole('link')).toHaveLength(3)
-    expect(within(actions).getByRole('link', { name: /postează în jurnal/i })).toHaveAttribute(
+    expect(within(actions).getByRole('link', { name: /adaugă în jurnalul clasei/i })).toHaveAttribute(
       'href',
       ROUTES.TEACHER.CLASS_JOURNAL_NEW('class-1'),
     )
@@ -134,7 +134,7 @@ describe('TeacherDashboardContent', () => {
     const discovery = screen.getByRole('region', { name: /activități gata de predat/i })
     expect(
       within(discovery).getByRole('heading', {
-        name: /găsește activități gata de predat/i,
+        name: /activități pregătite pentru/i,
       }),
     ).toBeInTheDocument()
     expect(

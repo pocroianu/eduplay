@@ -158,9 +158,9 @@
       "heading": "Add or assign",
       "ariaLabel": "Add from teacher dashboard",
       "createActivity": "Create activity",
-      "createActivityDescription": "Build an activity with multimedia responses.",
+      "createActivityDescription": "Build an activity children answer with text, photos, or voice.",
       "generateWithAi": "Generate with AI",
-      "generateWithAiDescription": "Start from a resource, subject, or video.",
+      "generateWithAiDescription": "Describe your lesson and get an activity ready to use.",
       "createClass": "Create class",
       "createClassDescription": "Set up a new class for your students.",
       "addStudent": "Add student",
@@ -171,23 +171,23 @@
     "home": {
       "actions": {
         "ariaLabel": "Quick actions",
-        "title": "Add Post or Assign Activity",
+        "title": "What are we doing in class today?",
         "postJournal": {
-          "title": "Post to Journal",
-          "body": "A portfolio with photos, video, and notes"
+          "title": "Add to the class journal",
+          "body": "Photos, short videos, and notes from the lesson"
         },
         "createActivity": {
-          "title": "Create Activity",
-          "body": "With engaging multimedia responses"
+          "title": "Build an activity",
+          "body": "Children answer with text, photos, or voice"
         },
         "generateActivity": {
-          "title": "Generate Activity",
-          "body": "Start quickly with EduPlay AI"
+          "title": "Generate with AI",
+          "body": "Tell EduPlay AI what you are teaching today"
         }
       },
       "library": {
         "ariaLabel": "Ready-to-teach activities",
-        "title": "Find ready-to-teach activities for {{grade}}",
+        "title": "Activities ready for {{grade}}",
         "gradeFallback": "your class",
         "searchPlaceholder": "Search activities for reading, math, science",
         "popularTitle": "Activities from the EduPlay library",
@@ -388,9 +388,9 @@
         "dateFilter": "Date",
         "folders": "Folders",
         "review": "Review",
-        "reviewUnapprovedPosts": "Review unapproved posts",
-        "unapprovedPostsOne": "{{count}} unapproved post",
-        "unapprovedPostsOther": "{{count}} unapproved posts",
+        "reviewUnapprovedPosts": "Posts waiting for your approval",
+        "unapprovedPostsOne": "{{count}} post waiting",
+        "unapprovedPostsOther": "{{count}} posts waiting",
         "feedTitle": "Class Journal Feed",
         "everyone": "Everyone",
         "pendingApproval": "Pending Approval",
@@ -429,9 +429,9 @@
       "gradebook": {
         "eyebrow": "Gradebook",
         "title": "Progress Dashboard",
-        "description": "See who has completed activities. Tag activities with standards to see student progress over time.",
+        "description": "See who finished each activity and how every child is growing from one week to the next.",
         "preview": "Preview for {{name}}, without persistence or a real subscription.",
-        "getGradebook": "Get Gradebook",
+        "getGradebook": "Turn on gradebook",
         "learnMore": "Learn More"
       },
       "notifications": {
@@ -687,7 +687,7 @@
     "back": "Back to settings",
     "heading": "Invite Parents and Families",
     "loading": "Prepare family invitations for each student.",
-    "connectTitle": "Help families connect to their child's learning!",
+    "connectTitle": "Parents can follow along, step by step",
     "benefit1": "Families see all posts in their child's journal",
     "benefit2": "Families get notified about new posts",
     "benefit3": "Families get a clear connection setup flow",

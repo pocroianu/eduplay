@@ -139,9 +139,9 @@
       "heading": "Adaugă sau atribuie",
       "ariaLabel": "Adaugă din tabloul profesorului",
       "createActivity": "Creează activitate",
-      "createActivityDescription": "Construiește o activitate cu răspunsuri multimedia.",
+      "createActivityDescription": "Construiește o activitate la care elevii răspund cu text, poze sau voce.",
       "generateWithAi": "Generează cu AI",
-      "generateWithAiDescription": "Pornește de la o resursă, un subiect sau un videoclip.",
+      "generateWithAiDescription": "Descrie lecția și primești o activitate gata de folosit.",
       "createClass": "Creează clasă",
       "createClassDescription": "Configurează o clasă nouă pentru elevii tăi.",
       "addStudent": "Adaugă elev",
@@ -152,23 +152,23 @@
     "home": {
       "actions": {
         "ariaLabel": "Acțiuni rapide",
-        "title": "Adaugă postare sau atribuie activitate",
+        "title": "Ce facem azi la clasă?",
         "postJournal": {
-          "title": "Postează în jurnal",
-          "body": "Un portofoliu cu poze, video și notițe"
+          "title": "Adaugă în jurnalul clasei",
+          "body": "Poze, filmulețe și notițe din timpul orei"
         },
         "createActivity": {
-          "title": "Creează activitate",
-          "body": "Cu răspunsuri multimedia captivante"
+          "title": "Construiește o activitate",
+          "body": "Elevii răspund cu text, poze sau voce"
         },
         "generateActivity": {
-          "title": "Generează activitate",
-          "body": "Pornește rapid cu EduPlay AI"
+          "title": "Generează cu AI",
+          "body": "Spune-i EduPlay AI ce predai azi"
         }
       },
       "library": {
         "ariaLabel": "Activități gata de predat",
-        "title": "Găsește activități gata de predat pentru {{grade}}",
+        "title": "Activități pregătite pentru {{grade}}",
         "gradeFallback": "clasa ta",
         "searchPlaceholder": "Caută activități pentru citire, matematică, științe",
         "popularTitle": "Activități din biblioteca EduPlay",
@@ -369,9 +369,9 @@
         "dateFilter": "Dată",
         "folders": "Dosare",
         "review": "Revizuire",
-        "reviewUnapprovedPosts": "Revizuiește postările neaprobate",
-        "unapprovedPostsOne": "{{count}} postare neaprobată",
-        "unapprovedPostsOther": "{{count}} postări neaprobate",
+        "reviewUnapprovedPosts": "Postări care așteaptă aprobarea ta",
+        "unapprovedPostsOne": "{{count}} postare în așteptare",
+        "unapprovedPostsOther": "{{count}} postări în așteptare",
         "feedTitle": "Fluxul jurnalului clasei",
         "everyone": "Toată lumea",
         "pendingApproval": "Așteaptă aprobare",
@@ -410,7 +410,7 @@
       "gradebook": {
         "eyebrow": "Catalog",
         "title": "Tablou de progres",
-        "description": "Vezi cine a finalizat activitățile. Etichetează activitățile cu standarde pentru a urmări progresul elevilor în timp.",
+        "description": "Vezi cine a terminat fiecare activitate și cum evoluează fiecare copil de la o săptămână la alta.",
         "preview": "Previzualizare pentru {{name}}, fără persistență sau abonament real.",
         "getGradebook": "Activează catalogul",
         "learnMore": "Află mai multe"
@@ -668,7 +668,7 @@
     "back": "Înapoi la setări",
     "heading": "Invită părinți și familii",
     "loading": "Pregătește invitații pentru fiecare elev.",
-    "connectTitle": "Ajută familiile să se conecteze la învățarea copilului!",
+    "connectTitle": "Părinții merg mai departe cu tine, pas cu pas",
     "benefit1": "Familiile văd toate postările din jurnalul copilului lor",
     "benefit2": "Familiile primesc notificări despre postări noi",
     "benefit3": "Familiile primesc un flux clar de conectare",
