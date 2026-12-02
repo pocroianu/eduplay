@@ -469,9 +469,9 @@
         "reviewed": "Revizuită",
         "attemptOne": "Încercarea {{count}}",
         "submittedAt": "Trimis pe {{date}}",
-        "doneTitle": "Gata, ai revizuit tot!",
-        "doneBodyOne": "Ai dat feedback la {{count}} lucrare.",
-        "doneBodyOther": "Ai dat feedback la {{count}} lucrări.",
+        "doneTitle": "Gata! Ai dat feedback la toate lucrările.",
+        "doneBodyOne": "Ai răspuns la {{count}} lucrare. Elevii îți mulțumesc!",
+        "doneBodyOther": "Ai răspuns la {{count}} lucrări. Elevii îți mulțumesc!",
         "emptyTitle": "Nimic de revizuit",
         "emptyBody": "Lucrările trimise de elevi vor apărea aici.",
         "backToActivities": "Înapoi la activități"

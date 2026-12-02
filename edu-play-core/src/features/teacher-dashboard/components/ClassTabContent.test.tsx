@@ -99,7 +99,7 @@ describe('<ClassTabContent />', () => {
     renderClassTab('journal')
 
     expect(screen.getByTestId('class-workspace')).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Navigare EduPlay', hidden: true })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Navigare EduPlay', hidden: true })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Bradiceni' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^Adaugă$/ })).toHaveAttribute(
       'href',
@@ -215,5 +215,21 @@ describe('<ClassTabContent />', () => {
     expect(screen.queryByRole('button', { name: /află mai multe/i })).not.toBeInTheDocument()
     expect(screen.getByText(/fără persistență/i)).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  })
+
+  it.each(['activities', 'gradebook', 'review'] as const)('hides journal-only chrome on the %s tab', (tab) => {
+    renderClassTab(tab)
+
+    expect(screen.queryByRole('navigation', { name: 'Elevi jurnal' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Filtru flux elevi')).not.toBeInTheDocument()
+    // Roster actions stay reachable from the class header.
+    expect(screen.getByRole('link', { name: /Adaugă elevi/i })).toHaveAttribute(
+      'href',
+      ROUTES.TEACHER.CLASS_STUDENT_NEW('class-1'),
+    )
+    expect(screen.getByRole('link', { name: /Invită familii/i })).toHaveAttribute(
+      'href',
+      ROUTES.TEACHER.CLASS_FAMILIES('class-1'),
+    )
   })
 })

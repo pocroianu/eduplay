@@ -27,7 +27,7 @@ interface AssignmentJoinRow {
   student_id: string | null
   due_date: string | null
   created_at: string | null
-  activity: { id: string; title: string | null; template: string | null } | null
+  activity: { id: string; title: string | null; template: string | null; thumbnail_url: string | null } | null
 }
 
 interface SubmissionRow extends SubmissionStatusRow, PendingSubmissionRow {
@@ -55,7 +55,7 @@ async function getClassAssignments(
     : `class_id.eq.${classId}`
   const { data, error } = await supabase
     .from('assignments')
-    .select('id, activity_id, class_id, student_id, due_date, created_at, activity:activities!assignments_activity_id_fkey(id, title, template)')
+    .select('id, activity_id, class_id, student_id, due_date, created_at, activity:activities!assignments_activity_id_fkey(id, title, template, thumbnail_url)')
     .eq('teacher_id', teacherId)
     .or(targetFilter)
     .order('created_at', { ascending: false })
@@ -226,6 +226,7 @@ export async function getClassActivityCards(
         id: `assignment-${assignment.id}`,
         kind: isFreeResponse ? 'free-response' : 'game',
         title: assignment.activity?.title ?? '',
+        thumbnailUrl: assignment.activity?.thumbnail_url ?? null,
         targetsWholeClass: !assignment.student_id,
         targetCount: targets.length,
         dueDate: assignment.due_date,

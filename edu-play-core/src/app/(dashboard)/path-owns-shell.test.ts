@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pathOwnsShell } from './path-owns-shell'
+import { pathIsClassWorkspace, pathOwnsShell } from './path-owns-shell'
 import { ROUTES } from '@/shared/lib/constants'
 
 describe('pathOwnsShell', () => {
@@ -19,14 +19,6 @@ describe('pathOwnsShell', () => {
   describe('pattern matches (immersive student surfaces)', () => {
     it('returns true for activity player routes so layout chrome does not duplicate', () => {
       expect(pathOwnsShell(ROUTES.STUDENT.ACTIVITY_PLAY('instance-123'))).toBe(true)
-    })
-
-    it('returns true for the teacher class workspace routes that own their EduPlay chrome', () => {
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS('class-1'))).toBe(true)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_JOURNAL('class-1'))).toBe(true)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_ACTIVITIES('class-1'))).toBe(true)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_GRADEBOOK('class-1'))).toBe(true)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_NOTIFICATIONS('class-1'))).toBe(true)
     })
   })
 
@@ -56,12 +48,14 @@ describe('pathOwnsShell', () => {
       expect(pathOwnsShell(ROUTES.PARENT.DASHBOARD)).toBe(false)
     })
 
-    it('keeps normal dashboard chrome for nested class management flows', () => {
+    it('keeps the layout shell for every teacher class route', () => {
+      expect(pathOwnsShell(ROUTES.TEACHER.CLASS('class-1'))).toBe(false)
+      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_JOURNAL('class-1'))).toBe(false)
+      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_ACTIVITIES('class-1'))).toBe(false)
+      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_REVIEW('class-1'))).toBe(false)
       expect(pathOwnsShell(ROUTES.TEACHER.CLASS_SETTINGS('class-1'))).toBe(false)
       expect(pathOwnsShell(ROUTES.TEACHER.CLASS_FAMILIES('class-1'))).toBe(false)
       expect(pathOwnsShell(ROUTES.TEACHER.CLASS_STUDENT_NEW('class-1'))).toBe(false)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_JOURNAL_NEW('class-1'))).toBe(false)
-      expect(pathOwnsShell(ROUTES.TEACHER.CLASS_JOURNAL_NOTE_NEW('class-1'))).toBe(false)
     })
 
     it('does not partial-match a string that merely starts with a shell-owning prefix', () => {
@@ -83,6 +77,23 @@ describe('pathOwnsShell', () => {
 
     it('returns false for an empty string', () => {
       expect(pathOwnsShell('')).toBe(false)
+    })
+  })
+
+  describe('pathIsClassWorkspace', () => {
+    it('is true for a class and all of its subroutes', () => {
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASS('class-1'))).toBe(true)
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASS_REVIEW('class-1'))).toBe(true)
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASS_SETTINGS('class-1'))).toBe(true)
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASS_STUDENT_NEW('class-1'))).toBe(true)
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASS_JOURNAL_NOTE_NEW('class-1'))).toBe(true)
+    })
+
+    it('is false for the class list, new class and other pages', () => {
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.CLASSES)).toBe(false)
+      expect(pathIsClassWorkspace('/teacher/classes/new')).toBe(false)
+      expect(pathIsClassWorkspace(ROUTES.TEACHER.DASHBOARD)).toBe(false)
+      expect(pathIsClassWorkspace(null)).toBe(false)
     })
   })
 })

@@ -50,6 +50,8 @@ export interface ClassActivityCard {
   id: string
   kind: ClassActivityKind
   title: string
+  /** Activity thumbnail, when the activity has one. */
+  thumbnailUrl?: string | null
   /** True when the assignment targets the whole class. */
   targetsWholeClass: boolean
   targetCount: number

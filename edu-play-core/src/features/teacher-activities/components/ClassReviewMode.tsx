@@ -47,8 +47,8 @@ export function ClassReviewMode({ items, backHref }: ClassReviewModeProps) {
   if (total === 0 || allDone) {
     return (
       <Card padding="lg" shadow={false} className="flex flex-col items-center gap-3 border border-outline-variant py-16 text-center">
-        <span className="flex size-14 items-center justify-center rounded-md bg-primary-soft text-primary-deep">
-          <Icon name="CheckCircle" size={32} aria-hidden />
+        <span className={`flex size-14 items-center justify-center rounded-full ${allDone ? 'bg-primary text-on-primary' : 'bg-primary-soft text-primary-deep'}`}>
+          <Icon name={allDone ? 'Confetti' : 'CheckCircle'} size={32} aria-hidden />
         </span>
         <h2 className="font-headline text-2xl font-bold text-on-surface">
           {allDone ? t('classes.detail.review.doneTitle') : t('classes.detail.review.emptyTitle')}

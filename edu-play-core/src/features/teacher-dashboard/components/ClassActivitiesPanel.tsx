@@ -1,11 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 
 import { formatDateLong, formatDateShort } from '@/lib/i18n/formatters'
 import { Icon } from '@/shared/components/ui/Icon'
+import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button, Card, FilterChipGroup, Pill } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -70,6 +72,28 @@ function SegmentedBar({ segments, ariaLabel }: { segments: Segment[]; ariaLabel:
   )
 }
 
+const KIND_TILE: Record<ClassActivityCard['kind'], { icon: IconName; className: string }> = {
+  'free-response': { icon: 'PencilSimple', className: 'bg-primary-soft text-primary-deep' },
+  game: { icon: 'GameController', className: 'bg-surface-container-high text-on-surface-variant' },
+  path: { icon: 'MapTrifold', className: 'bg-surface-container text-primary-deep' },
+}
+
+function ActivityThumbnail({ card }: { card: ClassActivityCard }) {
+  const tile = KIND_TILE[card.kind]
+  return (
+    <div
+      aria-hidden
+      className={`relative flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-md md:w-[150px] ${tile.className}`}
+    >
+      {card.thumbnailUrl ? (
+        <Image src={card.thumbnailUrl} alt="" fill sizes="150px" unoptimized className="object-cover" />
+      ) : (
+        <Icon name={tile.icon} size="xl" />
+      )}
+    </div>
+  )
+}
+
 function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId: string }) {
   const { t } = useTranslation('teacher')
   const { stats } = card
@@ -108,39 +132,43 @@ function ActivityCardItem({ card, classId }: { card: ClassActivityCard; classId:
 
   return (
     <li>
-      <Card padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-headline text-lg font-bold text-on-surface">{card.title}</h3>
-            <Pill tone={card.kind === 'free-response' ? 'lime' : card.kind === 'path' ? 'sun' : 'neutral'}>{kindLabel}</Pill>
-          </div>
-          <p className="text-sm font-semibold text-on-surface-variant">{meta.join(' · ')}</p>
-          {stats.kind === 'path' ? (
-            <div>
-              <div
-                role="img"
-                aria-label={t('classes.detail.activities.pathProgressAria', { percent: stats.meanProgress })}
-                className="h-2 w-full overflow-hidden rounded-full bg-surface-container-high"
-              >
-                <span className="block h-full bg-primary" style={{ width: `${stats.meanProgress}%` }} />
-              </div>
-              <p className="mt-2 text-xs font-bold text-on-surface-variant">
-                {t('classes.detail.activities.pathProgress', { percent: stats.meanProgress })}
-              </p>
+      <Card padding="md">
+        {/* Mantine Card forces flex-direction: column, so the row lives in an inner div. */}
+        <div className="flex flex-col gap-4 md:flex-row md:items-center">
+          <ActivityThumbnail card={card} />
+          <div className="min-w-0 flex-1 space-y-2 text-left">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-headline text-lg font-bold text-on-surface">{card.title}</h3>
+              <Pill tone={card.kind === 'free-response' ? 'lime' : card.kind === 'path' ? 'sun' : 'neutral'}>{kindLabel}</Pill>
             </div>
-          ) : (
-            <SegmentedBar segments={segments} ariaLabel={summary || t('classes.detail.activities.stat.noneAssigned')} />
-          )}
-        </div>
-        <div className="flex shrink-0 flex-col items-stretch gap-2 sm:w-44 sm:items-end">
-          <p className="text-xs font-bold text-on-surface-variant">
-            {card.dueDate
-              ? t('classes.detail.activities.due', { date: formatDateShort(card.dueDate) })
-              : t('classes.detail.activities.noDue')}
-          </p>
-          <Button href={action.href} variant={action.primary ? 'primary' : 'secondary'} size="md" className="min-h-11 justify-center">
-            {action.label}
-          </Button>
+            <p className="text-sm font-semibold text-on-surface-variant">{meta.join(' · ')}</p>
+            {stats.kind === 'path' ? (
+              <div>
+                <div
+                  role="img"
+                  aria-label={t('classes.detail.activities.pathProgressAria', { percent: stats.meanProgress })}
+                  className="h-2 w-full overflow-hidden rounded-full bg-surface-container-high"
+                >
+                  <span className="block h-full bg-primary" style={{ width: `${stats.meanProgress}%` }} />
+                </div>
+                <p className="mt-2 text-xs font-bold text-on-surface-variant">
+                  {t('classes.detail.activities.pathProgress', { percent: stats.meanProgress })}
+                </p>
+              </div>
+            ) : (
+              <SegmentedBar segments={segments} ariaLabel={summary || t('classes.detail.activities.stat.noneAssigned')} />
+            )}
+          </div>
+          <div className="flex shrink-0 flex-col items-stretch gap-2 md:w-[170px] md:items-end">
+            <p className="text-xs font-bold text-on-surface-variant">
+              {card.dueDate
+                ? t('classes.detail.activities.due', { date: formatDateShort(card.dueDate) })
+                : t('classes.detail.activities.noDue')}
+            </p>
+            <Button href={action.href} variant={action.primary ? 'primary' : 'secondary'} size="md" className="min-h-11 justify-center">
+              {action.label}
+            </Button>
+          </div>
         </div>
       </Card>
     </li>

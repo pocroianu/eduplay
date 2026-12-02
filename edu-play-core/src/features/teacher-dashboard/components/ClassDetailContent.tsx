@@ -293,6 +293,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
   const { classData, studentRoster, review } = data
   const [feedFilter, setFeedFilter] = useState('class')
   const tabNavLabel = t('classes.detail.tabs.ariaLabel', { name: classData.name })
+  const isJournal = activeTab === 'journal'
   const feedFilterItems = [
     { value: 'class', icon: 'BookOpen' as const, label: t('classes.detail.journal.classJournal') },
     { value: 'date', icon: 'Calendar' as const, label: t('classes.detail.journal.dateFilter') },
@@ -301,27 +302,6 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
 
   return (
     <div data-testid="class-workspace" className={classes.workspace}>
-      <aside className={classes.workspaceRail}>
-        <Link
-          href={ROUTES.TEACHER.DASHBOARD}
-          aria-label="EP EduPlay"
-          className={classes.railBrand}
-        >
-          EP
-        </Link>
-        <nav aria-label="Navigare EduPlay" className={classes.railNav}>
-          <RailLink href={ROUTES.TEACHER.DASHBOARD} label={t('dashboard.topAppBarTitle')} icon="House" />
-          <RailLink href={ROUTES.TEACHER.CLASSES} label={t('classes.topBarTitle')} icon="Users" />
-          <RailLink href={ROUTES.TEACHER.ACTIVITIES} label={t('activities.title')} icon="Lightbulb" />
-          <RailLink href={ROUTES.TEACHER.LIBRARY} label={t('dashboard.home.classes.title')} icon="Star" />
-          <RailClassLink
-            href={ROUTES.TEACHER.CLASS(classData.id)}
-            label={classData.name}
-            initials={classInitials(classData.name)}
-          />
-        </nav>
-      </aside>
-
       <div className={classes.workspaceBody}>
         <header className={classes.classHeader}>
           <div className={classes.classHeaderInner}>
@@ -340,6 +320,18 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
               >
                 <Icon name="Wrench" size="md" aria-hidden />
               </Link>
+              {isJournal ? null : (
+                <div className="hidden md:contents">
+                  <Button href={ROUTES.TEACHER.CLASS_STUDENT_NEW(classData.id)} variant="secondary" size="md">
+                    <Icon name="PlusCircle" size="sm" aria-hidden />
+                    {t('classes.detail.actions.addStudents')}
+                  </Button>
+                  <Button href={ROUTES.TEACHER.CLASS_FAMILIES(classData.id)} variant="secondary" size="md">
+                    <Icon name="Users" size="sm" aria-hidden />
+                    {t('settingsHome.inviteFamilies')}
+                  </Button>
+                </div>
+              )}
               <Button
                 href={ROUTES.TEACHER.CLASS_JOURNAL_NEW(classData.id)}
               >
@@ -377,6 +369,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
         </header>
 
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+          {isJournal ? (
           <aside className={`${classes.journalSidebar} flex shrink-0 flex-col border-b border-outline bg-surface-container-lowest md:border-b-0 md:border-r`}>
             <nav aria-label={t('classes.detail.journal.studentNavAria')} className="min-h-0 flex-1 overflow-y-auto">
               <Link
@@ -426,8 +419,10 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
               </Button>
             </div>
           </aside>
+          ) : null}
 
           <section className="flex min-w-0 flex-1 flex-col">
+            {isJournal ? (
             <div className={classes.feedFilterBar}>
               <p className={classes.feedFilterLabel}>{t('classes.detail.journal.feedFilter')}</p>
               <FilterChipGroup
@@ -441,6 +436,7 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
                 className={classes.feedFilterGroup}
               />
             </div>
+            ) : null}
 
             <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-5">
               {activeTab !== 'review' ? <ClassReviewBanner classId={classData.id} review={review} /> : null}
@@ -462,30 +458,6 @@ export function ClassTabContent({ data, activeTab, children }: ClassTabContentPr
         </div>
       </div>
     </div>
-  )
-}
-
-function RailLink({ href, label, icon }: { href: string; label: string; icon: IconName }) {
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className={classes.railLink}
-    >
-      <Icon name={icon} size="md" aria-hidden />
-    </Link>
-  )
-}
-
-function RailClassLink({ href, label, initials }: { href: string; label: string; initials: string }) {
-  return (
-    <Link
-      href={href}
-      aria-label={`${initials} ${label}`}
-      className={classes.railClassLink}
-    >
-      {initials}
-    </Link>
   )
 }
 

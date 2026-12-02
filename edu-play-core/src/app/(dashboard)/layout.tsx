@@ -9,7 +9,7 @@ import { TopAppBar } from '@/shared/components/layout/TopAppBar'
 import { ROLE_NAV_CONFIG } from '@/config/navigation'
 import { ToastProvider } from '@/shared/components/ui/kit/Toast'
 
-import { pathOwnsShell } from './path-owns-shell'
+import { pathIsClassWorkspace, pathOwnsShell } from './path-owns-shell'
 
 function sidebarClassInitials(name: string) {
   return (
@@ -120,23 +120,25 @@ export default async function DashboardLayout({
           classes={teacherClassItems}
         />
         <div className="flex min-w-0 flex-1 flex-col bg-surface pb-28 md:pb-0">
-          <TopAppBar
-            mode={navConfig.variant === 'student' ? 'kid' : 'standard'}
-            role={profile.role}
-            profile={{
-              full_name: profile.full_name ?? '',
-              avatar_url: profile.avatar_url,
-              subtitle: profile.email,
-            }}
-            notificationSlot={
-              parentNotifications ? (
-                <NotificationBell
-                  unreadCount={parentNotifications.unreadCount}
-                  recentNotifications={parentNotifications.recentNotifications}
-                />
-              ) : undefined
-            }
-          />
+          {pathIsClassWorkspace(pathname) ? null : (
+            <TopAppBar
+              mode={navConfig.variant === 'student' ? 'kid' : 'standard'}
+              role={profile.role}
+              profile={{
+                full_name: profile.full_name ?? '',
+                avatar_url: profile.avatar_url,
+                subtitle: profile.email,
+              }}
+              notificationSlot={
+                parentNotifications ? (
+                  <NotificationBell
+                    unreadCount={parentNotifications.unreadCount}
+                    recentNotifications={parentNotifications.recentNotifications}
+                  />
+                ) : undefined
+              }
+            />
+          )}
           <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
         </div>
       </div>

@@ -488,7 +488,7 @@
         "reviewed": "Reviewed",
         "attemptOne": "Attempt {{count}}",
         "submittedAt": "Submitted {{date}}",
-        "doneTitle": "All caught up!",
+        "doneTitle": "All done! You gave feedback on every submission.",
         "doneBodyOne": "You gave feedback on {{count}} submission.",
         "doneBodyOther": "You gave feedback on {{count}} submissions.",
         "emptyTitle": "Nothing to review",
