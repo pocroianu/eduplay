@@ -28,7 +28,9 @@
     "visual": {
       "gameLabel": "Jocuri educaționale",
       "gameSublabel": "pentru copii de 3–12 ani",
-      "collageLabel": "Previzualizare EduPlay cu jocuri, progres și siguranță"
+      "collageLabel": "Previzualizare EduPlay cu jocuri, progres și siguranță",
+      "appEyebrow": "Aplicația EduPlay",
+      "subjectListLabel": "Ce poți exersa"
     },
     "subjects": {
       "colors": "Culori",

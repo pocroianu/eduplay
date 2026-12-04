@@ -1,40 +1,15 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { fadeInUp, staggerContainer, staggerItem } from '@/config/animations'
 import { Icon } from '@/shared/components/ui/Icon'
-import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 
-const collageCards = [
-  {
-    icon: 'GameController' as IconName,
-    titleKey: 'hero.visual.gameLabel',
-    bodyKey: 'hero.visual.gameSublabel',
-    className: 'left-0 top-12 w-64 bg-surface-container-lowest text-on-surface',
-    iconClassName: 'bg-primary text-on-primary',
-  },
-  {
-    icon: 'Users' as IconName,
-    titleKey: 'hero.trustPills.euHosting',
-    bodyKey: 'hero.descriptionStrong',
-    className: 'right-0 top-0 w-56 bg-surface-container-lowest text-on-surface',
-    iconClassName: 'bg-primary text-on-primary',
-  },
-  {
-    icon: 'BookOpen' as IconName,
-    titleKey: 'hero.trustPills.diacritics',
-    bodyKey: 'hero.trustPills.noAds',
-    className: 'bottom-0 left-1/2 w-60 -translate-x-1/2 bg-surface-container-lowest text-on-surface',
-    iconClassName: 'bg-primary text-on-primary',
-  },
-] as const
 
 export function HeroSection() {
   const { t } = useTranslation('landing')
-  const reduceMotion = useReducedMotion()
 
   return (
     <section className="bg-primary-wash text-on-surface">
@@ -136,69 +111,56 @@ export function HeroSection() {
           variants={fadeInUp}
           initial="initial"
           animate="animate"
-          className="relative mx-auto mt-12 min-h-[430px] max-w-5xl"
+          className="relative mx-auto mt-14 max-w-5xl px-6 lg:px-10"
           aria-label={t('hero.visual.collageLabel')}
         >
-          <div className="absolute left-1/2 top-8 w-[min(86vw,46rem)] -translate-x-1/2 rounded-xl bg-surface-container-lowest p-4 shadow-soft md:p-6">
-            <div className="rounded-lg bg-primary-wash p-5 md:p-6">
-              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-2 shadow-soft">
+            <div className="rounded-xl bg-surface-container p-6 md:p-8">
+              <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-start">
                 <div className="text-left">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                    EduPlay
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-dim">
+                    {t('hero.visual.appEyebrow')}
                   </p>
-                  <h2 className="mt-2 max-w-md text-3xl font-bold leading-tight text-on-surface md:text-4xl">
+                  <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-tight text-on-surface md:text-[2.6rem]">
                     {t('hero.visual.gameLabel')}
                   </h2>
-                  <p className="mt-3 max-w-sm text-base leading-relaxed text-on-surface-variant">
+                  <p className="mt-4 max-w-sm text-base leading-relaxed text-on-surface-variant">
                     {t('hero.visual.gameSublabel')}
                   </p>
                 </div>
 
-                <div className="grid min-w-52 gap-2 text-left">
-                  {(['colors', 'numbers', 'animals', 'letters'] as const).map((subject) => (
-                    <div
-                      key={subject}
-                      className="flex items-center justify-between rounded-lg bg-surface-container-lowest px-4 py-3 text-sm font-semibold text-on-surface shadow-soft-sm"
-                    >
-                      <span>{t(`hero.subjects.${subject}`)}</span>
-                      <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                    </div>
-                  ))}
+                <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+                  <p className="border-b border-outline-variant px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface-muted">
+                    {t('hero.visual.subjectListLabel')}
+                  </p>
+                  <ul className="divide-y divide-outline-variant">
+                    {(['colors', 'numbers', 'animals', 'letters'] as const).map((subject) => (
+                      <li
+                        key={subject}
+                        className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-on-surface"
+                      >
+                        <span>{t(`hero.subjects.${subject}`)}</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
-              <div className="mt-6 grid gap-3 md:grid-cols-3">
+              <div className="mt-8 grid gap-3 border-t border-outline-variant pt-6 sm:grid-cols-3">
                 {(['ro', 'euHosting', 'noAds'] as const).map((key) => (
-                  <div
-                    key={key}
-                    className="rounded-lg bg-surface-container-lowest px-4 py-3 text-left text-sm font-semibold text-on-surface shadow-soft-sm"
-                  >
-                    {t(`hero.trustPills.${key}`)}
+                  <div key={key} className="flex items-center gap-2.5 text-left">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-deep">
+                      <Icon name="Check" weight="bold" size="sm" aria-hidden />
+                    </span>
+                    <span className="text-sm font-semibold leading-snug text-on-surface">
+                      {t(`hero.trustPills.${key}`)}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-
-          {collageCards.map((card, index) => (
-            <motion.div
-              key={card.titleKey}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-              animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 + index * 0.06, duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-              className={`absolute hidden rounded-lg p-4 shadow-soft md:block ${card.className}`}
-            >
-              <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${card.iconClassName}`}>
-                <Icon name={card.icon} weight="fill" size="md" aria-hidden />
-              </div>
-              <h3 className="mt-4 text-base font-bold leading-snug">
-                {t(card.titleKey)}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed opacity-80">
-                {t(card.bodyKey)}
-              </p>
-            </motion.div>
-          ))}
         </motion.div>
       </div>
     </section>

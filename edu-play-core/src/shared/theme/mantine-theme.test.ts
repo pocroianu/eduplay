@@ -19,7 +19,7 @@ describe('eduPlayMantineTheme', () => {
 
     expect(eduPlayMantineTheme.primaryColor).toBe('purple');
     expect(eduPlayMantineTheme.primaryShade).toBe(6);
-    expect(purple?.[6]).toBe('#4A3AD4');
+    expect(purple?.[6]).toBe('#0F5B4A');
   });
 
   it('keeps Mantine core controls at the 44px standard target floor', () => {

@@ -2,19 +2,20 @@ import { createTheme, rem, type MantineColorsTuple } from '@mantine/core';
 import classes from './mantine-theme.module.css';
 
 const eduPlayPurple: MantineColorsTuple = [
-  // Keep this tuple aligned with the canonical EduPlay Purple direction in
-  // src/app/globals.css. Mantine requires concrete palette values at theme
+  // Brand spine. The `purple` key is a legacy Mantine colour name kept because
+  // components pass `color="purple"`; the ramp itself is the EduPlay pine scale
+  // from src/app/globals.css. Mantine requires concrete palette values at theme
   // creation time, so CSS variables cannot be used for the color scale here.
-  '#F7F6FF',
-  '#F1EFFE',
-  '#E2DFFC',
-  '#CBC6F8',
-  '#A39BF0',
-  '#6E60E2',
-  '#4A3AD4',
-  '#3B2DB0',
-  '#261A7A',
-  '#180F55',
+  '#EFF7F2',
+  '#D7ECE3',
+  '#B6DCCA',
+  '#8CC7AE',
+  '#5CAB8D',
+  '#2E8A6C',
+  '#0F5B4A',
+  '#0B4839',
+  '#073229',
+  '#04201A',
 ];
 
 export const eduPlayMantineTheme = createTheme({

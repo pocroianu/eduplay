@@ -2,15 +2,17 @@
 
 > Single-system spec for EduPlay product UI. Teacher, parent, admin, public,
 > auth, student, play, and game surfaces use the EduPlay system:
-> Lexend, EduPlay purple, classroom-white cards, quiet canvas surfaces, soft shadows,
-> and gentle motion.
+> Fraunces display headings over Lexend UI text, deep-pine green on a warm paper
+> canvas, hairline-bordered white cards, crisp geometry, and gentle motion.
 
 ## Design Direction
 
-EduPlay is developing its own design identity. The tokens and components below
-are the current implementation baseline, not a requirement to imitate another
-product. Evolve them intentionally around learner needs, teacher workflows,
-and an original EduPlay voice.
+EduPlay has its own design identity: a school exercise book rather than a
+generic SaaS dashboard. Warm paper surfaces, ink-dark type, one deep pine brand
+colour, a serif display face for headlines, and hairlines instead of diffuse
+shadows. The tokens and components below are the implementation baseline; evolve
+them around learner needs, teacher workflows, and that voice rather than toward
+another product's appearance.
 
 ## 1. Source Of Truth
 
@@ -29,7 +31,7 @@ system branding.
 
 | Mode | Surfaces | Rules |
 | --- | --- | --- |
-| Standard | Teacher, parent, admin, auth, and public surfaces. | Lexend, purple primary, soft shadows, calm motion, token cards, and denser route-appropriate spacing. Primary touch targets follow the primitive contract for non-child dashboards. |
+| Standard | Teacher, parent, admin, auth, and public surfaces. | Fraunces display headings, pine primary on paper surfaces, hairline cards, calm motion, and denser route-appropriate spacing. Primary touch targets follow the primitive contract for non-child dashboards. |
 | Kid mode | Student routes, play routes, games, and child-facing rewards/errors. | Same EduPlay visual language and tokens, with 64px minimum primary touch targets, 18px minimum body text, larger spacing, reduced-motion-aware animation, and simpler choices for children. Use kit props such as `Button mode="kid" size="lg"` rather than parallel styling. |
 
 There is no runtime theme switch. Routes and primitives use the same EduPlay token spine with surface-specific sizing.
@@ -53,11 +55,11 @@ with a `2px` offset, on `:focus-visible` only.
 
 ### Fonts
 
-`src/app/fonts.ts` exposes next/font variables `--font-lexend` and
-`--font-jetbrains-mono` on `<html>`. The theme tokens `--font-display`,
-`--font-body`, `--font-headline` and `--font-mono` reference those variables
-with system fallbacks; use the theme tokens (`font-mono`, `--font-body`), not the
-next/font variables, in new code.
+`src/app/fonts.ts` exposes next/font variables on `<html>`: `--font-lexend`
+(UI sans, `--font-body` and `--font-headline`), `--font-fraunces` (serif display
+face behind `--font-display`, used by `type-display-*` and Mantine headings), and
+`--font-jetbrains-mono` (`--font-mono`). Use the theme tokens (`font-mono`,
+`font-display`, `--font-body`), not the next/font variables, in new code.
 
 ### Colour scheme
 
@@ -97,7 +99,7 @@ arbitrary radii, or arbitrary shadows in production UI components.
 
 | Token | Use |
 | --- | --- |
-| `--color-primary` / `bg-primary` | Purple spine: primary CTAs, active nav, focus accents. |
+| `--color-primary` / `bg-primary` | Pine spine: primary CTAs, active nav, focus accents. |
 | `--color-class-header` / `bg-class-header` | Deep class-context header and dark standard chrome. |
 | `--color-success-journal` | Post-to-journal / saved-work accent. |
 | `--color-notification` | Notification dots and destructive attention only. |

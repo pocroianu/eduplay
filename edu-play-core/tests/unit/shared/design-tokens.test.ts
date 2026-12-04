@@ -6,10 +6,11 @@ const globalsCss = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf
 
 describe('global design tokens', () => {
   it('uses the EduPlay token spine for standard surfaces', () => {
-    expect(globalsCss).toContain('--color-primary:       #4A3AD4;');
+    expect(globalsCss).toContain('--color-primary:       #0F5B4A;');
     expect(globalsCss).toContain('--ep-purple-600: var(--color-primary);');
     expect(globalsCss).toContain('--color-success-journal: #2F7A2F;');
     expect(globalsCss).toContain('--font-body:    var(--font-lexend), "Lexend"');
+    expect(globalsCss).toContain('--font-display: var(--font-fraunces)');
   });
 
   it('keeps the primary spine purple instead of retired primary colors', () => {

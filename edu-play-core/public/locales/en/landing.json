@@ -17,7 +17,9 @@
     "visual": {
       "gameLabel": "Educational games",
       "gameSublabel": "for children ages 3–12",
-      "collageLabel": "EduPlay preview with games, progress, and safety"
+      "collageLabel": "EduPlay preview with games, progress, and safety",
+      "appEyebrow": "The EduPlay app",
+      "subjectListLabel": "What you can practise"
     },
     "subjects": {
       "colors": "Colors",

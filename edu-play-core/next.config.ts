@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
       // reject. Keep this in sync with `MAX_AUDIO_BYTES` and
       // `MAX_SCREENSHOT_BYTES` if either cap moves.
       bodySizeLimit: '12mb',
+      // TEMPORARY preview-only shim, reverted before this thread ends: the
+      // sandbox proxy forwards an x-forwarded-host that differs from the
+      // published preview hostname, so Next rejects every Server Action.
+      allowedOrigins: ['*.capysandbox.net', 'localhost:3000'],
     },
   },
   images: {

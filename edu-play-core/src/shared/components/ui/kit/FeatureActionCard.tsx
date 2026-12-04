@@ -12,20 +12,22 @@ export type FeatureActionCardTone =
   | 'message'
   | 'neutral';
 
+// One solid brand card per group; the rest stay quiet paper so the primary
+// action reads first instead of three saturated blocks competing.
 const TONE_CLASS: Record<FeatureActionCardTone, string> = {
-  journal: 'bg-success-journal text-on-success',
-  create: 'bg-primary text-on-primary',
-  generate: 'bg-blue-deep text-white',
-  message: 'bg-surface-container-lowest text-on-surface',
-  neutral: 'bg-surface-container-lowest text-on-surface',
+  journal: 'bg-primary text-on-primary',
+  create: 'border border-outline-variant bg-surface-container-lowest text-on-surface',
+  generate: 'border border-outline-variant bg-surface-container-lowest text-on-surface',
+  message: 'border border-outline-variant bg-surface-container-lowest text-on-surface',
+  neutral: 'border border-outline-variant bg-surface-container-lowest text-on-surface',
 };
 
 const ICON_CHROME_CLASS: Record<FeatureActionCardTone, string> = {
-  journal: 'bg-white/20 text-on-success',
-  create: 'bg-white/20 text-on-primary',
-  generate: 'bg-white/20 text-white',
-  message: 'bg-primary-wash text-primary',
-  neutral: 'bg-primary-wash text-primary',
+  journal: 'bg-on-primary/15 text-on-primary',
+  create: 'bg-primary-soft text-primary-deep',
+  generate: 'bg-primary-soft text-primary-deep',
+  message: 'bg-primary-soft text-primary-deep',
+  neutral: 'bg-primary-soft text-primary-deep',
 };
 
 export interface FeatureActionCardProps {

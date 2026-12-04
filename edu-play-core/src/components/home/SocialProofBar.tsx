@@ -7,10 +7,10 @@ import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 
 const proofItems = [
-  { key: 'ro', icon: 'MapPin' as IconName, tone: 'bg-purple-soft text-purple-deep' },
-  { key: 'euHosting', icon: 'HardDrives' as IconName, tone: 'bg-primary-soft text-primary-deep' },
-  { key: 'noAds', icon: 'Prohibit' as IconName, tone: 'bg-pink-soft text-pink-deep' },
-  { key: 'diacritics', icon: 'BookOpen' as IconName, tone: 'bg-gold-soft text-gold-deep' },
+  { key: 'ro', icon: 'MapPin' as IconName },
+  { key: 'euHosting', icon: 'HardDrives' as IconName },
+  { key: 'noAds', icon: 'Prohibit' as IconName },
+  { key: 'diacritics', icon: 'BookOpen' as IconName },
 ] as const
 
 export function SocialProofBar() {
@@ -25,41 +25,36 @@ export function SocialProofBar() {
         viewport={{ once: true, margin: '-50px' }}
         className="mx-auto max-w-7xl px-6 py-10 lg:px-10"
       >
-        <div className="rounded-xl bg-surface-container-lowest shadow-soft">
-          <div className="grid grid-cols-1 divide-y divide-outline-variant lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            <motion.div variants={staggerItem} className="p-6 text-center lg:col-span-3 lg:text-left">
-              <div className="text-xl font-bold leading-tight text-purple-deep">
-                {t('socialProof.headline')}
-              </div>
-              <p className="mt-2 text-base font-semibold text-on-surface">
-                {t('socialProof.title')}
-              </p>
-            </motion.div>
-
-            <div className="grid gap-0 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-              {proofItems.map((item) => (
-                <motion.div
-                  key={item.key}
-                  variants={staggerItem}
-                  className="flex min-h-36 flex-col items-center justify-center px-5 py-6 text-center"
-                >
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${item.tone}`}>
-                    <Icon
-                      name={item.icon}
-                      weight="fill"
-                      size="lg"
-                      aria-hidden
-                    />
-                  </div>
-                  <div className="mt-4 text-lg font-bold text-on-surface">
-                    {t(`socialProof.stickers.${item.key}.short`)}
-                  </div>
-                  <div className="mt-1 max-w-36 text-sm font-semibold leading-snug text-on-surface-variant">
-                    {t(`socialProof.stickers.${item.key}.label`)}
-                  </div>
-                </motion.div>
-              ))}
+        <div className="flex flex-col gap-8 rounded-2xl border border-outline-variant bg-surface-container px-6 py-7 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <motion.div variants={staggerItem} className="max-w-xs lg:shrink-0">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-dim">
+              {t('socialProof.headline')}
             </div>
+            <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight text-on-surface">
+              {t('socialProof.title')}
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grow lg:justify-items-end">
+            {proofItems.map((item) => (
+              <motion.div
+                key={item.key}
+                variants={staggerItem}
+                className="flex items-start gap-3 text-left"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-deep">
+                  <Icon name={item.icon} weight="fill" size="sm" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold leading-tight text-on-surface">
+                    {t(`socialProof.stickers.${item.key}.short`)}
+                  </span>
+                  <span className="mt-1 block text-xs font-medium leading-snug text-on-surface-variant">
+                    {t(`socialProof.stickers.${item.key}.label`)}
+                  </span>
+                </span>
+              </motion.div>
+            ))}
           </div>
         </div>
       </motion.div>

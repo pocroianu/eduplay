@@ -102,7 +102,7 @@ export function AudienceSplit() {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
         >
           {audienceCards.map((card) => (
             <AudienceCard key={card.key} card={card} />
