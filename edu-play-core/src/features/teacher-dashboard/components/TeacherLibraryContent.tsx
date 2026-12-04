@@ -112,6 +112,7 @@ export function TeacherLibraryContent({
               placeholder={t('activities.library.mine.searchPlaceholder')}
               variant="unstyled"
               classNames={{ input: classes.librarySearchInput }}
+              styles={{ input: { minHeight: 44 } }}
             />
             <input type="hidden" name="status" value={statusFilter === 'all' ? '' : statusFilter} />
             <input type="hidden" name="sort" value={sortBy === 'newest' ? '' : sortBy} />

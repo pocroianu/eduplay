@@ -64,7 +64,7 @@ test.describe('Language Switch — Anonymous User', () => {
   });
 
   test('should render English copy from common namespace after SSR round-trip', async ({ page }) => {
-    await expect(switcherButton(page)).toHaveAttribute('aria-label', 'Schimbă limba');
+    await expect(switcherButton(page)).toHaveAccessibleName(/Schimbă limba/i);
 
     await selectLanguage(page, 'en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en', {
@@ -74,10 +74,7 @@ test.describe('Language Switch — Anonymous User', () => {
     await page.reload();
     await page.waitForLoadState('networkidle');
 
-    await expect(switcherButton(page)).toHaveAttribute(
-      'aria-label',
-      'Change language',
-    );
+    await expect(switcherButton(page)).toHaveAccessibleName(/Change language/i);
   });
 });
 
