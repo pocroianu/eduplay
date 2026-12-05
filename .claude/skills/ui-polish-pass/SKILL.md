@@ -47,4 +47,4 @@ node .claude/skills/ui-polish-pass/scripts/audit.mjs   <scratch>/a11y-before.jso
 - Mantine `UnstyledButton` backgrounds beat Tailwind `bg-*`. Use a plain `<button>` or Mantine styles.
 - The audit flags card links that use an `after:inset-0` overlay, and inputs with 44px+ labels. Check these by hand before changing them.
 - `nextjs-portal` (the dev "N" badge) is excluded from audits and isn't a bug.
-- Admin login isn't wired into `surfaces.mjs`. Add it if admin pages are in scope.
+- Admin signs in through the teacher email form; its routes are in `surfaces.mjs`.

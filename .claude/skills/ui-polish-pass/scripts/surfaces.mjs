@@ -37,6 +37,12 @@ export const SURFACES = {
     login: (p) => emailLogin(p, /Părinte/i, 'parinte@test.eduplay.ro', 'ParentPass123!', /parent/),
     routes: ['/parent', '/parent/activities', '/parent/notifications'],
   },
+  admin: {
+    kid: false,
+    // Admins sign in through the same email form as teachers.
+    login: (p) => emailLogin(p, /Profesor/i, 'admin@test.eduplay.ro', 'AdminPass123!', /admin/),
+    routes: ['/admin', '/admin/users', '/admin/games'],
+  },
   student: {
     kid: true,
     login: async (p) => {
