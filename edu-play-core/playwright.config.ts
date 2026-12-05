@@ -86,10 +86,18 @@ export default defineConfig({
   // Configure web server for local testing
   // Note: Supabase must be running before tests start (verified in global-setup.ts)
   webServer: {
-    command: "npm run dev",
+    // Serve a production build by default. The route matrix asserts against
+    // rendered layout, sizes and hydration; on the dev server the first visit to
+    // a route compiles it, which stretched logins and measurements past their
+    // timeouts and made the matrix fail on pages that are fine in production.
+    // Set PLAYWRIGHT_DEV_SERVER=1 for a faster, iterative dev-server run.
+    command:
+      process.env.PLAYWRIGHT_DEV_SERVER === "1"
+        ? "npm run dev"
+        : "npm run build && npm run start",
     url: "http://localhost:3000",
     reuseExistingServer: true,
-    timeout: 120000,
+    timeout: 300000,
     // Pass through environment variables to Next.js. Playwright's webServer.env
     // replaces the inherited environment for the spawned process, so anything the
     // dev server needs at startup must be listed explicitly here. Missing

@@ -60,6 +60,11 @@ interface SizeConfig {
 
   minSize: string;
 
+  /** Pixel floor for the control. Mantine's theme sets a 44px Button minimum,
+   *  which outranks the Tailwind min-height utilities above, so the chunky sizes
+   *  state their own floor through `styles` to keep kid targets at 64px. */
+  minTarget: number;
+
   radius: string;
 
   iconSize: number;
@@ -70,6 +75,7 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
     padding: "py-2 px-4",
     fontSize: "text-body-sm",
     minSize: "min-h-11 min-w-11",
+    minTarget: 44,
     radius: "rounded-md",
     iconSize: 16,
   },
@@ -78,6 +84,7 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
     padding: "py-3 px-[22px]",
     fontSize: "text-body",
     minSize: "min-h-11 min-w-11",
+    minTarget: 44,
     radius: "rounded-md",
     iconSize: 17,
   },
@@ -86,6 +93,7 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
     padding: "py-4 px-7",
     fontSize: "text-title",
     minSize: "min-h-16 min-w-16",
+    minTarget: 64,
     radius: "rounded-lg",
     iconSize: 21,
   },
@@ -186,6 +194,12 @@ function ChunkyNativeButton({
         inner: "inline-flex items-center justify-center gap-2",
         label: "inline-flex items-center gap-2",
       }}
+      styles={{
+        root: {
+          minHeight: sizeConfig.minTarget,
+          minWidth: sizeConfig.minTarget,
+        },
+      }}
       type="button"
       disabled={isDisabled}
       aria-busy={loading || undefined}
@@ -257,6 +271,12 @@ function ChunkyLink({
       classNames={{
         inner: "inline-flex items-center justify-center gap-2",
         label: "inline-flex items-center gap-2",
+      }}
+      styles={{
+        root: {
+          minHeight: sizeConfig.minTarget,
+          minWidth: sizeConfig.minTarget,
+        },
       }}
       className={cn(
         "inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] select-none shadow-soft-sm",

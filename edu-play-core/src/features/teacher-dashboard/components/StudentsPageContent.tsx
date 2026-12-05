@@ -65,6 +65,9 @@ const SORT_KEYS = [
 ] as const;
 type SortKey = (typeof SORT_KEYS)[number];
 
+const STUDENT_DETAILS_LINK_CLASS =
+  "inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-primary focus-ring";
+
 function isFilterValue(value: string | null): value is FilterValue {
   return value === "active" || value === "inactive" || value === "all";
 }
@@ -224,7 +227,7 @@ export function StudentsPageContent({
       cell: (row) => (
         <Link
           href={ROUTES.TEACHER.STUDENT(row.id)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-dim focus-ring rounded-full px-3 py-2 min-h-[44px]"
+          className={`${STUDENT_DETAILS_LINK_CLASS} hover:text-primary-dim`}
         >
           Vezi detalii
           <Icon name="CaretRight" size={18} aria-hidden />
@@ -234,7 +237,7 @@ export function StudentsPageContent({
       mobileRender: (row) => (
         <Link
           href={ROUTES.TEACHER.STUDENT(row.id)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
+          className={STUDENT_DETAILS_LINK_CLASS}
         >
           Vezi detalii
           <Icon name="CaretRight" size={18} aria-hidden />
