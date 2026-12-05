@@ -96,7 +96,7 @@
     "jsdom": "27.4.0",
     "playwright": "1.59.1",
     "postcss": "8.5.15",
-    "supabase": "2.98.0",
+    "supabase": "2.122.1",
     "tailwindcss": "4.2.4",
     "tsx": "4.21.0",
     "typescript": "5.9.3",
