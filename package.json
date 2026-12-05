@@ -59,7 +59,7 @@
     "concurrently": "10.0.7",
     "dockerfile-language-server-nodejs": "0.15.0",
     "eslint-plugin-react-hooks": "7.0.1",
-    "glob": "13.0.3",
+    "glob": "14.0.6",
     "phaser": "4.1.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
