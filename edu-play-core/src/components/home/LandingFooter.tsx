@@ -48,7 +48,7 @@ export function LandingFooter() {
           <div className="lg:col-span-5">
             <Link
               href={ROUTES.HOME}
-              className="mb-5 inline-flex items-baseline gap-2 rounded-md focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="mb-5 inline-flex items-baseline gap-2 rounded-md py-1 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <span className="font-headline text-3xl font-bold leading-none tracking-tight text-on-surface">EduPlay</span>
               <span className="font-headline text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>
@@ -119,7 +119,7 @@ function FooterColumn({ title, links }: { title: string; links: readonly FooterL
           <li key={link.labelKey}>
             <Link
               href={link.href}
-              className="inline-flex min-h-10 items-center rounded-md text-sm font-semibold text-on-surface focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary hover:text-primary"
+              className="inline-flex min-h-11 items-center rounded-md text-sm font-semibold text-on-surface focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary hover:text-primary"
             >
               {t(link.labelKey)}
             </Link>

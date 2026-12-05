@@ -152,7 +152,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+            <p className="text-base font-semibold text-on-surface-variant">
               {stageLabel}
             </p>
             <h1 className="mt-1 text-3xl font-semibold text-on-surface md:text-4xl">
@@ -379,7 +379,7 @@ interface SectionTitleProps {
 function SectionTitle({ id, eyebrow, title, description }: SectionTitleProps) {
   return (
     <div>
-      <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+      <p className="text-base font-semibold text-on-surface-variant">
         {eyebrow}
       </p>
       <h2 id={id} className="mt-1 text-2xl font-semibold text-on-surface">
@@ -489,6 +489,7 @@ function ThemeRow({ value, onChange, disabled }: ThemeRowProps) {
             <Radio
               key={option.value}
               value={option.value}
+              size="lg"
               disabled={disabled}
               data-testid={option.value}
               label={

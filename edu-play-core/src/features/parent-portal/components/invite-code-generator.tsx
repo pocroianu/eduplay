@@ -88,7 +88,7 @@ function GeneratedCodeDisplay({
         exit="exit"
         className="flex flex-col items-center gap-3 rounded-xl bg-primary-soft/10 p-5"
       >
-        <span className="text-sm text-primary font-medium uppercase tracking-wider">
+        <span className="text-sm text-primary font-medium">
           Cod de invitare
         </span>
 

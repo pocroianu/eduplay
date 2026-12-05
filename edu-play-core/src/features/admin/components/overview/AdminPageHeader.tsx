@@ -20,7 +20,7 @@ export function AdminPageHeader({ fullName, now }: AdminPageHeaderProps) {
   return (
     <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-8">
       <div className="flex flex-col gap-2 max-w-2xl">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+        <p className="text-xs font-bold text-on-surface-variant">
           {ADMIN_OVERVIEW_HEADER.eyebrow}
         </p>
         <h1 className="text-[clamp(28px,4vw,40px)] font-bold tracking-tight font-headline text-on-surface">

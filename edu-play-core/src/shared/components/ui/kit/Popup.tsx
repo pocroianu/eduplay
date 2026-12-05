@@ -181,7 +181,7 @@ export function PopupSection({
 }: PopupSectionProps) {
   return (
     <section className={cn("py-3", className)}>
-      <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+      <h3 className="mb-2 text-xs font-bold text-on-surface-variant">
         {title}
       </h3>
 

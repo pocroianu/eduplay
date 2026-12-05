@@ -61,7 +61,6 @@ const resources = {
           averageScore: 'Average Score',
         },
         familyShell: {
-          eyebrow: 'Family EduPlay',
           childrenHeading: 'Copiii mei',
           summary: 'Follow your children in a simple feed, similar to class messages.',
           threadsTitle: 'Family Threads',
@@ -84,7 +83,7 @@ describe('ParentDashboardContent', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Copiii mei', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Family EduPlay')).toBeInTheDocument()
+    expect(screen.queryByText('Family EduPlay')).not.toBeInTheDocument()
     expect(screen.getAllByText('Connected Children').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('Add Another Child')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family Threads' })).toBeInTheDocument()
@@ -103,7 +102,6 @@ describe('ParentDashboardContent', () => {
       expect(card.textContent).not.toBe('')
     }
     const parentCards = [
-      screen.getByTestId('parent-action-card'),
       ...screen.getAllByTestId('parent-detail-card'),
     ]
     expect(parentCards.length).toBeGreaterThan(0)

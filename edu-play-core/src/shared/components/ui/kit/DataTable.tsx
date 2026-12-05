@@ -333,7 +333,7 @@ function HeaderCell<T>({
 
           alignClass,
 
-          "text-[11px] font-bold uppercase tracking-widest text-on-surface-variant",
+          "text-xs font-bold text-on-surface-variant",
         )}
       >
         {column.header}
@@ -362,7 +362,7 @@ function HeaderCell<T>({
         className={cn(
           "inline-flex min-h-11 items-center gap-1.5 rounded-full",
 
-          "text-sm font-bold uppercase tracking-wide",
+          "text-sm font-bold",
 
           isActive ? "text-on-surface" : "text-on-surface-variant",
 
@@ -444,6 +444,7 @@ function BodyRow<T>({ row, rowIndex, columns, onRowClick }: BodyRowProps<T>) {
             className={cn(
               padding,
               alignClass,
+              col.align === "right" && "tabular-nums",
               "text-[15px] text-on-surface align-middle",
             )}
           >
@@ -496,7 +497,7 @@ function MobileCard<T>({
     return (
       <Fragment key={col.key}>
         <div className="flex items-start justify-between gap-4 text-sm">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+          <span className="text-xs font-bold text-on-surface-variant">
             {label}
           </span>
 

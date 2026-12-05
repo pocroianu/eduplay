@@ -84,7 +84,7 @@ export function WordListsPageContent({
       header: t('listenTap.table.language'),
       align: 'center',
       cell: (row) => (
-        <span className="text-sm uppercase tracking-wide text-on-surface-variant">
+        <span className="text-sm text-on-surface-variant">
           {row.language}
         </span>
       ),

@@ -25,19 +25,24 @@
   box-shadow: var(--shadow-soft);
 }
 
-.createCard {
+.card.createCard {
+  border-style: dashed;
   border-color: var(--color-purple-dim);
-  background-color: var(--color-purple-dim);
-  color: var(--color-on-primary);
+  background-color: var(--color-purple-wash);
+  color: var(--color-primary-deep);
 }
 
-.createCard.cardInteractive:hover,
-.createCard.cardInteractive:focus-within {
+.card.createCard.cardInteractive:hover,
+.card.createCard.cardInteractive:focus-within {
   border-color: var(--color-purple-deep);
-  background-color: var(--color-purple-deep);
+  background-color: var(--color-purple-soft);
 }
 
-.ideasCard {
+.card.createCard .thumbnail {
+  background: transparent;
+}
+
+.card.ideasCard {
   background-color: var(--color-purple-wash);
 }
 
@@ -91,7 +96,7 @@
 }
 
 .createMark {
-  color: var(--color-on-primary);
+  color: var(--color-purple-dim);
 }
 
 .ideasMark {
@@ -141,7 +146,7 @@
   background-color: var(--color-surface-container-lowest);
   color: var(--color-purple-dim);
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: var(--shadow-soft-sm);
 }
 
@@ -156,7 +161,7 @@
 
 .createCard .body {
   justify-content: center;
-  color: var(--color-on-primary);
+  color: var(--color-primary-deep);
   text-align: center;
 }
 
@@ -224,4 +229,8 @@
   color: var(--color-purple-dim);
   box-shadow: var(--shadow-soft);
   filter: brightness(0.96);
+}
+
+.card.ideasCard .thumbnail {
+  background: transparent;
 }

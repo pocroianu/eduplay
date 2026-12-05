@@ -184,7 +184,7 @@ export function PathAssignmentDialog({
               }}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-wide text-on-surface-variant">
+              <p className="text-xs font-bold text-on-surface-variant">
                 Parcurs publicat
               </p>
               <Modal.Title className="mt-1 text-[22px] font-bold leading-tight text-on-surface">

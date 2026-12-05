@@ -125,7 +125,7 @@ export function PreschoolDashboard({
                 />
               )}
               <div className="absolute inset-0 flex flex-col justify-end p-6 text-on-surface md:p-8">
-                <span className="mb-3 w-fit rounded-full bg-primary px-3 py-1 text-base font-bold uppercase tracking-wide text-on-primary">
+                <span className="mb-3 w-fit rounded-full bg-primary px-3 py-1 text-base font-bold text-on-primary">
                   {t('preschool.featured.badge')}
                 </span>
                 <h1 className="mb-2 font-headline text-3xl font-bold leading-tight text-on-surface md:text-5xl">

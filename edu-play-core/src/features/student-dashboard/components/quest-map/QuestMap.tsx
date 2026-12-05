@@ -88,7 +88,15 @@ const GUIDANCE_PILL_STYLE: Record<QuestNodeState, CSSProperties> = {
   },
 }
 
-function QuestUnitRow({ unit, index }: { unit: QuestUnit; index: number }) {
+function QuestUnitRow({
+  unit,
+  index,
+  showLockHint,
+}: {
+  unit: QuestUnit
+  index: number
+  showLockHint: boolean
+}) {
   const { t } = useTranslation('student')
   const isEven = index % 2 === 0
   const stateLabel = t(`questMap.node.stateLabel.${unit.state}`)
@@ -112,12 +120,14 @@ function QuestUnitRow({ unit, index }: { unit: QuestUnit; index: number }) {
           style={UNIT_LABEL_STYLE[unit.state]}
         >
           <span className="block">{unit.label}</span>
-          <span
-            className="mt-1 inline-flex rounded-full px-2.5 py-0.5 text-[18px] font-bold leading-tight"
-            style={GUIDANCE_PILL_STYLE[unit.state]}
-          >
-            {stateGuidance}
-          </span>
+          {unit.state !== 'locked' || showLockHint ? (
+            <span
+              className="mt-1 inline-flex rounded-full px-2.5 py-0.5 text-[18px] font-bold leading-tight"
+              style={GUIDANCE_PILL_STYLE[unit.state]}
+            >
+              {stateGuidance}
+            </span>
+          ) : null}
         </div>
       </div>
     </li>
@@ -128,6 +138,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
   const { t } = useTranslation('student')
 
   const remainingLessons = lessons.filter((lesson) => !lesson.done).length
+  const firstLockedIndex = units.findIndex((unit) => unit.state === 'locked')
   const mood = pickMood(units, remainingLessons)
   const subtitle = profile.className
     ? t('questMap.subtitle', {
@@ -193,7 +204,12 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
           <QuestPath rows={units.length} />
           <ol className="relative z-10 flex flex-col gap-7">
             {units.map((unit, index) => (
-              <QuestUnitRow key={unit.id} unit={unit} index={index} />
+              <QuestUnitRow
+                key={unit.id}
+                unit={unit}
+                index={index}
+                showLockHint={index === firstLockedIndex}
+              />
             ))}
           </ol>
         </div>
@@ -205,10 +221,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
       >
         <VulpitaPanel mood={mood} remainingLessons={remainingLessons} />
 
-        <TodaysLessons lessons={lessons} emptyHref={ROUTES.STUDENT.ACTIVITIES} />
-        <StudentActivitiesLane activities={activities} />
-
-        <div className="mt-auto">
+        <div>
           <ChunkyButton
             href={ROUTES.STUDENT.ACTIVITIES}
             variant="green"
@@ -219,6 +232,10 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
             {t('questMap.actions.playNow')}
           </ChunkyButton>
         </div>
+
+        <TodaysLessons lessons={lessons} emptyHref={ROUTES.STUDENT.ACTIVITIES} />
+        <StudentActivitiesLane activities={activities} />
+
       </aside>
     </div>
   )

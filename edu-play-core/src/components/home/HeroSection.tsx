@@ -13,21 +13,21 @@ const collageCards = [
     icon: 'GameController' as IconName,
     titleKey: 'hero.visual.gameLabel',
     bodyKey: 'hero.visual.gameSublabel',
-    className: 'left-0 top-12 w-64 bg-surface-container-lowest text-on-surface',
+    className: 'bg-surface-container-lowest text-on-surface',
     iconClassName: 'bg-primary text-on-primary',
   },
   {
     icon: 'Users' as IconName,
     titleKey: 'hero.trustPills.euHosting',
     bodyKey: 'hero.descriptionStrong',
-    className: 'right-0 top-0 w-56 bg-surface-container-lowest text-on-surface',
+    className: 'bg-surface-container-lowest text-on-surface',
     iconClassName: 'bg-primary text-on-primary',
   },
   {
     icon: 'BookOpen' as IconName,
     titleKey: 'hero.trustPills.diacritics',
     bodyKey: 'hero.trustPills.noAds',
-    className: 'bottom-0 left-1/2 w-60 -translate-x-1/2 bg-surface-container-lowest text-on-surface',
+    className: 'bg-surface-container-lowest text-on-surface',
     iconClassName: 'bg-primary text-on-primary',
   },
 ] as const
@@ -39,7 +39,7 @@ export function HeroSection() {
   return (
     <section className="bg-primary-wash text-on-surface">
       <div className="bg-primary text-on-primary">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1 px-6 py-2 text-center text-xs font-semibold uppercase tracking-wide sm:flex-row sm:gap-3 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1 px-6 py-2 text-center text-xs font-semibold sm:flex-row sm:gap-3 lg:px-10">
           <span>{t('hero.utility.eyebrow')}</span>
           <span className="hidden h-1 w-1 rounded-full bg-on-primary/70 sm:block" aria-hidden="true" />
           <span className="normal-case tracking-normal">{t('hero.utility.message')}</span>
@@ -87,7 +87,7 @@ export function HeroSection() {
         >
           <motion.div
             variants={staggerItem}
-            className="mb-6 inline-flex items-center gap-2 rounded-full bg-surface-container-lowest px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-deep shadow-soft-sm"
+            className="mb-6 inline-flex items-center gap-2 rounded-full bg-surface-container-lowest px-4 py-2 text-xs font-semibold text-primary-deep shadow-soft-sm"
           >
             <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
             {t('hero.badge')}
@@ -136,14 +136,14 @@ export function HeroSection() {
           variants={fadeInUp}
           initial="initial"
           animate="animate"
-          className="relative mx-auto mt-12 min-h-[430px] max-w-5xl"
+          className="relative mx-auto mt-12 max-w-5xl"
           aria-label={t('hero.visual.collageLabel')}
         >
-          <div className="absolute left-1/2 top-8 w-[min(86vw,46rem)] -translate-x-1/2 rounded-xl bg-surface-container-lowest p-4 shadow-soft md:p-6">
+          <div className="w-full rounded-xl bg-surface-container-lowest p-4 shadow-soft md:p-6">
             <div className="rounded-lg bg-primary-wash p-5 md:p-6">
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                 <div className="text-left">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                  <p className="text-xs font-semibold text-primary">
                     EduPlay
                   </p>
                   <h2 className="mt-2 max-w-md text-3xl font-bold leading-tight text-on-surface md:text-4xl">
@@ -180,13 +180,14 @@ export function HeroSection() {
             </div>
           </div>
 
+          <div className="mt-6 hidden gap-4 md:grid md:grid-cols-3">
           {collageCards.map((card, index) => (
             <motion.div
               key={card.titleKey}
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
               animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
               transition={{ delay: 0.12 + index * 0.06, duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-              className={`absolute hidden rounded-lg p-4 shadow-soft md:block ${card.className}`}
+              className={`rounded-lg p-4 shadow-soft ${card.className}`}
             >
               <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${card.iconClassName}`}>
                 <Icon name={card.icon} weight="fill" size="md" aria-hidden />
@@ -199,6 +200,7 @@ export function HeroSection() {
               </p>
             </motion.div>
           ))}
+          </div>
         </motion.div>
       </div>
     </section>

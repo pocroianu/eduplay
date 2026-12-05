@@ -146,7 +146,7 @@ export default function NewStudentPage() {
             <Icon name="ArrowLeft" size="sm" aria-hidden />
             Înapoi la elevi
           </Button>
-          <span className="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+          <span className="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-1 text-xs font-bold text-on-surface-variant">
             Adăugare elev
           </span>
         </nav>
@@ -158,7 +158,7 @@ export default function NewStudentPage() {
                 <Icon name="UserPlus" size="lg" weight="bold" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">Adăugare elev</p>
+                <p className="text-xs font-bold text-on-surface-variant">Adăugare elev</p>
                 <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface">Adaugă un elev în clasă</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-on-surface-variant">
                   Introdu datele elevului. EduPlay generează automat un nume de utilizator și o parolă ușor de comunicat familiei.
@@ -233,6 +233,7 @@ export default function NewStudentPage() {
                     render={({ field }) => (
                       <FilterSelect
                         label="Clasă"
+                        stacked
                         icon="Users"
                         value={field.value ?? ''}
                         onChange={field.onChange}
@@ -277,7 +278,7 @@ export default function NewStudentPage() {
 
             <aside className="flex flex-col gap-4">
               <div className="rounded-lg border border-outline-variant bg-surface p-5">
-                <p className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Pași rapizi
                 </p>
                 <ol className="mt-4 space-y-3 text-sm text-on-surface-variant">
@@ -300,7 +301,7 @@ export default function NewStudentPage() {
                 <Card className="border border-success-soft bg-success-soft p-5 text-success-deep" shadow={false}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-widest">
+                      <p className="text-xs font-bold">
                         Date generate
                       </p>
                       <p className="mt-1 text-sm">

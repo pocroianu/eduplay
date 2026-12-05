@@ -234,7 +234,7 @@ export function StudentsPageContent({
       mobileRender: (row) => (
         <Link
           href={ROUTES.TEACHER.STUDENT(row.id)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary focus-ring rounded-full"
         >
           Vezi detalii
           <Icon name="CaretRight" size={18} aria-hidden />
@@ -269,7 +269,7 @@ export function StudentsPageContent({
       <header className="border-b border-outline-variant bg-surface-container-lowest">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+            <p className="text-xs font-bold text-primary-deep">
               Portofolii elevi
             </p>
             <h1 className="font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">

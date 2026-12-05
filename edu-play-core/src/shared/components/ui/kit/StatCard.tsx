@@ -63,7 +63,7 @@ export interface StatCardProps extends DivProps {
 
   value: ReactNode;
 
-  /** Material Symbol name. Rendered inside the trailing 52x52 chip. */
+  /** Material Symbol name. Rendered inside the trailing 36x36 chip. */
 
   icon: IconName;
 
@@ -152,7 +152,7 @@ function OverviewStatCard({
     <Paper
       unstyled
       className={cn(
-        "min-h-[146px] rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm",
+        "rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm",
 
         "flex items-center justify-between gap-4",
 
@@ -160,19 +160,19 @@ function OverviewStatCard({
       )}
       {...props}
     >
-      <div className="flex flex-col gap-2 min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="text-sm font-medium text-on-surface-variant">
           {label}
         </p>
 
-        <p className="text-[34px] font-bold leading-none text-on-surface font-headline">
+        <p className="font-headline text-3xl font-bold leading-none tabular-nums text-on-surface">
           {value}
         </p>
       </div>
 
       <div
         className={cn(
-          "h-[52px] w-[52px] shrink-0 rounded-2xl flex items-center justify-center",
+          "h-9 w-9 shrink-0 rounded-lg flex items-center justify-center",
 
           tokens.chipBg,
 
@@ -180,7 +180,7 @@ function OverviewStatCard({
         )}
         aria-hidden="true"
       >
-        <Icon name={icon} size={28} />
+        <Icon name={icon} size={20} />
       </div>
     </Paper>
   );
@@ -205,25 +205,25 @@ function KidStatCard({
       animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       className={cn(
-        "min-h-[146px] rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft flex items-center justify-between gap-4",
+        "rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft flex items-center justify-between gap-4",
 
         className,
       )}
       {...props}
     >
-      <div className="flex flex-col gap-2 min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="text-sm font-medium text-on-surface-variant">
           {label}
         </p>
 
-        <p className="text-[34px] font-bold leading-none font-headline text-on-surface">
+        <p className="font-headline text-3xl font-bold leading-none tabular-nums text-on-surface">
           {value}
         </p>
       </div>
 
       <div
         className={cn(
-          "h-[52px] w-[52px] shrink-0 rounded-2xl flex items-center justify-center",
+          "h-9 w-9 shrink-0 rounded-lg flex items-center justify-center",
 
           tokens.chipBg,
 
@@ -231,7 +231,7 @@ function KidStatCard({
         )}
         aria-hidden="true"
       >
-        <Icon name={icon} size={28} />
+        <Icon name={icon} size={20} />
       </div>
     </MotionPaper>
   );

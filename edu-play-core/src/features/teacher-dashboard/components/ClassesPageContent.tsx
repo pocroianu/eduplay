@@ -78,13 +78,10 @@ export function ClassesPageContent({ classes, countByClass }: ClassesPageContent
 
   return (
     <div className="flex h-full min-h-screen flex-col bg-surface-container text-on-surface">
-      <header className="border-b border-outline-variant bg-surface-container-lowest" aria-label={t('classes.header.eyebrow')}>
+      <header className="border-b border-outline-variant bg-surface-container-lowest" aria-label={t('classes.header.title')}>
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
-              {t('classes.header.eyebrow')}
-            </p>
-            <h1 className="mt-1 font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">
+            <h1 className="font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">
               {t('classes.header.title')}
             </h1>
             <p className="mt-1 max-w-2xl text-sm font-medium text-on-surface-variant">

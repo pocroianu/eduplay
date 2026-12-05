@@ -23,22 +23,15 @@ export function StudentActivitiesLane({
 }: StudentActivitiesLaneProps) {
   return (
     <section aria-labelledby="student-activities-heading">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div>
-          <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
-            Lucru de clasă
-          </p>
-          <h2
-            id="student-activities-heading"
-            className="mt-1 text-2xl font-semibold text-on-surface"
-          >
-            Activități
-          </h2>
-        </div>
-      </div>
+      <h2
+        id="student-activities-heading"
+        className="mb-2 text-[18px] font-bold text-on-surface-variant"
+      >
+        Activități de clasă
+      </h2>
 
       {activities.length === 0 ? (
-        <Card className="border border-outline-variant bg-surface-container-lowest text-center">
+        <Card className="border border-outline-variant bg-surface-container-lowest">
           <p className="text-[18px] font-medium text-on-surface-variant">
             Nu ai activități creative de făcut acum.
           </p>

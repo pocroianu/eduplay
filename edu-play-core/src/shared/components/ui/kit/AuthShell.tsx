@@ -99,45 +99,50 @@ function StandardAuthShell({
   return (
     <div
       className={cn(
-        "relative min-h-screen overflow-x-hidden bg-primary-wash px-6 py-10 md:px-8",
+        "relative min-h-screen overflow-x-hidden bg-primary-wash px-4 py-8 md:px-8 md:py-10",
 
         className,
       )}
     >
-      <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-[520px] flex-col justify-center">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[520px] flex-col justify-center lg:max-w-[1080px] lg:pb-17">
         <Link
           href="/"
-          className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 py-1 focus-ring"
+          className="mb-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full focus-ring"
         >
           <span className="font-headline text-3xl font-semibold tracking-tight text-primary">
             EduPlay
           </span>
         </Link>
 
-        <Paper
-          unstyled
-          className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm md:p-8"
-        >
-          {heroSlot && <div className="mb-6">{heroSlot}</div>}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12">
+          {/* Action first on mobile; brand/value panel on the left from lg. */}
+          <div className="order-2 lg:order-1">
+            {heroSlot ?? <DefaultStandardHero />}
+          </div>
 
-          {!heroSlot && <DefaultStandardHero />}
+          <div className="order-1 flex flex-col gap-6 lg:order-2">
+            <Paper
+              unstyled
+              className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm md:p-8"
+            >
+              <header className="mb-6">
+                <h1 className="font-headline text-3xl font-semibold tracking-tight text-on-surface md:text-4xl">
+                  {title}
+                </h1>
 
-          <header className="mb-8 mt-6">
-            <h1 className="font-headline text-3xl font-semibold tracking-tight text-on-surface md:text-4xl">
-              {title}
-            </h1>
+                {subtitle && (
+                  <p className="mt-2 leading-relaxed text-on-surface-variant">
+                    {subtitle}
+                  </p>
+                )}
+              </header>
 
-            {subtitle && (
-              <p className="mt-2 leading-relaxed text-on-surface-variant">
-                {subtitle}
-              </p>
-            )}
-          </header>
+              <div>{children}</div>
+            </Paper>
 
-          <div>{children}</div>
-        </Paper>
-
-        {footerSlot && <div className="mt-8">{footerSlot}</div>}
+            {footerSlot && <div>{footerSlot}</div>}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -172,20 +177,11 @@ function KidAuthShell({
   return (
     <div
       className={cn(
-        "relative min-h-screen overflow-x-hidden bg-primary-wash px-4 pt-14 pb-8 md:pt-16 md:pb-12",
+        "relative min-h-screen overflow-x-hidden bg-primary-wash px-4 pt-14 pb-4 md:pt-16 md:pb-12",
 
         className,
       )}
     >
-      {backLink && (
-        <Link
-          href={backLink.href}
-          className="absolute top-4 left-4 md:top-6 md:left-6 z-10 inline-flex min-h-16 items-center rounded-full px-4 py-1 text-sm font-semibold text-on-surface-variant hover:text-on-surface focus-ring"
-        >
-          <span>{backLink.label}</span>
-        </Link>
-      )}
-
       {/*
 
        * Centered stacked layout: the mascot is the visual anchor at the top,
@@ -196,15 +192,26 @@ function KidAuthShell({
 
        */}
 
-      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-3">
+      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-2">
         <div>{mascotSlot ?? <DefaultKidMascot />}</div>
 
         <div className="w-full">
-          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest px-5 py-6 shadow-soft-sm md:px-6 md:py-7">
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest px-5 py-4 shadow-soft-sm md:px-6 md:py-7">
             {children}
           </div>
 
           {footerSlot && <div className="mt-4">{footerSlot}</div>}
+
+          {backLink && (
+            <div className="mt-2 flex justify-center">
+              <Link
+                href={backLink.href}
+                className="inline-flex min-h-16 items-center rounded-full px-4 text-[18px] font-semibold text-primary-deep underline underline-offset-4 hover:text-primary focus-ring"
+              >
+                {backLink.label}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

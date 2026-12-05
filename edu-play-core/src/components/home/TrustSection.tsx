@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { fadeInUp, staggerContainer, staggerItem } from '@/config/animations'
+import { useScrollReveal, revealUp, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button } from '@/shared/components/ui/kit'
@@ -53,6 +53,7 @@ const proofCards: EvidenceCard[] = [
 
 export function TrustSection() {
   const { t } = useTranslation('landing')
+  const reveal = useScrollReveal()
 
   return (
     <section
@@ -62,10 +63,8 @@ export function TrustSection() {
     >
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealUp}
+          {...reveal.props}
           className="mb-10 max-w-4xl lg:mb-14"
         >
           <div
@@ -73,7 +72,7 @@ export function TrustSection() {
             style={{ backgroundColor: 'var(--color-surface)', boxShadow: 'var(--shadow-soft-sm)' }}
           >
             <Icon name="Medal" weight="fill" size="xs" style={{ color: 'var(--color-primary)' }} />
-            <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
+            <span className="text-xs font-semibold text-on-surface">
               {t('trust.evidenceBadge')}
             </span>
           </div>
@@ -89,10 +88,8 @@ export function TrustSection() {
         </motion.div>
 
         <motion.div
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealStagger}
+          {...reveal.props}
           className="grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {guideCards.map((card) => (
@@ -101,15 +98,13 @@ export function TrustSection() {
         </motion.div>
 
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealUp}
+          {...reveal.props}
           className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-outline-variant bg-surface text-on-surface lg:grid-cols-12"
           style={{ boxShadow: 'var(--shadow-soft)' }}
         >
           <div className="p-6 lg:col-span-7 lg:p-8">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-primary)' }}>
+            <p className="mb-3 text-xs font-semibold" style={{ color: 'var(--color-primary)' }}>
               {t('trust.band.eyebrow')}
             </p>
             <h3 className="font-headline text-3xl font-bold leading-tight tracking-tight lg:text-4xl">
@@ -144,7 +139,7 @@ function EvidenceTile({ card, compact = false }: { card: EvidenceCard; compact?:
 
   return (
     <motion.article
-      variants={staggerItem}
+      variants={revealItem}
       className="rounded-2xl border border-outline-variant bg-surface p-6 text-on-surface"
       style={{ boxShadow: compact ? 'var(--shadow-soft-sm)' : 'var(--shadow-soft)' }}
     >

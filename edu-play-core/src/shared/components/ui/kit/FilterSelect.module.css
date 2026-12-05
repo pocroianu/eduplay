@@ -19,6 +19,13 @@
   min-width: 0;
 }
 
+.root[data-stacked] {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  flex-direction: column;
+}
+
 .label {
   flex-shrink: 0;
   color: var(--color-on-surface-variant);

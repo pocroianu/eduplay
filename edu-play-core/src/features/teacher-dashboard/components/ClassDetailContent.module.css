@@ -62,7 +62,7 @@
   flex-shrink: 0;
   font-family: var(--font-lexend);
   font-size: var(--mantine-font-size-xl);
-  font-weight: 800;
+  font-weight: 700;
   grid-area: avatar;
   height: 3.5rem;
   justify-content: center;
@@ -184,7 +184,7 @@
 .tabLink[data-active='true'] {
   border-color: var(--color-primary);
   color: var(--color-primary-deep);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .journalSidebar {
@@ -225,7 +225,7 @@
   flex-shrink: 0;
   font-family: var(--font-lexend);
   font-size: var(--mantine-font-size-md);
-  font-weight: 800;
+  font-weight: 700;
   height: 2.5rem;
   justify-content: center;
   width: 2.5rem;

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { staggerContainer, staggerItem } from '@/config/animations'
+import { useScrollReveal, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 
@@ -15,19 +15,18 @@ const proofItems = [
 
 export function SocialProofBar() {
   const { t } = useTranslation('landing')
+  const reveal = useScrollReveal()
 
   return (
     <section className="bg-surface-container-lowest">
       <motion.div
-        variants={staggerContainer}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: '-50px' }}
+        variants={revealStagger}
+        {...reveal.props}
         className="mx-auto max-w-7xl px-6 py-10 lg:px-10"
       >
         <div className="rounded-xl bg-surface-container-lowest shadow-soft">
           <div className="grid grid-cols-1 divide-y divide-outline-variant lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            <motion.div variants={staggerItem} className="p-6 text-center lg:col-span-3 lg:text-left">
+            <motion.div variants={revealItem} className="p-6 text-center lg:col-span-3 lg:text-left">
               <div className="text-xl font-bold leading-tight text-purple-deep">
                 {t('socialProof.headline')}
               </div>
@@ -40,7 +39,7 @@ export function SocialProofBar() {
               {proofItems.map((item) => (
                 <motion.div
                   key={item.key}
-                  variants={staggerItem}
+                  variants={revealItem}
                   className="flex min-h-36 flex-col items-center justify-center px-5 py-6 text-center"
                 >
                   <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${item.tone}`}>

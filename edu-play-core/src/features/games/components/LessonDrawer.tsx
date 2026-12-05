@@ -111,7 +111,7 @@ export function LessonDrawer({
                     />
                   </div>
                   <div>
-                    <span className="text-base font-semibold uppercase text-on-surface-variant">
+                    <span className="text-base font-semibold text-on-surface-variant">
                       {theme.coach}
                     </span>
                     <p className="text-base font-medium">{helperText}</p>

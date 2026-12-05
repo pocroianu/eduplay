@@ -344,7 +344,7 @@ export function JournalNoteEditorContent({ data, copy }: { data: JournalFlowData
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-6 lg:py-10">
         <section aria-labelledby="note-editor-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wide text-on-surface-variant">{copy.note.headingLabel}</p>
+            <p className="text-sm font-semibold text-on-surface-variant">{copy.note.headingLabel}</p>
             <h2 id="note-editor-title" className="font-headline text-xl font-bold text-on-surface">{copy.note.editorTitle}</h2>
             <p className="mx-auto mt-1 max-w-2xl text-sm text-on-surface-variant">{copy.note.editorDescription}</p>
           </div>

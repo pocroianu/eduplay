@@ -37,7 +37,7 @@
   margin: 0;
   color: var(--color-on-surface);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -101,7 +101,7 @@
   border-radius: 999px;
   padding-inline: 16px;
   color: var(--color-on-surface-variant);
-  font-weight: 800;
+  font-weight: 700;
   transition:
     background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     color 150ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -148,7 +148,7 @@
   background-color: var(--color-purple-dim);
   padding-inline: 20px;
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 700;
   transition:
     background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -184,7 +184,7 @@
   background-color: var(--color-purple-wash);
   color: var(--color-purple-dim);
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 

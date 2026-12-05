@@ -34,20 +34,20 @@ export default function LoginPage() {
     <AuthShell
       title={t(`login.page.roleHeading.${view}`)}
       subtitle={t(`login.page.roleSubtitle.${view}`)}
-      heroSlot={
-        <MantineButton
-          type="button"
-          variant="subtle"
-          color="purple"
-          size="sm"
-          leftSection={<Icon name="ArrowLeft" size="sm" aria-hidden />}
-          onClick={() => setView('select')}
-        >
-          {t('login.page.changeRole')}
-        </MantineButton>
-      }
+      heroSlot={<LoginHero />}
       footerSlot={<RegisterPrompt />}
     >
+      <MantineButton
+        type="button"
+        variant="subtle"
+        color="purple"
+        size="sm"
+        className="mb-4 -ml-3"
+        leftSection={<Icon name="ArrowLeft" size="sm" aria-hidden />}
+        onClick={() => setView('select')}
+      >
+        {t('login.page.changeRole')}
+      </MantineButton>
       {view === 'teacher' ? <LoginForm idPrefix="teacher" /> : <ParentLoginForm />}
     </AuthShell>
   );

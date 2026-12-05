@@ -134,7 +134,7 @@ export default async function TeacherPortfolioPage({
                 {classInitials}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-on-primary/70">
+                <p className="text-xs font-semibold text-on-primary/70">
                   Portofoliu profesor
                 </p>
                 <h1 className="truncate font-headline text-2xl font-bold tracking-tight md:text-3xl">

@@ -63,8 +63,8 @@ export function SectionHeader({
         <div
           className={cn(
             isKid
-              ? 'font-body text-sm font-bold uppercase tracking-[0.18em]'
-              : 'font-body text-xs font-semibold uppercase tracking-wide text-on-surface-variant',
+              ? 'font-body text-sm font-semibold tracking-wide'
+              : 'font-body text-sm font-medium text-on-surface-variant',
           )}
           style={isKid ? { color: 'var(--color-on-surface-variant)' } : undefined}
         >

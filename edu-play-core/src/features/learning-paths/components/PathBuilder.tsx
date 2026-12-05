@@ -190,7 +190,7 @@ export function PathBuilder({
       <div className="sticky top-0 z-10 border-b border-outline-variant bg-surface-container-lowest px-6 py-4 lg:px-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+            <p className="text-xs font-bold text-on-surface-variant">
               Parcursuri
             </p>
             <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface md:text-3xl">
@@ -252,7 +252,7 @@ export function PathBuilder({
               <Card className="border border-outline-variant bg-surface-container-lowest p-0">
                 <div className="flex items-center justify-between gap-3 border-b border-outline-variant px-5 py-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="text-xs font-bold text-on-surface-variant">
                       Builder
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-on-surface">
@@ -297,7 +297,7 @@ export function PathBuilder({
             <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
               <Card className="border border-outline-variant bg-surface-container-lowest p-0">
                 <div className="border-b border-outline-variant px-5 py-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                  <p className="text-xs font-bold text-on-surface-variant">
                     Adăugare
                   </p>
                   <h2 className="mt-1 text-lg font-bold text-on-surface">
@@ -363,7 +363,7 @@ export function PathBuilder({
 
               <Card className="space-y-4 border border-outline-variant bg-surface-container-lowest">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                  <p className="text-xs font-bold text-on-surface-variant">
                     Sumar
                   </p>
                   <h2 className="mt-1 text-lg font-bold text-on-surface">

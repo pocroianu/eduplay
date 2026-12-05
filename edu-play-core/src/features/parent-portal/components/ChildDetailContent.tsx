@@ -86,7 +86,7 @@ function OverviewStatCard({ label, value, icon, iconClassName }: OverviewStatCar
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">
+            <p className="text-xs font-bold text-on-surface-variant mb-1">
               {label}
             </p>
             <p className="text-[28px] leading-none font-bold text-on-surface">
@@ -180,7 +180,7 @@ export function ChildDetailContent({
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   Fir copil
                 </p>
                 <h1 className="mt-1 truncate text-[28px] font-bold leading-tight text-on-surface md:text-[34px]">
@@ -229,7 +229,7 @@ export function ChildDetailContent({
           >
             <aside className={classes.tabsNav}>
               <div className="border-b border-outline-variant px-4 py-4">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Navigare
                 </p>
                 <h2 className="mt-1 text-xl font-bold text-on-surface">
@@ -251,7 +251,7 @@ export function ChildDetailContent({
 
             <section className={classes.tabsContent}>
               <div className="border-b border-outline-variant bg-surface-container-lowest px-5 py-4">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   {activeTabDefinition.eyebrow}
                 </p>
                 <h2 className="mt-1 text-2xl font-bold text-on-surface">

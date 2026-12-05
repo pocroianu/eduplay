@@ -159,7 +159,7 @@ function ForgotPasswordSuccess({
     <div className="flex flex-col gap-4" data-testid="success-message">
       <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <p className="text-xs font-semibold text-on-surface-variant">
             {t('forgotPassword.form.success.label')}
           </p>
         </div>
@@ -226,7 +226,7 @@ function ForgotPasswordServerError({ message }: { message: string }) {
     <div
       role="alert"
       data-testid="error-message"
-      className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-error"
+      className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-on-error-container"
     >
       <Icon name="XCircle" aria-hidden />
       <span>{message}</span>

@@ -32,7 +32,7 @@ export default function RegisterPage() {
       <div className="flex flex-col gap-4">
         <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
           <div className="border-b border-outline-variant px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+            <p className="text-xs font-semibold text-on-surface-variant">
               {t('register.page.sectionLabel')}
             </p>
             <p className="mt-1 text-sm text-on-surface-variant">
@@ -84,7 +84,7 @@ function RegisterHero() {
   return (
     <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
       <div className="border-b border-outline-variant px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+        <p className="text-xs font-semibold text-on-surface-variant">
           {t('register.page.hero.label')}
         </p>
       </div>

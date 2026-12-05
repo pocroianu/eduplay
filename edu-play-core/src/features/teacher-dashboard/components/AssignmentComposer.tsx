@@ -180,7 +180,7 @@ function ComposerHeading({ isEditing }: { isEditing: boolean }) {
 
   return (
     <Stack gap={8}>
-      <Text size="sm" fw={800} tt="uppercase" c="var(--color-primary-deep)" style={{ letterSpacing: '0.12em' }}>
+      <Text size="sm" fw={700} tt="" c="var(--color-primary-deep)">
         {t('assignments.composer.assignTo')}
       </Text>
       <Title order={1} c="var(--color-on-surface)" style={{ fontSize: 'clamp(1.5rem, 2vw, 1.875rem)' }}>
@@ -210,6 +210,7 @@ function ActivitySelectField({
     <Stack gap={8}>
       <FilterSelect
         inputId="activityId"
+        stacked
         label={t('assignments.composer.activity')}
         disabled={disabled}
         invalid={Boolean(form.errors.activityId)}
@@ -319,6 +320,7 @@ function ClassSelectField({
     <Stack gap={8}>
       <FilterSelect
         inputId="classId"
+        stacked
         label={t('assignments.composer.class')}
         invalid={Boolean(form.errors.classId)}
         ariaDescribedBy={form.errors.classId ? 'classId-error' : undefined}
@@ -615,8 +617,12 @@ export function AssignmentComposer({
 
                   <Checkbox
                     color="purple"
+                    size="lg"
                     label={t('assignments.composer.mandatory')}
-                    styles={{ label: { color: 'var(--color-on-surface)', fontWeight: 500 } }}
+                    styles={{
+                      body: { alignItems: 'center', minHeight: 44 },
+                      label: { color: 'var(--color-on-surface)', fontWeight: 500, cursor: 'pointer' },
+                    }}
                     {...form.getInputProps('isMandatory', { type: 'checkbox' })}
                   />
 

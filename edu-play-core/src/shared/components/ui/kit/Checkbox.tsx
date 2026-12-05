@@ -44,14 +44,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           aria-describedby={describedBy}
           styles={{
             root: { opacity: disabled ? 0.6 : 1 },
-            body: { alignItems: 'flex-start', gap: 12 },
+            body: { alignItems: 'flex-start', gap: 12, minHeight: 44 },
             input: {
               backgroundColor: 'var(--color-surface-container)',
               borderColor: error ? 'var(--color-error)' : 'transparent',
               borderRadius: 6,
               cursor: disabled ? 'not-allowed' : 'pointer',
               height: 24,
-              marginTop: 2,
+              marginTop: 10,
               width: 24,
             },
             icon: { color: 'var(--color-on-primary)' },
@@ -60,6 +60,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               cursor: disabled ? 'not-allowed' : 'pointer',
               fontSize: 14,
               lineHeight: 1.55,
+              paddingBlock: 11,
               paddingInlineStart: 0,
             },
           }}

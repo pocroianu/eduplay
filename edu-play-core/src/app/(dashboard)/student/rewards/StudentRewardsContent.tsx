@@ -141,7 +141,7 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
           <Card shadow={false} className="border border-outline-variant p-0">
             <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div>
-                <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+                <p className="text-[18px] font-semibold text-on-surface-variant">
                   Premiile mele
                 </p>
                 <h1 className="mt-1 text-3xl font-semibold text-on-surface">
@@ -159,24 +159,24 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
         </motion.section>
 
         <motion.section variants={staggerItem}>
-          <Card shadow={false} className="grid grid-cols-1 divide-y divide-outline-variant border border-outline-variant p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {([
               { icon: 'Diamond', label: 'Stickere', value: `${completedGames.length}` },
               { icon: 'Star', label: 'Stele', value: `${totalStars}` },
               { icon: 'Sparkle', label: 'Categorii', value: `${unlockedCategories.length}` },
               { icon: 'Fire', label: 'Seria', value: `${streak}` },
             ] as const).map((stat) => (
-              <div key={stat.label} className="flex min-h-16 items-center gap-3 p-4">
+              <div key={stat.label} className="flex min-h-16 items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary" aria-hidden="true">
                   <Icon name={stat.icon} size={22} />
                 </span>
                 <div className="min-w-0">
                   <p className="text-base font-medium text-on-surface-variant">{stat.label}</p>
-                  <p className="truncate text-2xl font-semibold text-on-surface">{stat.value}</p>
+                  <p className="truncate text-2xl tabular-nums font-semibold text-on-surface">{stat.value}</p>
                 </div>
               </div>
             ))}
-          </Card>
+          </div>
         </motion.section>
 
         <motion.section variants={fadeInUp}>
@@ -185,7 +185,7 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
               <div>
                 <h2 className="text-2xl font-semibold text-on-surface">Albumul de stickere</h2>
                 <p className="text-on-surface-variant text-lg">
-                  Stickerele deblocate apar primele. Restul rămân ascunse până la următorul progres.
+                  Fiecare joc terminat deblochează un sticker nou. Locurile goale se umplu pe măsură ce joci.
                 </p>
               </div>
               <Link
@@ -243,24 +243,10 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
                 ) : (
                   <article
                     key={`locked-${index}`}
-                    aria-label="Sticker încă neobținut. Joacă pentru a-l debloca."
-                    className="rounded-lg border border-dashed border-outline-variant bg-surface-container"
+                    aria-label="Sticker încă neobținut"
+                    className="flex min-h-32 items-center justify-center rounded-lg border border-dashed border-outline-variant bg-surface-container"
                   >
-                    <div className="p-5 text-center">
-                      <div
-                        className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-lg border border-outline-variant bg-surface-container"
-                        aria-hidden="true"
-                      >
-                        <Icon name="Diamond" size={32} className="text-outline-variant" />
-                      </div>
-                      <span className="mb-3 inline-block rounded-md bg-surface-container px-3 py-1 text-base font-semibold text-on-surface-variant">
-                        Curând
-                      </span>
-                      <p className="text-lg font-semibold text-on-surface">Următorul sticker</p>
-                      <p className="text-base text-on-surface-variant mt-2">
-                        Joacă pentru a le debloca.
-                      </p>
-                    </div>
+                    <Icon name="Diamond" size={40} className="text-outline-variant" aria-hidden />
                   </article>
                 ),
               )}

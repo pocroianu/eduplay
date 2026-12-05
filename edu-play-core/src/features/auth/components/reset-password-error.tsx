@@ -17,14 +17,14 @@ export function ResetPasswordError({
     <div className="flex flex-col gap-4">
       <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <p className="text-xs font-semibold text-on-surface-variant">
             {t('resetPassword.error.label')}
           </p>
         </div>
         <div className="flex items-start gap-3 p-4">
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-error-soft text-error"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-error-soft text-on-error-container"
           >
             <Icon name="Link" weight="fill" size={22} />
           </span>

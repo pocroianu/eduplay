@@ -3,7 +3,7 @@
     "title": "Teme",
     "stats": {
       "total": "Total teme",
-      "active": "Active",
+      "active": "În termen",
       "overdue": "Expirate",
       "mandatory": "Obligatorii"
     },
@@ -11,7 +11,7 @@
     "createFirst": "Creează prima temă",
     "filter": {
       "all": "Toate",
-      "active": "Active",
+      "active": "În termen",
       "overdue": "Expirate",
       "mandatory": "Obligatorii"
     },
@@ -232,7 +232,6 @@
   "classes": {
     "topBarTitle": "Clasele Mele",
     "header": {
-      "eyebrow": "Management",
       "title": "Clasele tale",
       "subtitle": "Organizează-ți elevii pe clase, urmărește progresul și creează clase noi.",
       "newClassCta": "Clasă nouă"
@@ -931,7 +930,7 @@
       "classes": "Clase",
       "currentClasses": "Clase curente",
       "addToClass": "Adaugă la clasă",
-      "premiumHeading": "FUNCȚII PREMIUM EDUPLAY",
+      "premiumHeading": "Funcții EduPlay Premium",
       "tryTrial": "Încearcă gratuit 60 de zile",
       "previewPremium": "Previzualizează funcțiile premium",
       "learnMore": "Află mai multe",

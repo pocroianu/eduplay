@@ -1,7 +1,7 @@
 "use client";
 
 import type { ChangeEvent, HTMLAttributes, ReactNode } from "react";
-import { Input, UnstyledButton } from "@mantine/core";
+import { Input } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 
 import { Icon } from "@/shared/components/ui/Icon";
@@ -93,7 +93,7 @@ export function ToolbarRow<TKey extends string = string>({
               const selected = filter.key === activeFilterKey;
 
               return (
-                <UnstyledButton
+                <button
                   key={filter.key}
                   type="button"
                   aria-pressed={selected}
@@ -109,7 +109,7 @@ export function ToolbarRow<TKey extends string = string>({
                   )}
                 >
                   {filter.label}
-                </UnstyledButton>
+                </button>
               );
             })}
           </div>

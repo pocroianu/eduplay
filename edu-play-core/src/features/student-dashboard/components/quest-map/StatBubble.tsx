@@ -46,7 +46,7 @@ export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubblePro
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-outline-variant px-4 py-2 shadow-soft-sm"
+      className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-outline-variant px-4 py-2 shadow-soft-sm"
       style={{
         backgroundColor: bg,
         color: fg,
@@ -55,11 +55,9 @@ export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubblePro
       <span aria-hidden="true" className="flex items-center">
         {icon}
       </span>
-      <span className="leading-none">
-        <span className="block text-lg font-bold tracking-tight">{big}</span>
-        <span className="block text-[18px] font-bold uppercase tracking-[0.04em] opacity-80">
-          {small}
-        </span>
+      <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+        <span className="text-xl font-bold leading-none tracking-tight tabular-nums">{big}</span>
+        <span className="text-[18px] font-semibold leading-none">{small}</span>
       </span>
     </div>
   )

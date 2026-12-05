@@ -212,14 +212,14 @@ export function ClassDetailContent({
             <div className="flex flex-col gap-6 xl:col-span-4">
               <QuickActionsPanel classId={classData.id} />
               <Card className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">Obiectiv săptămânal</p>
+                <p className="text-xs font-bold text-on-surface-variant">Obiectiv săptămânal</p>
                 <h2 className="font-headline text-lg font-bold text-on-surface">Ține ritmul clasei</h2>
                 <p className="text-sm text-on-surface-variant">
                   {stats.activeStudents} din {stats.totalStudents} elevi au activitate în lucru acum.
                 </p>
               </Card>
               <Card className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">Clasament clasă</p>
+                <p className="text-xs font-bold text-on-surface-variant">Clasament clasă</p>
                 <ul className="space-y-2">
                   {leaderboard.slice(0, 3).map((student, index) => (
                     <li key={student.id} className={index === 0 ? '' : 'border-t border-outline-variant pt-2'}>

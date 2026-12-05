@@ -122,7 +122,7 @@ const VARIANT_STYLE: Record<
 
     text: "text-on-surface",
 
-    iconBg: "bg-error-soft text-error",
+    iconBg: "bg-error-soft text-on-error-container",
 
     icon: "Warning",
 

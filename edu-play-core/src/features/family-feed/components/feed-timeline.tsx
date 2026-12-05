@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -95,7 +96,7 @@ function FeedKindBadge({ entry }: { entry: EnrichedFeedItem }) {
         tone="lime"
         leading={<Icon name="Sparkle" size={12} weight="fill" />}
       >
-        {t('feed.badgeArtifact')}
+        {t('dashboard.feed.badgeArtifact')}
       </Pill>
     );
   }
@@ -104,7 +105,7 @@ function FeedKindBadge({ entry }: { entry: EnrichedFeedItem }) {
       tone="sun"
       leading={<Icon name="GameController" size={12} weight="fill" />}
     >
-      {t('feed.badgeGame')}
+      {t('dashboard.feed.badgeGame')}
     </Pill>
   );
 }
@@ -144,18 +145,7 @@ function ArtifactMedia({
   alt: string;
 }) {
   if (artifactType === 'photo' || artifactType === 'drawing') {
-    return (
-      <div className="relative w-full overflow-hidden rounded-lg bg-surface-container aspect-[4/3]">
-        <Image
-          src={mediaUrl}
-          alt={alt}
-          fill
-          unoptimized
-          sizes="(min-width: 1280px) 640px, 100vw"
-          className="object-cover"
-        />
-      </div>
-    );
+    return <ArtifactImage artifactType={artifactType} mediaUrl={mediaUrl} alt={alt} />;
   }
   if (artifactType === 'audio') {
     return (
@@ -186,6 +176,39 @@ function ArtifactMedia({
   return <ArtifactMediaUnavailable artifactType={artifactType} />;
 }
 
+/**
+ * Photo / drawing preview. A signed URL can resolve to nothing (expired,
+ * deleted object), so a load error collapses to the compact fallback instead
+ * of leaving a large empty box.
+ */
+function ArtifactImage({
+  artifactType,
+  mediaUrl,
+  alt,
+}: {
+  artifactType: string;
+  mediaUrl: string;
+  alt: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <ArtifactMediaUnavailable artifactType={artifactType} />;
+  }
+  return (
+    <div className="relative w-full overflow-hidden rounded-lg border border-outline-variant bg-surface-container aspect-[4/3] max-h-64">
+      <Image
+        src={mediaUrl}
+        alt={alt}
+        fill
+        unoptimized
+        sizes="(min-width: 1280px) 640px, 100vw"
+        className="object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+}
+
 function ArtifactMediaUnavailable({ artifactType }: { artifactType: string }) {
   const { t } = useTranslation('parent');
   const icon =
@@ -198,16 +221,16 @@ function ArtifactMediaUnavailable({ artifactType }: { artifactType: string }) {
           : 'Camera';
   return (
     <div
-      className="flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant gap-2 px-4 py-8"
+      className="flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant gap-2 px-4 py-4"
       role="status"
     >
       <Icon name={icon} size={20} weight="duotone" />
       <span className="text-sm">
         {artifactType === 'audio'
-          ? t('feed.unavailableAudio')
+          ? t('dashboard.feed.unavailableAudio')
           : artifactType === 'video'
-            ? t('feed.unavailableVideo')
-            : t('feed.unavailablePhoto')}
+            ? t('dashboard.feed.unavailableVideo')
+            : t('dashboard.feed.unavailablePhoto')}
       </span>
     </div>
   );
@@ -230,7 +253,7 @@ function GameBody({
           {item.gameTitle}
         </p>
         <p className="text-xs text-on-surface-variant">
-          {t('feed.gameSubtitle')}
+          {t('dashboard.feed.gameSubtitle')}
         </p>
       </div>
       {item.score !== null && (
@@ -248,14 +271,14 @@ function defaultArtifactTitle(
 ): string {
   switch (artifactType) {
     case 'photo':
-      return t('feed.defaultPhotoTitle');
+      return t('dashboard.feed.defaultPhotoTitle');
     case 'drawing':
-      return t('feed.defaultDrawingTitle');
+      return t('dashboard.feed.defaultDrawingTitle');
     case 'audio':
-      return t('feed.defaultAudioTitle');
+      return t('dashboard.feed.defaultAudioTitle');
     case 'video':
-      return t('feed.defaultVideoTitle');
+      return t('dashboard.feed.defaultVideoTitle');
     default:
-      return t('feed.defaultArtifactTitle');
+      return t('dashboard.feed.defaultArtifactTitle');
   }
 }

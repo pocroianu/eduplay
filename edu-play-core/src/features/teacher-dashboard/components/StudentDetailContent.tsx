@@ -468,7 +468,7 @@ export function StudentDetailContent({
                 className="w-12 h-12 text-sm shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Raport elev
                 </p>
                 <h1
@@ -759,7 +759,7 @@ export function StudentDetailContent({
                       style={{ height: `${height}px` }}
                       aria-label={`${subject.label}: ${formatHours(subject.timeMinutes)}`}
                     />
-                    <span className="mt-3 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    <span className="mt-3 text-xs font-bold text-on-surface-variant">
                       {shortLabel}
                     </span>
                   </div>

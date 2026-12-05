@@ -2,14 +2,15 @@
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { useScrollReveal, revealUp } from './useScrollReveal'
 import Link from 'next/link'
-import { fadeInUp } from '@/config/animations'
 import { Icon } from '@/shared/components/ui/Icon'
 import { Button } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 
 export function CTABanner() {
   const { t } = useTranslation('landing')
+  const reveal = useScrollReveal()
 
   return (
     <section
@@ -18,10 +19,8 @@ export function CTABanner() {
     >
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealUp}
+          {...reveal.props}
           className="grid grid-cols-1 items-center gap-8 rounded-xl bg-surface-container-lowest p-6 text-on-surface shadow-soft lg:grid-cols-12 lg:p-10"
           data-testid="landing-final-cta-card"
         >
@@ -30,7 +29,7 @@ export function CTABanner() {
               className="mb-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-on-primary"
             >
               <Icon name="Gift" weight="fill" size="xs" />
-              <span className="text-xs font-semibold uppercase tracking-wider">
+              <span className="text-xs font-semibold">
                 {t('finalCta.badge')}
               </span>
             </div>
@@ -48,7 +47,7 @@ export function CTABanner() {
           </div>
 
           <div className="rounded-xl bg-primary-wash p-5 lg:col-span-5 lg:p-6" data-testid="landing-role-card">
-            <p className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">
+            <p className="mb-4 text-sm font-bold text-primary">
               Începe cu rolul potrivit
             </p>
             <div className="flex flex-col gap-3">

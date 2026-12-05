@@ -122,7 +122,7 @@ export function TeacherLibraryContent({
         </Box>
 
         <Box component="section" aria-label={t('activities.library.mine.recentAria')}>
-          <Group className={classes.librarySectionHeader} justify="space-between" wrap="nowrap">
+          <Group className={classes.librarySectionHeader} justify="space-between" gap="xs" wrap="wrap">
             <Text component="h2" className={classes.librarySectionHeading}>
               {t('activities.library.mine.recentTitle')}
             </Text>
@@ -168,9 +168,6 @@ export function TeacherLibraryContent({
             {t('activities.library.mine.collectionsTitle')}
           </Text>
           <UnstyledButton component={Link} href={listHref} className={collectionRowInteractiveClassName}>
-            <Box component="span" className={classes.libraryCollectionCount}>
-              {collectionCount}
-            </Box>
             <Text component="span">{t('activities.library.mine.uncollected', { count: collectionCount })}</Text>
           </UnstyledButton>
           <Text className="text-sm text-on-surface-variant">{t('activities.library.mine.collectionsSoon')}</Text>

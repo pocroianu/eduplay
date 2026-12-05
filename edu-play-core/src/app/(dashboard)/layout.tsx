@@ -119,7 +119,7 @@ export default async function DashboardLayout({
           profileSubtitle={profile.role === 'teacher' ? teacherClassCountLabel(teacherClassItems?.length ?? 0) : undefined}
           classes={teacherClassItems}
         />
-        <div className="flex min-w-0 flex-1 flex-col bg-surface pb-28 md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col bg-surface pb-bottom-nav md:pb-0">
           {pathIsClassWorkspace(pathname) ? null : (
             <TopAppBar
               mode={navConfig.variant === 'student' ? 'kid' : 'standard'}

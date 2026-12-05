@@ -127,18 +127,20 @@ const borderedCardStyle = {
   textDecoration: 'none',
 } as const
 
-const actionToneBackground: Record<ActionTone, string> = {
-  journal: 'var(--color-success-journal)',
-  purple: 'var(--color-purple-dim)',
+const actionToneChip: Record<ActionTone, { background: string; color: string }> = {
+  journal: { background: 'var(--color-success-soft)', color: 'var(--color-success-deep)' },
+  purple: { background: 'var(--color-primary-soft)', color: 'var(--color-primary-deep)' },
 }
-
 
 const actionButtonStyles = {
   root: {
     height: 'auto',
-    minHeight: 108,
-    padding: '22px 24px',
+    minHeight: 72,
+    padding: '14px 16px',
     whiteSpace: 'normal',
+    backgroundColor: 'var(--color-surface-container-lowest)',
+    color: 'var(--color-on-surface)',
+    border: '1px solid var(--color-outline)',
   },
   inner: {
     justifyContent: 'flex-start',
@@ -152,7 +154,7 @@ const actionButtonStyles = {
     minWidth: 0,
   },
   section: {
-    marginInlineEnd: 16,
+    marginInlineEnd: 14,
   },
 } as const
 
@@ -194,7 +196,7 @@ function TeacherHomePanel({
       aria-label={label}
       aria-labelledby={labelledBy}
       radius="md"
-      p={{ base: 16, sm: 20, md: 36 }}
+      p={{ base: 16, sm: 20, md: 28 }}
       style={paperStyle}
     >
       {children}
@@ -208,38 +210,29 @@ function TeacherHomeActionCard({ href, icon, title, subtitle, tone }: HomeAction
       component={Link}
       href={href}
       fullWidth
-      classNames={{ root: actionInteractiveClassName }}
+      classNames={{ root: surfaceInteractiveClassName }}
       radius="md"
-      variant="filled"
+      variant="default"
       justify="flex-start"
       leftSection={
         <ThemeIcon
           size={44}
           radius="md"
-          variant="transparent"
-          c="var(--color-on-primary)"
+          variant="light"
+          bg={actionToneChip[tone].background}
+          c={actionToneChip[tone].color}
           aria-hidden="true"
         >
-          <Icon name={icon} size={32} weight="fill" aria-hidden />
+          <Icon name={icon} size={24} weight="fill" aria-hidden />
         </ThemeIcon>
       }
       styles={actionButtonStyles}
-      style={{
-        backgroundColor: actionToneBackground[tone],
-        color: 'var(--color-on-primary)',
-      }}
     >
-      <Stack gap={4} align="flex-start">
-        <Text span size="sm" fw={800} lh={1.15} c="inherit">
+      <Stack gap={2} align="flex-start">
+        <Text span size="md" fw={700} lh={1.25} c="var(--color-on-surface)">
           {title}
         </Text>
-        <Text
-          span
-          size="xs"
-          fw={700}
-          lh={1.25}
-          c="color-mix(in oklab, var(--color-on-primary) 90%, transparent)"
-        >
+        <Text span size="sm" fw={400} lh={1.35} c="var(--color-on-surface-variant)">
           {subtitle}
         </Text>
       </Stack>
@@ -292,7 +285,7 @@ function CommunityActivityCard({ activity }: { activity: TeacherDashboardContent
           bg="var(--color-surface-container)"
           c="var(--color-on-surface)"
           fz={10}
-          fw={800}
+          fw={700}
         >
           {initials(creator)}
         </Avatar>
@@ -301,7 +294,7 @@ function CommunityActivityCard({ activity }: { activity: TeacherDashboardContent
         </Text>
       </Group>
 
-      <Text mt={8} mih={40} size="sm" fw={800} lh={1.25} style={clampedTitleStyle}>
+      <Text mt={8} mih={40} size="sm" fw={700} lh={1.25} style={clampedTitleStyle}>
         {title}
       </Text>
 
@@ -337,7 +330,7 @@ function TeacherResourceCard({ href, title, meta, icon }: TeacherResource) {
           <Icon name={icon} size={24} weight="fill" aria-hidden />
         </ThemeIcon>
         <Box miw={0}>
-          <Text size="sm" fw={800} c="var(--color-on-surface)" truncate>
+          <Text size="sm" fw={700} c="var(--color-on-surface)" truncate>
             {title}
           </Text>
           <Text mt={4} size="xs" fw={600} c="var(--color-on-surface-variant)">
@@ -374,12 +367,12 @@ function TeacherClassCard({ classItem, studentCountLabel }: TeacherClassCardProp
           bg="var(--color-purple-dim)"
           c="var(--color-on-primary)"
           fz={24}
-          fw={800}
+          fw={700}
           aria-hidden="true"
         >
           {initials(classItem.name)}
         </Avatar>
-        <Text mt={12} size="md" fw={800} c="var(--color-on-surface)">
+        <Text mt={12} size="md" fw={700} c="var(--color-on-surface)">
           {classItem.name}
         </Text>
         <Text size="sm" fw={600} c="var(--color-on-surface-variant)">
@@ -401,7 +394,7 @@ function EmptyClassesCard({ title, body, actionLabel }: EmptyClassesCardProps) {
       bg="var(--color-surface-container-lowest)"
       style={{ borderStyle: 'dashed', borderColor: 'var(--color-outline-variant)' }}
     >
-      <Text fw={800} c="var(--color-on-surface)">
+      <Text fw={700} c="var(--color-on-surface)">
         {title}
       </Text>
       <Text mt={4} size="sm" fw={600} c="var(--color-on-surface-variant)">
@@ -412,7 +405,7 @@ function EmptyClassesCard({ title, body, actionLabel }: EmptyClassesCardProps) {
         className={surfaceInteractiveClassName}
         href={ROUTES.TEACHER.CLASS_NEW}
         mt="md"
-        fw={800}
+        fw={700}
         c="var(--color-purple-dim)"
         underline="hover"
       >
@@ -497,18 +490,18 @@ export function TeacherDashboardContent({
       data-testid="teacher-home"
     >
       <Stack gap={16} py={12} pb={32} style={columnStyle} data-testid="teacher-home-column">
-        <TeacherHomePanel label={t('dashboard.home.actions.ariaLabel')}>
-          <SimpleGrid minColWidth={240} spacing={16}>
+        <section aria-label={t('dashboard.home.actions.ariaLabel')}>
+          <div className={classes.actionGrid}>
             {actions.map((action) => (
               <TeacherHomeActionCard key={action.href} {...action} />
             ))}
-          </SimpleGrid>
-        </TeacherHomePanel>
+          </div>
+        </section>
 
         <TeacherHomePanel labelledBy={libraryHeadingId}>
           <Box component="form" action={libraryHref} role="search">
             <Stack gap={8}>
-              <Title id={libraryHeadingId} order={2} size="h3" lh={1.2} c="var(--color-on-surface)">
+              <Title id={libraryHeadingId} order={2} size="h3" lh={1.3} c="var(--color-on-surface)">
                 {t('dashboard.home.library.title', { grade: gradeLabel })}
               </Title>
               <TextInput
@@ -548,16 +541,18 @@ export function TeacherDashboardContent({
             </Stack>
           </Box>
 
-          <Box mt={32}>
-            <Group mb={16} justify="space-between" gap="md">
-              <Title order={2} size="h3" lh={1.2} c="var(--color-on-surface)">
+          <Box mt={24}>
+            <Group mb={16} justify="space-between" align="baseline" gap="xs" wrap="nowrap">
+              <Title order={2} size="h4" lh={1.3} c="var(--color-on-surface)">
                 {t('dashboard.home.library.popularTitle')}
               </Title>
               <Anchor
                 component={Link}
-                className={surfaceInteractiveClassName}
+                className={`${surfaceInteractiveClassName} inline-flex min-h-11 items-center`}
                 href={libraryHref}
-                fw={800}
+                fw={700}
+                size="sm"
+                style={{ whiteSpace: 'nowrap', flexShrink: 0 }}
                 c="var(--color-purple-dim)"
                 underline="hover"
               >
@@ -616,9 +611,9 @@ export function TeacherDashboardContent({
             </Title>
             <Anchor
               component={Link}
-              className={surfaceInteractiveClassName}
+              className={`${surfaceInteractiveClassName} inline-flex min-h-11 items-center`}
               href={ROUTES.TEACHER.HELP}
-              fw={800}
+              fw={700}
               c="var(--color-purple-dim)"
               underline="hover"
             >

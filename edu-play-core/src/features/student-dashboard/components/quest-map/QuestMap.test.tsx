@@ -236,7 +236,7 @@ describe('QuestMap', () => {
     expectMantineSkeletonLoading('src/app/(dashboard)/student/map/loading.tsx')
   })
 
-  it('shows state guidance pills for done, upcoming, and locked nodes', () => {
+  it('shows guidance pills for done and upcoming nodes and a single lock hint', () => {
     render(
       <QuestMap
         profile={baseProfile}
@@ -248,7 +248,7 @@ describe('QuestMap', () => {
 
     expect(screen.getByText('Terminat')).toBeInTheDocument()
     expect(screen.getByText('Urmează')).toBeInTheDocument()
-    expect(screen.getAllByText('Blocat — joacă lecția anterioară')).toHaveLength(2)
+    expect(screen.getAllByText('Blocat — joacă lecția anterioară')).toHaveLength(1)
   })
 
   it("renders the today's lessons heading with pluralised count", () => {

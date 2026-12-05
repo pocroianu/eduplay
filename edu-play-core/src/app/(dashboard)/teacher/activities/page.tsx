@@ -86,7 +86,7 @@ export default async function TeacherActivitiesPage({
         {libraryError ? (
           <div
             role="alert"
-            className="mb-6 rounded-lg border border-error bg-error-soft px-4 py-3 text-sm font-semibold text-error"
+            className="mb-6 rounded-lg border border-error bg-error-soft px-4 py-3 text-sm font-semibold text-on-error-container"
           >
             {libraryError}
           </div>

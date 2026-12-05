@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { fadeInUp, staggerContainer, staggerItem } from '@/config/animations'
+import { useScrollReveal, revealUp, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button } from '@/shared/components/ui/kit'
@@ -58,6 +58,7 @@ const previewRows = [
 
 export function GamePreviewCarousel() {
   const { t } = useTranslation('landing')
+  const reveal = useScrollReveal()
 
   return (
     <section
@@ -67,10 +68,8 @@ export function GamePreviewCarousel() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealUp}
+          {...reveal.props}
           className="mb-12 grid grid-cols-1 items-end gap-6 lg:mb-16 lg:grid-cols-12"
         >
           <div className="lg:col-span-7">
@@ -79,7 +78,7 @@ export function GamePreviewCarousel() {
               style={{ backgroundColor: 'var(--color-surface-container-lowest)', boxShadow: 'var(--shadow-soft-sm)' }}
             >
               <Icon name="Lightbulb" size="xs" weight="fill" style={{ color: 'var(--color-primary)' }} />
-              <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
+              <span className="text-xs font-semibold text-on-surface">
                 {t('whyChoose.badge')}
               </span>
             </div>
@@ -100,10 +99,8 @@ export function GamePreviewCarousel() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: '-80px' }}
+            variants={revealStagger}
+            {...reveal.props}
             className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-7"
           >
             <div className="space-y-4">
@@ -119,17 +116,15 @@ export function GamePreviewCarousel() {
           </motion.div>
 
           <motion.aside
-            variants={fadeInUp}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: '-80px' }}
+            variants={revealUp}
+            {...reveal.props}
             className="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface lg:col-span-5 lg:p-8"
             style={{ boxShadow: 'var(--shadow-soft)' }}
             aria-label={t('whyChoose.preview.ariaLabel')}
           >
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-primary)' }}>
+                <p className="text-xs font-semibold" style={{ color: 'var(--color-primary)' }}>
                   {t('whyChoose.preview.eyebrow')}
                 </p>
                 <h3 className="mt-1 font-headline text-2xl font-bold tracking-tight">{t('whyChoose.preview.title')}</h3>
@@ -188,7 +183,7 @@ function ChoicePill({ point, tone }: { point: ChoicePoint; tone: string }) {
 
   return (
     <motion.article
-      variants={staggerItem}
+      variants={revealItem}
       className="rounded-2xl border border-outline-variant bg-surface p-5 text-on-surface"
       style={{ boxShadow: 'var(--shadow-soft-sm)' }}
     >

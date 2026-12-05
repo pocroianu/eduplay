@@ -101,7 +101,7 @@ export function PasswordStrengthIndicator({
             <Progress.Section
               value={strength.percentage}
               withAria={false}
-              className={`h-full rounded-full transition-all duration-300 ease-in-out ${barColor}`}
+              className={`h-full rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-200 ease-out ${barColor}`}
               style={{ width: `${strength.percentage}%` }}
             />
           </Progress.Root>

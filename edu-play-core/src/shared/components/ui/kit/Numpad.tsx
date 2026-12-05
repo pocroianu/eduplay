@@ -67,7 +67,7 @@ export function Numpad({
 
   const densityClass =
     density === 'compact'
-      ? 'gap-2.5 max-w-[260px]'
+      ? 'gap-2 max-w-[228px]'
       : 'gap-3 max-w-[320px]';
 
   return (

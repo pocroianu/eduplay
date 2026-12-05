@@ -154,7 +154,7 @@ export function SubjectPill({
           "inline-flex items-center py-1 px-3 rounded-full font-bold text-xs uppercase tracking-[0.04em]",
 
           interactive &&
-            "cursor-pointer select-none transition-all duration-150",
+            "cursor-pointer select-none motion-safe:transition-[background-color,color,border-color,box-shadow] motion-safe:duration-150 ease-out",
 
           interactive && "hover:shadow-soft-sm",
           interactive &&

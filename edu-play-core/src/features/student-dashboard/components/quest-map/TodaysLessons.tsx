@@ -19,17 +19,17 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
       <section aria-labelledby="todays-lessons-empty">
         <h2
           id="todays-lessons-empty"
-          className="mb-2 text-[18px] font-bold uppercase tracking-[0.08em] text-on-surface-variant"
+          className="mb-2 text-[18px] font-bold text-on-surface-variant"
         >
           {t('questMap.todaysLessons.empty.title')}
         </h2>
-        <Card className="text-center">
+        <Card>
           <p className="text-[18px] font-semibold text-on-surface-variant">
             {t('questMap.todaysLessons.empty.body')}
           </p>
           <Link
             href={emptyHref}
-            className="mt-3 inline-flex min-h-[64px] items-center py-2 text-[18px] font-bold text-primary-deep underline"
+            className="inline-flex min-h-[64px] items-center py-2 text-[18px] font-bold text-primary-deep underline focus-ring"
           >
             {t('questMap.todaysLessons.viewAll')}
           </Link>
@@ -42,7 +42,7 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
     <section aria-labelledby="todays-lessons-heading">
       <h2
         id="todays-lessons-heading"
-        className="mb-2 text-[18px] font-bold uppercase tracking-[0.08em] text-on-surface-variant"
+        className="mb-2 text-[18px] font-bold text-on-surface-variant"
       >
         {t('questMap.todaysLessons.title', { count: lessons.length })}
       </h2>
@@ -94,7 +94,7 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
                   </span>
                 </span>
                 {lesson.done ? (
-                  <span className="text-[18px] font-bold uppercase tracking-[0.08em] text-primary-deep">
+                  <span className="text-[18px] font-bold text-primary-deep">
                     ✓ {t('questMap.todaysLessons.done')}
                   </span>
                 ) : null}

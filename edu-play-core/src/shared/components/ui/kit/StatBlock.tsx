@@ -99,7 +99,7 @@ export function StatBlock({
         className={cn(
           "flex items-center justify-between gap-4",
 
-          "rounded-lg bg-surface-container-lowest p-6",
+          "rounded-lg border border-outline-variant bg-surface-container-lowest p-4",
 
           "shadow-soft-sm transition-shadow hover:shadow-soft",
 
@@ -109,18 +109,18 @@ export function StatBlock({
         )}
       >
         <div className="min-w-0 flex-1">
-          <p className="font-body text-xs font-bold uppercase tracking-wide text-on-surface-variant">
+          <p className="font-body text-sm font-medium text-on-surface-variant">
             {label}
           </p>
 
-          <p className="font-headline text-3xl font-bold leading-tight text-on-background">
+          <p className="font-headline text-3xl font-bold leading-tight tabular-nums text-on-background">
             {value}
           </p>
         </div>
 
         <div
           className={cn(
-            "shrink-0 rounded-lg p-3 shadow-soft-sm",
+            "shrink-0 rounded-lg p-2",
 
             palette.chip,
           )}
@@ -129,7 +129,7 @@ export function StatBlock({
           <Icon
             name={icon}
             className={palette.iconClass}
-            size={28}
+            size={20}
             weight="fill"
           />
         </div>

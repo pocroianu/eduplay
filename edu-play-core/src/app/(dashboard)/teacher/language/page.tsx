@@ -120,7 +120,7 @@ export default async function TeacherLanguagePage() {
                 <span className="sr-only">{close}</span>
               </Button>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant">{eyebrow}</p>
+                <p className="text-xs font-semibold text-on-surface-variant">{eyebrow}</p>
                 <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface">{heading}</h1>
               </div>
             </div>

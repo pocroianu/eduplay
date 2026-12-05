@@ -124,6 +124,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
           invalid={Boolean(error)}
           ariaDescribedBy={describedBy}
           fullWidth
+          stacked
           radius="md"
           width="100%"
           onBlur={handleBlur}

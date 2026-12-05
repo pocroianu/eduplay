@@ -169,7 +169,7 @@ export function TeacherGamesPageContent({
       {showHeader ? (
         <header className="flex flex-col gap-4 border-b border-outline-variant bg-surface-container-lowest px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+            <p className="text-xs font-bold text-primary-deep">
               {t('activities.eyebrow')}
             </p>
             <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">
@@ -333,7 +333,7 @@ export function TeacherGamesPageContent({
         ) : (
           <>
             {featuredGames.length > 0 ? (
-              <section className="space-y-3" aria-labelledby="featured-library-heading">
+              <section className="flex flex-col gap-4" aria-labelledby="featured-library-heading">
                 <h2 id="featured-library-heading" className="text-xl font-bold text-on-surface">
                   {t('activities.library.featuredTitle')}
                 </h2>
@@ -346,7 +346,7 @@ export function TeacherGamesPageContent({
             ) : null}
 
             {publicGames.length > 0 ? (
-              <section className="space-y-3" aria-labelledby="public-library-heading">
+              <section className="flex flex-col gap-4" aria-labelledby="public-library-heading">
                 <h2 id="public-library-heading" className="text-xl font-bold text-on-surface">
                   {t('activities.library.popularTitle')}
                 </h2>
@@ -371,7 +371,7 @@ export function TeacherGamesPageContent({
             styles={{
               root: {
                 color: 'var(--color-on-surface-variant)',
-                fontWeight: 800,
+                fontWeight: 700,
                 minHeight: '3rem',
               },
             }}

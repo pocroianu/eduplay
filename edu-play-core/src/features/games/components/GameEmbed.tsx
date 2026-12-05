@@ -343,7 +343,7 @@ export function GameEmbed({
 
                   <div className="grid w-full grid-cols-2 gap-2 rounded-2xl bg-surface-container p-3 text-left">
                     <div>
-                      <p className="text-base font-bold uppercase tracking-wider text-on-surface-variant">
+                      <p className="text-base font-bold text-on-surface-variant">
                         {t("results.labels.time")}
                       </p>
                       <p className="font-headline text-xl font-bold text-on-surface">
@@ -351,7 +351,7 @@ export function GameEmbed({
                       </p>
                     </div>
                     <div>
-                      <p className="text-base font-bold uppercase tracking-wider text-on-surface-variant">
+                      <p className="text-base font-bold text-on-surface-variant">
                         {t("pauseOverlay.progress")}
                       </p>
                       <p className="font-headline text-xl font-bold text-on-surface">

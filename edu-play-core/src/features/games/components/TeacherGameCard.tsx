@@ -113,7 +113,7 @@ export function TeacherGameCard({
 
       <Stack gap="sm" p="md" style={{ flex: 1 }}>
         <Group align="flex-start" justify="space-between" gap="sm" wrap="nowrap">
-          <Text component="h3" fw={800} lh={1.25} c="var(--color-on-surface)" lineClamp={2} style={{ margin: 0 }}>
+          <Text component="h3" fw={700} lh={1.25} c="var(--color-on-surface)" lineClamp={2} style={{ margin: 0 }}>
             {game.title}
           </Text>
           {game.difficulty_level != null ? (
@@ -139,7 +139,7 @@ export function TeacherGameCard({
           {game.target_age_min != null && game.target_age_max != null && (
             <Group component="span" gap={4}>
               <Icon name="Baby" size={14} aria-hidden />
-              <Text component="span" size="xs" fw={800}>
+              <Text component="span" size="xs" fw={700}>
                 {t('activities.card.ageRange', {
                   min: game.target_age_min,
                   max: game.target_age_max,
@@ -150,7 +150,7 @@ export function TeacherGameCard({
           {game.estimated_duration != null && (
             <Group component="span" gap={4}>
               <Icon name="Clock" size={14} aria-hidden />
-              <Text component="span" size="xs" fw={800}>
+              <Text component="span" size="xs" fw={700}>
                 {t('activities.card.duration', { minutes: game.estimated_duration })}
               </Text>
             </Group>

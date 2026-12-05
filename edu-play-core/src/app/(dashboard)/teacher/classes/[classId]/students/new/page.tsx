@@ -158,7 +158,7 @@ function AddStudentsContent({ data, copy }: { data: AddStudentsData; copy: AddSt
               <Icon name="UserPlus" size="xl" weight="bold" />
             </div>
             <div className="min-w-[10rem] flex-1">
-              <p className="text-sm font-semibold uppercase tracking-wide text-on-surface-variant">{copy.headingEyebrow}</p>
+              <p className="text-sm font-semibold text-on-surface-variant">{copy.headingEyebrow}</p>
               <h1 className="font-headline text-2xl font-bold text-on-surface md:text-3xl">{copy.heading}</h1>
               <p className="mt-1 max-w-3xl text-sm leading-6 text-on-surface-variant">{copy.description}</p>
             </div>

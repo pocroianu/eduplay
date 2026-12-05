@@ -122,9 +122,14 @@ classes, unresolved custom properties, and declaration drift.
 
 - Standard mode uses Lexend through `--font-body`, `--font-display`, and
   `--font-headline`.
-- Standard body weight is 400; labels/buttons use 600; headings use 700/800.
-- Sentence case is default for buttons, nav, cards, and menu items.
-- Uppercase is reserved for small labels/eyebrows with wide tracking.
+- Standard body weight is 400; labels/buttons use 600; headings use 700
+  (`--font-weight-bold` is 700; there is no 800 step). Large headings track
+  slightly tight (-0.015em).
+- Sentence case is default for buttons, nav, cards, eyebrows, and menu items.
+- Eyebrows and stat labels are small (12-14px), medium weight, muted
+  `on-surface-variant`, and sentence case. Do not combine uppercase with wide
+  tracking; the `tracking-wide/wider/widest` tokens are deliberately soft
+  (0.01-0.03em).
 
 ## 4. Layout
 

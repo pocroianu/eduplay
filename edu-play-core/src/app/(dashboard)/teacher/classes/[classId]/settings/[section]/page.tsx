@@ -165,7 +165,7 @@ function ClassSettingsSectionContent({
               <Icon name={section.icon} size="lg" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold uppercase tracking-wide text-on-surface-variant">{section.eyebrow}</p>
+              <p className="text-sm font-semibold text-on-surface-variant">{section.eyebrow}</p>
               <h1 className="font-headline text-2xl font-bold text-on-surface md:text-3xl">{section.title}</h1>
               <p className="mt-1 max-w-3xl text-sm leading-6 text-on-surface-variant">{section.description}</p>
             </div>
@@ -182,7 +182,7 @@ function ClassSettingsSectionContent({
           <Card padding="none" shadow={false} className="overflow-hidden border border-outline-variant">
             <div className="flex items-center justify-between gap-3 border-b border-outline-variant bg-surface-container-lowest px-5 py-4">
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wide text-on-surface-variant">{classData.name}</p>
+                <p className="text-xs font-bold text-on-surface-variant">{classData.name}</p>
                 <h2 id="settings-section-title" className="font-headline text-xl font-bold text-on-surface">
                   {section.title}
                 </h2>
@@ -279,7 +279,7 @@ function ClassInfoSection({ data, body, gradeLevelLabel }: { data: SettingsSecti
 function ReadonlySetting({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-outline-variant bg-surface-container-lowest p-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-on-surface-variant">{label}</p>
+      <p className="text-xs font-bold text-on-surface-variant">{label}</p>
       <p className="mt-1 text-sm font-bold text-on-surface">{value}</p>
     </div>
   )

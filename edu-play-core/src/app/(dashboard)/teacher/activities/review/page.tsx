@@ -49,7 +49,7 @@ export default async function TeacherActivityReviewPage() {
                 Activități
               </Link>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   Coada profesorului
                 </p>
                 <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">

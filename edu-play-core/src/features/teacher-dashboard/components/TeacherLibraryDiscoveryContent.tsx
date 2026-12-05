@@ -135,7 +135,7 @@ export function TeacherLibraryDiscoveryContent() {
                   </ThemeIcon>
                   <Title order={3} size="h4" c="var(--color-on-surface)">{collection.title}</Title>
                   <Text size="sm" fw={500} c="var(--color-on-surface-variant)">{collection.description}</Text>
-                  <Text size="xs" fw={800} tt="uppercase" c="var(--color-primary-deep)" style={{ letterSpacing: '0.04em' }}>
+                  <Text size="xs" fw={700} tt="" c="var(--color-primary-deep)">
                     {collection.meta}
                   </Text>
                 </Stack>

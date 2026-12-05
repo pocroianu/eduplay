@@ -22,7 +22,7 @@ describe('Badge', () => {
     render(<Badge tone="danger">Err</Badge>);
     const badge = screen.getByText('Err').closest('.mantine-Badge-root')!;
     expect(badge.className).toContain('bg-error-soft');
-    expect(badge.className).toContain('text-error');
+    expect(badge.className).toContain('text-on-error-container');
     expect(badge.className).not.toContain('text-coral-deep');
   });
 });

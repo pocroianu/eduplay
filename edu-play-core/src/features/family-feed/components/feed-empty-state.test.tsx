@@ -6,6 +6,7 @@ import { FeedEmptyState } from './feed-empty-state';
 const resources = {
   en: {
     parent: {
+      dashboard: {
       feed: {
         empty: {
           noneHeadline: 'No new activity yet',
@@ -15,6 +16,7 @@ const resources = {
           childBody:
             'This will appear as soon as a teacher posts work or the child finishes a game.',
         },
+      },
       },
     },
   },

@@ -172,10 +172,27 @@ export function AssignmentsPageContent({
   const tileVariants = reduceMotion ? reducedStaggerTile : staggerTile
 
   return (
-    <div className="p-6 lg:p-10">
-      <div className="mx-auto max-w-[1440px] space-y-10">
+    <div className="p-4 sm:p-6 lg:p-10">
+      <div className="mx-auto max-w-[1440px] space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SegmentedTabs
+            ariaLabel={t('assignments.view.label')}
+            className="w-full sm:w-auto sm:min-w-[22rem]"
+            value={view}
+            onChange={(value) => setView(value as AssignmentsView)}
+            tabs={[
+              { value: 'active', label: `${t('assignments.view.active')} (${assignments.length})` },
+              { value: 'archived', label: `${t('assignments.view.archived')} (${archivedAssignments.length})`, icon: 'Archive' },
+            ]}
+          />
+          <Button href={ROUTES.TEACHER.ASSIGNMENT_NEW} className="w-full sm:w-auto">
+            <Icon name="Plus" size={18} aria-hidden />
+            {t('assignments.createNew')}
+          </Button>
+        </div>
+
         <motion.div
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-3"
           variants={gridVariants}
           initial="initial"
           animate="animate"
@@ -204,28 +221,7 @@ export function AssignmentsPageContent({
               tone="warning"
             />
           </motion.div>
-          <motion.div variants={tileVariants}>
-            <Card tone="sky" className="flex flex-col items-center justify-center gap-3 py-6">
-              <Icon name="PlusCircle" size={32} className="text-primary" aria-hidden />
-              <Button size="sm" href={ROUTES.TEACHER.ASSIGNMENT_NEW}>
-                {t('assignments.createNew')}
-              </Button>
-            </Card>
-          </motion.div>
         </motion.div>
-
-        <TeacherActivityPicker classes={classes} />
-
-        <SegmentedTabs
-          ariaLabel={t('assignments.view.label')}
-          className="max-w-sm"
-          value={view}
-          onChange={(value) => setView(value as AssignmentsView)}
-          tabs={[
-            { value: 'active', label: `${t('assignments.view.active')} (${assignments.length})` },
-            { value: 'archived', label: `${t('assignments.view.archived')} (${archivedAssignments.length})`, icon: 'Archive' },
-          ]}
-        />
 
         {view === 'active' ? (
           <FilterChipGroup
@@ -294,6 +290,8 @@ export function AssignmentsPageContent({
             ))}
           </motion.div>
         )}
+
+        <TeacherActivityPicker classes={classes} />
       </div>
 
       <ConfirmDialog

@@ -49,7 +49,7 @@ export default async function TeacherPathsPage() {
       <div className="sticky top-0 z-10 border-b border-outline-variant bg-surface-container-lowest px-6 py-4 lg:px-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+            <p className="text-xs font-bold text-on-surface-variant">
               Biblioteca mea
             </p>
             <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface md:text-3xl">
@@ -67,7 +67,7 @@ export default async function TeacherPathsPage() {
             Creează parcurs
           </Button>
         </div>
-        <div className="mx-auto mt-4 flex max-w-6xl gap-2 overflow-x-auto">
+        <div className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-2">
           <span className="rounded-md border border-primary bg-primary-soft px-4 py-2 text-sm font-bold text-primary-deep">
             Toate · {paths.length}
           </span>
@@ -134,7 +134,7 @@ export default async function TeacherPathsPage() {
                         </div>
                       </Link>
                       <div className="flex flex-wrap items-center gap-3 border-t border-outline-variant pt-4 md:border-l md:border-t-0 md:pl-4 md:pt-0">
-                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-on-surface-variant">
+                        <p className="text-xs font-bold text-on-surface-variant">
                           Actualizat {formatRelativeTime(path.updatedAt).toLowerCase()}
                         </p>
                         <PathAssignmentDialog
@@ -153,7 +153,7 @@ export default async function TeacherPathsPage() {
               <aside className="lg:sticky lg:top-36 lg:self-start">
                 <Card className="space-y-4 border border-outline-variant bg-surface-container-lowest" shadow={false}>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="text-xs font-bold text-on-surface-variant">
                       Status clasă
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-on-surface">

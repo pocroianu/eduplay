@@ -76,7 +76,7 @@ export function NotificationBell({
             background: 'var(--color-error)',
             color: 'var(--color-on-error)',
             fontSize: '0.625rem',
-            fontWeight: 800,
+            fontWeight: 700,
           },
         }}
       >

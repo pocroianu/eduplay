@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { I18nProvider } from '@/lib/i18n/I18nProvider';
 import { FeedTimeline } from './feed-timeline';
 import type { EnrichedFeedItem } from '../types';
+import roParent from '../../../../public/locales/ro/parent.json';
 
 const ARTIFACT_PHOTO: EnrichedFeedItem = {
   kind: 'artifact_published',
@@ -86,6 +87,7 @@ const GAME: EnrichedFeedItem = {
 const resources = {
   en: {
     parent: {
+      dashboard: {
       feed: {
         badgeArtifact: 'New Work',
         badgeGame: 'Game Completed',
@@ -98,6 +100,7 @@ const resources = {
         defaultAudioTitle: 'New Recording',
         defaultVideoTitle: 'New Video',
         defaultArtifactTitle: 'New Work',
+      },
       },
     },
   },
@@ -215,5 +218,16 @@ describe('FeedTimeline', () => {
       'dateTime',
       ARTIFACT_PHOTO.item.timestamp,
     );
+  });
+
+  it('resolves every feed key against the real ro parent.json (no raw keys)', () => {
+    render(
+      <I18nProvider lang="ro" resources={{ ro: { parent: roParent } }}>
+        <FeedTimeline items={[ARTIFACT_PHOTO, ARTIFACT_MISSING_URL, GAME]} />
+      </I18nProvider>,
+    );
+    const list = screen.getByTestId('family-feed-timeline');
+    expect(list.textContent).not.toMatch(/feed[.]/);
+    expect(within(list).getByText('A finalizat un joc nou')).toBeInTheDocument();
   });
 });

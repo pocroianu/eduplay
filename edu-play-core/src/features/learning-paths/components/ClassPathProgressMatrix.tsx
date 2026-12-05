@@ -160,7 +160,7 @@ export function ClassPathProgressMatrix({
                   Progresul clasei pentru {result.path.title}
                 </Table.Caption>
                 <Table.Thead>
-                  <Table.Tr className="text-xs font-bold uppercase text-on-surface-variant">
+                  <Table.Tr className="text-xs font-bold text-on-surface-variant">
                     <Table.Th scope="col" className="border-b-2 border-outline-variant px-4 py-3">
                       Elev
                     </Table.Th>
@@ -204,7 +204,7 @@ export function ClassPathProgressMatrix({
                         <Table.Td className="border-b border-outline-variant px-4 py-4">
                           <Pill tone={meta.tone}>{meta.label}</Pill>
                         </Table.Td>
-                        <Table.Td className="border-b border-outline-variant px-4 py-4 font-mono text-sm font-bold text-on-surface">
+                        <Table.Td className="border-b border-outline-variant px-4 py-4 tabular-nums text-sm font-bold text-on-surface">
                           {stepLabel(row.progress?.currentStepId, stepLabels)}
                         </Table.Td>
                         <Table.Td className="border-b border-outline-variant px-4 py-4 font-mono text-sm font-bold text-on-surface">

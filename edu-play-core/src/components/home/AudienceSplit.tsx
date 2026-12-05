@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { fadeInUp, staggerContainer, staggerItem } from '@/config/animations'
+import { useScrollReveal, revealUp, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { Button } from '@/shared/components/ui/kit'
@@ -62,6 +62,7 @@ const audienceCards: AudienceCardConfig[] = [
 
 export function AudienceSplit() {
   const { t } = useTranslation('landing')
+  const reveal = useScrollReveal()
 
   return (
     <section
@@ -70,17 +71,15 @@ export function AudienceSplit() {
     >
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealUp}
+          {...reveal.props}
           className="mx-auto mb-12 max-w-4xl text-center lg:mb-16"
         >
           <div
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 shadow-soft-sm"
           >
             <Icon name="Handshake" weight="fill" size="xs" className="text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
+            <span className="text-xs font-semibold text-on-surface">
               {t('audienceSplit.badge')}
             </span>
           </div>
@@ -98,10 +97,8 @@ export function AudienceSplit() {
         </motion.div>
 
         <motion.div
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-80px' }}
+          variants={revealStagger}
+          {...reveal.props}
           className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
         >
           {audienceCards.map((card) => (
@@ -118,7 +115,7 @@ function AudienceCard({ card }: { card: AudienceCardConfig }) {
 
   return (
     <motion.article
-      variants={staggerItem}
+      variants={revealItem}
       className="flex h-full flex-col rounded-xl bg-surface-container-lowest p-6 text-on-surface shadow-soft-sm"
       data-testid={`landing-audience-card-${card.key}`}
     >

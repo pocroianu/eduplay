@@ -73,11 +73,8 @@ export function TeacherActivityPicker({
   }
 
   return (
-    <Card className="space-y-5 rounded-2xl p-5">
+    <Card className="space-y-4 rounded-2xl p-5">
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-primary-deep">
-          Trimitere rapidă
-        </p>
         <h2 className="text-xl font-bold text-on-surface">
           Activități creative rapide
         </h2>
@@ -115,38 +112,39 @@ export function TeacherActivityPicker({
         })}
       </div>
 
-      <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(18rem,28rem)_minmax(0,1fr)] md:items-end">
-        <FilterSelect
-          label="Clasă"
-          icon="Users"
-          value={classId}
-          onChange={setClassId}
-          options={classOptions}
-          placeholder={classes.length === 0 ? 'Nu ai clase active' : 'Alege clasa'}
-          emptyLabel="Nu ai clase active"
-          disabled={isPending || classes.length === 0}
-          fullWidth
-          radius="md"
-          width="100%"
-        />
-        <div className="flex flex-col gap-2 md:items-end">
-          <Button
-            type="button"
-            onClick={onSubmit}
-            disabled={!classId || isPending}
-          >
-            {isPending ? 'Se trimite…' : 'Trimite activitatea'}
-          </Button>
-          {showFullCreateLink ? (
-            <Button
-              href={ROUTES.TEACHER.ACTIVITY_CREATE}
-              variant="ghost"
-              size="sm"
-            >
-              Creează activitate completă
-            </Button>
-          ) : null}
+      <div className="flex min-w-0 flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+        <div className="min-w-0 md:w-80">
+          <FilterSelect
+            label="Clasă"
+            icon="Users"
+            value={classId}
+            onChange={setClassId}
+            options={classOptions}
+            placeholder={classes.length === 0 ? 'Nu ai clase active' : 'Alege clasa'}
+            emptyLabel="Nu ai clase active"
+            disabled={isPending || classes.length === 0}
+            fullWidth
+            radius="md"
+            width="100%"
+          />
         </div>
+        <Button
+          type="button"
+          onClick={onSubmit}
+          disabled={!classId || isPending}
+        >
+          {isPending ? 'Se trimite…' : 'Trimite activitatea'}
+        </Button>
+        {showFullCreateLink ? (
+          <Button
+            href={ROUTES.TEACHER.ACTIVITY_CREATE}
+            variant="ghost"
+            size="sm"
+            className="md:ml-auto"
+          >
+            Creează activitate completă
+          </Button>
+        ) : null}
       </div>
 
       {status ? (

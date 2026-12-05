@@ -163,7 +163,7 @@ function ChangePinDialogBody({
             <Icon name="X" size={20} />
           </UnstyledButton>
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-on-surface-variant">
+            <span className="inline-flex items-center gap-2 text-base font-bold text-on-surface-variant">
               Pasul {stepIndex + 1} din {ORDER.length}
             </span>
             <h2

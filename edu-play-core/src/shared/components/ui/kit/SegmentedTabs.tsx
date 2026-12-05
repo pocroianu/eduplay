@@ -1,6 +1,5 @@
 "use client";
 
-import { UnstyledButton } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 import { cn } from "@/shared/lib/utils/cn";
 
@@ -86,13 +85,13 @@ function SegmentedTabsContent({
           const selected = tab.value === value;
 
           return (
-            <UnstyledButton
+            <button
               key={tab.value}
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(tab.value)}
               className={cn(
-                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold uppercase text-sm tracking-wide transition-colors focus-ring",
+                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold text-sm transition-colors focus-ring",
 
                 selected
                   ? "bg-primary text-on-primary shadow-soft-sm"
@@ -104,7 +103,7 @@ function SegmentedTabsContent({
               )}
 
               <span>{tab.label}</span>
-            </UnstyledButton>
+            </button>
           );
         })}
       </div>
@@ -116,7 +115,7 @@ function SegmentedTabsContent({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "flex gap-1 p-1 rounded-full bg-surface-container",
+        "flex gap-1 rounded-full border border-outline-variant bg-surface-container-high p-1",
         className,
       )}
     >
@@ -124,17 +123,17 @@ function SegmentedTabsContent({
         const selected = tab.value === value;
 
         return (
-          <UnstyledButton
+          <button
             key={tab.value}
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex-1 flex items-center justify-center gap-2 py-3 rounded-full font-label font-bold text-sm transition-colors focus-ring",
+              "flex-1 flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-full font-label font-bold text-sm transition-colors focus-ring",
 
               selected
-                ? "bg-surface-container-lowest shadow-soft text-primary"
-                : "text-on-surface-variant hover:bg-surface-container-high",
+                ? "bg-primary text-on-primary shadow-soft-sm"
+                : "text-on-surface-variant hover:bg-surface-container",
             )}
           >
             {tab.icon && (
@@ -142,7 +141,7 @@ function SegmentedTabsContent({
             )}
 
             <span>{tab.label}</span>
-          </UnstyledButton>
+          </button>
         );
       })}
     </div>

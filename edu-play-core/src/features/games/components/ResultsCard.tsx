@@ -98,7 +98,7 @@ export function ResultsCard({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-headline text-2xl font-bold text-on-surface leading-none">
+          <span className="font-headline text-2xl tabular-nums font-bold text-on-surface leading-none">
             {safeScore}%
           </span>
           <span
@@ -129,10 +129,10 @@ export function ResultsCard({
           variants={reduceMotion ? reducedStaggerItem : staggerItem}
           className="text-center"
         >
-          <div className="font-headline text-lg font-bold text-on-surface leading-none">
+          <div className="font-headline text-lg tabular-nums font-bold text-on-surface leading-none">
             {safeScore}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.points")}
           </div>
         </motion.div>
@@ -143,7 +143,7 @@ export function ResultsCard({
           <div className="font-headline text-lg font-bold text-on-surface leading-none">
             {formatDuration(result.timeSpent)}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.time")}
           </div>
         </motion.div>
@@ -154,7 +154,7 @@ export function ResultsCard({
           <div className="font-headline text-lg font-bold text-on-surface leading-none">
             {Math.max(1, attempts)}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.attempts")}
           </div>
         </motion.div>

@@ -442,7 +442,7 @@ function TeacherOwnedActivitiesPanel({
     <section className="mx-auto max-w-[1440px] space-y-6" aria-labelledby="my-activities-heading">
       <header className="flex flex-col gap-4 border-b border-outline-variant bg-surface-container-lowest px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+          <p className="text-xs font-bold text-primary-deep">
             {t('activities.activitiesOwned.eyebrow')}
           </p>
           <h1 id="my-activities-heading" className="font-headline text-3xl font-bold tracking-tight text-on-surface">
@@ -606,9 +606,9 @@ function TeacherOwnedActivitiesPanel({
 
 function PublicLibraryHeader({ libraryCount }: { libraryCount: number }) {
   return (
-    <header className="mx-auto flex max-w-[1440px] flex-col gap-4 border-b border-outline-variant bg-surface-container-lowest px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
+    <header className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 pt-5 lg:flex-row lg:items-center lg:justify-between">
       <div className="space-y-1">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+        <p className="text-xs font-bold text-primary-deep">
           Bibliotecă profesor
         </p>
         <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">Activități</h1>
@@ -670,7 +670,7 @@ function SourceTabs({
   ]
 
   return (
-    <div className="border-b border-outline-variant bg-surface-container-lowest px-5 py-3">
+    <div className="px-5">
       <FilterChipGroup
         ariaLabel="Alege sursa activităților"
         items={tabs}

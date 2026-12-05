@@ -12,11 +12,11 @@ export function FeedEmptyState({ filteredChildName }: FeedEmptyStateProps) {
   const reduceMotion = useReducedMotion();
   const { t } = useTranslation('parent');
   const headline = filteredChildName
-    ? t('feed.empty.childHeadline', { name: firstName(filteredChildName) })
-    : t('feed.empty.noneHeadline');
+    ? t('dashboard.feed.empty.childHeadline', { name: firstName(filteredChildName) })
+    : t('dashboard.feed.empty.noneHeadline');
   const body = filteredChildName
-    ? t('feed.empty.childBody')
-    : t('feed.empty.noneBody');
+    ? t('dashboard.feed.empty.childBody')
+    : t('dashboard.feed.empty.noneBody');
 
   return (
     <div

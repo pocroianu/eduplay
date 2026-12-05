@@ -222,7 +222,7 @@ function AccountTabs({ active, tabs, label }: { active: string; tabs: AccountTab
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card padding="none" shadow={false} className="overflow-hidden border border-outline-variant bg-surface-container-lowest">
-      <h2 className="border-b border-outline-variant px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant">
+      <h2 className="border-b border-outline-variant px-5 py-3 text-xs font-bold text-on-surface-variant">
         {title}
       </h2>
       {children}
@@ -233,7 +233,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="mb-1 block text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">{label}</span>
+      <span className="mb-1 block text-xs font-bold text-on-surface-variant">{label}</span>
       <span className="block rounded-lg border border-outline-variant bg-surface-container px-3 py-2 text-sm font-semibold text-on-surface-variant">
         {value}
       </span>
@@ -267,7 +267,7 @@ export default async function TeacherAccountSchoolPage() {
               <Icon name="ArrowLeft" size="lg" aria-hidden />
             </Link>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant">{copy.eyebrow}</p>
+              <p className="text-xs font-bold text-on-surface-variant">{copy.eyebrow}</p>
               <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">{copy.heading}</h1>
             </div>
           </div>

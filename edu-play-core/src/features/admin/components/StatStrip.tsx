@@ -55,7 +55,7 @@ export function StatStrip({ items, className }: StatStripProps) {
       {items.map((item) => (
         <DuoCard key={item.key} className="flex flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
-            <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+            <span className="text-[12px] font-bold text-on-surface-variant">
               {item.label}
             </span>
             {item.icon ? (

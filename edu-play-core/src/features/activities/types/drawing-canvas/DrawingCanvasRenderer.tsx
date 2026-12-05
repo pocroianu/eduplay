@@ -378,7 +378,7 @@ export function DrawingCanvasRenderer({
       {submitError ? (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-error-soft px-4 py-3 text-error shadow-soft-sm"
+          className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-error-soft px-4 py-3 text-on-error-container shadow-soft-sm"
         >
           <span className="flex items-center gap-2 text-body">
             <Icon name="WarningCircle" size={20} weight="fill" />

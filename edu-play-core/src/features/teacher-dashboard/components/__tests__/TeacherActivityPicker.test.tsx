@@ -23,7 +23,6 @@ describe('TeacherActivityPicker', () => {
   it('renders the two phase-1 creative activity choices', () => {
     renderPicker();
 
-    expect(screen.getByText(/trimitere rapidă/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /activități creative rapide/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /creează activitate completă/i })).toHaveAttribute(
       'href',

@@ -26,7 +26,7 @@ export const eduPlayMantineTheme = createTheme({
   fontFamilyMonospace: 'var(--font-mono)',
   headings: {
     fontFamily: 'var(--font-display)',
-    fontWeight: '800',
+    fontWeight: '700',
   },
   primaryColor: 'purple',
   primaryShade: 6,

@@ -3,7 +3,7 @@
     "title": "Assignments",
     "stats": {
       "total": "Total assignments",
-      "active": "Active",
+      "active": "On time",
       "overdue": "Overdue",
       "mandatory": "Mandatory"
     },
@@ -11,7 +11,7 @@
     "createFirst": "Create first assignment",
     "filter": {
       "all": "All",
-      "active": "Active",
+      "active": "On time",
       "overdue": "Overdue",
       "mandatory": "Mandatory"
     },
@@ -251,7 +251,6 @@
   "classes": {
     "topBarTitle": "My Classes",
     "header": {
-      "eyebrow": "Management",
       "title": "Your classes",
       "subtitle": "Organise students into classes, track progress, and create new classes.",
       "newClassCta": "New class"
@@ -951,7 +950,7 @@
       "classes": "Classes",
       "currentClasses": "Current Classes",
       "addToClass": "Add to Class",
-      "premiumHeading": "EDUPLAY PREMIUM FEATURES",
+      "premiumHeading": "EduPlay Premium features",
       "tryTrial": "Try Free for 60 Days",
       "previewPremium": "Preview Premium Features",
       "learnMore": "Learn More",

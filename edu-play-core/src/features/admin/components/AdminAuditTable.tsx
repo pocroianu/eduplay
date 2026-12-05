@@ -96,11 +96,9 @@ const EMPTY_FILTERS: QueryFilters = {
 const queryFilterStyles = {
   label: {
     color: 'var(--color-on-surface-variant)',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    letterSpacing: '0.16em',
     marginBottom: 4,
-    textTransform: 'uppercase' as const,
   },
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',

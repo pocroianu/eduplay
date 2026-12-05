@@ -85,7 +85,7 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
   lg: {
     padding: "py-4 px-7",
     fontSize: "text-title",
-    minSize: "min-h-16 min-w-16",
+    minSize: "min-h-16! min-w-16!",
     radius: "rounded-lg",
     iconSize: 21,
   },

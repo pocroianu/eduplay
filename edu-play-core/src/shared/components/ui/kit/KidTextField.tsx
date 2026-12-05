@@ -84,7 +84,7 @@ export const KidTextField = forwardRef<HTMLInputElement, KidTextFieldProps>(
               aria-describedby={describedBy}
               classNames={{
                 input: cn(
-                  "h-[64px] w-full rounded-full border-2 bg-surface-container-lowest pl-[60px] pr-5 font-label text-xl font-semibold text-on-surface outline-none transition-all duration-150 disabled:opacity-60",
+                  "h-[64px] w-full rounded-full border-2 bg-surface-container-lowest pl-[60px] pr-5 font-label text-xl font-semibold text-on-surface outline-none motion-safe:transition-[border-color,background-color,box-shadow] motion-safe:duration-150 ease-out disabled:opacity-60",
 
                   "focus-ring",
 

@@ -152,7 +152,7 @@ export function LinkChildForm({ onSuccess }: LinkChildFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+            <p className="text-xs font-bold text-primary-deep">
               Pasul 1
             </p>
             <h2 className="mt-1 text-xl font-bold text-on-surface">

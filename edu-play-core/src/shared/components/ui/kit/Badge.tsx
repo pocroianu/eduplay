@@ -60,7 +60,7 @@ const STANDARD_TONE_CLASS: Record<Tone, string> = {
 
   info: "bg-blue-soft text-blue-deep",
 
-  danger: "bg-error-soft text-error",
+  danger: "bg-error-soft text-on-error-container",
 };
 
 const SIZE_CLASS: Record<Size, string> = {

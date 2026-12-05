@@ -26,11 +26,9 @@ function durationLabel(durationMs: number | null) {
 const reviewTextareaStyles = {
   label: {
     color: 'var(--color-primary-deep)',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    letterSpacing: '0.12em',
     marginBottom: 4,
-    textTransform: 'uppercase' as const,
   },
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',
@@ -149,7 +147,7 @@ export function SubmissionResponse({ item }: { item: TeacherReviewQueueItem }) {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
       <div className="rounded-md border border-outline-variant bg-surface p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary-deep">Răspuns</p>
+        <p className="text-xs font-bold text-primary-deep">Răspuns</p>
         {item.text ? (
           <p className="mt-3 whitespace-pre-wrap text-base font-semibold leading-7 text-on-surface">{item.text}</p>
         ) : (

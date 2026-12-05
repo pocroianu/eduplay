@@ -53,7 +53,7 @@ function RankBadge({ index }: { index: number }) {
   const style = RANK_STYLES[index];
   if (!style) {
     return (
-      <span className="text-lg font-bold w-7 text-center text-on-surface-variant">
+      <span className="text-lg font-bold tabular-nums w-7 text-center text-on-surface-variant">
         #{index + 1}
       </span>
     );
@@ -114,7 +114,7 @@ function LeaderboardRow({
       <RankBadge index={index} />
       <LeaderboardAvatar entry={entry} />
       <span className="text-sm font-bold flex-1 truncate">{entry.fullName}</span>
-      <span className="text-sm font-bold text-on-surface-variant">{pointsLabel}</span>
+      <span className="text-sm font-bold tabular-nums text-on-surface-variant">{pointsLabel}</span>
     </motion.div>
   );
 }

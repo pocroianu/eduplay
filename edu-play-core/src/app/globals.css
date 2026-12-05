@@ -2,6 +2,12 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* Clears the fixed mobile bottom nav (plus the device safe-area inset) so the
+   last row of page content is never covered. Pair with `md:pb-0`. */
+@utility pb-bottom-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid var(--color-primary);
@@ -45,7 +51,7 @@ html .mantine-focus-auto:focus-visible {
     --color-on-primary: #FFFFFF;
     --color-gold: #FFB400;
     --color-gold-dim: #D4A012;
-    --color-gold-deep: #7A5200;
+    --color-gold-deep: #664700;
     --color-gold-soft: #FFF1CC;
     --color-gold-wash: #FFFAE5;
     --color-on-gold: #4A3700;
@@ -91,7 +97,7 @@ html .mantine-focus-auto:focus-visible {
     --color-surface-hover: #E5E1E6;
     --color-on-surface: #0E1B22;
     --color-on-surface-variant: #455661;
-    --color-on-surface-muted: #7B8993;
+    --color-on-surface-muted: #5A6A74;
     --color-on-surface-faint: #ABB4BB;
     --color-outline: #D3DBE0;
     --color-outline-strong: #7D8D97;
@@ -137,10 +143,14 @@ html .mantine-focus-auto:focus-visible {
 /* Values the previous compiled stylesheet baked into utilities but that had no
    token. Declared here so Tailwind keeps generating the same output. */
 @theme static {
-  /* EduPlay's weight scale is heavier than Tailwind's defaults. */
-  --font-weight-medium: 600;
+  /* EduPlay weight scale: calm, not shouty. Bold tops out at 700. */
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 800;
+  --font-weight-bold: 700;
+  /* Wide-tracked uppercase eyebrows read as shouting; keep the utilities but soften them. */
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.02em;
+  --tracking-widest: 0.03em;
   --font-label: var(--font-headline);
   --radius-kid-button: 18px;
   --text-body: 14px;
@@ -153,7 +163,7 @@ html .mantine-focus-auto:focus-visible {
   --color-on-error: #FFFFFF;
   --color-on-error-container: #8C1D1D;
   --color-on-primary-container: var(--color-primary-deep);
-  --color-on-secondary-container: #7A5200;
+  --color-on-secondary-container: #664700;
   --color-on-tertiary-container: var(--color-primary-deep);
 }
 
@@ -322,8 +332,8 @@ body {
 }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 * {
@@ -344,28 +354,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 .type-display-xl {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 64px;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
 .type-display-lg {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 48px;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 .type-display-md {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 36px;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 .type-display-sm {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -407,16 +417,14 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   font-size: 12px;
   line-height: 1.3;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .type-label-sm {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .type-mono {
   font-family: var(--font-mono);

@@ -52,7 +52,7 @@ export default async function ForgotPasswordPage() {
     >
       <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <p className="text-xs font-semibold text-on-surface-variant">
             {sectionLabel}
           </p>
         </div>
@@ -78,7 +78,7 @@ function ForgotPasswordHero({
   return (
     <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
       <div className="border-b border-outline-variant px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+        <p className="text-xs font-semibold text-on-surface-variant">
           {label}
         </p>
       </div>

@@ -12,7 +12,7 @@ describe('InsightPanel', () => {
         description="Trei elevi nu au finalizat tema saptamanii."
       />,
     );
-    expect(screen.getByText('INSIGHT')).toBeInTheDocument();
+    expect(screen.getByText('Insight')).toBeInTheDocument();
     expect(screen.getByText('Atentie necesara')).toBeInTheDocument();
     expect(screen.getByText('Trei elevi nu au finalizat tema saptamanii.')).toBeInTheDocument();
     // Icon is rendered via the Phosphor shim (EDU-123) — assert on the SVG.

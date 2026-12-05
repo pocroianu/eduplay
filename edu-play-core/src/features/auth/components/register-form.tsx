@@ -113,7 +113,7 @@ export function RegisterForm() {
       {form.formState.errors.root && (
         <div
           role="alert"
-          className="flex items-center gap-2 p-3 rounded-2xl bg-error-soft text-error text-sm font-medium"
+          className="flex items-center gap-2 p-3 rounded-2xl bg-error-soft text-on-error-container text-sm font-medium"
         >
           <Icon name="XCircle" aria-hidden />
           <span>{form.formState.errors.root.message}</span>

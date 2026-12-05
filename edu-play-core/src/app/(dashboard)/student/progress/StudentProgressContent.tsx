@@ -117,7 +117,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
           <Card shadow={false} className="border border-outline-variant p-0">
             <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div>
-                <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+                <p className="text-base font-semibold text-on-surface-variant">
                   Harta învățării
                 </p>
                 <h1 className="mt-1 text-3xl font-semibold text-on-surface">

@@ -92,13 +92,14 @@ describe('TopAppBar', () => {
     expect(topbarSource()).not.toMatch(/<button\b/)
   })
 
-  it('centers the teacher home title in the EduPlay top chrome', () => {
+  it('left-aligns the teacher home title in the EduPlay top chrome', () => {
     renderTopAppBar(<TopAppBar mode="standard" role="teacher" profile={{ full_name: 'Ana Popescu' }} />)
 
     const banner = screen.getByRole('banner')
     expect(banner).toHaveClass('h-[68px]')
-    expect(banner).toHaveClass('justify-center')
-    expect(screen.getByRole('heading', { name: /ana popescu/i })).toHaveClass('text-center')
+    expect(banner).toHaveClass('justify-between')
+    expect(banner).not.toHaveClass('justify-center')
+    expect(screen.getByRole('heading', { name: /ana popescu/i })).not.toHaveClass('text-center')
     expect(screen.queryByText(/^EduPlay/)).not.toBeInTheDocument()
   })
 

@@ -164,9 +164,6 @@ export function ParentDashboardContent({
           className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container-lowest px-5 py-4 shadow-soft-sm md:flex-row md:items-center md:justify-between"
         >
           <div className="min-w-0">
-            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-              {t('dashboard.familyShell.eyebrow')}
-            </p>
             <h1 className="text-2xl font-bold leading-tight text-on-surface md:text-3xl">
               {t('dashboard.myChildren', { defaultValue: 'Copiii mei' })}
             </h1>
@@ -180,14 +177,16 @@ export function ParentDashboardContent({
                 {t('dashboard.familyShell.connectedChildren')}
               </Pill>
             )}
-            <Button href={ROUTES.PARENT.LINK_CHILD} variant="secondary" size="sm" className="gap-2">
-              <Icon name="Plus" size={16} aria-hidden />
-              {t(hasChildren ? 'dashboard.familyShell.addAnotherChild' : 'dashboard.addChild')}
-            </Button>
+            {hasChildren && (
+              <Button href={ROUTES.PARENT.LINK_CHILD} variant="secondary" size="sm" className="gap-2">
+                <Icon name="Plus" size={16} aria-hidden />
+                {t('dashboard.familyShell.addAnotherChild')}
+              </Button>
+            )}
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {statCards.map((card) => (
             <div key={card.label} data-testid="parent-overview-card">
               <StatBlock
@@ -199,33 +198,13 @@ export function ParentDashboardContent({
               />
             </div>
           ))}
-
-          <Link
-            href={ROUTES.PARENT.LINK_CHILD}
-            className={`block ${FOCUS_RING_CLASS}`}
-          >
-            <Card data-testid="parent-action-card" className="min-h-[146px] rounded-xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft-sm transition-shadow hover:shadow-soft">
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
-                  Acțiune rapidă
-                </p>
-                <h2 className="mb-5 text-xl font-bold leading-tight text-on-surface">
-                  {hasChildren ? 'Adaugă încă un copil' : 'Conectează primul copil'}
-                </h2>
-                <div className="flex items-center gap-2 font-bold text-primary">
-                  <span>Începe acum</span>
-                  <Icon name="ArrowRight" size={16} aria-hidden />
-                </div>
-              </div>
-            </Card>
-          </Link>
         </div>
 
         {hasChildren ? (
-          <div data-testid="parent-dashboard-shell" className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm xl:grid-cols-[340px_minmax(0,1fr)_340px]">
+          <div data-testid="parent-dashboard-shell" className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm xl:grid-cols-[280px_minmax(0,1fr)_340px]">
             <aside className="border-b border-outline-variant bg-surface-container-lowest xl:border-b-0 xl:border-r">
               <div className="border-b border-outline-variant px-4 py-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   {t('dashboard.familyShell.connectedChildren')}
                 </p>
                 <h2 className="mt-1 text-xl font-bold text-on-surface">
@@ -260,9 +239,9 @@ export function ParentDashboardContent({
 
             <section className="flex min-h-[560px] flex-col bg-surface">
               <div className="border-b border-outline-variant bg-surface-container-lowest px-5 py-4">
-                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-col gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-primary-deep">
+                    <p className="text-xs font-bold text-primary-deep">
                       {t('dashboard.recentActivity')}
                     </p>
                     <h2 className="mt-1 text-2xl font-bold text-on-surface">
@@ -286,10 +265,7 @@ export function ParentDashboardContent({
 
             <aside className="border-t border-outline-variant bg-surface-container-lowest xl:border-l xl:border-t-0">
               <div className="border-b border-outline-variant px-4 py-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                  {t('dashboard.familyShell.detailsTitle')}
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-on-surface">
+                <h2 className="text-xl font-bold text-on-surface">
                   {t('dashboard.familyShell.detailsTitle')}
                 </h2>
               </div>
@@ -299,7 +275,7 @@ export function ParentDashboardContent({
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-deep">
                       <Icon name="Lightbulb" size={16} aria-hidden />
                     </div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-primary-deep">
+                    <p className="text-xs font-bold text-primary-deep">
                       {t('dashboard.recommendation.label')}
                     </p>
                   </div>
@@ -314,7 +290,7 @@ export function ParentDashboardContent({
                 <Card data-testid="parent-detail-card" className="rounded-xl border border-outline-variant p-5 shadow-soft-sm">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
-                      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+                      <p className="mb-1 text-xs font-bold text-on-surface-variant">
                         Această săptămână
                       </p>
                       <h3 className="text-lg font-bold text-on-surface">
@@ -325,7 +301,7 @@ export function ParentDashboardContent({
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-lg border border-outline-variant bg-surface px-4 py-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+                      <p className="text-xs font-bold text-on-surface-variant">
                         Timp total
                       </p>
                       <p className="mt-1 text-xl font-bold text-on-surface">
@@ -333,7 +309,7 @@ export function ParentDashboardContent({
                       </p>
                     </div>
                     <div className="rounded-lg border border-outline-variant bg-surface px-4 py-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+                      <p className="text-xs font-bold text-on-surface-variant">
                         Activități
                       </p>
                       <p className="mt-1 text-xl font-bold text-on-surface">
@@ -364,7 +340,7 @@ export function ParentDashboardContent({
             <Card padding="none" className="overflow-hidden rounded-xl border border-outline-variant shadow-soft-sm">
               <div className="grid items-stretch md:grid-cols-[minmax(0,1fr)_320px]">
                 <div className="px-6 py-8 md:px-8">
-                  <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary-deep">
+                  <p className="mb-3 text-xs font-bold text-primary-deep">
                     Niciun copil conectat
                   </p>
                   <h2 className="mb-3 text-2xl font-bold leading-tight text-on-surface">

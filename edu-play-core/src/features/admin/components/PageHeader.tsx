@@ -39,7 +39,7 @@ export function PageHeader({
     >
       <div className="space-y-2">
         {eyebrow ? (
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-on-surface-variant">
+          <span className="text-xs font-bold text-on-surface-variant">
             {eyebrow}
           </span>
         ) : null}

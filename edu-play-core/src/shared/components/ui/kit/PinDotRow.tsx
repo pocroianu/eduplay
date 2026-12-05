@@ -47,7 +47,7 @@ export function PinDotRow({
           <div
             key={index}
             className={cn(
-              'w-7 h-7 rounded-full transition-all duration-200',
+              'w-7 h-7 rounded-full motion-safe:transition-[background-color,border-color,box-shadow,transform] motion-safe:duration-200 ease-out',
               isFilled
                 ? 'bg-primary'
                 : 'bg-transparent border-[3px] border-outline-variant',

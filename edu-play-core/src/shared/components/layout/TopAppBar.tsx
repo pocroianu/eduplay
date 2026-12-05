@@ -365,15 +365,16 @@ function MobileStandardAccountMenu({
   )
 }
 
-function TeacherHomeChrome({ title, label }: { title: string; label: string }) {
+function TeacherHomeChrome({ title, label, action }: { title: string; label: string; action?: ReactNode }) {
   return (
     <header
       aria-label={label}
-      className="flex h-[68px] items-center justify-center border-b border-outline bg-surface-container-lowest px-6"
+      className="flex h-[68px] items-center justify-between gap-3 border-b border-outline bg-surface-container-lowest px-6"
     >
-      <h1 className="truncate text-center font-headline text-xl font-bold tracking-tight text-on-surface">
+      <h1 className="truncate font-headline text-xl font-bold tracking-tight text-on-surface">
         {title}
       </h1>
+      {action}
     </header>
   )
 }
@@ -497,7 +498,7 @@ function StandardTopAppBar({
   createLabel: string
 }) {
   if (isTeacherHome) {
-    return <TeacherHomeChrome label={label} title={resolvedTitle} />
+    return <TeacherHomeChrome label={label} title={resolvedTitle} action={action} />
   }
 
   if (isTeacherLibrariesExplore) {
@@ -524,6 +525,7 @@ function StandardTopAppBar({
 
 function KidTopAppBar({
   label,
+  hideLogoOnDesktop,
   showLogo,
   resolvedTitle,
   badge,
@@ -535,8 +537,11 @@ function KidTopAppBar({
   mobileTeacherCreateMenu,
   shouldRenderProfile,
   profile,
+  hideProfileOnDesktop,
+  hideOnDesktop,
 }: {
   label: string
+  hideLogoOnDesktop: boolean
   showLogo: boolean
   resolvedTitle: string
   badge?: TopAppBarProps['badge']
@@ -548,15 +553,23 @@ function KidTopAppBar({
   mobileTeacherCreateMenu?: React.ReactNode
   shouldRenderProfile: boolean
   profile?: TopAppBarProfile
+  /** The side nav already shows the profile on desktop, so the chip is mobile-only. */
+  hideProfileOnDesktop: boolean
+  /** Nothing else would render on desktop, so skip the empty bar there. */
+  hideOnDesktop: boolean
 }) {
   return (
     <header
       aria-label={label}
-      className="sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest shadow-soft-sm"
+      className={cn(
+        'sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest shadow-soft-sm',
+        hideOnDesktop && 'md:hidden',
+      )}
     >
       <div className="relative flex min-h-16 w-full items-center justify-between gap-3 px-5 py-3 md:px-6">
         <KidHeaderTitle
           showLogo={showLogo}
+          hideLogoOnDesktop={hideLogoOnDesktop}
           resolvedTitle={resolvedTitle}
           badge={badge}
           isTeacherHome={isTeacherHome}
@@ -566,7 +579,9 @@ function KidTopAppBar({
           {children}
           {notificationSlot}
           {mobileTeacherCreateMenu}
-          {shouldRenderProfile && profile ? <KidProfileBadge profile={profile} /> : null}
+          {shouldRenderProfile && profile ? (
+            <KidProfileBadge profile={profile} className={hideProfileOnDesktop ? 'md:hidden' : undefined} />
+          ) : null}
         </div>
       </div>
     </header>
@@ -575,11 +590,13 @@ function KidTopAppBar({
 
 function KidHeaderTitle({
   showLogo,
+  hideLogoOnDesktop,
   resolvedTitle,
   badge,
   isTeacherHome,
 }: {
   showLogo: boolean
+  hideLogoOnDesktop: boolean
   resolvedTitle: string
   badge?: TopAppBarProps['badge']
   isTeacherHome: boolean
@@ -592,7 +609,14 @@ function KidHeaderTitle({
       )}
     >
       {showLogo ? (
-        <span className="shrink-0 font-headline text-2xl font-semibold tracking-tight text-primary">EduPlay</span>
+        <span
+          className={cn(
+            'shrink-0 font-headline text-2xl font-semibold tracking-tight text-primary',
+            hideLogoOnDesktop && 'md:hidden',
+          )}
+        >
+          EduPlay
+        </span>
       ) : null}
       {resolvedTitle ? (
         <h1
@@ -607,7 +631,7 @@ function KidHeaderTitle({
       ) : null}
       {badge ? (
         <span
-          className={`hidden rounded-sm px-2.5 py-1 text-xs font-semibold uppercase tracking-wide lg:inline-block ${
+          className={`hidden rounded-sm px-2.5 py-1 text-xs font-semibold lg:inline-block ${
             badge.className ?? 'bg-primary-soft text-primary-deep'
           }`}
         >
@@ -642,9 +666,9 @@ function KidHeaderTabs({ tabs, mode }: { tabs?: TopAppBarTab[]; mode: 'kid' | 's
   )
 }
 
-function KidProfileBadge({ profile }: { profile: TopAppBarProfile }) {
+function KidProfileBadge({ profile, className }: { profile: TopAppBarProfile; className?: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-surface-container-lowest px-2 py-1.5 shadow-soft-sm">
+    <div className={cn('flex items-center gap-3 rounded-xl bg-surface-container-lowest px-2 py-1.5 shadow-soft-sm', className)}>
       <div className="hidden text-right sm:block">
         <p className="text-sm font-semibold leading-none text-on-background">{profile.full_name}</p>
       </div>
@@ -870,9 +894,13 @@ export function TopAppBar({
     )
   }
 
+  const isStudent = role === 'student'
+  const hideOnDesktop = isStudent && !chrome.resolvedTitle && !badge && !tabs && !children && !notificationSlot
+
   return (
     <KidTopAppBar
       label={navbarLabel}
+      hideLogoOnDesktop={role === 'student'}
       showLogo={showLogo}
       resolvedTitle={chrome.resolvedTitle}
       badge={badge}
@@ -883,6 +911,8 @@ export function TopAppBar({
       mobileTeacherCreateMenu={mobileTeacherCreateMenu}
       shouldRenderProfile={Boolean(profile && !chrome.isTeacherReferenceChrome)}
       profile={profile}
+      hideProfileOnDesktop={isStudent}
+      hideOnDesktop={hideOnDesktop}
     >
       {children}
     </KidTopAppBar>

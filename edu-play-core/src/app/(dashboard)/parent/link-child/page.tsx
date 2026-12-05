@@ -39,7 +39,7 @@ export default async function ParentLinkChildPage() {
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-start">
           <section className="min-w-0 max-w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
             <div className="border-b border-outline-variant px-6 py-5">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+              <p className="text-xs font-bold text-primary-deep">
                 Adaugă familie
               </p>
               <h1
