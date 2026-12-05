@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { cardHover, cardTap, thumbnailZoom } from '@/config/animations'
 import { Card } from './kit'
 import { Icon } from './Icon'

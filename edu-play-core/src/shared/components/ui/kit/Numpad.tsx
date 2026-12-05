@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { ChunkyButton } from './ChunkyButton';
 import { Icon } from '@/shared/components/ui/Icon';
 import { cn } from '@/shared/lib/utils/cn';

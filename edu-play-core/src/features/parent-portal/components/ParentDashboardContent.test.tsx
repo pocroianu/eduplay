@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
 import { ParentDashboardContent } from './ParentDashboardContent'
 
-vi.mock('framer-motion', () => ({
+vi.mock('motion/react', () => ({
   motion: {
     create: (component: unknown) => component,
     div: ({ children, ...props }: React.ComponentProps<'div'>) => <div {...props}>{children}</div>,
@@ -106,7 +106,7 @@ describe('ParentDashboardContent', () => {
     ]
     expect(parentCards.length).toBeGreaterThan(0)
     for (const card of parentCards) {
-      expect(card).toHaveClass('mantine-Card-root', 'rounded-xl', 'shadow-soft-sm')
+      expect(card).toHaveClass('rounded-xl', 'shadow-soft-sm')
     }
   })
 

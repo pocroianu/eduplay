@@ -1,7 +1,7 @@
 'use client'
 
 import { ActionIcon } from '@mantine/core'
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
 import Link from 'next/link'
 import { useMemo, useState, useTransition } from 'react'
 import { useTranslation } from 'react-i18next'

@@ -2,8 +2,9 @@
 
 > Single-system spec for EduPlay product UI. Teacher, parent, admin, public,
 > auth, student, play, and game surfaces use the EduPlay system:
-> Lexend, EduPlay purple, classroom-white cards, quiet canvas surfaces, soft shadows,
-> and gentle motion.
+> Baloo 2 + Nunito, learning blue / play amber / fun pink, classroom-white cards,
+> quiet blue-grey canvas surfaces, clay (kid) and flat-soft (adult) elevation,
+> and gentle `motion/react` animation.
 
 ## Design Direction
 
@@ -29,8 +30,8 @@ system branding.
 
 | Mode | Surfaces | Rules |
 | --- | --- | --- |
-| Standard | Teacher, parent, admin, auth, and public surfaces. | Lexend, purple primary, soft shadows, calm motion, token cards, and denser route-appropriate spacing. Primary touch targets follow the primitive contract for non-child dashboards. |
-| Kid mode | Student routes, play routes, games, and child-facing rewards/errors. | Same EduPlay visual language and tokens, with 64px minimum primary touch targets, 18px minimum body text, larger spacing, reduced-motion-aware animation, and simpler choices for children. Use kit props such as `Button mode="kid" size="lg"` rather than parallel styling. |
+| Standard (flat-soft) | Teacher, parent, admin, auth, and public surfaces. | Baloo 2 headings + Nunito body, blue primary, 12-16px radii, 1px borders, single light shadows (`shadow-soft*`), calm motion, no chunky press, and denser route-appropriate spacing. Primary touch targets follow the primitive contract for non-child dashboards. |
+| Kid mode (clay) | Student routes, `/login/elev`, play routes, games, and child-facing rewards/errors. | Same palette, fonts and tokens, in a soft-3D clay style: `clay` utility (`--radius-clay` 22px, 3px `--border-clay`, `--shadow-clay` = outer shadow + inner top highlight + inner bottom shade) and `clay-press` (scale .97, 200ms, `--shadow-clay-pressed`; no scale under reduced motion). Plus 64px minimum primary touch targets, 18px minimum body text, larger spacing, reduced-motion-aware animation, and simpler choices for children. Use kit props such as `Button mode="kid" size="lg"` rather than parallel styling. |
 
 There is no runtime theme switch. Routes and primitives use the same EduPlay token spine with surface-specific sizing.
 
@@ -53,8 +54,9 @@ with a `2px` offset, on `:focus-visible` only.
 
 ### Fonts
 
-`src/app/fonts.ts` exposes next/font variables `--font-lexend` and
-`--font-jetbrains-mono` on `<html>`. The theme tokens `--font-display`,
+`src/app/fonts.ts` exposes next/font variables `--font-baloo` (Baloo 2, 500/600/700),
+`--font-nunito` (Nunito, 400/600/700/800) and `--font-jetbrains-mono` on `<html>`,
+all `latin` + `latin-ext` (Romanian ș ț ă î â). Do not use Comic Neue (no Romanian diacritics). The theme tokens `--font-display`,
 `--font-body`, `--font-headline` and `--font-mono` reference those variables
 with system fallbacks; use the theme tokens (`font-mono`, `--font-body`), not the
 next/font variables, in new code.
@@ -70,7 +72,7 @@ this is a deliberate, documented gap, not an oversight. Adding one requires:
 2. Mantine's `ColorSchemeScript` in `src/app/layout.tsx` (plus a
    `defaultColorScheme`), so the attribute is set before paint.
 3. A Mantine dark palette/`colors` review in `src/shared/theme/mantine-theme.ts`
-   (the purple tuple is light-tuned) and `color-scheme` on `html`.
+   (the blue tuple is light-tuned) and `color-scheme` on `html`.
 4. Replacing literal light-only values (`rgba(255,255,255,…)` in `.glass-card`,
    hard-coded white fills) with tokens, and a dark pass over Vulpita and game art.
 
@@ -97,11 +99,14 @@ arbitrary radii, or arbitrary shadows in production UI components.
 
 | Token | Use |
 | --- | --- |
-| `--color-primary` / `bg-primary` | Purple spine: primary CTAs, active nav, focus accents. |
+| `--color-primary` / `bg-primary` | Learning blue `#2563EB` spine (white text 5.17:1): primary CTAs, active nav, focus ring. `-dim` #1D4ED8 hover, `-deep` #1E3A8A, `-soft` #DBEAFE, `-wash` #EFF6FF. |
+| `--color-gold*` (play amber) | Secondary `#F59E0B`, text on it `--color-on-gold` #0F172A; `-deep` #92400E text on `-soft` #FEF3C7. Names stay `gold` for compatibility. |
+| `--color-accent`, `-soft`, `-deep`, `--color-on-accent` (fun pink) | `#EC4899` with slate-900 text (5.06:1; white fails at 3.53:1). Celebrations/highlights only, never the main CTA. Same value as `--color-pink*`. |
+| `--color-surface` / `--color-surface-kid` | Page canvas `#F1F5FB`; kid canvas `#EFF6FF`. Cards are `#FFFFFF`. |
+| `--color-on-surface-muted` | `#475569`, >=4.5:1 on white and on page surfaces. |
 | `--color-class-header` / `bg-class-header` | Deep class-context header and dark standard chrome. |
 | `--color-success-journal` | Post-to-journal / saved-work accent. |
 | `--color-notification` | Notification dots and destructive attention only. |
-| `--color-gold` | New badges, warm highlights, rewards. |
 | `--color-surface` | App/page canvas. |
 | `--color-surface-container-lowest` | White cards and controls. |
 | `--color-surface-container` | Inset panels, hover fills, skeletons. |
@@ -113,15 +118,14 @@ arbitrary radii, or arbitrary shadows in production UI components.
 | `--color-gold-container`, `--color-gold-fixed`, `--color-warning` | Reward surfaces and warning text, derived from the gold palette. |
 | `--shadow-inner-soft`, `--shadow-modal` | Inset surfaces and modal elevation. |
 
-Purple palette steps and `--color-fun-purple` alias the corresponding primary
+Legacy `--color-purple*` steps and `--color-fun-purple` alias the corresponding primary
 tokens; `--shadow-soft-md` aliases `--shadow-soft`. Run `npm run
 check:css-classes` after changing tokens or utility classes; it checks missing
 classes, unresolved custom properties, and declaration drift.
 
 ### Typography
 
-- Standard mode uses Lexend through `--font-body`, `--font-display`, and
-  `--font-headline`.
+- Headings/display use Baloo 2 (`--font-display`, `--font-headline`); body and UI use Nunito (`--font-body`, the default family). JetBrains Mono is for code and numeric readouts only.
 - Standard body weight is 400; labels/buttons use 600; headings use 700
   (`--font-weight-bold` is 700; there is no 800 step). Large headings track
   slightly tight (-0.015em).
@@ -165,8 +169,13 @@ visible native controls. Import counts measure dependencies, not visual quality.
 - Use `DashboardShell`, `TopAppBar`, and `SideNavBar` for dashboard chrome.
 - Use `Icon`; do not use emoji as icons or raw icon-font names.
 
+### shadcn/ui and Magic UI
+
+`components.json` configures the shadcn CLI (new-york, RSC, aliases `@/shared/components/ui/shadcn`). Copied shadcn and Magic UI source lives only in `src/shared/components/ui/shadcn/`; app code imports the kit wrappers from `@/shared/components/ui/kit`, never that folder directly. That folder is exempt from the raw-token guardrail but must still pass `check:css-classes`. The shadcn variable layer (`--background`, `--card`, `--muted-foreground`, `--ring`, ...) in `globals.css` only references EduPlay tokens. `accent` is the exception: `bg-accent` is fun pink, so replace `bg-accent text-accent-foreground` in copied components with `bg-primary-soft text-primary-deep`. `cn()` (`@/shared/lib/utils/cn`) is clsx + a tailwind-merge configured for EduPlay tokens.
+
 ## 6. Motion
 
+- Use the `motion` package (`import { motion } from 'motion/react'`); `framer-motion` is not a direct dependency. Stagger 30-60ms, entrances 300-450ms, transform/opacity only; gentle overshoot only on kid surfaces, never on data tables. The app-wide `MotionConfig reducedMotion="user"` must be honoured.
 - Standard easing is `cubic-bezier(0.4, 0, 0.2, 1)`.
 - Standard transitions are 120-200ms for color/shadow and 300ms for layout.
 - Standard hover raises or softens shadow; it does not bounce or scale.

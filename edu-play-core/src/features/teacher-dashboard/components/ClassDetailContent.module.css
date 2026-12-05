@@ -60,7 +60,7 @@
   color: var(--color-primary-deep);
   display: flex;
   flex-shrink: 0;
-  font-family: var(--font-lexend);
+  font-family: var(--font-body);
   font-size: var(--mantine-font-size-xl);
   font-weight: 700;
   grid-area: avatar;
@@ -223,7 +223,7 @@
   color: var(--color-on-primary);
   display: flex;
   flex-shrink: 0;
-  font-family: var(--font-lexend);
+  font-family: var(--font-body);
   font-size: var(--mantine-font-size-md);
   font-weight: 700;
   height: 2.5rem;

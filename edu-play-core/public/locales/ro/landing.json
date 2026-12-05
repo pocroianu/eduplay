@@ -35,6 +35,23 @@
       "numbers": "Numere",
       "animals": "Animale",
       "letters": "Litere"
+    },
+    "demo": {
+      "ariaLabel": "Demonstrație EduPlay: profesorul trimite activitatea Numere clasei I, copilul o termină pe telefon și câștigă o stea, iar progresul clasei crește de la 17 la 18 din 24.",
+      "description": "Profesorul trimite activitatea Numere clasei I. Pe telefonul Mariei lecția devine disponibilă, ea o termină și câștigă o stea. În tabloul profesorului, progresul clasei crește de la 17 la 18 din 24.",
+      "class": "Clasa I",
+      "students": "24 elevi",
+      "activity": "Numere",
+      "activityMeta": "1–10 · 5 min",
+      "send": "Trimite",
+      "sent": "Trimis",
+      "progress": "Progres clasă",
+      "of": "din {{total}}",
+      "doing": "În curs",
+      "done": "Terminat",
+      "greeting": "Bună, Maria!",
+      "new": "Nou",
+      "bravo": "Bravo!"
     }
   },
   "socialProof": {
@@ -58,7 +75,10 @@
         "short": "în RO",
         "label": "Diacritice corecte"
       }
-    }
+    },
+    "pause": "Oprește derularea",
+    "play": "Pornește derularea",
+    "subjectsLabel": "Materii pe care le exersează copiii"
   },
   "carousel": {
     "badge": "Biblioteca de jocuri",

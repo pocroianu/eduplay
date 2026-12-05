@@ -18,3 +18,24 @@ describe('cn', () => {
     expect(cn('  a  ', 'b ')).toBe('a b');
   });
 });
+
+describe('cn (tailwind-merge)', () => {
+  it('lets the last conflicting utility win', () => {
+    expect(cn('p-2', 'p-4')).toBe('p-4');
+  });
+
+  it('keeps EduPlay custom font sizes next to colour utilities', () => {
+    expect(cn('text-body', 'text-primary')).toBe('text-body text-primary');
+    expect(cn('text-title', 'text-on-surface-muted')).toBe('text-title text-on-surface-muted');
+  });
+
+  it('merges EduPlay shadow and radius tokens with Tailwind ones', () => {
+    expect(cn('shadow-soft', 'shadow-clay')).toBe('shadow-clay');
+    expect(cn('rounded-lg', 'rounded-clay')).toBe('rounded-clay');
+    expect(cn('shadow-soft', 'rounded-clay')).toBe('shadow-soft rounded-clay');
+  });
+
+  it('keeps custom utilities that are not part of a Tailwind group', () => {
+    expect(cn('clay clay-press', 'focus-ring')).toBe('clay clay-press focus-ring');
+  });
+});

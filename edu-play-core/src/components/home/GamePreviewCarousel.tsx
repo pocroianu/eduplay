@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useScrollReveal, revealUp, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'

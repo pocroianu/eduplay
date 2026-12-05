@@ -117,7 +117,7 @@ function render(element: ReactElement) {
 }
 
 describe('QuestMap', () => {
-  it('uses the Lexend body font instead of Baloo on the kid-mode root', () => {
+  it('uses the Nunito body font (font-body) rather than the display font on the kid-mode root', () => {
     const { container } = render(
       <QuestMap
         profile={baseProfile}
@@ -214,9 +214,31 @@ describe('QuestMap', () => {
     )
 
     const doneNode = screen.getByLabelText(/Matematică, Finalizat/)
-    const nodeFace = doneNode.querySelector('span[style*="background-color"]')
-    expect(nodeFace).toHaveStyle({ backgroundColor: 'var(--color-status-done)' })
-    expect(nodeFace).toHaveStyle({ boxShadow: 'var(--shadow-soft-sm)' })
+    const nodeFace = doneNode.querySelector('[data-node-state]')
+    expect(nodeFace).toHaveAttribute('data-node-state', 'done')
+    expect(nodeFace).toHaveStyle({ backgroundColor: 'var(--color-success)' })
+    expect(nodeFace).toHaveClass('clay', 'clay-press')
+  })
+
+  it('makes the current node the largest and keeps locked nodes quiet', () => {
+    render(
+      <QuestMap
+        profile={baseProfile}
+        stats={baseStats}
+        units={makeUnits()}
+        lessons={baseLessons}
+      />,
+    )
+
+    const activeFace = screen
+      .getByLabelText(/Română, În progres/)
+      .querySelector('[data-node-state]')
+    expect(activeFace).toHaveAttribute('data-node-state', 'active')
+    expect(activeFace).toHaveStyle({ width: '96px', height: '96px' })
+
+    const lockedFaces = document.querySelectorAll('[data-node-state="locked"]')
+    expect(lockedFaces.length).toBeGreaterThan(0)
+    lockedFaces.forEach((face) => expect(face).not.toHaveClass('clay'))
   })
 
   it('uses soft token shadows instead of hard offset shadows in quest map chrome', () => {

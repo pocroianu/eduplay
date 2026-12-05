@@ -586,7 +586,7 @@ function TeacherOwnedActivitiesPanel({
                     backgroundColor: 'var(--color-surface)',
                     borderColor: 'var(--color-outline-variant)',
                     color: 'var(--color-on-surface)',
-                    fontFamily: 'var(--font-lexend)',
+                    fontFamily: 'var(--font-body)',
                     fontSize: 14,
                     fontWeight: 700,
                     minHeight: 44,

@@ -8,6 +8,7 @@ import { Button, Card, Pill, useToast } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { reviewActivitySubmission } from '../actions'
 import type { TeacherReviewQueueItem } from '../types'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface TeacherReviewQueueProps {
   items: TeacherReviewQueueItem[]
@@ -233,9 +234,7 @@ export function TeacherReviewQueue({ items }: TeacherReviewQueueProps) {
               <Icon name="BookOpen" size={18} weight="bold" />
             </span>
             <p className="text-sm font-bold text-on-surface">
-              {items.length === 1
-                ? '1 răspuns de verificat'
-                : `${items.length} răspunsuri de verificat`}
+              {formatCount(items.length, RO_FORMS.answerToReview)}
             </p>
           </div>
           <Pill tone="sun">{items.length}</Pill>

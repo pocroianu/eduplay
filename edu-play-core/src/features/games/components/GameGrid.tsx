@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { staggerContainer } from '@/config/animations'
@@ -15,7 +15,7 @@ interface GameGridProps {
 export function GameGrid({ games, emptyMessage = 'Nu există jocuri în această categorie' }: GameGridProps) {
   if (games.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 px-4 bg-surface-container-lowest rounded-2xl shadow-soft">
+      <div className="flex flex-col items-center justify-center py-16 px-4 clay bg-surface-container-lowest">
         <Icon name="GameController" size={64} className="text-outline-variant mb-4" />
         <p className="text-on-surface-variant text-lg text-center">
           {emptyMessage}

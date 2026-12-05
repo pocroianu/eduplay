@@ -47,9 +47,9 @@ describe('ChunkyButton', () => {
   });
 
   it.each([
-    ['sm', 'py-2', 'text-body-sm', 'rounded-md'],
-    ['md', 'py-3', 'text-body', 'rounded-md'],
-    ['lg', 'py-4', 'text-title', 'rounded-lg'],
+    ['sm', 'py-2', 'text-body-sm', 'rounded-lg'],
+    ['md', 'py-3', 'text-body', 'rounded-lg'],
+    ['lg', 'py-4', 'text-title', 'rounded-clay'],
   ] as const)(
     'renders size=%s with padding %s, font %s, radius %s',
     (size, paddingClass, fontClass, radiusClass) => {
@@ -200,9 +200,9 @@ describe('ChunkyButton', () => {
     });
 
     it.each([
-      ['sm', 'py-2', 'text-body-sm', 'rounded-md'],
-      ['md', 'py-3', 'text-body', 'rounded-md'],
-      ['lg', 'py-4', 'text-title', 'rounded-lg'],
+      ['sm', 'py-2', 'text-body-sm', 'rounded-lg'],
+      ['md', 'py-3', 'text-body', 'rounded-lg'],
+      ['lg', 'py-4', 'text-title', 'rounded-clay'],
     ] as const)(
       'renders link size=%s with padding %s, font %s, radius %s',
       (size, paddingClass, fontClass, radiusClass) => {

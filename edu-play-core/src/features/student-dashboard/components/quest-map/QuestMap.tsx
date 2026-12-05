@@ -7,10 +7,10 @@ import {
   DuoAvatar,
   type VulpitaMood,
 } from '@/shared/components/ui/kit'
-import { formatNumber } from '@/lib/i18n/formatters'
+import { KidReveal } from '@/shared/components/celebration'
 import { ROUTES } from '@/shared/lib/constants/routes'
 import { QuestNode } from './QuestNode'
-import { QuestPath } from './QuestPath'
+import { QuestConnector } from './QuestPath'
 import { StatBubble } from './StatBubble'
 import { TodaysLessons } from './TodaysLessons'
 import { VulpitaPanel } from './VulpitaPanel'
@@ -42,60 +42,30 @@ function pickMood(units: QuestUnit[], remainingLessons: number): VulpitaMood {
   return 'cheer'
 }
 
-const UNIT_LABEL_STYLE: Record<QuestNodeState, CSSProperties> = {
-  active: {
-    backgroundColor: 'var(--color-gold-soft)',
-    border: '2px solid var(--color-gold)',
-    boxShadow: 'var(--shadow-soft)',
-    color: 'var(--color-on-surface)',
-  },
-  done: {
-    backgroundColor: 'var(--color-surface-container-lowest)',
-    border: '1px solid var(--color-outline-variant)',
-    boxShadow: 'var(--shadow-soft-sm)',
-    color: 'var(--color-on-surface)',
-  },
-  upcoming: {
-    backgroundColor: 'var(--color-surface-container-lowest)',
-    border: '1px solid var(--color-outline-variant)',
-    boxShadow: 'var(--shadow-soft-sm)',
-    color: 'var(--color-on-surface)',
-  },
-  locked: {
-    backgroundColor: 'var(--color-surface-container-lowest)',
-    border: '1px solid var(--color-outline-variant)',
-    boxShadow: 'var(--shadow-soft-sm)',
-    color: 'var(--color-on-surface-muted)',
-  },
+const UNIT_LABEL_CLASS: Record<QuestNodeState, string> = {
+  active: 'bg-primary-wash text-on-surface',
+  done: 'bg-surface-container-lowest text-on-surface',
+  upcoming: 'bg-surface-container-lowest text-on-surface',
+  locked: 'bg-surface-container text-on-surface-muted',
 }
 
-const GUIDANCE_PILL_STYLE: Record<QuestNodeState, CSSProperties> = {
-  active: {
-    backgroundColor: 'var(--color-gold)',
-    color: 'var(--color-on-gold)',
-  },
-  done: {
-    backgroundColor: 'var(--color-primary-soft)',
-    color: 'var(--color-primary-deep)',
-  },
-  upcoming: {
-    backgroundColor: 'var(--color-blue-soft)',
-    color: 'var(--color-blue-deep)',
-  },
-  locked: {
-    backgroundColor: 'var(--color-surface-container)',
-    color: 'var(--color-on-surface-muted)',
-  },
+const GUIDANCE_PILL_CLASS: Record<QuestNodeState, string> = {
+  active: 'bg-primary text-on-primary',
+  done: 'bg-success-soft text-success-deep',
+  upcoming: 'bg-primary-soft text-primary-deep',
+  locked: 'bg-surface-container-high text-on-surface-muted',
 }
 
 function QuestUnitRow({
   unit,
   index,
   showLockHint,
+  isLast,
 }: {
   unit: QuestUnit
   index: number
   showLockHint: boolean
+  isLast: boolean
 }) {
   const { t } = useTranslation('student')
   const isEven = index % 2 === 0
@@ -107,7 +77,12 @@ function QuestUnitRow({
   })
 
   return (
-    <li className={`flex ${isEven ? 'justify-start pl-6' : 'justify-end pr-6'}`}>
+    <li className="relative flex min-h-[124px] items-center">
+      {isLast ? null : <QuestConnector fromLeft={isEven} state={unit.state} />}
+      <KidReveal
+        index={index}
+        className={`relative z-10 flex w-full ${isEven ? 'justify-start pl-6' : 'justify-end pr-6'}`}
+      >
       <div className={`flex items-center gap-3.5 ${isEven ? '' : 'flex-row-reverse'}`}>
         <QuestNode
           state={unit.state}
@@ -116,20 +91,19 @@ function QuestUnitRow({
           ariaLabel={ariaLabel}
         />
         <div
-          className="max-w-[220px] rounded-md px-4 py-2.5 text-[18px] font-bold tracking-tight"
-          style={UNIT_LABEL_STYLE[unit.state]}
+          className={`clay max-w-[220px] px-4 py-2.5 font-headline text-[18px] font-bold tracking-tight ${UNIT_LABEL_CLASS[unit.state]}`}
         >
           <span className="block">{unit.label}</span>
           {unit.state !== 'locked' || showLockHint ? (
             <span
-              className="mt-1 inline-flex rounded-full px-2.5 py-0.5 text-[18px] font-bold leading-tight"
-              style={GUIDANCE_PILL_STYLE[unit.state]}
+              className={`mt-1 inline-flex rounded-full px-2.5 py-0.5 font-body text-[18px] font-bold leading-tight ${GUIDANCE_PILL_CLASS[unit.state]}`}
             >
               {stateGuidance}
             </span>
           ) : null}
         </div>
       </div>
+      </KidReveal>
     </li>
   )
 }
@@ -150,17 +124,17 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
   return (
     <div
       data-mode="kid"
-      className="grid min-h-screen w-full grid-cols-1 bg-primary-wash font-body text-on-surface lg:grid-cols-[1.5fr_360px]"
+      className="grid min-h-screen w-full grid-cols-1 bg-surface-kid font-body text-on-surface lg:grid-cols-[1.5fr_380px]"
     >
       <section
         aria-labelledby="quest-map-heading"
         className="relative overflow-y-auto px-5 py-5 md:px-8 md:py-6"
       >
-        <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
+        <header className="clay mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-surface-container-lowest p-4">
+          <div className="flex min-w-[min(100%,20rem)] flex-1 items-center gap-3">
             <DuoAvatar name={profile.fullName} size={56} ring="var(--color-gold)" />
             <div>
-              <h1 id="quest-map-heading" className="text-[22px] font-bold tracking-tight">
+              <h1 id="quest-map-heading" className="font-headline text-[26px] font-bold leading-tight tracking-tight">
                 {t('questMap.greeting', { name: profile.firstName })}
               </h1>
               <p className="text-[18px] font-semibold text-on-surface-variant">
@@ -181,7 +155,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
             <StatBubble
               tone="gold"
               glyph="xp"
-              big={formatNumber(stats.weeklyXp)}
+              big={stats.weeklyXp}
               small={t('questMap.stats.weeklyXp')}
               ariaLabel={`${stats.weeklyXp} ${t('questMap.stats.weeklyXp')}`}
             />
@@ -197,18 +171,18 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
           </div>
         </header>
 
-        <div
-          className="relative"
-          style={{ minHeight: Math.max(units.length, 1) * 110 + 80 }}
-        >
-          <QuestPath rows={units.length} />
-          <ol className="relative z-10 flex flex-col gap-7">
+        <div className="relative">
+          <ol
+            className="relative flex flex-col gap-[var(--quest-row-gap)]"
+            style={{ '--quest-row-gap': '16px' } as CSSProperties}
+          >
             {units.map((unit, index) => (
               <QuestUnitRow
                 key={unit.id}
                 unit={unit}
                 index={index}
                 showLockHint={index === firstLockedIndex}
+                isLast={index === units.length - 1}
               />
             ))}
           </ol>
@@ -217,7 +191,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
 
       <aside
         aria-label="Vulpița și lecțiile de azi"
-        className="flex flex-col gap-4 overflow-y-auto border-l-[3px] border-outline-variant bg-surface-container-lowest px-5 py-5"
+        className="clay m-5 flex flex-col gap-4 overflow-y-auto bg-surface-container-lowest px-5 py-5 lg:ml-0"
       >
         <VulpitaPanel mood={mood} remainingLessons={remainingLessons} />
 

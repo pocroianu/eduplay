@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Tabs } from '@mantine/core';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
@@ -25,6 +25,7 @@ interface ChildInfo {
 }
 
 import type { FeedItem as ActivityItemForFeed } from './activity-feed';
+import { formatCount } from '@/lib/i18n/plural'
 
 const CHILD_DETAIL_TABS = [
   {
@@ -194,7 +195,7 @@ export function ChildDetailContent({
             {streak > 0 && (
               <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-alt px-4 py-2 text-sm font-bold text-on-surface">
                 <Icon name="Fire" size={18} aria-hidden />
-                {streak === 1 ? '1 zi consecutivă' : `${streak} zile consecutive`}
+                {formatCount(streak, { one: 'zi consecutivă', few: 'zile consecutive', other: 'de zile consecutive' })}
               </div>
             )}
           </div>

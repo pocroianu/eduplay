@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { Progress, Radio, Switch } from "@mantine/core";
 import {
   Button,
-  Card,
   ConfirmDialog,
   MantineBoundary,
   ToastProvider,
@@ -133,7 +132,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
 
   return (
     <div className="space-y-8 bg-surface md:space-y-10">
-      <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+      <div className="clay bg-surface-container-lowest overflow-hidden p-0">
         <div className="flex flex-col gap-5 p-5 md:flex-row md:items-center md:p-6">
           <div className="relative shrink-0">
             <div className="h-24 w-24 overflow-hidden rounded-lg border border-outline-variant bg-surface-container md:h-28 md:w-28">
@@ -146,7 +145,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
                 priority
               />
             </div>
-            <span className="absolute -bottom-2 -right-2 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-base font-semibold text-on-surface shadow-soft-sm">
+            <span className="absolute -bottom-2 -right-2 clay bg-surface-container-lowest px-2.5 py-1 text-base font-semibold text-on-surface shadow-soft-sm">
               Nivel {profile.stats.level}
             </span>
           </div>
@@ -155,7 +154,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
             <p className="text-base font-semibold text-on-surface-variant">
               {stageLabel}
             </p>
-            <h1 className="mt-1 text-3xl font-semibold text-on-surface md:text-4xl">
+            <h1 className="mt-1 text-3xl font-headline font-bold text-on-surface md:text-4xl">
               {firstName}
             </h1>
             <p className="mt-2 text-[18px] text-on-surface-variant">
@@ -202,7 +201,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
             Schimbă avatarul
           </Button>
         </div>
-      </Card>
+      </div>
 
       <section aria-labelledby="profile-rezumat-heading" className="space-y-3">
         <SectionTitle
@@ -211,7 +210,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           title="Progresul tău"
           description="Câte progrese ai făcut până acum"
         />
-        <Card className="grid grid-cols-1 divide-y divide-outline-variant border border-outline-variant bg-surface-container-lowest p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
+        <div className="clay bg-surface-container-lowest grid grid-cols-1 divide-y divide-outline-variant/60 p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
           <SummaryCell
             icon="GameController"
             label="Jocuri jucate"
@@ -232,7 +231,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
             label="Nivel actual"
             value={profile.stats.level}
           />
-        </Card>
+        </div>
       </section>
 
       <section aria-labelledby="profile-setari-heading" className="space-y-3">
@@ -242,7 +241,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           title="Preferințe"
           description="Personalizează cum arată și sună aplicația"
         />
-        <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+        <div className="clay bg-surface-container-lowest overflow-hidden p-0">
           <ToggleRow
             label="Sunete"
             description="Efecte sonore în jocuri și pe ecranul de premii"
@@ -272,7 +271,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           />
           <Divider />
           <LanguageRow />
-        </Card>
+        </div>
       </section>
 
       <section
@@ -285,7 +284,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           title="Cont"
           description="PIN-ul tău și ieșirea din cont"
         />
-        <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+        <div className="clay bg-surface-container-lowest overflow-hidden p-0">
           <SecurityRow
             icon="Key"
             title="Schimbă PIN-ul"
@@ -320,7 +319,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
               Deconectează-mă
             </Button>
           </div>
-        </Card>
+        </div>
       </section>
 
       <AvatarPickerDialog
@@ -382,7 +381,7 @@ function SectionTitle({ id, eyebrow, title, description }: SectionTitleProps) {
       <p className="text-base font-semibold text-on-surface-variant">
         {eyebrow}
       </p>
-      <h2 id={id} className="mt-1 text-2xl font-semibold text-on-surface">
+      <h2 id={id} className="mt-1 text-2xl font-headline font-bold text-on-surface">
         {title}
       </h2>
       <p className="mt-1 text-[18px] text-on-surface-variant">{description}</p>

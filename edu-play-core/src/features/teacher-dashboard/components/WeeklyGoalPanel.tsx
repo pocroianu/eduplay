@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { BackgroundGlyph, DuoCard, DuoProgress } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 

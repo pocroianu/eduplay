@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'motion/react';
 import {
   DEFAULT_PREFERENCES,
   type PreferencesFormData,
@@ -46,7 +46,7 @@ function getSystemPrefersDark(): boolean {
 }
 
 /**
- * Wires student preferences through React context + framer-motion's
+ * Wires student preferences through React context + motion's
  * `MotionConfig`. Setting `reduced_motion: true` flips MotionConfig to
  * `reducedMotion="always"` so every framer animation in the tree is bypassed
  * without each component needing its own `useReducedMotion()` guard. When

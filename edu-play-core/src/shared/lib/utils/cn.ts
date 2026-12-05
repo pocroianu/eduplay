@@ -1,24 +1,29 @@
-type ClassValue = string | null | false | undefined | ClassValue[];
+import { clsx, type ClassValue } from 'clsx';
+import { extendTailwindMerge } from 'tailwind-merge';
 
 /**
- * Join className values conditionally, flattening nested arrays and dropping
- * falsy entries. Intentionally tiny — we don't pull in `clsx`/`tailwind-merge`
- * because the UI kit uses variant functions that already produce clean
- * single-source class strings.
+ * `tailwind-merge` configured with EduPlay's custom theme tokens (see
+ * `src/app/globals.css`). Without this, twMerge reads `text-body` / `text-title`
+ * as text colours and `shadow-soft` / `rounded-clay` as unknown, and silently drops
+ * the wrong class when they sit next to a real colour, shadow or radius.
  */
-export function cn(...values: ClassValue[]): string {
-  const parts: string[] = [];
-  const walk = (value: ClassValue): void => {
-    if (!value) return;
-    if (Array.isArray(value)) {
-      for (const v of value) walk(v);
-      return;
-    }
-    if (typeof value === 'string') {
-      const str = value.trim();
-      if (str) parts.push(str);
-    }
-  };
-  for (const v of values) walk(v);
-  return parts.join(' ');
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [{ text: ['body', 'body-sm', 'title'] }],
+      'font-family': [{ font: ['display', 'headline', 'body', 'label'] }],
+      shadow: [
+        { shadow: ['soft-sm', 'soft', 'soft-md', 'soft-lg', 'popover', 'modal', 'inner-soft', 'clay', 'clay-pressed'] },
+      ],
+      rounded: [{ rounded: ['pill', 'clay', 'kid-button'] }],
+    },
+  },
+});
+
+/**
+ * Join className values conditionally (clsx) and resolve conflicting Tailwind
+ * utilities, last one wins (tailwind-merge). shadcn-compatible `cn`.
+ */
+export function cn(...inputs: ClassValue[]): string {
+  return twMerge(clsx(inputs));
 }

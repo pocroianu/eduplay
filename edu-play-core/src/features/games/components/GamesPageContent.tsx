@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
 import Link from 'next/link'
 import { ROUTES } from '@/shared/lib/constants'
@@ -85,21 +85,21 @@ export function GamesPageContent({
             <Icon name="ArrowLeft" />
             Înapoi
           </Link>
-          <h1 className="text-2xl font-bold text-on-surface">
+          <h1 className="font-headline text-3xl font-bold text-on-surface">
             Toate jocurile
           </h1>
         </div>
 
         {/* Stats */}
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 bg-gold-soft px-4 py-2 rounded-xl shadow-soft">
-            <Icon name="Star" size={24} className="text-gold" />
+          <div className="clay flex items-center gap-2 rounded-full bg-gold-soft px-5 py-2">
+            <Icon name="Star" size={24} weight="fill" className="text-gold" />
             <span className="font-bold text-xl text-on-surface">
               {displayStats.totalStars}
             </span>
           </div>
-          <div className="flex items-center gap-2 bg-primary-container/30 px-4 py-2 rounded-xl shadow-soft">
-            <Icon name="Trophy" size={24} className="text-primary" />
+          <div className="clay flex items-center gap-2 rounded-full bg-primary-soft px-5 py-2">
+            <Icon name="Trophy" size={24} className="text-primary-deep" />
             <span className="font-bold text-xl text-on-surface">
               {displayStats.completedGames}
             </span>

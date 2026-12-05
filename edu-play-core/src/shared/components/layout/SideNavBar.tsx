@@ -111,7 +111,9 @@ const studentRailStyle: CSSProperties = {
 }
 
 const studentProfileStyle: CSSProperties = {
-  border: '1px solid var(--color-outline-variant)',
+  border: 'var(--border-clay) solid var(--color-surface-container-lowest)',
+  boxShadow: 'var(--shadow-clay)',
+  borderRadius: 'var(--radius-clay)',
   background: 'var(--color-surface-container-lowest)',
 }
 
@@ -124,9 +126,11 @@ const studentAvatarStyle: CSSProperties = {
 
 const studentNavStyle: StyleWithVars = {
   minHeight: 64,
-  borderRadius: 24,
+  borderRadius: 'var(--radius-clay)',
+  border: 'var(--border-clay) solid transparent',
+  fontFamily: 'var(--font-display)',
+  fontSize: 18,
   color: 'var(--color-on-surface-variant)',
-  fontSize: 16,
   fontWeight: 600,
   '--nl-hover': 'var(--color-surface-container)',
 }
@@ -137,13 +141,18 @@ const studentNavActiveStyle: StyleWithVars = {
   fontWeight: 700,
   '--nl-bg': 'var(--color-primary-soft)',
   '--nl-color': 'var(--color-primary-deep)',
+  borderColor: 'var(--color-surface-container-lowest)',
+  boxShadow: 'var(--shadow-clay)',
 }
+
+const studentNavLabelStyles = { label: { fontSize: 18 } }
 
 const studentLogoutStyle: CSSProperties = {
   minHeight: 64,
-  borderRadius: 24,
+  borderRadius: 'var(--radius-clay)',
   justifyContent: 'flex-start',
   color: 'var(--color-coral-deep)',
+  fontSize: 18,
   fontWeight: 600,
 }
 
@@ -364,8 +373,8 @@ function StudentSideNav({
         data-testid="side-nav"
         data-nav-variant="student"
       >
-        <Stack h="100%" gap="md" p="md">
-          <Paper radius={20} p="sm" style={studentProfileStyle}>
+        <Stack h="100%" w="100%" gap="md" p="md">
+          <Paper p="sm" style={studentProfileStyle}>
             <Group gap="sm" wrap="nowrap">
               <Avatar radius="xl" size={44} style={studentAvatarStyle}>
                 {profile?.avatar_url ? (
@@ -400,6 +409,7 @@ function StudentSideNav({
                   noWrap
                   label={item.label}
                   leftSection={<Icon name={item.icon} weight={isActive || item.filled ? 'fill' : 'regular'} aria-hidden />}
+                  styles={studentNavLabelStyles}
                   style={isActive ? studentNavActiveStyle : studentNavStyle}
                 />
               )

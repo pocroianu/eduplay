@@ -1,7 +1,7 @@
 "use client";
 
 import { Progress, RingProgress } from "@mantine/core";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 import { cn } from "@/shared/lib/utils/cn";
 import { MantineBoundary } from "./MantineBoundary";
 

@@ -72,9 +72,9 @@ const railCollapsedStyle: CSSProperties = {
 };
 
 const headingStyle: CSSProperties = {
-  color: 'var(--color-purple-deep)',
-  fontFamily: 'var(--font-headline)',
-  fontSize: 18,
+  color: 'var(--color-primary)',
+  fontFamily: 'var(--font-display)',
+  fontSize: 24,
   fontWeight: 700,
   letterSpacing: '-0.01em',
   lineHeight: 1.2,
@@ -122,10 +122,10 @@ const navLinkBaseStyle: StyleWithVars = {
 
 const navLinkActiveStyle: StyleWithVars = {
   ...navLinkBaseStyle,
-  color: 'var(--color-purple-deep)',
-  fontWeight: 600,
-  '--nl-bg': 'var(--color-purple-wash)',
-  '--nl-color': 'var(--color-purple-deep)',
+  color: 'var(--color-primary-deep)',
+  fontWeight: 700,
+  '--nl-bg': 'var(--color-primary-soft)',
+  '--nl-color': 'var(--color-primary-deep)',
 };
 
 const collapsedIconStyle: CSSProperties = {
@@ -138,8 +138,8 @@ const collapsedIconStyle: CSSProperties = {
 
 const collapsedIconActiveStyle: CSSProperties = {
   ...collapsedIconStyle,
-  background: 'var(--color-purple-wash)',
-  color: 'var(--color-purple-deep)',
+  background: 'var(--color-primary-soft)',
+  color: 'var(--color-primary-deep)',
 };
 
 const avatarStyle: CSSProperties = {
@@ -149,7 +149,7 @@ const avatarStyle: CSSProperties = {
 };
 
 const classAvatarStyle: CSSProperties = {
-  background: 'var(--color-purple-deep)',
+  background: 'var(--color-primary-deep)',
   color: 'var(--color-surface-container-lowest)',
   fontWeight: 600,
 };

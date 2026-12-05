@@ -1,7 +1,7 @@
 "use client";
 
 import { Drawer } from "@mantine/core";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/shared/components/ui/Icon";
 import { MantineBoundary } from "@/shared/components/ui/kit";

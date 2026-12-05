@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
 import {
   Button,

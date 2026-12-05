@@ -1,6 +1,5 @@
 "use client";
 
-import { MantineBoundary } from "./MantineBoundary";
 import { cn } from "@/shared/lib/utils/cn";
 
 import { Icon } from "@/shared/components/ui/Icon";
@@ -50,11 +49,7 @@ export interface SegmentedTabsProps {
  */
 
 export function SegmentedTabs(props: SegmentedTabsProps) {
-  return (
-    <MantineBoundary>
-      <SegmentedTabsContent {...props} />
-    </MantineBoundary>
-  );
+  return <SegmentedTabsContent {...props} />;
 }
 
 function SegmentedTabsContent({
@@ -76,7 +71,7 @@ function SegmentedTabsContent({
         role="group"
         aria-label={ariaLabel}
         className={cn(
-          "flex gap-2 rounded-2xl border border-outline-variant bg-surface-container-lowest p-1 shadow-soft-sm",
+          "clay flex gap-2 bg-surface-container-lowest p-1",
 
           className,
         )}
@@ -91,11 +86,11 @@ function SegmentedTabsContent({
               aria-pressed={selected}
               onClick={() => onChange(tab.value)}
               className={cn(
-                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold text-sm transition-colors focus-ring",
+                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold text-lg transition-colors focus-ring clay-press",
 
                 selected
-                  ? "bg-primary text-on-primary shadow-soft-sm"
-                  : "text-on-surface hover:bg-surface-container",
+                  ? "bg-primary text-on-primary shadow-soft"
+                  : "text-on-surface hover:bg-primary-soft hover:text-primary-deep",
               )}
             >
               {tab.icon && (
@@ -115,7 +110,7 @@ function SegmentedTabsContent({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "flex gap-1 rounded-full border border-outline-variant bg-surface-container-high p-1",
+        "flex gap-1 rounded-xl border border-outline bg-surface-container p-1",
         className,
       )}
     >
@@ -129,11 +124,11 @@ function SegmentedTabsContent({
             aria-pressed={selected}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex-1 flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-full font-label font-bold text-sm transition-colors focus-ring",
+              "flex-1 flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg font-label font-bold text-sm transition-colors focus-ring",
 
               selected
                 ? "bg-primary text-on-primary shadow-soft-sm"
-                : "text-on-surface-variant hover:bg-surface-container",
+                : "text-on-surface-variant hover:bg-primary-soft hover:text-primary-deep",
             )}
           >
             {tab.icon && (

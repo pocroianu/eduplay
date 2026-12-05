@@ -9,7 +9,7 @@ import {
 
 const reducedMotionState = { value: false };
 
-vi.mock('framer-motion', () => {
+vi.mock('motion/react', () => {
   const stripMotionProps = (props: Record<string, unknown>) => {
     const {
       initial: _initial,

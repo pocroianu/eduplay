@@ -8,6 +8,7 @@ import { getServerLanguage, preloadNamespaces } from '@/lib/i18n/server'
 import { createClient } from '@/lib/supabase/server'
 import { ROUTES } from '@/shared/lib/constants'
 import { Icon } from '@/shared/components/ui/Icon'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 export default async function TeacherActivityReviewPage() {
   const supabase = await createClient()
@@ -61,7 +62,7 @@ export default async function TeacherActivityReviewPage() {
               </div>
             </div>
             <div className="rounded-2xl bg-primary-soft px-4 py-3 text-sm font-bold text-primary-deep">
-              {items.length === 1 ? '1 răspuns de verificat' : `${items.length} răspunsuri de verificat`}
+              {formatCount(items.length, RO_FORMS.answerToReview)}
             </div>
           </div>
 

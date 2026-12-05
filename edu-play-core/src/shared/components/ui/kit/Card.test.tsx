@@ -17,14 +17,11 @@ describe('Card', () => {
     );
     expect(screen.getByText('Body')).toBeInTheDocument();
   });
-  it('uses EduPlay standard card chrome without scale-hover behavior', () => {
+  it('uses flat-soft standard card chrome without scale-hover behavior', () => {
     renderWithMantine(<Card>Standard card</Card>);
     const card = screen.getByText('Standard card').closest('div') as HTMLElement;
-    expect(card).toHaveClass('mantine-Card-root');
-    expect(card.style.getPropertyValue('--kit-card-bg')).toBe(
-      'var(--color-surface-container-lowest)',
-    );
-    expect(card.style.boxShadow).toBe('var(--shadow-soft-sm)');
+    expect(card).toHaveAttribute('data-slot', 'card');
+    expect(card).toHaveClass('bg-surface-container-lowest', 'border-outline', 'rounded-xl', 'shadow-soft-sm');
     expect(card.className).not.toMatch(/hover:scale-|group-hover:scale-/);
   });
 
@@ -43,19 +40,18 @@ describe('Card', () => {
     expect(screen.getByText('Content')).toBeInTheDocument();
   });
 
-  it('renders kid mode with EduPlay card chrome instead of depth shadows', () => {
+  it('renders kid mode as a clay surface', () => {
     renderWithMantine(
       <Card mode="kid" tone="lime" depth={6}>
         Kid card
       </Card>,
     );
     const card = screen.getByText('Kid card').closest('div') as HTMLElement;
-    expect(card).toHaveClass('mantine-Card-root');
-    expect(card.style.borderRadius).toBe('8px');
-    expect(card.style.boxShadow).toBe('var(--shadow-soft-sm)');
+    expect(card).toHaveClass('clay', 'bg-primary');
+    expect(card).not.toHaveClass('shadow-soft-sm');
   });
 
-  it('uses thin tonal kid-mode chrome instead of chunky borders', () => {
+  it('tints kid sky cards softly instead of using a chunky border', () => {
     renderWithMantine(
       <Card mode="kid" tone="sky" depth={6}>
         Kid card
@@ -63,8 +59,6 @@ describe('Card', () => {
     );
 
     const card = screen.getByText('Kid card').closest('div') as HTMLElement;
-    expect(card.style.border).toBe('1px solid var(--color-blue-dim)');
-    expect(card.style.boxShadow).toBe('var(--shadow-soft-sm)');
-    expect(card.style.border).not.toContain('var(--color-on-surface)');
+    expect(card).toHaveClass('clay', 'bg-blue-soft');
   });
 });

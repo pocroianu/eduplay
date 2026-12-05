@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export default function AdminFlagsPage() {
   return (
     <AdminPlaceholderPage
-      eyebrow="PANOU ADMINISTRATIV / FUNCȚIONALITĂȚI"
+      eyebrow="Panou administrativ / Funcționalități"
       title="Funcționalități"
       subtitle="Activează, dezactivează sau țintește lansările graduale."
       icon="ToggleRight"

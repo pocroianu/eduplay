@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { getCategoryConfig } from '@/features/games'
 import { ROUTES } from '@/shared/lib/constants/routes'
 import { Icon } from '@/shared/components/ui/Icon';
+import { ShineBorder } from '@/shared/components/ui/shadcn/shine-border'
 import {
   fadeInUp,
   staggerContainer,
@@ -70,6 +71,7 @@ export function PreschoolDashboard({
   activities = [],
 }: PreschoolDashboardProps) {
   const { t } = useTranslation('student')
+  const reduceMotion = useReducedMotion()
   const featuredAssignment = assignments.find((a) => a.games !== null)
   const featuredAssignmentGame = featuredAssignment?.games
   const featuredGame = featuredAssignmentGame
@@ -100,7 +102,7 @@ export function PreschoolDashboard({
 
   return (
     <>
-      <div className="space-y-12 bg-surface">
+      <div className="space-y-12 bg-surface-kid">
         {/* Hero Bento Section */}
         <motion.section
           variants={staggerContainer}
@@ -112,7 +114,7 @@ export function PreschoolDashboard({
           <motion.div variants={fadeInUp} className="md:col-span-2">
             <Link
               href={featuredHref}
-              className="group relative block h-64 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm transition-shadow hover:shadow-soft md:h-80"
+              className="group clay clay-press relative block h-64 overflow-hidden bg-surface-container-lowest focus-ring md:h-80"
             >
               <div className="absolute inset-0 bg-primary-soft" />
               {featuredGame?.thumbnail_url && (
@@ -136,12 +138,17 @@ export function PreschoolDashboard({
                     {getCategoryConfig(featuredGame.category).label}
                   </p>
                 )}
-                <motion.span
-                  className="mt-4 inline-flex min-h-16 w-fit items-center gap-2 rounded-full bg-primary px-7 py-3 text-lg font-bold text-on-primary shadow-soft-sm transition-colors hover:bg-primary-dim"
-                >
+                <span className="clay relative mt-4 inline-flex min-h-16 w-fit items-center gap-2 rounded-full bg-primary px-7 py-3 font-headline text-xl font-bold text-on-primary transition-colors group-hover:bg-primary-dim">
                   <Icon name="Play" weight="fill" />
                   {t('preschool.featured.playNow')}
-                </motion.span>
+                  {reduceMotion ? null : (
+                    <ShineBorder
+                      borderWidth={3}
+                      duration={8}
+                      shineColor={['var(--color-gold)', 'var(--color-accent)']}
+                    />
+                  )}
+                </span>
               </div>
             </Link>
           </motion.div>
@@ -149,7 +156,7 @@ export function PreschoolDashboard({
           {/* Daily Mission Card */}
           <motion.div
             variants={staggerItem}
-            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm md:p-8"
+            className="clay relative flex flex-col justify-between overflow-hidden bg-surface-container-lowest p-6 md:p-8"
           >
             <div className="z-10">
               <h3 className="font-headline text-2xl font-bold leading-tight text-on-surface">
@@ -172,10 +179,10 @@ export function PreschoolDashboard({
                     <motion.div
                       key={i}
                       variants={isFilled ? fadeInUp : staggerItem}
-                      className={`flex h-9 w-9 items-center justify-center min-[360px]:h-10 min-[360px]:w-10 rounded-full border border-outline-variant ${
+                      className={`flex h-9 w-9 items-center justify-center min-[360px]:h-10 min-[360px]:w-10 rounded-full ${
                         isFilled
-                          ? 'bg-gold-soft'
-                          : 'bg-surface-container'
+                          ? 'bg-gold-soft shadow-soft-sm'
+                          : 'bg-surface-container-high'
                       }`}
                     >
                       <Icon
@@ -188,7 +195,7 @@ export function PreschoolDashboard({
                   )
                 })}
               </motion.div>
-              <span className="text-3xl font-bold text-on-surface">
+              <span className="font-headline text-3xl font-bold tabular-nums text-on-surface">
                 {dailyStarProgress}/{dailyStarGoal}
               </span>
             </div>
@@ -199,14 +206,14 @@ export function PreschoolDashboard({
         <section>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-lowest text-primary shadow-soft-sm" aria-hidden="true">
+              <div className="clay flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary" aria-hidden="true">
                 <Icon name="RocketLaunch" weight="fill" className="text-primary" />
               </div>
               <h2 className="font-headline text-xl font-bold text-on-surface min-[360px]:text-2xl md:text-3xl">{t('preschool.newGames.title')}</h2>
             </div>
             <Link
               href={ROUTES.STUDENT.ACTIVITIES}
-              className="flex min-h-16 items-center rounded-full px-3 text-lg font-bold text-primary hover:bg-primary-soft"
+              className="flex min-h-16 items-center rounded-full px-4 text-lg font-bold text-primary-deep hover:bg-primary-soft focus-ring"
             >
               {t('preschool.newGames.viewAll')}
             </Link>
@@ -220,9 +227,9 @@ export function PreschoolDashboard({
           >
             {newGames.map((game) => (
               <motion.div key={game.id} variants={staggerItem}>
-                <Link href={ROUTES.PLAY.ACTIVITY(game.id)} className="block">
+                <Link href={ROUTES.PLAY.ACTIVITY(game.id)} className="block rounded-clay focus-ring">
                   <motion.div
-                    className="group flex min-h-16 cursor-pointer flex-col items-center rounded-xl border border-outline-variant bg-surface-container-lowest p-4 text-center shadow-soft-sm transition-shadow hover:shadow-soft"
+                    className="group clay clay-press flex min-h-16 cursor-pointer flex-col items-center bg-surface-container-lowest p-4 text-center"
                   >
                     <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-surface-container">
                       {game.thumbnail_url ? (
@@ -264,7 +271,7 @@ export function PreschoolDashboard({
         {favorites.length > 0 && (
           <section className="pb-12">
             <div className="flex items-center gap-4 mb-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-lowest text-primary shadow-soft-sm" aria-hidden="true">
+              <div className="clay flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary" aria-hidden="true">
                 <Icon name="Heart" weight="fill" className="text-primary" />
               </div>
               <h2 className="font-headline text-2xl font-bold text-on-surface md:text-3xl">{t('preschool.favorites.title')}</h2>
@@ -272,9 +279,9 @@ export function PreschoolDashboard({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {favorites.map((game, index) => (
-                <Link key={game.id} href={ROUTES.PLAY.ACTIVITY(game.id)} className="block">
+                <Link key={game.id} href={ROUTES.PLAY.ACTIVITY(game.id)} className="block rounded-clay focus-ring">
                   <motion.div
-                    className="flex min-h-16 items-center gap-5 rounded-xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft-sm transition-shadow hover:shadow-soft"
+                    className="clay clay-press flex min-h-16 items-center gap-5 bg-surface-container-lowest p-5"
                   >
                     <div
                       className={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl ${
@@ -318,7 +325,7 @@ export function PreschoolDashboard({
         <Link
           href={featuredHref}
           aria-label={t('preschool.fab.ariaLabel')}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary shadow-soft-sm transition-colors hover:bg-primary-dim focus-ring"
+          className="clay clay-press flex h-16 w-16 items-center justify-center rounded-full bg-primary transition-colors hover:bg-primary-dim focus-ring"
         >
           <Icon name="Play" weight="fill" className="text-on-primary" size={32} />
         </Link>

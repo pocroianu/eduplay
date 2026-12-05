@@ -105,7 +105,7 @@ export default function NewClassForm() {
               root: {
                 borderRadius: rem(6),
                 color: 'var(--color-on-surface-variant)',
-                fontFamily: 'var(--font-lexend)',
+                fontFamily: 'var(--font-body)',
                 fontWeight: 700,
                 minHeight: rem(44),
                 paddingInline: rem(12),
@@ -174,7 +174,7 @@ export default function NewClassForm() {
                   root: {
                     borderRadius: rem(6),
                     color: 'var(--color-on-surface-variant)',
-                    fontFamily: 'var(--font-lexend)',
+                    fontFamily: 'var(--font-body)',
                     fontWeight: 700,
                     minHeight: rem(44),
                   },
@@ -190,7 +190,7 @@ export default function NewClassForm() {
                     backgroundColor: 'var(--color-primary)',
                     borderRadius: rem(6),
                     color: 'var(--color-on-primary)',
-                    fontFamily: 'var(--font-lexend)',
+                    fontFamily: 'var(--font-body)',
                     fontWeight: 700,
                     minHeight: rem(44),
                   },

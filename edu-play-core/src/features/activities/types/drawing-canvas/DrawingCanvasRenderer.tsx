@@ -1,5 +1,6 @@
 'use client';
 
+import { useRewardConfetti } from '@/shared/components/celebration';
 import {
   useCallback,
   useId,
@@ -12,7 +13,7 @@ import {
 } from 'react';
 import { Radio } from '@mantine/core';
 import { useRouter } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Button,
   ConfirmDialog,
@@ -89,6 +90,7 @@ export function DrawingCanvasRenderer({
   const [retryOnly, setRetryOnly] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [rewardArtifact, setRewardArtifact] = useState<string | null>(null);
+  useRewardConfetti(rewardArtifact !== null);
   const submittedImage = useRef<string | null>(null);
 
   const canUndo = selectCanUndo(state);
@@ -410,6 +412,7 @@ export function DrawingCanvasRenderer({
 
       <RewardModal
         open={rewardArtifact !== null}
+        decorativeConfetti={false}
         eyebrow="Trimis!"
         title="Frumos desen!"
         subtitle="L-am trimis familiei. Pot să-l vadă diseară."

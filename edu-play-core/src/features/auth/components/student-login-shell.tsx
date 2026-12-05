@@ -21,7 +21,7 @@ export function StudentLoginShell() {
     <AuthShell
       mode="kid"
       backLink={{ href: ROUTES.AUTH.LOGIN, label: t('login.studentPad.backLink') }}
-      className="bg-surface"
+      className="bg-surface-kid"
       mascotSlot={<StudentLoginMascot mood={mood} size={96} />}
     >
       <div className="flex flex-col gap-3">

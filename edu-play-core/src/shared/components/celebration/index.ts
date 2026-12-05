@@ -1,0 +1,5 @@
+export { fireCelebrationConfetti } from './fire-confetti'
+export { useRewardConfetti } from './use-reward-confetti'
+export { KidReveal, type KidRevealProps } from './KidReveal'
+export { AnimatedNumber, type AnimatedNumberProps } from './AnimatedNumber'
+export { useNewlyEarned } from './use-newly-earned'

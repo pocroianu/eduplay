@@ -35,7 +35,7 @@ export function SchoolAgeDashboard({
   activities = [],
 }: SchoolAgeDashboardProps) {
   return (
-    <div className="[&_[data-mode='kid']]:bg-surface [&_[data-mode='kid']]:text-on-surface [&_[data-mode='kid']_aside]:border-l [&_[data-mode='kid']_aside]:border-outline-variant [&_[data-mode='kid']_aside]:bg-surface-container-lowest [&_[data-mode='kid']_aside]:shadow-soft-sm [&_[data-mode='kid']_header]:rounded-xl [&_[data-mode='kid']_header]:border [&_[data-mode='kid']_header]:border-outline-variant [&_[data-mode='kid']_header]:bg-surface-container-lowest [&_[data-mode='kid']_header]:p-4 [&_[data-mode='kid']_header]:shadow-soft-sm [&_[data-mode='kid']_ol>li>div>div]:rounded-xl [&_[data-mode='kid']_ol>li>div>div]:border [&_[data-mode='kid']_ol>li>div>div]:border-outline-variant [&_[data-mode='kid']_ol>li>div>div]:shadow-soft-sm [&_[data-mode='kid']_ol>li>div>div]:text-lg">
+    <div>
       <QuestMap
       profile={{
         fullName: profile.full_name,

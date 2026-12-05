@@ -1,104 +1,45 @@
 'use client';
 
-import { MantineBoundary } from './MantineBoundary';
-import { type HTMLAttributes, type ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import {
-  Box,
-  Card as MantineCard,
-} from '@mantine/core';
+  Card as ShadcnCard,
+  CardContent,
+  CardHeader as ShadcnCardHeader,
+} from '@/shared/components/ui/shadcn/card';
+import { MantineBoundary } from './MantineBoundary';
 import { cn } from '@/shared/lib/utils/cn';
 
 type Mode = 'kid' | 'standard';
 type Tone = 'surface' | 'cream' | 'ink' | 'lime' | 'sun' | 'sky' | 'glass';
 type Padding = 'none' | 'sm' | 'md' | 'lg';
 
-const PADDING_SIZE: Record<Padding, number> = {
-  none: 0,
-  sm: 16,
-  md: 24,
-  lg: 32,
+const PADDING_CLASS: Record<Padding, string> = {
+  none: 'p-0',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
 };
 
-const KID_TONE_STYLE: Record<
-  Tone,
-  { bg: string; text: string; chrome: string }
-> = {
-  surface: {
-    bg: 'var(--color-surface)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline-variant)',
-  },
-  cream: {
-    bg: 'var(--color-surface)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline-variant)',
-  },
-  ink: {
-    bg: 'var(--color-surface-container)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline-variant)',
-  },
-  lime: {
-    bg: 'var(--color-primary)',
-    text: 'var(--color-surface)',
-    chrome: 'var(--color-primary-dim)',
-  },
-  sun: {
-    bg: 'var(--color-gold)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-gold-dim)',
-  },
-  sky: {
-    bg: 'var(--color-blue)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-blue-dim)',
-  },
-  glass: {
-    bg: 'var(--color-surface-container-lowest)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline-variant)',
-  },
+/** Kid cards are clay: the `clay` utility supplies the 3px border, radius and shadow. */
+const KID_TONE_CLASS: Record<Tone, string> = {
+  surface: 'bg-surface-container-lowest text-on-surface',
+  cream: 'bg-surface text-on-surface',
+  ink: 'bg-surface-container text-on-surface',
+  lime: 'bg-primary text-on-primary',
+  sun: 'bg-gold text-on-gold',
+  sky: 'bg-blue-soft text-blue-deep',
+  glass: 'bg-surface-container-lowest text-on-surface',
 };
 
-const STANDARD_TONE_STYLE: Record<
-  Tone,
-  { bg: string; text: string; chrome: string }
-> = {
-  surface: {
-    bg: 'var(--color-surface-container-lowest)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline)',
-  },
-  cream: {
-    bg: 'var(--color-surface)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline)',
-  },
-  ink: {
-    bg: 'var(--color-class-header)',
-    text: 'white',
-    chrome: 'var(--color-class-header)',
-  },
-  lime: {
-    bg: 'var(--color-primary-soft)',
-    text: 'var(--color-primary-deep)',
-    chrome: 'var(--color-outline)',
-  },
-  sun: {
-    bg: 'var(--color-gold-soft)',
-    text: 'var(--color-gold-deep)',
-    chrome: 'var(--color-outline)',
-  },
-  sky: {
-    bg: 'var(--color-blue-wash)',
-    text: 'var(--color-blue-deep)',
-    chrome: 'var(--color-outline)',
-  },
-  glass: {
-    bg: 'var(--color-surface-container-lowest)',
-    text: 'var(--color-on-surface)',
-    chrome: 'var(--color-outline)',
-  },
+/** Standard cards are flat-soft: 12px radius, 1px border, a light shadow. */
+const STANDARD_TONE_CLASS: Record<Tone, string> = {
+  surface: 'bg-surface-container-lowest text-on-surface border-outline',
+  cream: 'bg-surface text-on-surface border-outline',
+  ink: 'bg-class-header text-white border-class-header',
+  lime: 'bg-primary-soft text-primary-deep border-outline',
+  sun: 'bg-gold-soft text-gold-deep border-outline',
+  sky: 'bg-blue-wash text-blue-deep border-outline',
+  glass: 'bg-surface-container-lowest text-on-surface border-outline',
 };
 
 export interface CardProps
@@ -122,35 +63,32 @@ export function Card({
   depth: _depth = 5,
   shadow = true,
   className,
-  style,
   ...props
 }: CardProps) {
-  const toneStyle =
-    mode === 'kid' ? KID_TONE_STYLE[tone] : STANDARD_TONE_STYLE[tone];
-  const card = (
-    <MantineCard
-      className={cn('mantine-Card-root', className)}
-      padding={PADDING_SIZE[padding]}
-      radius={mode === 'kid' ? 8 : 12}
-      withBorder
-      style={{
-        '--kit-card-bg': toneStyle.bg,
-        '--kit-card-color': toneStyle.text,
-        '--kit-card-border': toneStyle.chrome,
-        backgroundColor: 'var(--kit-card-bg)',
-        border: `1px solid ${toneStyle.chrome}`,
-        borderRadius: mode === 'kid' ? 8 : 12,
-        boxShadow: shadow || mode === 'kid' ? 'var(--shadow-soft-sm)' : 'none',
-        color: 'var(--kit-card-color)',
-        ...style,
-      }}
+  const isKid = mode === 'kid';
+
+  // The boundary keeps Mantine-backed children (fields, selects) working when a
+  // Card renders outside the app-level MantineProvider, e.g. in isolated tests.
+  return (
+    <MantineBoundary>
+    <ShadcnCard
+      className={cn(
+        isKid
+          ? cn('clay', KID_TONE_CLASS[tone])
+          : cn(
+              'rounded-xl border',
+              STANDARD_TONE_CLASS[tone],
+              shadow ? 'shadow-soft-sm' : 'shadow-none',
+            ),
+        PADDING_CLASS[padding],
+        className,
+      )}
       {...props}
     >
       {children}
-    </MantineCard>
+    </ShadcnCard>
+    </MantineBoundary>
   );
-
-  return <MantineBoundary>{card}</MantineBoundary>;
 }
 
 export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
@@ -159,14 +97,12 @@ export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
 
 export function CardHeader({ children, className, ...props }: CardHeaderProps) {
   return (
-    <Box
-      className={className}
-      mb={16}
-      style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+    <ShadcnCardHeader
+      className={cn('mb-4 flex flex-col gap-2', className)}
       {...props}
     >
       {children}
-    </Box>
+    </ShadcnCardHeader>
   );
 }
 
@@ -176,12 +112,8 @@ export interface CardBodyProps extends HTMLAttributes<HTMLDivElement> {
 
 export function CardBody({ children, className, ...props }: CardBodyProps) {
   return (
-    <Box
-      className={className}
-      style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
-      {...props}
-    >
+    <CardContent className={cn('flex flex-col gap-3', className)} {...props}>
       {children}
-    </Box>
+    </CardContent>
   );
 }

@@ -4,7 +4,7 @@ import { Button, ThemeIcon } from '@mantine/core';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { BackgroundGlyph, DuoAvatar, DuoCard, RewardGlyph } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import { ROUTES } from '@/shared/lib/constants';

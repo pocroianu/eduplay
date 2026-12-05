@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useRouter } from 'next/navigation'
 import { TextInput, UnstyledButton } from '@mantine/core'
 import { ProgressBar } from '@/shared/components/ui/ProgressBar'
@@ -9,6 +9,7 @@ import { Button, MantineBoundary, RewardModal, Vulpita, type RewardItem } from '
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { ROUTES } from '@/shared/lib/constants/routes'
+import { useRewardConfetti } from '@/shared/components/celebration'
 import {
   fadeIn,
   fadeInUp,
@@ -182,6 +183,7 @@ export function InteractiveLesson({
   const [toastMessage, setToastMessage] = useState('')
   const [isPaused, setIsPaused] = useState(false)
   const [isComplete, setIsComplete] = useState(false)
+  useRewardConfetti(isComplete)
 
   const totalSteps = steps.length
   const currentStep = steps[currentStepIndex]
@@ -301,6 +303,7 @@ export function InteractiveLesson({
       >
         <RewardModal
           open
+          decorativeConfetti={false}
           onDismiss={() => router.push(ROUTES.STUDENT.DASHBOARD)}
           eyebrow="Lecție terminată!"
           title={<>Felicitări, {firstName}!</>}

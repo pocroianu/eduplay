@@ -196,7 +196,7 @@ function KidAuthShell({
         <div>{mascotSlot ?? <DefaultKidMascot />}</div>
 
         <div className="w-full">
-          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest px-5 py-4 shadow-soft-sm md:px-6 md:py-7">
+          <div className="clay bg-surface-container-lowest px-5 py-4 md:px-6 md:py-7">
             {children}
           </div>
 

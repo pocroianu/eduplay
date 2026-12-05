@@ -8,8 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { Button as MantineButton } from "@mantine/core";
-import { MantineBoundary } from "./MantineBoundary";
+import { Button as ShadcnButton } from "@/shared/components/ui/shadcn/button";
 
 import { cn } from "@/shared/lib/utils/cn";
 
@@ -70,7 +69,7 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
     padding: "py-2 px-4",
     fontSize: "text-body-sm",
     minSize: "min-h-11 min-w-11",
-    radius: "rounded-md",
+    radius: "rounded-lg",
     iconSize: 16,
   },
 
@@ -78,15 +77,15 @@ const SIZE_CONFIG: Record<Size, SizeConfig> = {
     padding: "py-3 px-[22px]",
     fontSize: "text-body",
     minSize: "min-h-11 min-w-11",
-    radius: "rounded-md",
+    radius: "rounded-lg",
     iconSize: 17,
   },
 
   lg: {
     padding: "py-4 px-7",
     fontSize: "text-title",
-    minSize: "min-h-16! min-w-16!",
-    radius: "rounded-lg",
+    minSize: "min-h-16 min-w-16",
+    radius: "rounded-clay",
     iconSize: 21,
   },
 };
@@ -138,78 +137,64 @@ export type ChunkyButtonProps = ButtonOnlyProps | LinkOnlyProps;
 
 export function ChunkyButton(props: ChunkyButtonProps) {
   if (props.href !== undefined) {
-    return (
-      <MantineBoundary>
-        <ChunkyLink {...props} />
-      </MantineBoundary>
-    );
+    return <ChunkyLink {...props} />;
   }
 
-  return (
-    <MantineBoundary>
-      <ChunkyNativeButton {...props} />
-    </MantineBoundary>
+  return <ChunkyNativeButton {...props} />;
+}
+
+function chunkyClasses(
+  variant: Variant,
+  size: Size,
+  full: boolean,
+  extra?: string | false,
+  className?: string,
+) {
+  const variantStyle = VARIANT_STYLES[variant];
+  const sizeConfig = SIZE_CONFIG[size];
+
+  return cn(
+    "tracking-[0.01em]",
+    variantStyle.bg,
+    variantStyle.text,
+    sizeConfig.padding,
+    sizeConfig.fontSize,
+    sizeConfig.minSize,
+    size === "lg" ? sizeConfig.radius : cn(sizeConfig.radius, "shadow-soft-sm"),
+    full && "w-full",
+    extra,
+    className,
   );
 }
 
 function ChunkyNativeButton({
   variant = "green",
-
   size = "md",
-
   icon,
-
   iconRight,
-
   full = false,
-
   loading = false,
-
   children,
-
   className,
-
   disabled,
-
+  type = "button",
   ...props
 }: ButtonOnlyProps) {
-  const variantStyle = VARIANT_STYLES[variant];
-
   const sizeConfig = SIZE_CONFIG[size];
-
   const isDisabled = disabled || loading;
 
   return (
-    <MantineButton
-      unstyled
-      classNames={{
-        inner: "inline-flex items-center justify-center gap-2",
-        label: "inline-flex items-center gap-2",
-      }}
-      type="button"
+    <ShadcnButton
+      mode={size === "lg" ? "kid" : "standard"}
+      variant="plain"
+      type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] select-none shadow-soft-sm",
-
-        "focus-ring",
-
-        variantStyle.bg,
-
-        variantStyle.text,
-
-        sizeConfig.padding,
-
-        sizeConfig.fontSize,
-
-        sizeConfig.minSize,
-
-        sizeConfig.radius,
-
-        full && "w-full",
-
+      className={chunkyClasses(
+        variant,
+        size,
+        full,
         isDisabled && "opacity-50 cursor-not-allowed",
-
         className,
       )}
       {...props}
@@ -222,74 +207,41 @@ function ChunkyNativeButton({
       >
         {children}
       </ChunkyContent>
-    </MantineButton>
+    </ShadcnButton>
   );
 }
 
 function ChunkyLink({
   href,
-
   variant = "green",
-
   size = "md",
-
   icon,
-
   iconRight,
-
   full = false,
-
   children,
-
   className,
-
   ...props
 }: LinkOnlyProps) {
-  const variantStyle = VARIANT_STYLES[variant];
-
   const sizeConfig = SIZE_CONFIG[size];
 
   return (
-    <MantineButton
-      component={Link}
-      unstyled
-      href={href}
-      classNames={{
-        inner: "inline-flex items-center justify-center gap-2",
-        label: "inline-flex items-center gap-2",
-      }}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] select-none shadow-soft-sm",
-
-        "focus-ring",
-
-        variantStyle.bg,
-
-        variantStyle.text,
-
-        sizeConfig.padding,
-
-        sizeConfig.fontSize,
-
-        sizeConfig.minSize,
-
-        sizeConfig.radius,
-
-        full && "w-full",
-
-        className,
-      )}
-      {...props}
+    <ShadcnButton
+      asChild
+      mode={size === "lg" ? "kid" : "standard"}
+      variant="plain"
+      className={chunkyClasses(variant, size, full, undefined, className)}
     >
-      <ChunkyContent
-        icon={icon}
-        iconRight={iconRight}
-        loading={false}
-        iconSize={sizeConfig.iconSize}
-      >
-        {children}
-      </ChunkyContent>
-    </MantineButton>
+      <Link href={href} {...props}>
+        <ChunkyContent
+          icon={icon}
+          iconRight={iconRight}
+          loading={false}
+          iconSize={sizeConfig.iconSize}
+        >
+          {children}
+        </ChunkyContent>
+      </Link>
+    </ShadcnButton>
   );
 }
 

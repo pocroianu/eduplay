@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Button } from '@mantine/core'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
 import { FilterSelect } from '@/shared/components/ui/kit'
 import { staggerContainer, staggerItem } from '@/config/animations'
@@ -16,6 +16,7 @@ import {
   type GameStatus,
   type GameWithProgress,
 } from '../types'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface ChildProgress {
   id: string
@@ -124,7 +125,7 @@ export function ParentGamesPageContent({
                 {selectedChild.name}
               </p>
               <p className="text-on-surface-variant text-sm">
-                {gamesWithProgress.length} jocuri disponibile
+                {formatCount(gamesWithProgress.length, RO_FORMS.game)} {gamesWithProgress.length === 1 ? 'disponibil' : 'disponibile'}
               </p>
             </div>
 
@@ -341,7 +342,7 @@ function ProgressStats({ progress }: { progress: GameProgress }) {
           <span>{Math.floor(progress.time_spent / 60)}m jucat</span>
         </div>
       ) : null}
-      {progress.attempts ? <span>{progress.attempts} încercări</span> : null}
+      {progress.attempts ? <span>{formatCount(progress.attempts, RO_FORMS.attempt)}</span> : null}
     </div>
   )
 }

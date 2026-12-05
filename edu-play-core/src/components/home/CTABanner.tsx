@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useScrollReveal, revealUp } from './useScrollReveal'
 import Link from 'next/link'

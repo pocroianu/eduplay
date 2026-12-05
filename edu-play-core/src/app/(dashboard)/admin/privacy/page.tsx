@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export default function AdminPrivacyPage() {
   return (
     <AdminPlaceholderPage
-      eyebrow="PANOU ADMINISTRATIV / CONFIDENȚIALITATE"
+      eyebrow="Panou administrativ / Confidențialitate"
       title="Confidențialitate"
       subtitle="Cereri GDPR, perioade de grație și controale de export."
       icon="Gavel"

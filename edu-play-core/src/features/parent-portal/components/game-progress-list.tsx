@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
 import {
   Card,
@@ -12,6 +12,7 @@ import {
 } from '@/shared/components/ui/kit';
 import { staggerContainer, staggerItem } from '@/config/animations';
 import { getCategoryConfig, type GameWithProgress } from '@/features/games';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -314,7 +315,7 @@ export function GameProgressList({
 
           {/* Results count */}
           <span className="text-sm text-on-surface-variant ml-auto">
-            {processedGames.length} din {gamesWithProgress.length} jocuri
+            {processedGames.length} din {formatCount(gamesWithProgress.length, RO_FORMS.game)}
           </span>
         </div>
       )}

@@ -3,7 +3,7 @@
 import { ActionIcon, Button } from '@mantine/core';
 import { useState, useTransition, useCallback, useEffect, useRef } from 'react';
 import { Icon } from '@/shared/components/ui/Icon';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { fadeInUp } from '@/config/animations';
 import { formatDateTime } from '@/lib/i18n/formatters';
 import { generateParentInviteCode } from '../actions/generate-invite-code';

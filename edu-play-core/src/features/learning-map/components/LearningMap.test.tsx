@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { eduPlayMantineTheme } from '@/shared/theme';
 import { LearningMap, type LearningStage } from './LearningMap';
 
-vi.mock('framer-motion', async () => {
+vi.mock('motion/react', async () => {
   const React = await import('react');
   const passthrough = ({ children, ...props }: React.HTMLAttributes<HTMLElement>) =>
     React.createElement('div', props, children);
@@ -175,7 +175,7 @@ describe('LearningMap', () => {
     );
 
     expect(screen.getByRole('heading', { name: /nu ai un parcurs activ încă/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /acasă/i })).toHaveStyle({ minHeight: '64px' });
+    expect(screen.getByRole('link', { name: /acasă/i })).toHaveClass('min-h-16');
     expect(container.querySelector('#mapGradient')).not.toBeInTheDocument();
   });
 });

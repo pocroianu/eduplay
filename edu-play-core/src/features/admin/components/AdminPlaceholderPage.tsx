@@ -17,7 +17,7 @@ export interface AdminPlaceholderStatusCard {
 }
 
 export interface AdminPlaceholderPageProps {
-  /** Section eyebrow, e.g. `PANOU ADMINISTRATIV / UTILIZATORI`. */
+  /** Section eyebrow, e.g. `Panou administrativ / Utilizatori`. */
   eyebrow: string
   title: string
   subtitle: string

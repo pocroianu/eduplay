@@ -10,6 +10,7 @@ import { ROLE_NAV_CONFIG } from '@/config/navigation'
 import { ToastProvider } from '@/shared/components/ui/kit/Toast'
 
 import { pathIsClassWorkspace, pathOwnsShell } from './path-owns-shell'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 function sidebarClassInitials(name: string) {
   return (
@@ -24,7 +25,7 @@ function sidebarClassInitials(name: string) {
 
 function teacherClassCountLabel(count: number) {
   if (count === 1) return 'Profesor - o clasă'
-  return `Profesor - ${count} clase`
+  return `Profesor - ${formatCount(count, RO_FORMS.class)}`
 }
 
 function SkipLink() {

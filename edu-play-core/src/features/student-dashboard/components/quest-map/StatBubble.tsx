@@ -6,6 +6,7 @@ import {
   RewardGlyph,
   type RewardGlyphKind,
 } from '@/shared/components/ui/kit'
+import { AnimatedNumber } from '@/shared/components/celebration'
 
 type StatTone = 'coral' | 'gold' | 'blue'
 
@@ -24,14 +25,15 @@ const TONE_STYLE: Record<StatTone, ToneStyle> = {
     fg: 'var(--color-gold-deep)',
   },
   blue: {
-    bg: 'var(--color-blue-soft)',
-    fg: 'var(--color-blue-deep)',
+    bg: 'var(--color-primary-soft)',
+    fg: 'var(--color-primary-deep)',
   },
 }
 
 export interface StatBubbleProps {
   tone: StatTone
   glyph: RewardGlyphKind
+  /** Numbers count up on first view; other nodes render as-is. */
   big: ReactNode
   small: ReactNode
   ariaLabel?: string
@@ -40,13 +42,13 @@ export interface StatBubbleProps {
 export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubbleProps) {
   const { bg, fg } = TONE_STYLE[tone]
   const icon =
-    glyph === 'flame' ? <DuoFlame size={22} /> : <RewardGlyph kind={glyph} size={22} />
+    glyph === 'flame' ? <DuoFlame size={24} /> : <RewardGlyph kind={glyph} size={24} />
 
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-outline-variant px-4 py-2 shadow-soft-sm"
+      className="clay inline-flex min-h-[56px] items-center gap-2 whitespace-nowrap rounded-full px-5 py-2"
       style={{
         backgroundColor: bg,
         color: fg,
@@ -56,7 +58,9 @@ export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubblePro
         {icon}
       </span>
       <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-        <span className="text-xl font-bold leading-none tracking-tight tabular-nums">{big}</span>
+        <span className="font-headline text-2xl font-bold leading-none tabular-nums">
+          {typeof big === 'number' ? <AnimatedNumber value={big} /> : big}
+        </span>
         <span className="text-[18px] font-semibold leading-none">{small}</span>
       </span>
     </div>

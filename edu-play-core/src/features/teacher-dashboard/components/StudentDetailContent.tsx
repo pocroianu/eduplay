@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Progress } from "@mantine/core";
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Icon } from "@/shared/components/ui/Icon";
 import type { IconName } from "@/shared/components/ui/Icon.registry";
 import {

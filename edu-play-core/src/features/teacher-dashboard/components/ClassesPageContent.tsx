@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { TextInput } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/shared/components/ui/Icon'

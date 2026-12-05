@@ -1,4 +1,4 @@
-import type { Variants } from 'framer-motion'
+import type { Variants } from 'motion/react'
 
 /**
  * Scroll-reveal props for below-the-fold landing sections.

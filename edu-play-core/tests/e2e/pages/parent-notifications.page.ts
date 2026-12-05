@@ -45,7 +45,7 @@ export class ParentNotificationsPage extends BasePage {
 
   /**
    * Locate a notification row by its title text.
-   * Each row is the framer-motion wrapper that contains the title, message,
+   * Each row is the motion wrapper that contains the title, message,
    * student chip, and per-row actions.
    */
   notificationRow(title: string | RegExp): Locator {

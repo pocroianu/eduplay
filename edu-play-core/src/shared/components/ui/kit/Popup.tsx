@@ -140,6 +140,14 @@ export function Popup({
     styles: {
       body: { padding: 0 },
       header: { borderBottom: "1px solid var(--color-outline-variant)" },
+      ...(variant === "panel"
+        ? {}
+        : {
+            content: {
+              borderRadius: "var(--radius-xl)",
+              boxShadow: "var(--shadow-modal)",
+            },
+          }),
     },
   };
   return (

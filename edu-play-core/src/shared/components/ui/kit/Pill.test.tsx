@@ -11,14 +11,14 @@ describe('Pill', () => {
     expect(screen.getByTestId('ico')).toBeInTheDocument();
   });
 
-  it('includes ink border in kid mode when outlined', () => {
+  it('includes the light clay border in kid mode when outlined', () => {
     const { container } = render(
       <Pill mode="kid" tone="sky" outlined>
         Hello
       </Pill>,
     );
-    const pill = container.querySelector('.mantine-Badge-root') as HTMLElement;
-    expect(pill.style.border).toContain('2px');
+    const pill = container.querySelector('[data-slot="badge"]') as HTMLElement;
+    expect(pill).toHaveClass('border-2');
   });
 
   it('omits border when outlined=false in kid mode', () => {
@@ -27,7 +27,7 @@ describe('Pill', () => {
         Hello
       </Pill>,
     );
-    const pill = container.querySelector('.mantine-Badge-root') as HTMLElement;
-    expect(pill.style.border).toBe('');
+    const pill = container.querySelector('[data-slot="badge"]') as HTMLElement;
+    expect(pill).toHaveClass('border-0');
   });
 });

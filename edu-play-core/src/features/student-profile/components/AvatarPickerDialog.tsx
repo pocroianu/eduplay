@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Modal, UnstyledButton } from "@mantine/core";
 import { Button, MantineBoundary } from "@/shared/components/ui/kit";
 import { Icon } from "@/shared/components/ui/Icon";

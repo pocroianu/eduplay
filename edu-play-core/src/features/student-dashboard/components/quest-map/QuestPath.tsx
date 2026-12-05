@@ -1,48 +1,35 @@
 'use client'
 
-interface QuestPathProps {
-  rows: number
-  rowGap?: number
-  topPadding?: number
+import type { QuestNodeState } from './types'
+
+interface QuestConnectorProps {
+  /** Side the current row's node sits on; the curve runs to the opposite side. */
+  fromLeft: boolean
+  /** State of the row the path leaves from; finished rows get a success-coloured trail. */
+  state: QuestNodeState
 }
 
-export function QuestPath({
-  rows,
-  rowGap = 110,
-  topPadding = 50,
-}: QuestPathProps) {
-  if (rows < 2) {
-    return null
-  }
-
-  const leftX = 180
-  const rightX = 480
-  const innerLeftX = 200
-
-  const segments: string[] = [`M ${leftX} ${topPadding}`]
-
-  for (let index = 1; index < rows; index += 1) {
-    const controlY = topPadding + rowGap * (index - 0.5)
-    const endY = topPadding + rowGap * index
-    segments.push(`Q ${rightX} ${controlY} ${innerLeftX} ${endY}`)
-  }
-
-  const totalHeight = topPadding + rowGap * (rows - 1) + 80
+/**
+ * Dotted trail from this row's node to the next row's node. Positioned absolutely
+ * inside the row `<li>` so it follows the real node centres at any width.
+ */
+export function QuestConnector({ fromLeft, state }: QuestConnectorProps) {
+  const d = fromLeft ? 'M 0 0 C 0 55, 100 45, 100 100' : 'M 100 0 C 100 55, 0 45, 0 100'
+  const done = state === 'done'
 
   return (
     <svg
       aria-hidden="true"
-      width="100%"
-      height={totalHeight}
-      viewBox={`0 0 660 ${totalHeight}`}
+      viewBox="0 0 100 100"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 top-0"
+      className="pointer-events-none absolute left-[72px] right-[72px] top-1/2 z-0 h-[calc(100%+var(--quest-row-gap))] overflow-visible"
     >
       <path
-        d={segments.join(' ')}
-        stroke="var(--color-outline)"
-        strokeWidth={8}
-        strokeDasharray="4 16"
+        d={d}
+        vectorEffect="non-scaling-stroke"
+        stroke={done ? 'var(--color-success)' : 'var(--color-outline)'}
+        strokeWidth={6}
+        strokeDasharray="2 14"
         strokeLinecap="round"
         fill="none"
       />

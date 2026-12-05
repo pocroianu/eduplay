@@ -1,13 +1,14 @@
 "use client";
 
 import { useId } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { fadeInUp, staggerContainer, staggerItem } from "@/config/animations";
 import { formatDuration } from "@/lib/i18n/formatters";
 import { Button } from "@/shared/components/ui/kit";
 import { ProgressSaveNotice } from './ProgressSaveNotice';
 import { Icon } from "@/shared/components/ui/Icon";
+import { useRewardConfetti } from "@/shared/components/celebration";
 import type { GameCompleteResult } from "@/features/games/types/game.types";
 import {
   reducedFade,
@@ -51,6 +52,7 @@ export function ResultsCard({
         ? "results.encouragement.mid"
         : "results.encouragement.low";
   const starsLabel = t("results.stars", { count: result.starRating });
+  useRewardConfetti(safeScore >= 70);
 
   return (
     <motion.div

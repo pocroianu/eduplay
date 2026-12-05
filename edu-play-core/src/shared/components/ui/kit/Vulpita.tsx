@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 
 export type VulpitaMood = 'idle' | 'happy' | 'cheer' | 'think' | 'sad' | 'sleep';
 

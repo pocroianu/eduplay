@@ -1,6 +1,6 @@
 {
   "dashboard": {
-    "topAppBarTitle": "Panoul Părintelui",
+    "topAppBarTitle": "Panoul părintelui",
     "greeting": "Bună, {{firstName}}!",
     "greetingLabel": "Bun venit înapoi",
     "greetingSummary": "Iată un rezumat liniștitor al progresului copiilor tăi în această săptămână.",
@@ -38,7 +38,7 @@
       "totalTime": "Timp total",
       "activities": "Activități"
     },
-    "recentActivity": "Activitate Recentă",
+    "recentActivity": "Activitate recentă",
     "emptyState": {
       "label": "Niciun copil conectat",
       "title": "Conectează primul tău copil pentru a-i vedea progresul",

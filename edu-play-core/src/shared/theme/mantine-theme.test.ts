@@ -14,12 +14,14 @@ describe('eduPlayMantineTheme', () => {
     }
   });
 
-  it('uses the configured EduPlay purple as the primary Mantine shade', () => {
-    const purple = eduPlayMantineTheme.colors?.purple;
+  it('uses the configured EduPlay learning blue as the primary Mantine shade', () => {
+    const blue = eduPlayMantineTheme.colors?.blue;
 
-    expect(eduPlayMantineTheme.primaryColor).toBe('purple');
+    expect(eduPlayMantineTheme.primaryColor).toBe('blue');
     expect(eduPlayMantineTheme.primaryShade).toBe(6);
-    expect(purple?.[6]).toBe('#4A3AD4');
+    expect(blue?.[6]).toBe('#2563EB');
+    // Legacy color="purple" call sites resolve to the same scale.
+    expect(eduPlayMantineTheme.colors?.purple).toEqual(blue);
   });
 
   it('keeps Mantine core controls at the 44px standard target floor', () => {

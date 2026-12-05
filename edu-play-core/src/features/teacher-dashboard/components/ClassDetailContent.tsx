@@ -7,7 +7,7 @@ import Link from 'next/link'
 
 import { useTranslation } from 'react-i18next'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'

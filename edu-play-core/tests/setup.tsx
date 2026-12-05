@@ -186,12 +186,27 @@ Object.defineProperty(globalThis, 'ResizeObserver', {
   value: TestResizeObserver,
 });
 
-// Mock IntersectionObserver
-global.IntersectionObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
+// canvas-confetti needs a real 2D canvas context, which jsdom lacks.
+vi.mock('canvas-confetti', () => ({
+  default: Object.assign(vi.fn(), { create: vi.fn(() => vi.fn()), reset: vi.fn() }),
 }));
+
+// Mock IntersectionObserver as a plain class (not vi.fn) so mock resets between
+// tests cannot strip observe/disconnect; motion's useInView relies on them.
+class TestIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
+Object.defineProperty(globalThis, 'IntersectionObserver', {
+  configurable: true,
+  writable: true,
+  value: TestIntersectionObserver,
+});
 
 // Suppress console.error for expected test failures
 const originalError = console.error;

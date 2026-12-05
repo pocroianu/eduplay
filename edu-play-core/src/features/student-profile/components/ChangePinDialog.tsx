@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Modal, UnstyledButton } from "@mantine/core";
 import { Button, MantineBoundary, PinDotRow, Numpad } from "@/shared/components/ui/kit";
 import { Icon } from "@/shared/components/ui/Icon";

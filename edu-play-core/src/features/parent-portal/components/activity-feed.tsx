@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { Button } from '@mantine/core';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { staggerContainer, staggerItem } from '@/config/animations';

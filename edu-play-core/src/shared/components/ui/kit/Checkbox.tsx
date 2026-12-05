@@ -1,17 +1,8 @@
 'use client';
 
-import { MantineBoundary } from './MantineBoundary';
-import {
-  forwardRef,
-  useId,
-  type InputHTMLAttributes,
-  type ReactNode,
-} from 'react';
-import {
-  Box,
-  Checkbox as MantineCheckbox,
-  Text,
-} from '@mantine/core';
+import { Check } from 'lucide-react';
+import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { cn } from '@/shared/lib/utils/cn';
 
 export interface CheckboxProps
   extends Omit<
@@ -25,6 +16,11 @@ export interface CheckboxProps
   error?: string;
 }
 
+/**
+ * shadcn-styled checkbox. It stays a native `<input type="checkbox">` (form
+ * submission, `name`, refs and labels keep working); the box is painted with
+ * the shadcn checkbox look and the check mark is an overlaid lucide icon.
+ */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, className, error, id, required, disabled, ...rest }, ref) => {
     const generatedId = useId();
@@ -32,58 +28,55 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const errorId = `${inputId}-error`;
     const describedBy = error ? errorId : rest['aria-describedby'];
 
-    const checkbox = (
-      <Box className={className}>
-        <MantineCheckbox
-          ref={ref}
-          id={inputId}
-          label={label}
-          required={required}
-          disabled={disabled}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          styles={{
-            root: { opacity: disabled ? 0.6 : 1 },
-            body: { alignItems: 'flex-start', gap: 12, minHeight: 44 },
-            input: {
-              backgroundColor: 'var(--color-surface-container)',
-              borderColor: error ? 'var(--color-error)' : 'transparent',
-              borderRadius: 6,
-              cursor: disabled ? 'not-allowed' : 'pointer',
-              height: 24,
-              marginTop: 10,
-              width: 24,
-            },
-            icon: { color: 'var(--color-on-primary)' },
-            label: {
-              color: 'var(--color-on-surface-variant)',
-              cursor: disabled ? 'not-allowed' : 'pointer',
-              fontSize: 14,
-              lineHeight: 1.55,
-              paddingBlock: 11,
-              paddingInlineStart: 0,
-            },
-          }}
-          {...rest}
-        />
-        {error ? (
-          <Text
-            id={errorId}
-            role="alert"
-            size="sm"
-            style={{
-              color: 'var(--color-error)',
-              marginLeft: 36,
-              marginTop: 4,
-            }}
+    return (
+      <div className={className}>
+        <div
+          className={cn(
+            'flex min-h-11 items-start gap-3',
+            disabled && 'opacity-60',
+          )}
+        >
+          <span className="relative mt-2.5 inline-flex size-6 shrink-0">
+            <input
+              ref={ref}
+              id={inputId}
+              type="checkbox"
+              required={required}
+              disabled={disabled}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy}
+              className={cn(
+                'peer focus-ring size-6 shrink-0 appearance-none rounded-md border-2 bg-surface-container-lowest',
+                'motion-safe:transition-colors motion-safe:duration-150',
+                error ? 'border-error' : 'border-outline-strong',
+                'checked:border-primary checked:bg-primary',
+                disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+              )}
+              {...rest}
+            />
+            <Check
+              aria-hidden="true"
+              strokeWidth={3}
+              className="pointer-events-none absolute inset-0 m-auto size-4 text-on-primary opacity-0 peer-checked:opacity-100"
+            />
+          </span>
+          <label
+            htmlFor={inputId}
+            className={cn(
+              'py-2.5 text-sm leading-relaxed text-on-surface-variant',
+              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+            )}
           >
+            {label}
+          </label>
+        </div>
+        {error ? (
+          <p id={errorId} role="alert" className="mt-1 ml-9 text-sm text-error">
             {error}
-          </Text>
+          </p>
         ) : null}
-      </Box>
+      </div>
     );
-
-    return <MantineBoundary>{checkbox}</MantineBoundary>;
   },
 );
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { Button, Card, Pill } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { fadeInUp, staggerContainer, staggerItem } from '@/config/animations'
@@ -43,7 +43,7 @@ export function PreGameCover({
   return (
     <motion.section
       aria-labelledby="pre-game-title"
-      className="absolute inset-0 z-20 flex items-center justify-center bg-surface px-4 py-6"
+      className="absolute inset-0 z-20 flex items-center justify-center bg-surface-kid px-4 py-6"
       variants={fadeVariants}
       initial="initial"
       animate="animate"
@@ -62,7 +62,7 @@ export function PreGameCover({
           >
             <motion.div
               variants={itemVariants}
-              className="flex h-20 w-20 items-center justify-center rounded-2xl border border-outline-variant bg-primary-soft text-primary-deep shadow-soft-sm"
+              className="flex h-20 w-20 items-center justify-center clay rounded-full bg-primary-soft text-primary-deep"
               aria-hidden="true"
             >
               <Icon name={theme.icon} size={42} weight="fill" aria-hidden />

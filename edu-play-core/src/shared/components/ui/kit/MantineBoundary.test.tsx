@@ -11,7 +11,7 @@ function ThemeProbe() {
 describe('MantineBoundary', () => {
   it('uses the EduPlay theme for standalone components', () => {
     render(<MantineBoundary><ThemeProbe /></MantineBoundary>);
-    expect(screen.getByRole('status')).toHaveTextContent('purple');
+    expect(screen.getByRole('status')).toHaveTextContent('blue');
   });
 
   it('preserves an existing provider instead of overriding its theme', () => {

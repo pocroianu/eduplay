@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { GamePreviewCarousel } from './GamePreviewCarousel'
@@ -28,10 +28,9 @@ describe('HomePage', () => {
         name: 'Copiii învață jucându-se. Serios.',
       }),
     ).toHaveAttribute('aria-label', 'Copiii învață jucându-se. Serios.')
-    expect(screen.getByText('Creat pentru școli primare')).toBeInTheDocument()
-    expect(
-      screen.getByText('Jocuri sigure, progres vizibil și limba română corectă.'),
-    ).toBeInTheDocument()
+    expect(screen.queryByText('Acum live')).not.toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Demonstrație EduPlay/ })).toBeInTheDocument()
+    expect(screen.getByText('Gratuit pentru profesori, mereu.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Vezi platforma' })).toHaveAttribute(
       'href',
       '/login',
@@ -46,12 +45,6 @@ describe('HomePage', () => {
         name: 'Am deja cont',
       })[0],
     ).toHaveAttribute('href', '/login')
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Jocuri educaționale',
-      }),
-    ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', {
         level: 2,
@@ -76,6 +69,15 @@ describe('HomePage', () => {
       'shadow-soft',
     )
     expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+  })
+
+  it('offers a pause control for the auto-scrolling marquees', () => {
+    render(<HomePage />)
+
+    const pause = screen.getByRole('button', { name: 'Oprește derularea' })
+    expect(pause).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(pause)
+    expect(screen.getByRole('button', { name: 'Pornește derularea' })).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('orders landing sections like the EduPlay homepage flow', () => {

@@ -1,67 +1,84 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useScrollReveal, revealStagger, revealItem } from './useScrollReveal'
+import { Pause, Play } from '@phosphor-icons/react'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
+import { Marquee } from '@/shared/components/ui/shadcn/marquee'
+import { Reveal } from './Reveal'
 
 const proofItems = [
-  { key: 'ro', icon: 'MapPin' as IconName, tone: 'bg-purple-soft text-purple-deep' },
-  { key: 'euHosting', icon: 'HardDrives' as IconName, tone: 'bg-primary-soft text-primary-deep' },
-  { key: 'noAds', icon: 'Prohibit' as IconName, tone: 'bg-pink-soft text-pink-deep' },
-  { key: 'diacritics', icon: 'BookOpen' as IconName, tone: 'bg-gold-soft text-gold-deep' },
+  { key: 'ro', icon: 'MapPin' as IconName },
+  { key: 'euHosting', icon: 'HardDrives' as IconName },
+  { key: 'noAds', icon: 'Prohibit' as IconName },
+  { key: 'diacritics', icon: 'BookOpen' as IconName },
 ] as const
 
+const subjects = [
+  { key: 'colors', icon: 'Palette' as IconName },
+  { key: 'numbers', icon: 'Calculator' as IconName },
+  { key: 'animals', icon: 'PawPrint' as IconName },
+  { key: 'letters', icon: 'TextAa' as IconName },
+] as const
+
+/**
+ * Trust facts and subjects as two slow marquees. Pausable (button, hover and
+ * keyboard focus) and static under reduced motion, per WCAG 2.2.2.
+ */
 export function SocialProofBar() {
   const { t } = useTranslation('landing')
-  const reveal = useScrollReveal()
+  const [paused, setPaused] = useState(false)
 
   return (
-    <section className="bg-surface-container-lowest">
-      <motion.div
-        variants={revealStagger}
-        {...reveal.props}
-        className="mx-auto max-w-7xl px-6 py-10 lg:px-10"
-      >
-        <div className="rounded-xl bg-surface-container-lowest shadow-soft">
-          <div className="grid grid-cols-1 divide-y divide-outline-variant lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            <motion.div variants={revealItem} className="p-6 text-center lg:col-span-3 lg:text-left">
-              <div className="text-xl font-bold leading-tight text-purple-deep">
-                {t('socialProof.headline')}
-              </div>
-              <p className="mt-2 text-base font-semibold text-on-surface">
-                {t('socialProof.title')}
-              </p>
-            </motion.div>
-
-            <div className="grid gap-0 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-              {proofItems.map((item) => (
-                <motion.div
-                  key={item.key}
-                  variants={revealItem}
-                  className="flex min-h-36 flex-col items-center justify-center px-5 py-6 text-center"
-                >
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${item.tone}`}>
-                    <Icon
-                      name={item.icon}
-                      weight="fill"
-                      size="lg"
-                      aria-hidden
-                    />
-                  </div>
-                  <div className="mt-4 text-lg font-bold text-on-surface">
-                    {t(`socialProof.stickers.${item.key}.short`)}
-                  </div>
-                  <div className="mt-1 max-w-36 text-sm font-semibold leading-snug text-on-surface-variant">
-                    {t(`socialProof.stickers.${item.key}.label`)}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+    <section className="bg-surface-container-lowest" aria-labelledby="social-proof-heading">
+      <Reveal className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <h2 id="social-proof-heading" className="font-headline text-2xl font-bold leading-tight text-primary-deep">
+              <span>{t('socialProof.headline')}</span>{' '}
+              <span className="text-on-surface">{t('socialProof.title')}</span>
+            </h2>
           </div>
+          <button
+            type="button"
+            aria-pressed={paused}
+            onClick={() => setPaused((value) => !value)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-outline bg-surface-container-lowest px-4 text-sm font-semibold text-on-surface hover:bg-surface-hover focus-ring"
+          >
+            {paused ? <Play weight="fill" size={16} aria-hidden /> : <Pause weight="fill" size={16} aria-hidden />}
+            {paused ? t('socialProof.play') : t('socialProof.pause')}
+          </button>
         </div>
-      </motion.div>
+
+        <div
+          className="mt-6 space-y-3 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+        >
+          <Marquee paused={paused} className="[--duration:45s]" data-testid="landing-trust-marquee">
+            {proofItems.map((item) => (
+              <Chip key={item.key} icon={item.icon} tone="bg-primary-soft text-primary-deep">
+                {t(`socialProof.stickers.${item.key}.label`)}
+              </Chip>
+            ))}
+          </Marquee>
+          <Marquee reverse paused={paused} className="[--duration:55s]" aria-label={t('socialProof.subjectsLabel')}>
+            {subjects.map((item) => (
+              <Chip key={item.key} icon={item.icon} tone="bg-gold-soft text-gold-deep">
+                {t(`hero.subjects.${item.key}`)}
+              </Chip>
+            ))}
+          </Marquee>
+        </div>
+      </Reveal>
     </section>
+  )
+}
+
+function Chip({ icon, tone, children }: { icon: IconName; tone: string; children: string }) {
+  return (
+    <span className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-base font-semibold ${tone}`}>
+      <Icon name={icon} weight="fill" size="sm" aria-hidden />
+      {children}
+    </span>
   )
 }

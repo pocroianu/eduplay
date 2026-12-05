@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -24,6 +24,7 @@ import { ROUTES } from '@/shared/lib/constants';
 import type { ProgressSummary } from '../queries/types';
 import { ActivityFeed } from './activity-feed';
 import type { FeedItem as ActivityItemForFeed } from './activity-feed';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface LinkedChildWithStats {
   id: string;
@@ -227,7 +228,7 @@ export function ParentDashboardContent({
                       </p>
                       <p className="truncate text-xs text-on-surface-variant">
                         {child.stats.lastActivityAt
-                          ? `${child.stats.totalGamesPlayed} jocuri jucate`
+                          ? formatCount(child.stats.totalGamesPlayed, RO_FORMS.gamePlayed)
                           : 'Așteaptă prima activitate'}
                       </p>
                     </div>

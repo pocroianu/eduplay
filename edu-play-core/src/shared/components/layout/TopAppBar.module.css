@@ -29,8 +29,8 @@
 
 .libraryTitleIcon {
   flex: 0 0 auto;
-  background-color: var(--color-purple-wash);
-  color: var(--color-purple-dim);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dim);
 }
 
 .libraryTitleText {
@@ -120,7 +120,7 @@
 .libraryTab:hover,
 .libraryTab:focus-visible {
   background-color: var(--color-surface-hover);
-  color: var(--color-purple-dim);
+  color: var(--color-primary-dim);
 }
 
 .libraryTab.libraryExploreTab:hover,
@@ -130,13 +130,13 @@
 }
 
 .libraryTabSelected {
-  background-color: var(--color-purple-wash);
-  color: var(--color-purple-dim);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dim);
   box-shadow: var(--shadow-soft-sm);
 }
 
 .libraryExploreTabSelected {
-  border-bottom-color: var(--color-purple-dim);
+  border-bottom-color: var(--color-primary-dim);
   background-color: transparent;
   box-shadow: none;
 }
@@ -145,7 +145,7 @@
   min-height: 44px;
   flex: 0 0 auto;
   border-radius: 8px;
-  background-color: var(--color-purple-dim);
+  background-color: var(--color-primary-dim);
   padding-inline: 20px;
   color: var(--color-on-primary);
   font-weight: 700;
@@ -157,7 +157,7 @@
 
 .libraryPrimaryAction:hover,
 .libraryPrimaryAction:focus-visible {
-  background-color: var(--color-purple-deep);
+  background-color: var(--color-primary-deep);
   color: var(--color-on-primary);
   box-shadow: var(--shadow-soft);
 }
@@ -181,8 +181,8 @@
 
 .libraryEduPlayIcon {
   border-radius: 999px;
-  background-color: var(--color-purple-wash);
-  color: var(--color-purple-dim);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dim);
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
@@ -205,7 +205,7 @@
   border-radius: 12px;
   padding: 8px 12px;
   color: var(--color-on-surface-variant);
-  font-family: var(--font-lexend), sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;

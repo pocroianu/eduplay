@@ -75,14 +75,14 @@ function getError(error: unknown) {
 const composerInputStyles = {
   label: {
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 700,
   },
   input: {
     backgroundColor: 'var(--color-surface)',
     borderColor: 'var(--color-outline-variant)',
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 600,
     minHeight: 48,
   },

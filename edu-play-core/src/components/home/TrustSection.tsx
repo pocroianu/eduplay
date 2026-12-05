@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useScrollReveal, revealUp, revealStagger, revealItem } from './useScrollReveal'
 import { Icon } from '@/shared/components/ui/Icon'
@@ -145,7 +145,7 @@ function EvidenceTile({ card, compact = false }: { card: EvidenceCard; compact?:
     >
       <div
         className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl"
-        style={{ backgroundColor: card.accent, color: 'var(--color-surface)' }}
+        style={{ backgroundColor: 'var(--color-primary-soft)', color: 'var(--color-primary-deep)' }}
         aria-hidden="true"
       >
         <Icon name={card.icon} weight="fill" size={26} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { Icon } from '@/shared/components/ui/Icon';
 import NextLink from "next/link";
 import { ROUTES } from '@/shared/lib/constants/routes';
@@ -50,7 +50,7 @@ export function GameCard({ game, index = 0 }: GameCardProps) {
       }}
     >
       <motion.div
-        className="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant shadow-soft-sm relative min-h-[180px] cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
+        className="clay clay-press relative min-h-[180px] cursor-pointer overflow-hidden bg-surface-container-lowest focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
         variants={reduceMotion ? undefined : { ...cardHover, ...cardTap }}
       >
         {/* Status Badge */}
@@ -86,7 +86,7 @@ export function GameCard({ game, index = 0 }: GameCardProps) {
 
           {/* Completion Checkmark Overlay */}
           {isCompleted && (
-            <div className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-primary text-on-primary shadow-soft-sm">
+            <div className="absolute bottom-2 left-2 flex h-11 w-11 items-center justify-center rounded-full bg-success text-on-primary shadow-soft-sm">
               <Icon name="Check" size={20} aria-hidden />
             </div>
           )}
@@ -96,7 +96,7 @@ export function GameCard({ game, index = 0 }: GameCardProps) {
         <div className="p-4">
           {/* Title with Link */}
           <NextLink href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
-            <p className="font-bold text-lg line-clamp-2 leading-snug mb-2 text-on-surface">
+            <p className="font-headline font-bold text-xl line-clamp-2 leading-snug mb-2 text-on-surface">
               {game.title}
             </p>
           </NextLink>

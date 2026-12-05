@@ -1,26 +1,24 @@
 "use client";
 
-import { Paper, type PaperProps } from "@mantine/core";
-import { MantineBoundary } from "./MantineBoundary";
-import type { ComponentType, HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 
 import { Icon } from "@/shared/components/ui/Icon";
 
 import type { IconName } from "@/shared/components/ui/Icon.registry";
 
+import { Card } from "@/shared/components/ui/shadcn/card";
 import { cn } from "@/shared/lib/utils/cn";
 
-const MotionPaper = motion.create(
-  Paper as ComponentType<PaperProps & HTMLAttributes<HTMLDivElement>>,
-);
+import { StatValue } from "./StatBlock";
+
 
 type Variant = "standard" | "kid";
 
 type Tone = "primary" | "tertiary" | "secondary" | "warning";
 
-/** Handlers whose React DOM signatures conflict with framer-motion's. */
+/** Handlers whose React DOM signatures conflict with motion's. */
 
 type MotionConflictingHandlers =
   | "onDrag"
@@ -99,8 +97,7 @@ export function StatCard({
 }: StatCardProps) {
   if (variant === "kid") {
     return (
-      <MantineBoundary>
-        <KidStatCard
+      <KidStatCard
           label={label}
           value={value}
           icon={icon}
@@ -108,21 +105,18 @@ export function StatCard({
           className={className}
           {...props}
         />
-      </MantineBoundary>
     );
   }
 
   return (
-    <MantineBoundary>
-      <OverviewStatCard
+    <OverviewStatCard
         label={label}
         value={value}
         icon={icon}
         tone={tone}
         className={className}
         {...props}
-      />
-    </MantineBoundary>
+    />
   );
 }
 
@@ -149,8 +143,7 @@ function OverviewStatCard({
   const tokens = TONE_TOKEN[tone];
 
   return (
-    <Paper
-      unstyled
+    <Card
       className={cn(
         "rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm",
 
@@ -166,7 +159,7 @@ function OverviewStatCard({
         </p>
 
         <p className="font-headline text-3xl font-bold leading-none tabular-nums text-on-surface">
-          {value}
+          <StatValue value={value} />
         </p>
       </div>
 
@@ -182,7 +175,7 @@ function OverviewStatCard({
       >
         <Icon name={icon} size={20} />
       </div>
-    </Paper>
+    </Card>
   );
 }
 
@@ -199,13 +192,12 @@ function KidStatCard({
   const tokens = TONE_TOKEN[tone];
 
   return (
-    <MotionPaper
-      unstyled
+    <motion.div
       initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
       animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       className={cn(
-        "rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft flex items-center justify-between gap-4",
+        "clay bg-surface-container-lowest p-5 flex items-center justify-between gap-4",
 
         className,
       )}
@@ -217,7 +209,7 @@ function KidStatCard({
         </p>
 
         <p className="font-headline text-3xl font-bold leading-none tabular-nums text-on-surface">
-          {value}
+          <StatValue value={value} />
         </p>
       </div>
 
@@ -233,6 +225,6 @@ function KidStatCard({
       >
         <Icon name={icon} size={20} />
       </div>
-    </MotionPaper>
+    </motion.div>
   );
 }

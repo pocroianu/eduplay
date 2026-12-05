@@ -16,7 +16,7 @@
   border-radius: var(--filter-chip-radius, var(--mantine-radius-xl));
   color: var(--color-on-surface-variant);
   display: inline-flex;
-  font-family: var(--font-lexend);
+  font-family: var(--font-body);
   font-size: var(--filter-chip-font-size, var(--mantine-font-size-sm));
   font-weight: 700;
   gap: var(--mantine-spacing-xs);

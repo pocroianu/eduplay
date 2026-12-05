@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/shared/components/ui/Icon'
-import { Card, SubjectPill } from '@/shared/components/ui/kit'
+import { SubjectPill } from '@/shared/components/ui/kit'
 import type { QuestLesson } from './types'
 
 interface TodaysLessonsProps {
@@ -19,11 +19,11 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
       <section aria-labelledby="todays-lessons-empty">
         <h2
           id="todays-lessons-empty"
-          className="mb-2 text-[18px] font-bold text-on-surface-variant"
+          className="mb-2 font-headline text-[20px] font-bold text-on-surface"
         >
           {t('questMap.todaysLessons.empty.title')}
         </h2>
-        <Card>
+        <div className="clay bg-surface-container-lowest p-4">
           <p className="text-[18px] font-semibold text-on-surface-variant">
             {t('questMap.todaysLessons.empty.body')}
           </p>
@@ -33,7 +33,7 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
           >
             {t('questMap.todaysLessons.viewAll')}
           </Link>
-        </Card>
+        </div>
       </section>
     )
   }
@@ -42,7 +42,7 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
     <section aria-labelledby="todays-lessons-heading">
       <h2
         id="todays-lessons-heading"
-        className="mb-2 text-[18px] font-bold text-on-surface-variant"
+        className="mb-2 font-headline text-[20px] font-bold text-on-surface"
       >
         {t('questMap.todaysLessons.title', { count: lessons.length })}
       </h2>
@@ -54,30 +54,24 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
               aria-label={`${lesson.title} — ${t('questMap.todaysLessons.duration', {
                 minutes: lesson.durationMinutes,
               })}`}
-              className="block rounded-xl focus-ring"
+              className="block rounded-clay focus-ring"
             >
-              <Card
-                className="flex min-h-[64px] items-center gap-3"
-                style={{ opacity: lesson.done ? 0.7 : 1 }}
+              <div
+                className={`clay clay-press flex min-h-[64px] items-center gap-3 p-3 ${
+                  lesson.done ? 'bg-surface-container' : 'bg-surface-container-lowest'
+                }`}
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-outline-variant shadow-soft-sm"
-                  style={{
-                    backgroundColor: lesson.done
-                      ? 'var(--color-primary-soft)'
-                      : 'var(--color-primary)',
-                  }}
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
+                    lesson.done ? 'bg-success' : 'bg-primary'
+                  }`}
                 >
                   <Icon
                     name={lesson.done ? 'Check' : 'Play'}
                     size={20}
                     weight="fill"
-                    style={{
-                      color: lesson.done
-                        ? 'var(--color-primary-deep)'
-                        : 'var(--color-surface-container-lowest)',
-                    }}
+                    className="text-on-primary"
                   />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -94,11 +88,11 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
                   </span>
                 </span>
                 {lesson.done ? (
-                  <span className="text-[18px] font-bold text-primary-deep">
-                    ✓ {t('questMap.todaysLessons.done')}
+                  <span className="text-[18px] font-bold text-success-deep">
+                    {t('questMap.todaysLessons.done')}
                   </span>
                 ) : null}
-              </Card>
+              </div>
             </Link>
           </li>
         ))}

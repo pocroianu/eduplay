@@ -35,6 +35,23 @@
       "families": "Families",
       "schools": "Schools",
       "demoCta": "Start free"
+    },
+    "demo": {
+      "ariaLabel": "EduPlay demo: the teacher sends the Numbers activity to Class 1, a child finishes it on a phone and earns a star, and the class progress goes from 17 to 18 of 24.",
+      "description": "The teacher sends the Numbers activity to Class 1. On Maria's phone the lesson unlocks, she finishes it and earns a star. On the teacher's dashboard, class progress goes from 17 to 18 of 24.",
+      "class": "Class 1",
+      "students": "24 students",
+      "activity": "Numbers",
+      "activityMeta": "1–10 · 5 min",
+      "send": "Send",
+      "sent": "Sent",
+      "progress": "Class progress",
+      "of": "of {{total}}",
+      "doing": "In progress",
+      "done": "Done",
+      "greeting": "Hi, Maria!",
+      "new": "New",
+      "bravo": "Great!"
     }
   },
   "socialProof": {
@@ -58,7 +75,10 @@
         "short": "in RO",
         "label": "Proper diacritics"
       }
-    }
+    },
+    "pause": "Pause scrolling",
+    "play": "Resume scrolling",
+    "subjectsLabel": "Subjects children practise"
   },
   "carousel": {
     "badge": "Game library",

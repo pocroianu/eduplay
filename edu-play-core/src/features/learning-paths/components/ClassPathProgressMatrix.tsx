@@ -14,6 +14,7 @@ import type {
 } from '../queries/get-class-path-progress';
 import type { StudentPathProgressStatus } from '../types';
 import { ProgressOverrideControl } from './ProgressOverrideControl';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface ClassPathProgressMatrixProps {
   classId: string;
@@ -150,7 +151,7 @@ export function ClassPathProgressMatrix({
                 </p>
               </div>
               <Pill tone={hasProgress ? 'lime' : 'neutral'}>
-                {rows.length === 1 ? '1 elev' : `${rows.length} elevi`}
+                {formatCount(rows.length, RO_FORMS.student)}
               </Pill>
             </div>
 

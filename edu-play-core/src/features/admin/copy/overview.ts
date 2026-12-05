@@ -31,7 +31,7 @@ export function getAdminGreeting(now: Date = new Date()): Greeting {
 }
 
 export const ADMIN_OVERVIEW_HEADER = {
-  eyebrow: 'PANOU ADMINISTRATIV',
+  eyebrow: 'Panou administrativ',
   /** Full sentence with the actor's name interpolated, e.g. `Bună ziua, Andrei`. */
   greeting: (greeting: Greeting, name: string): string => `${greeting}, ${name}`,
   subtitle: 'Iată starea platformei astăzi.',

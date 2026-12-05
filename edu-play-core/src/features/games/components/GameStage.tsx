@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { fadeIn } from "@/config/animations";
 import { GameEmbed } from "./GameEmbed";
 import { ResultsCard } from "./ResultsCard";
@@ -87,8 +87,7 @@ export function GameStage({
 
   return (
     <motion.div
-      className="flex-1 relative bg-surface-container-lowest rounded-2xl overflow-hidden min-h-0 mx-3"
-      style={{ boxShadow: "var(--shadow-soft)" }}
+      className="clay relative mx-3 min-h-0 flex-1 overflow-hidden bg-surface-container-lowest"
       layout={!reduceMotion}
     >
       <AnimatePresence mode="wait">

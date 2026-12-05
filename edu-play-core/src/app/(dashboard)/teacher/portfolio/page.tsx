@@ -14,6 +14,7 @@ import {
   TeacherPortfolioQueue,
   TeacherPortfolioUploadLauncher,
 } from '@/features/portfolio';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 export const metadata = {
   title: 'Răspunsuri de revizuit · EduPlay',
@@ -143,7 +144,7 @@ export default async function TeacherPortfolioPage({
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-on-primary/75">
-              <span>{visibleStudents.length} elevi</span>
+              <span>{formatCount(visibleStudents.length, RO_FORMS.student)}</span>
               <span>{drafts.length} de revizuit</span>
               <TeacherPortfolioUploadLauncher classStudents={uploadStudents} />
             </div>

@@ -16,7 +16,7 @@ import {
   TextInput,
   Title,
 } from '@mantine/core'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
@@ -95,14 +95,14 @@ function getError(error: unknown) {
 const formControlStyles = {
   label: {
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 700,
   },
   input: {
     backgroundColor: 'var(--color-surface)',
     borderColor: 'var(--color-outline-variant)',
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 600,
     minHeight: 48,
   },
@@ -374,7 +374,7 @@ function StudentSelectField({
           pill: {
             backgroundColor: 'var(--color-primary-soft)',
             color: 'var(--color-primary-deep)',
-            fontFamily: 'var(--font-lexend)',
+            fontFamily: 'var(--font-body)',
             fontWeight: 700,
           },
         }}

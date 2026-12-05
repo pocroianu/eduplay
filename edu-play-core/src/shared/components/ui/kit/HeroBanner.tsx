@@ -4,7 +4,7 @@ import { Paper } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 import type { HTMLAttributes, ReactNode } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/shared/lib/utils/cn";
 

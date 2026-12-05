@@ -46,12 +46,12 @@ test.describe('Admin Overview', () => {
     test('renders the overview shell with the admin nav and header', async ({ page }) => {
       // The render assertions below are the contract for EDU-68:
       //   1. Side nav resolves and shows the six admin items.
-      //   2. The Romanian eyebrow lands as `PANOU ADMINISTRATIV`.
+      //   2. The Romanian eyebrow lands as `Panou administrativ`.
       //   3. The maintenance CTA is present but disabled with a tooltip.
       await page.goto('/admin');
 
       await expect(page.getByTestId('admin-overview-page')).toBeVisible({ timeout: 15000 });
-      await expect(page.getByText('PANOU ADMINISTRATIV')).toBeVisible();
+      await expect(page.getByText('Panou administrativ')).toBeVisible();
 
       const maintenanceCta = page.getByRole('button', { name: /Deschide modul întreținere/ });
       await expect(maintenanceCta).toBeVisible();

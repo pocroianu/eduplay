@@ -1,0 +1,1 @@
+This folder holds shadcn/ui and Magic UI source components (copy-paste, owned by us); app code never imports from here directly. Wrap them in `@/shared/components/ui/kit`, and after copying one, replace `bg-accent text-accent-foreground` with `bg-primary-soft text-primary-deep` (see the shadcn variable layer in `src/app/globals.css`).
