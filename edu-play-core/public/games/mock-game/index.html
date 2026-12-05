@@ -308,7 +308,9 @@
     function debugLog(message) {
       const log = document.getElementById('debugLog');
       const time = new Date().toLocaleTimeString();
-      log.innerHTML = `[${time}] ${message}<br>` + log.innerHTML;
+      const line = document.createElement('div');
+      line.textContent = `[${time}] ${message}`;
+      log.prepend(line);
       if (log.children.length > 5) {
         log.removeChild(log.lastChild);
       }

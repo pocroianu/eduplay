@@ -2,7 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import bcrypt from 'bcryptjs';
-import { createClient } from '@/lib/supabase/server';
+import { createAdminClient, createClient } from '@/lib/supabase/server';
+import {
+  checkLoginRateLimit,
+  clearLoginAttempts,
+  recordFailedLogin,
+} from '@/features/auth/server';
 import { linkChildSchema, type LinkChildResult } from '../schemas/link-child.schema';
 import { ROUTES } from '@/shared/lib/constants';
 
@@ -56,9 +61,23 @@ export async function linkParentToChild(
       return { success: false, error: 'Doar părinții pot folosi coduri de invitare.' };
     }
 
+    // Invite codes are short, so cap guessing per parent account.
+    const rateLimitKey = `invite-code:${user.id}`;
+    const rateLimit = await checkLoginRateLimit(rateLimitKey);
+    if (!rateLimit.allowed) {
+      return {
+        success: false,
+        error: `Prea multe încercări. Încearcă din nou în ${rateLimit.retryAfterMinutes} minute.`,
+      };
+    }
+
+    // Parents have no direct INSERT access to parent_children: the link is
+    // created here, with the service role, only after the code is verified.
+    const adminSupabase = createAdminClient();
+
     // 4. Fetch all valid (unused, not revoked, not expired) codes
     const now = new Date().toISOString();
-    const { data: validCodes, error: fetchError } = await supabase
+    const { data: validCodes, error: fetchError } = await adminSupabase
       .from('parent_invite_codes')
       .select('id, code_hash, student_id, expires_at')
       .is('used_at', null)
@@ -71,6 +90,7 @@ export async function linkParentToChild(
     }
 
     if (!validCodes || validCodes.length === 0) {
+      await recordFailedLogin(rateLimitKey);
       return {
         success: false,
         error: 'Codul de invitare este invalid sau a expirat.',
@@ -89,6 +109,7 @@ export async function linkParentToChild(
     }
 
     if (!matchedCode) {
+      await recordFailedLogin(rateLimitKey);
       return {
         success: false,
         error: 'Codul de invitare este invalid sau a expirat.',
@@ -96,7 +117,7 @@ export async function linkParentToChild(
     }
 
     // 6. Check if parent is already linked to this student
-    const { data: existingLink } = await supabase
+    const { data: existingLink } = await adminSupabase
       .from('parent_children')
       .select('id, status')
       .eq('parent_id', user.id)
@@ -119,7 +140,7 @@ export async function linkParentToChild(
     }
 
     // 7. Fetch student info for the confirmation message
-    const { data: student } = await supabase
+    const { data: student } = await adminSupabase
       .from('students')
       .select('id, username, avatar_url')
       .eq('id', matchedCode.student_id)
@@ -130,7 +151,7 @@ export async function linkParentToChild(
     }
 
     // 8. Create parent_children record
-    const { data: newLink, error: linkError } = await supabase
+    const { data: newLink, error: linkError } = await adminSupabase
       .from('parent_children')
       .insert({
         parent_id: user.id,
@@ -152,7 +173,7 @@ export async function linkParentToChild(
     }
 
     // 9. Mark the invite code as used
-    const { error: updateError } = await supabase
+    const { error: updateError } = await adminSupabase
       .from('parent_invite_codes')
       .update({
         used_at: new Date().toISOString(),
@@ -165,6 +186,8 @@ export async function linkParentToChild(
       // The code is effectively consumed by the link creation
       console.error('Failed to mark invite code as used:', updateError);
     }
+
+    await clearLoginAttempts(rateLimitKey);
 
     // 10. Revalidate relevant paths
     revalidatePath(ROUTES.PARENT.CHILDREN);

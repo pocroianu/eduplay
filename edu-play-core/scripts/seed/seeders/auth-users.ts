@@ -44,6 +44,7 @@ async function ensureUser(
       email,
       password,
       email_confirm: true,
+      app_metadata: { role },
       user_metadata: { full_name: fullName, role },
     });
     if (error) {
@@ -58,6 +59,7 @@ async function ensureUser(
     email,
     password,
     email_confirm: true,
+    app_metadata: { role },
     user_metadata: { full_name: fullName, role },
   });
 
