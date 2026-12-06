@@ -33,10 +33,11 @@ export const GET = handleRoute(async (req) => {
   if (filters.role) query = query.eq('role', filters.role);
   if (filters.status) query = query.eq('status', filters.status);
   if (filters.q) {
-    const escaped = filters.q.replace(/[%_]/g, '\\$&');
-    query = query.or(
-      `full_name.ilike.%${escaped}%,email.ilike.%${escaped}%`,
-    );
+    // Escape LIKE wildcards, then quote the value so commas and parentheses
+    // cannot inject extra PostgREST filter clauses.
+    const likePattern = `%${filters.q.replace(/[\\%_]/g, '\\$&')}%`;
+    const quoted = `"${likePattern.replace(/[\\"]/g, '\\$&')}"`;
+    query = query.or(`full_name.ilike.${quoted},email.ilike.${quoted}`);
   }
   if (filters.cursor) {
     const decoded = decodeCursor(filters.cursor);

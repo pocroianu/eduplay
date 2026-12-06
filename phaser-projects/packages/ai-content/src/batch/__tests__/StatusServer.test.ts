@@ -65,6 +65,36 @@ describe('StatusServer', () => {
       expect(server.getClientCount()).toBe(0);
     });
 
+    it('should reject browser connections from foreign origins', async () => {
+      await server.start();
+
+      const client = new WebSocket(`ws://localhost:${TEST_PORT}`, { origin: 'https://evil.example' });
+
+      const outcome = await new Promise<string>((resolve) => {
+        client.on('open', () => resolve('open'));
+        client.on('error', () => resolve('rejected'));
+        setTimeout(() => resolve('timeout'), 5000);
+      });
+
+      expect(outcome).toBe('rejected');
+      expect(server.getClientCount()).toBe(0);
+    });
+
+    it('should accept browser connections from localhost origins', async () => {
+      await server.start();
+
+      const client = new WebSocket(`ws://localhost:${TEST_PORT}`, { origin: 'http://localhost:5173' });
+
+      await new Promise((resolve, reject) => {
+        client.on('open', resolve);
+        client.on('error', reject);
+        setTimeout(() => reject(new Error('Connection timeout')), 5000);
+      });
+
+      expect(server.getClientCount()).toBe(1);
+      client.close();
+    });
+
     it('should send welcome message on connection', async () => {
       await server.start();
 
