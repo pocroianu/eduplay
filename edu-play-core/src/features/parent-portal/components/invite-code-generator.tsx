@@ -1,6 +1,7 @@
 'use client';
 
-import { ActionIcon, Button } from '@mantine/core';
+import { ActionIcon } from '@mantine/core';
+import { Button } from '@/shared/components/ui/kit';
 import { useState, useTransition, useCallback, useEffect, useRef } from 'react';
 import { Icon } from '@/shared/components/ui/Icon';
 import { motion, AnimatePresence } from 'motion/react';
@@ -170,14 +171,6 @@ function getGenerateAriaLabel(hasGeneratedCode: boolean, studentName: string) {
   return `Generează cod de invitare pentru ${studentName}`;
 }
 
-function getGenerateRootClass(hasGeneratedCode: boolean) {
-  if (hasGeneratedCode) {
-    return 'min-h-11 border-outline-variant shadow-soft-sm text-primary hover:bg-primary-soft/20';
-  }
-
-  return 'min-h-11 text-on-primary hover:bg-primary/90';
-}
-
 interface GenerateInviteButtonProps {
   hasGeneratedCode: boolean;
   isPending: boolean;
@@ -196,20 +189,12 @@ function GenerateInviteButton({
   return (
     <Button
       onClick={onGenerate}
-      loading={isPending}
-      loaderProps={{ size: 16, color: 'currentColor' }}
+      isPending={isPending}
       fullWidth
-      color="purple"
-      radius="md"
-      size="md"
-      variant={hasGeneratedCode ? 'default' : 'filled'}
-      leftSection={isPending ? undefined : <Icon name={iconName} size={16} />}
-      classNames={{
-        root: getGenerateRootClass(hasGeneratedCode),
-        label: 'font-medium',
-      }}
+      variant={hasGeneratedCode ? 'secondary' : 'primary'}
       aria-label={getGenerateAriaLabel(hasGeneratedCode, studentName)}
     >
+      {isPending ? null : <Icon name={iconName} size={16} />}
       {getGenerateLabel(isPending, hasGeneratedCode)}
     </Button>
   );

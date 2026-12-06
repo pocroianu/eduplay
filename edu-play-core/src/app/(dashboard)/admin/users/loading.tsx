@@ -14,7 +14,7 @@ export default function AdminUsersLoading() {
         Se încarcă utilizatorii din administrare.
       </p>
 
-      <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5" aria-hidden="true">
+      <section className="rounded-xl border border-outline bg-surface-container-lowest p-5" aria-hidden="true">
         <div className="space-y-2">
           <Skeleton className="h-4 w-28" />
           <Skeleton className="h-7 w-48" />
@@ -26,7 +26,7 @@ export default function AdminUsersLoading() {
         {Array.from({ length: 4 }).map((_, item) => (
           <div
             key={item}
-            className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-4"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
@@ -40,7 +40,7 @@ export default function AdminUsersLoading() {
         ))}
       </section>
 
-      <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4" aria-hidden="true">
+      <section className="rounded-xl border border-outline bg-surface-container-lowest p-4" aria-hidden="true">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <Skeleton className="h-10 w-full max-w-md" />
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -50,7 +50,7 @@ export default function AdminUsersLoading() {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest" aria-hidden="true">
+      <section className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest" aria-hidden="true">
         <div className="border-b border-outline-variant p-4">
           <Skeleton className="h-5 w-40" />
         </div>

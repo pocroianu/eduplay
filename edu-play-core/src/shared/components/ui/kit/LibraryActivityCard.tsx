@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { Box, Button, Card, Text } from '@mantine/core';
 import { Icon } from '@/shared/components/ui/Icon';
 import { cn } from '@/shared/lib/utils/cn';
@@ -20,6 +21,10 @@ export interface LibraryActivityCardProps {
   variant?: LibraryActivityCardVariant;
   className?: string;
   actionClassName?: string;
+  /** Optional thumbnail content (e.g. an image). Without it a compact icon tile is shown. */
+  thumbnail?: ReactNode;
+  /** Fill the grid cell width instead of the fixed 191px. */
+  fluid?: boolean;
 }
 
 const THUMBNAIL_TONE_CLASS: Record<LibraryActivityCardTone, string> = {
@@ -46,6 +51,8 @@ export function LibraryActivityCard({
   variant = 'activity',
   className,
   actionClassName,
+  thumbnail,
+  fluid = false,
 }: LibraryActivityCardProps) {
   const isCreate = variant === 'create';
   const isIdeas = variant === 'ideas';
@@ -59,6 +66,7 @@ export function LibraryActivityCard({
       withBorder={false}
       className={cn(
         classes.card,
+        fluid && classes.cardFluid,
         classes.cardInteractive,
         ROOT_INTERACTIVE_CLASS,
         isCreate && classes.createCard,
@@ -81,14 +89,11 @@ export function LibraryActivityCard({
               <Icon name="MagnifyingGlass" size={54} weight="regular" aria-hidden />
             </Box>
           ) : (
-            <>
-              <Box component="span" className={cn(classes.bubble, classes.bubbleOne)} />
-              <Box component="span" className={cn(classes.bubble, classes.bubbleTwo)} />
-              <Box component="span" className={cn(classes.bubble, classes.bubbleThree)} />
-              <Box component="span" className={classes.badge}>
-                E
+            (thumbnail ?? (
+              <Box component="span" className={classes.iconTile}>
+                <Icon name="BookOpen" size={28} weight="duotone" aria-hidden />
               </Box>
-            </>
+            ))
           )}
         </Box>
         <Box component="span" className={classes.body}>

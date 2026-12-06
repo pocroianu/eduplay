@@ -18,7 +18,7 @@ export function AdminRecentReleases({ changes }: AdminRecentReleasesProps) {
   const copy = ADMIN_OVERVIEW_PANELS.recentReleases
 
   return (
-    <Card padding="md" className="flex flex-col gap-4">
+    <Card padding="sm" className="flex flex-col gap-4">
       <h2 className="font-headline text-lg font-bold text-on-surface">
         {copy.title}
       </h2>
@@ -33,7 +33,7 @@ export function AdminRecentReleases({ changes }: AdminRecentReleasesProps) {
               className="flex items-start gap-3"
             >
               <span
-                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-deep"
                 aria-hidden="true"
               >
                 <Icon name="ToggleRight" size={16} />

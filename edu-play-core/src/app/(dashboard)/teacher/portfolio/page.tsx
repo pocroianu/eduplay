@@ -190,7 +190,7 @@ export default async function TeacherPortfolioPage({
           />
 
           <section className="min-w-0 space-y-4" aria-label={journalLabel}>
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 shadow-soft-sm">
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-outline bg-surface-container-lowest px-4 py-3 shadow-soft-sm">
               <div className="flex size-7 items-center justify-center rounded-sm bg-primary text-xs font-bold text-on-primary">
                 {classInitials}
               </div>

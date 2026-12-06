@@ -107,7 +107,7 @@ export function LinkChildForm({ onSuccess }: LinkChildFormProps) {
         initial="initial"
         animate="animate"
       >
-        <Card className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft-sm">
+        <Card className="rounded-xl border border-outline bg-surface-container-lowest p-5 shadow-soft-sm">
           <div className="flex flex-col items-center gap-4 py-4">
             <div className="text-primary">
               <Icon name="CheckCircle" size={48} weight="fill" />
@@ -150,7 +150,7 @@ export function LinkChildForm({ onSuccess }: LinkChildFormProps) {
       animate="animate"
     >
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
-        <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+        <div className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4">
             <p className="text-xs font-bold text-primary-deep">
               Pasul 1

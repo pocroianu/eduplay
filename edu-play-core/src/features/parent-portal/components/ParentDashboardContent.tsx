@@ -9,7 +9,7 @@ import type { IconName } from '@/shared/components/ui/Icon.registry';
 import {
   Button,
   Card,
-  Pill,
+  PageHeader,
   StatBlock,
   type StatBlockVariant,
   FOCUS_RING_CLASS,
@@ -158,34 +158,18 @@ export function ParentDashboardContent({
   return (
     <div data-testid="parent-dashboard-surface" className="bg-surface p-6 lg:p-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container-lowest px-5 py-4 shadow-soft-sm md:flex-row md:items-center md:justify-between"
-        >
-          <div className="min-w-0">
-            <h1 className="text-2xl font-bold leading-tight text-on-surface md:text-3xl">
-              {t('dashboard.myChildren', { defaultValue: 'Copiii mei' })}
-            </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-on-surface-variant">
-              {t('dashboard.familyShell.summary')}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {hasChildren && (
-              <Pill tone="lime" leading={<Icon name="Users" size={14} aria-hidden />}>
-                {t('dashboard.familyShell.connectedChildren')}
-              </Pill>
-            )}
-            {hasChildren && (
+        <PageHeader
+          title={t('dashboard.myChildren', { defaultValue: 'Copiii mei' })}
+          description={t('dashboard.familyShell.summary')}
+          actions={
+            hasChildren ? (
               <Button href={ROUTES.PARENT.LINK_CHILD} variant="secondary" size="sm" className="gap-2">
                 <Icon name="Plus" size={16} aria-hidden />
                 {t('dashboard.familyShell.addAnotherChild')}
               </Button>
-            )}
-          </div>
-        </motion.div>
+            ) : null
+          }
+        />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {statCards.map((card) => (
@@ -202,134 +186,107 @@ export function ParentDashboardContent({
         </div>
 
         {hasChildren ? (
-          <div data-testid="parent-dashboard-shell" className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm xl:grid-cols-[280px_minmax(0,1fr)_340px]">
-            <aside className="border-b border-outline-variant bg-surface-container-lowest xl:border-b-0 xl:border-r">
-              <div className="border-b border-outline-variant px-4 py-4">
-                <p className="text-xs font-bold text-on-surface-variant">
-                  {t('dashboard.familyShell.connectedChildren')}
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-on-surface">
-                  {t('dashboard.familyShell.threadsTitle')}
-                </h2>
-              </div>
-              <div className="divide-y divide-outline-variant">
-                {linkedChildren.map((child) => (
-                  <Link
-                    key={child.id}
-                    href={ROUTES.PARENT.CHILD(child.id)}
-                    className={`flex items-center gap-3 px-4 py-4 transition-colors hover:bg-surface ${FOCUS_RING_CLASS}`}
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-deep">
-                      {child.name.charAt(0).toUpperCase()}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold text-on-surface">
-                        {child.name}
-                      </p>
-                      <p className="truncate text-xs text-on-surface-variant">
-                        {child.stats.lastActivityAt
-                          ? formatCount(child.stats.totalGamesPlayed, RO_FORMS.gamePlayed)
-                          : 'Așteaptă prima activitate'}
-                      </p>
-                    </div>
-                    <Icon name="CaretRight" size={16} className="text-outline" aria-hidden />
-                  </Link>
-                ))}
-              </div>
+          <div
+            data-testid="parent-dashboard-shell"
+            className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[260px_minmax(0,1fr)_320px]"
+          >
+            <aside className="order-2 xl:order-1">
+              <Card padding="none" data-testid="parent-detail-card" className="overflow-hidden">
+                <div className="border-b border-outline-variant px-4 py-3">
+                  <h2 className="text-base font-bold text-on-surface">
+                    {t('dashboard.familyShell.threadsTitle')}
+                  </h2>
+                </div>
+                <div className="divide-y divide-outline-variant">
+                  {linkedChildren.map((child) => (
+                    <Link
+                      key={child.id}
+                      href={ROUTES.PARENT.CHILD(child.id)}
+                      className={`flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-surface ${FOCUS_RING_CLASS}`}
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-deep">
+                        {child.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold text-on-surface">
+                          {child.name}
+                        </p>
+                        <p className="truncate text-xs text-on-surface-variant">
+                          {child.stats.lastActivityAt
+                            ? formatCount(child.stats.totalGamesPlayed, RO_FORMS.gamePlayed)
+                            : 'Așteaptă prima activitate'}
+                        </p>
+                      </div>
+                      <Icon name="CaretRight" size={16} className="text-outline" aria-hidden />
+                    </Link>
+                  ))}
+                </div>
+              </Card>
             </aside>
 
-            <section className="flex min-h-[560px] flex-col bg-surface">
-              <div className="border-b border-outline-variant bg-surface-container-lowest px-5 py-4">
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <p className="text-xs font-bold text-primary-deep">
-                      {t('dashboard.recentActivity')}
-                    </p>
-                    <h2 className="mt-1 text-2xl font-bold text-on-surface">
-                      {t('dashboard.familyShell.feedTitle')}
-                    </h2>
-                  </div>
-                  <ChildSelector
-                    childOptions={childOptions}
-                    selectedChildId={activeChildId}
-                  />
-                </div>
+            <section className="order-1 flex min-w-0 flex-col gap-4 xl:order-2">
+              <div className="flex flex-col gap-3">
+                <h2 className="text-xl font-bold text-on-surface">
+                  {t('dashboard.familyShell.feedTitle')}
+                </h2>
+                <ChildSelector
+                  childOptions={childOptions}
+                  selectedChildId={activeChildId}
+                />
               </div>
-              <div className="flex-1 overflow-hidden px-4 py-5 md:px-6">
-                {feedItems.length === 0 ? (
-                  <FeedEmptyState filteredChildName={filteredChildName} />
-                ) : (
-                  <FeedTimeline items={feedItems} />
-                )}
-              </div>
+              {feedItems.length === 0 ? (
+                <FeedEmptyState filteredChildName={filteredChildName} />
+              ) : (
+                <FeedTimeline items={feedItems} />
+              )}
             </section>
 
-            <aside className="border-t border-outline-variant bg-surface-container-lowest xl:border-l xl:border-t-0">
-              <div className="border-b border-outline-variant px-4 py-4">
-                <h2 className="text-xl font-bold text-on-surface">
-                  {t('dashboard.familyShell.detailsTitle')}
-                </h2>
-              </div>
-              <div className="flex flex-col gap-4 p-4">
-                <Card data-testid="parent-detail-card" className="rounded-xl border border-outline-variant p-5 shadow-soft-sm">
-                  <div className="mb-3 flex items-center gap-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-deep">
-                      <Icon name="Lightbulb" size={16} aria-hidden />
-                    </div>
-                    <p className="text-xs font-bold text-primary-deep">
-                      {t('dashboard.recommendation.label')}
-                    </p>
-                  </div>
-                  <h3 className="mb-2 text-lg font-bold text-on-surface">
-                    {recommendation.headline}
-                  </h3>
-                  <p className="text-sm leading-6 text-on-surface-variant">
-                    {recommendation.body}
+            <aside className="order-3 flex flex-col gap-4">
+              <Card data-testid="parent-detail-card" padding="sm">
+                <div className="mb-2 flex items-center gap-2">
+                  <Icon name="Lightbulb" size={18} className="text-primary" aria-hidden />
+                  <p className="text-sm font-bold text-on-surface-variant">
+                    {t('dashboard.recommendation.label')}
                   </p>
-                </Card>
+                </div>
+                <h3 className="mb-1 text-base font-bold text-on-surface">
+                  {recommendation.headline}
+                </h3>
+                <p className="text-sm leading-6 text-on-surface-variant">
+                  {recommendation.body}
+                </p>
+              </Card>
 
-                <Card data-testid="parent-detail-card" className="rounded-xl border border-outline-variant p-5 shadow-soft-sm">
-                  <div className="mb-4 flex items-center justify-between">
-                    <div>
-                      <p className="mb-1 text-xs font-bold text-on-surface-variant">
-                        Această săptămână
-                      </p>
-                      <h3 className="text-lg font-bold text-on-surface">
-                        Rezumat de joc
-                      </h3>
-                    </div>
-                    <Icon name="ChartLineUp" size={20} className="text-primary" aria-hidden />
+              <Card data-testid="parent-detail-card" padding="sm">
+                <div className="mb-3 flex items-center gap-2">
+                  <Icon name="ChartLineUp" size={18} className="text-primary" aria-hidden />
+                  <h3 className="text-base font-bold text-on-surface">
+                    Rezumat de joc din această săptămână
+                  </h3>
+                </div>
+                <dl className="grid grid-cols-2 gap-3">
+                  <div className="rounded-lg bg-surface px-3 py-2">
+                    <dt className="text-xs font-medium text-on-surface-variant">Timp total</dt>
+                    <dd className="mt-1 text-lg font-bold tabular-nums text-on-surface">
+                      {formatPlayTime(aggregateStats.totalPlayTime)}
+                    </dd>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg border border-outline-variant bg-surface px-4 py-3">
-                      <p className="text-xs font-bold text-on-surface-variant">
-                        Timp total
-                      </p>
-                      <p className="mt-1 text-xl font-bold text-on-surface">
-                        {formatPlayTime(aggregateStats.totalPlayTime)}
-                      </p>
-                    </div>
-                    <div className="rounded-lg border border-outline-variant bg-surface px-4 py-3">
-                      <p className="text-xs font-bold text-on-surface-variant">
-                        Activități
-                      </p>
-                      <p className="mt-1 text-xl font-bold text-on-surface">
-                        {recentActivity.length}
-                      </p>
-                    </div>
+                  <div className="rounded-lg bg-surface px-3 py-2">
+                    <dt className="text-xs font-medium text-on-surface-variant">Activități</dt>
+                    <dd className="mt-1 text-lg font-bold tabular-nums text-on-surface">
+                      {recentActivity.length}
+                    </dd>
                   </div>
-                </Card>
+                </dl>
+              </Card>
 
-                <Card data-testid="parent-detail-card" className="rounded-xl border border-outline-variant p-5 shadow-soft-sm">
-                  <div className="mb-4 flex items-center gap-3">
-                    <Icon name="SquaresFour" size={20} className="text-primary" aria-hidden />
-                    <h3 className="text-lg font-bold text-on-surface">
-                      Activitate recentă
-                    </h3>
-                  </div>
-                  <ActivityFeed activities={recentActivity} maxItems={5} />
-                </Card>
-              </div>
+              <Card data-testid="parent-detail-card" padding="sm">
+                <div className="mb-3 flex items-center gap-2">
+                  <Icon name="SquaresFour" size={18} className="text-primary" aria-hidden />
+                  <h3 className="text-base font-bold text-on-surface">Activitate recentă</h3>
+                </div>
+                <ActivityFeed activities={recentActivity} maxItems={5} />
+              </Card>
             </aside>
           </div>
         ) : (
@@ -357,7 +314,7 @@ export function ParentDashboardContent({
                   </Button>
                 </div>
                 <div className="flex flex-col justify-center gap-3 border-t border-outline-variant bg-surface p-6 md:border-l md:border-t-0">
-                  <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm">
+                  <div className="rounded-xl border border-outline bg-surface-container-lowest p-4 shadow-soft-sm">
                     <p className="text-sm font-bold text-on-surface">
                       Pasul 1
                     </p>
@@ -365,7 +322,7 @@ export function ParentDashboardContent({
                       Cere profesorului codul clasei.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm">
+                  <div className="rounded-xl border border-outline bg-surface-container-lowest p-4 shadow-soft-sm">
                     <p className="text-sm font-bold text-on-surface">
                       Pasul 2
                     </p>

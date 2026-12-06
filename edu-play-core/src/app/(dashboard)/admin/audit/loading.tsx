@@ -11,7 +11,7 @@ export default function AdminAuditLoading() {
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5 flex flex-col gap-3"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-5 flex flex-col gap-3"
           >
             <div className="flex items-start justify-between">
               <div className="h-3 w-28 rounded-full bg-surface-container" />
@@ -28,7 +28,7 @@ export default function AdminAuditLoading() {
         <div className="h-10 w-32 rounded-xl bg-surface-container" />
       </div>
 
-      <div className="grid gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-outline bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex flex-col gap-2">
             <div className="h-3 w-20 rounded-full bg-surface-container" />
@@ -41,7 +41,7 @@ export default function AdminAuditLoading() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden">
+      <div className="rounded-xl border border-outline bg-surface-container-lowest overflow-hidden">
         <div className="bg-surface-container h-12 border-b-2 border-outline-variant" />
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <div

@@ -353,7 +353,7 @@ export function AdminAuditTable({
         }
       />
 
-      <div className="grid gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-outline bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
         <TextInput
           type="date"
           label="De la"

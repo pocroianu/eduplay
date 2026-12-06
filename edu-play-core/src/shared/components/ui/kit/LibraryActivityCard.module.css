@@ -1,7 +1,10 @@
 .card {
   position: relative;
+  display: flex;
   width: 191px;
+  height: 100%;
   min-height: 268px;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--color-outline);
   border-radius: 8px;
@@ -9,6 +12,10 @@
   color: var(--color-on-surface);
   box-shadow: var(--shadow-soft-sm);
   text-decoration: none;
+}
+
+.cardFluid {
+  width: 100%;
 }
 
 .cardInteractive {
@@ -54,6 +61,7 @@
 .main {
   display: flex;
   min-height: 264px;
+  flex: 1;
   flex-direction: column;
   color: inherit;
   text-decoration: none;
@@ -62,7 +70,8 @@
 .thumbnail {
   position: relative;
   display: block;
-  height: 142px;
+  height: 120px;
+  flex-shrink: 0;
   overflow: hidden;
 }
 
@@ -103,50 +112,18 @@
   color: var(--color-purple-dim);
 }
 
-.bubble {
+.iconTile {
   position: absolute;
-  border-radius: 999px;
-  box-shadow: var(--shadow-soft-sm);
-}
-
-.bubbleOne {
-  left: 18px;
-  top: 22px;
-  width: 44px;
-  height: 44px;
-  background-color: var(--color-pink);
-}
-
-.bubbleTwo {
-  right: 22px;
-  top: 30px;
-  width: 48px;
-  height: 48px;
-  background-color: var(--color-tertiary-container);
-}
-
-.bubbleThree {
-  left: 58px;
-  bottom: 20px;
-  width: 64px;
-  height: 64px;
-  background-color: var(--color-blue-dim);
-}
-
-.badge {
-  position: absolute;
-  right: 28px;
-  bottom: 20px;
+  inset: 0;
+  margin: auto;
   display: flex;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface-container-lowest);
-  color: var(--color-purple-dim);
-  font-size: 32px;
-  font-weight: 700;
+  color: var(--color-primary-deep);
   box-shadow: var(--shadow-soft-sm);
 }
 
@@ -173,7 +150,7 @@
 .creator {
   margin-bottom: 6px;
   color: var(--color-on-surface-variant);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
 }

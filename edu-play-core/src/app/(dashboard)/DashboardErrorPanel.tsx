@@ -1,7 +1,6 @@
 'use client';
 
-import { Button } from '@mantine/core';
-import Link from 'next/link';
+import { Button } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 
@@ -73,28 +72,8 @@ function DashboardErrorActions({
 }) {
   return (
     <div className="flex gap-3 mt-2">
-      <Button
-        color="purple"
-        radius="xl"
-        classNames={{
-          root: 'px-5 text-on-primary',
-          label: 'text-sm font-medium',
-        }}
-        onClick={reset}
-      >
-        {retryLabel}
-      </Button>
-      <Button
-        component={Link}
-        href={homeHref}
-        color="gray"
-        radius="xl"
-        variant="light"
-        classNames={{
-          root: 'px-5 bg-surface-container text-on-surface-variant',
-          label: 'text-sm font-medium',
-        }}
-      >
+      <Button onClick={reset}>{retryLabel}</Button>
+      <Button href={homeHref} variant="secondary">
         {homeLabel}
       </Button>
     </div>

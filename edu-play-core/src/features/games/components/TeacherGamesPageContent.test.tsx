@@ -50,17 +50,13 @@ describe('TeacherGamesPageContent', () => {
 
     expect(screen.getByRole('heading', { name: 'Activități' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Explorează biblioteca EduPlay' })).toBeInTheDocument();
-    expect(screen.getByText('Bibliotecă EduPlay')).toBeInTheDocument();
-    expect(screen.getByText('Bibliotecă comunitate')).toBeInTheDocument();
+    expect(screen.queryByText('Bibliotecă comunitate')).not.toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: /caută activități/i })).toHaveAttribute(
       'placeholder',
       'Ce vrei să predai?',
     );
-    expect(screen.getByRole('button', { name: /Selectează nivelul/ })).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Limbă/ })).toBeDisabled();
-    expect(
-      screen.getByRole('button', { name: /Răsfoiește după standarde și curriculum/ }),
-    ).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Selectează nivelul/ })).not.toBeInTheDocument();
+    expect(screen.getByText('1 activitate afișată')).toBeInTheDocument();
     const categoryGroup = screen.getByRole('group', { name: /categorii/i });
     expect(
       within(categoryGroup).getByRole('button', { name: /toate materiile/i }),
@@ -68,18 +64,17 @@ describe('TeacherGamesPageContent', () => {
     expect(
       within(categoryGroup).getByRole('button', { name: /^litere$/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Bibliotecă comunitate' })).toBeDisabled();
-    expect(screen.getByRole('heading', { name: 'Colecții recomandate' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Recomandate' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Litere magice' })).toBeInTheDocument();
   });
 
-  it('keeps library discovery controls on Mantine-backed primitives', () => {
+  it('keeps library discovery controls on shared kit primitives', () => {
     const source = readFileSync(
       join(process.cwd(), 'src/features/games/components/TeacherGamesPageContent.tsx'),
       'utf8',
     );
 
-    expect(source).toContain('TextInput');
+    expect(source).toContain('ToolbarRow');
     expect(source).toContain('FilterChipGroup');
     expect(source).not.toMatch(/<input\b/);
     expect(source).not.toContain('aria-current');

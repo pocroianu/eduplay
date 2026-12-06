@@ -42,13 +42,13 @@ export function BentoCard({ background, icon, footer, title, description, classN
       {...props}
     >
       {background ? (
-        <div aria-hidden="true" className="mb-6 flex min-h-32 flex-1 items-center justify-center">
+        <div aria-hidden="true" className="mb-6 flex h-32 shrink-0 items-center justify-center">
           {background}
         </div>
       ) : null}
       {icon}
       <h3 className="mb-3 font-headline text-xl font-bold leading-tight tracking-tight">{title}</h3>
-      <p className="mb-5 text-sm leading-relaxed text-on-surface-variant">{description}</p>
+      <p className="mb-5 text-base leading-relaxed text-on-surface-variant">{description}</p>
       {footer ? <div className="mt-auto space-y-4">{footer}</div> : null}
     </article>
   )

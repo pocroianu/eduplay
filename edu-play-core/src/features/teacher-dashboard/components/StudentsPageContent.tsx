@@ -2,20 +2,19 @@
 
 import Image from "next/image";
 import { Progress } from "@mantine/core";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Icon } from "@/shared/components/ui/Icon";
 import {
   Button,
-  Card,
   DataTable,
   EmptyState,
-  FilterChipGroup,
   MantineBoundary,
+  PageHeader,
   Pill,
   SubjectPill,
-  TextField,
+  TextLink,
+  ToolbarRow,
   type DataTableColumn,
   type SortDirection,
 } from "@/shared/components/ui/kit";
@@ -147,6 +146,15 @@ export function StudentsPageContent({
     }
   }
 
+  const filterCounts = useMemo(
+    () => ({
+      all: students.length,
+      active: students.filter((student) => student.isActive).length,
+      inactive: students.filter((student) => !student.isActive).length,
+    }),
+    [students],
+  );
+
   const isFiltered = filter !== "all" || search.trim() !== "";
 
   const columns: DataTableColumn<StudentRow>[] = [
@@ -222,23 +230,11 @@ export function StudentsPageContent({
       header: <span className="sr-only">Acțiuni</span>,
       align: "right",
       cell: (row) => (
-        <Link
-          href={ROUTES.TEACHER.STUDENT(row.id)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-dim focus-ring rounded-full px-3 py-2 min-h-[44px]"
-        >
-          Vezi detalii
-          <Icon name="CaretRight" size={18} aria-hidden />
-        </Link>
+        <TextLink href={ROUTES.TEACHER.STUDENT(row.id)}>Vezi detalii</TextLink>
       ),
       mobileLabel: " ",
       mobileRender: (row) => (
-        <Link
-          href={ROUTES.TEACHER.STUDENT(row.id)}
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary focus-ring rounded-full"
-        >
-          Vezi detalii
-          <Icon name="CaretRight" size={18} aria-hidden />
-        </Link>
+        <TextLink href={ROUTES.TEACHER.STUDENT(row.id)}>Vezi detalii</TextLink>
       ),
     },
   ];
@@ -265,50 +261,36 @@ export function StudentsPageContent({
     );
 
   return (
-    <div className="min-h-screen bg-surface-container text-on-surface">
-      <header className="border-b border-outline-variant bg-surface-container-lowest">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-primary-deep">
-              Portofolii elevi
-            </p>
-            <h1 className="font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">
-              Elevii Mei
-            </h1>
-            <p className="text-sm font-medium text-on-surface-variant">
-              Gestionează conturile elevilor tăi
-            </p>
-          </div>
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 text-on-surface sm:px-6 lg:px-10 lg:py-8">
+      <PageHeader
+        title="Elevii mei"
+        description="Gestionează conturile elevilor tăi și urmărește progresul lor."
+        actions={
           <Button href={ROUTES.TEACHER.STUDENT_NEW}>
             <Icon name="Plus" size={20} aria-hidden />
             Elev nou
           </Button>
-        </div>
-      </header>
+        }
+      />
 
-      <div className="mx-auto max-w-[1440px] space-y-5 px-6 py-6 lg:px-10">
+      <div className="space-y-5">
         {students.length > 0 && (
-          <Card className="p-4">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <FilterChipGroup
-                ariaLabel="Filtrează elevi"
-                items={FILTER_OPTIONS}
-                value={filter}
-                onChange={(next) => setFilter(next as FilterValue)}
-                radius="md"
-              />
-              <TextField
-                label="Caută elevi"
-                labelHidden
-                icon="MagnifyingGlass"
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Caută elevi…"
-                className="w-full md:w-96"
-              />
-            </div>
-          </Card>
+          <ToolbarRow
+            filters={FILTER_OPTIONS.map((option) => ({
+              key: option.value,
+              label: option.label,
+              count: filterCounts[option.value],
+            }))}
+            activeFilterKey={filter}
+            onFilterChange={setFilter}
+            filtersLabel="Filtrează elevi"
+            search={{
+              'aria-label': 'Caută elevi',
+              placeholder: 'Caută elevi…',
+              value: search,
+              onChange: (event) => setSearch(event.target.value),
+            }}
+          />
         )}
 
         <DataTable<StudentRow>

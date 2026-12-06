@@ -26,7 +26,7 @@ export default function TeacherPathDetailLoading() {
         />
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <section className="rounded-lg border border-outline-variant bg-surface-container-lowest">
+          <section className="rounded-xl border border-outline bg-surface-container-lowest">
             <div className="border-b border-outline-variant p-4">
               <Skeleton className="h-6 w-44" />
             </div>
@@ -41,7 +41,7 @@ export default function TeacherPathDetailLoading() {
             </div>
           </section>
 
-          <aside className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+          <aside className="rounded-xl border border-outline bg-surface-container-lowest p-4">
             <div className="space-y-3">
               <Skeleton className="h-5 w-32" />
               <div className="space-y-2 border-t border-outline-variant pt-3">

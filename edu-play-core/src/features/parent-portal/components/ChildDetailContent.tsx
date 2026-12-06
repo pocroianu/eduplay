@@ -169,7 +169,7 @@ export function ChildDetailContent({
           initial={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm"
+          className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm"
         >
           <div className="flex flex-col gap-5 border-b border-outline-variant px-5 py-5 md:flex-row md:items-center md:justify-between">
             <div className="flex min-w-0 items-center gap-4">
@@ -260,7 +260,7 @@ export function ChildDetailContent({
                 </h2>
               </div>
               <div className="flex-1 p-4 md:p-6">
-                <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm md:p-6">
+                <div className="rounded-xl border border-outline bg-surface-container-lowest p-4 shadow-soft-sm md:p-6">
                   <Tabs.Panel value="progress">
                     <GameProgressList
                       studentId={child.id}

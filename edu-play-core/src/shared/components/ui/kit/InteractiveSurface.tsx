@@ -33,7 +33,7 @@ export interface InteractiveSurfaceProps
 
 /**
 
- * EduPlay clickable surface: no lift, only a soft hover/focus wash.
+ * EduPlay clickable surface: 2px lift plus a soft hover/focus wash.
  * Use for card-like links and large dashboard affordances.
 
  */

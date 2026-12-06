@@ -17,6 +17,25 @@
   }
 }
 
+/* One hover answer for linked cards: lift 2px (transform only), settle on press.
+   Reduced motion rests. Pair with a card surface that already has its own shadow. */
+@utility lift-on-hover {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
 /* Mantine's `focusRing: 'auto'` ring, pinned to the `focus-ring` utility above so
    Mantine and kit/Tailwind controls show an identical keyboard focus. Unlayered on
    purpose: Mantine's stylesheet is unlayered too, and `html` raises specificity. */
@@ -32,6 +51,8 @@ html .mantine-focus-auto:focus-visible {
 @theme static {
     --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --text-display-sm: 1.5rem;
+    --text-display-sm--line-height: 1.2;
     --text-2xl: 1.75rem;
     --text-2xl--line-height: 1.2;
     --text-3xl: 2.125rem;
@@ -265,6 +286,15 @@ html .mantine-focus-auto:focus-visible {
   border-radius: var(--radius-clay);
   box-shadow: var(--shadow-clay);
   transition: transform 200ms var(--ease-press), box-shadow 200ms var(--ease-press);
+}
+
+/* Standard buttons: settle 1px on press. Reduced motion rests. */
+@utility lift-press {
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      transform: translateY(1px);
+    }
+  }
 }
 
 /* Soft press for clay controls. Pair with `clay`. */

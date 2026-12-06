@@ -51,7 +51,7 @@ export default async function ResetPasswordPage({
         }
         className="bg-surface-container"
       >
-        <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <section className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
           <div className="border-b border-outline-variant px-4 py-3">
             <p className="text-xs font-semibold text-on-surface-variant">
               {errorSectionLabel}
@@ -89,7 +89,7 @@ export default async function ResetPasswordPage({
       footerSlot={<ResetPasswordFooter />}
       className="bg-surface-container"
     >
-      <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+      <section className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
           <p className="text-xs font-semibold text-on-surface-variant">
             {sectionLabel}
@@ -120,7 +120,7 @@ function ResetPasswordHero({
   const isError = variant === 'error';
 
   return (
-    <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+    <div className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
       <div className="border-b border-outline-variant px-4 py-3">
         <p className="text-xs font-semibold text-on-surface-variant">
           {label}

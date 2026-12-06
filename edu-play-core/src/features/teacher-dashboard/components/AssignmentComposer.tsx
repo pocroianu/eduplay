@@ -4,23 +4,19 @@ import { useCallback, useEffect, useMemo, useState, useTransition } from 'react'
 import { useForm, type UseFormReturnType } from '@mantine/form'
 import {
   Alert,
-  Button,
   Card,
-  Checkbox,
   Group,
   MultiSelect,
   Paper,
-  SimpleGrid,
   Stack,
   Text,
   TextInput,
-  Title,
 } from '@mantine/core'
 import { motion, useReducedMotion } from 'motion/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { FilterSelect } from '@/shared/components/ui/kit'
+import { Button, Checkbox, FilterSelect, PageHeader, SegmentedTabs } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { ROUTES } from '@/shared/lib/constants'
 import { createAssignment, updateAssignment } from '../actions/assignment-actions'
@@ -94,9 +90,11 @@ function getError(error: unknown) {
 
 const formControlStyles = {
   label: {
-    color: 'var(--color-on-surface)',
+    color: 'var(--color-on-surface-variant)',
     fontFamily: 'var(--font-body)',
-    fontWeight: 700,
+    fontSize: 14,
+    fontWeight: 600,
+    marginBottom: 8,
   },
   input: {
     backgroundColor: 'var(--color-surface)',
@@ -179,17 +177,10 @@ function ComposerHeading({ isEditing }: { isEditing: boolean }) {
   const { t } = useTranslation('teacher')
 
   return (
-    <Stack gap={8}>
-      <Text size="sm" fw={700} tt="" c="var(--color-primary-deep)">
-        {t('assignments.composer.assignTo')}
-      </Text>
-      <Title order={1} c="var(--color-on-surface)" style={{ fontSize: 'clamp(1.5rem, 2vw, 1.875rem)' }}>
-        {t(isEditing ? 'assignments.composer.editTitle' : 'assignments.composer.createTitle')}
-      </Title>
-      <Text size="md" fw={500} lh={1.5} c="var(--color-on-surface-variant)">
-        {t(isEditing ? 'assignments.composer.editDescription' : 'assignments.composer.createDescription')}
-      </Text>
-    </Stack>
+    <PageHeader
+      title={t(isEditing ? 'assignments.composer.editTitle' : 'assignments.composer.createTitle')}
+      description={t(isEditing ? 'assignments.composer.editDescription' : 'assignments.composer.createDescription')}
+    />
   )
 }
 
@@ -262,45 +253,18 @@ function TargetTypePicker({
 
   return (
     <Stack gap={8}>
-      <Text component="label" size="sm" fw={600} c="var(--color-on-surface)">
+      <Text component="span" size="sm" fw={600} c="var(--color-on-surface-variant)">
         {t('assignments.composer.assignTo')}
       </Text>
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
-        <Button
-          type="button"
-          aria-pressed={targetType === 'class'}
-          color="purple"
-          variant={targetType === 'class' ? 'filled' : 'light'}
-          leftSection={<Icon name="Users" size={20} />}
-          onClick={onSelectClass}
-          styles={{
-            root: {
-              minHeight: 48,
-              backgroundColor: targetType === 'class' ? 'var(--color-primary)' : 'var(--color-surface-container)',
-              color: targetType === 'class' ? 'var(--color-on-primary)' : 'var(--color-on-surface-variant)',
-            },
-          }}
-        >
-          {t('assignments.composer.wholeClass')}
-        </Button>
-        <Button
-          type="button"
-          aria-pressed={targetType === 'student'}
-          color="purple"
-          variant={targetType === 'student' ? 'filled' : 'light'}
-          leftSection={<Icon name="User" size={20} />}
-          onClick={onSelectStudent}
-          styles={{
-            root: {
-              minHeight: 48,
-              backgroundColor: targetType === 'student' ? 'var(--color-primary)' : 'var(--color-surface-container)',
-              color: targetType === 'student' ? 'var(--color-on-primary)' : 'var(--color-on-surface-variant)',
-            },
-          }}
-        >
-          {t('assignments.composer.individualStudent')}
-        </Button>
-      </SimpleGrid>
+      <SegmentedTabs
+        ariaLabel={t('assignments.composer.assignTo')}
+        value={targetType}
+        onChange={(value) => (value === 'class' ? onSelectClass() : onSelectStudent())}
+        tabs={[
+          { value: 'class', label: t('assignments.composer.wholeClass'), icon: 'Users' },
+          { value: 'student', label: t('assignments.composer.individualStudent'), icon: 'User' },
+        ]}
+      />
     </Stack>
   )
 }
@@ -392,20 +356,28 @@ function StudentSelectField({
   )
 }
 
+const dueDateFormatter = new Intl.DateTimeFormat('ro-RO', { dateStyle: 'long', timeStyle: 'short' })
+
 function DueDateField({ form }: { form: AssignmentComposerForm }) {
   const { t } = useTranslation('teacher')
+  const dueDateValue = form.values.dueDate ? new Date(form.values.dueDate) : null
+  const dueDateLabel =
+    dueDateValue && !Number.isNaN(dueDateValue.getTime()) ? dueDateFormatter.format(dueDateValue) : null
 
   return (
     <Stack gap={8}>
       <TextInput
         id="dueDate"
         type="datetime-local"
+        lang="ro"
         label={t('assignments.composer.dueDate')}
         styles={formControlStyles}
         {...form.getInputProps('dueDate')}
       />
-      <Text size="xs" c="var(--color-on-surface-variant)">
-        {t('assignments.composer.dueDateHint')}
+      <Text size="sm" c="var(--color-on-surface-variant)" aria-live="polite">
+        {dueDateLabel
+          ? t('assignments.composer.dueDateSet', { date: dueDateLabel })
+          : t('assignments.composer.dueDateHint')}
       </Text>
     </Stack>
   )
@@ -423,18 +395,18 @@ function ComposerActions({
   const { t } = useTranslation('teacher')
 
   return (
-    <Group gap="md" pt={16} grow>
-      <Button type="submit" loading={isPending} color="purple">
+    <div className="flex flex-col-reverse gap-3 border-t border-outline-variant pt-6 sm:flex-row sm:justify-end">
+      <Button type="button" variant="ghost" onClick={onCancel}>
+        {t('assignments.composer.cancel')}
+      </Button>
+      <Button type="submit" isPending={isPending}>
         {isPending
           ? t('assignments.composer.saving')
           : isEditing
             ? t('assignments.composer.update')
             : t('assignments.composer.create')}
       </Button>
-      <Button type="button" variant="subtle" color="purple" onClick={onCancel}>
-        {t('assignments.composer.cancel')}
-      </Button>
-    </Group>
+    </div>
   )
 }
 
@@ -577,17 +549,16 @@ export function AssignmentComposer({
   }
 
   return (
-    <div className="p-6 lg:p-10">
-      <div className="mx-auto max-w-[720px]">
+    <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <div className="mx-auto max-w-[720px] space-y-6">
+        <ComposerHeading isEditing={Boolean(editMode)} />
         <motion.div
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <Card p={{ base: 24, md: 32 }} radius="lg" withBorder shadow="sm">
-            <Stack gap={32}>
-              <ComposerHeading isEditing={Boolean(editMode)} />
-
+          <Card p={{ base: 20, md: 28 }} radius="lg" withBorder shadow="sm">
+            <Stack gap={24}>
               <form onSubmit={form.onSubmit(onSubmit)} noValidate>
                 <Stack gap={24}>
                   <ActivitySelectField
@@ -616,13 +587,7 @@ export function AssignmentComposer({
                   <DueDateField form={form} />
 
                   <Checkbox
-                    color="purple"
-                    size="lg"
                     label={t('assignments.composer.mandatory')}
-                    styles={{
-                      body: { alignItems: 'center', minHeight: 44 },
-                      label: { color: 'var(--color-on-surface)', fontWeight: 500, cursor: 'pointer' },
-                    }}
                     {...form.getInputProps('isMandatory', { type: 'checkbox' })}
                   />
 

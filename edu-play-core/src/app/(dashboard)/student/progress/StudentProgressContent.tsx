@@ -32,17 +32,45 @@ interface StageStyle {
 
 const STAGE_STYLES: Record<StageStatus, StageStyle> = {
   completed: {
-    pillClass: 'bg-primary text-on-primary',
+    pillClass: 'bg-success-soft text-success-deep',
     label: 'Finalizat',
   },
   in_progress: {
-    pillClass: 'bg-primary text-on-primary',
+    pillClass: 'bg-primary-soft text-primary-deep',
     label: 'În progres',
   },
   not_started: {
-    pillClass: 'bg-surface-container text-on-surface-variant',
+    pillClass: 'bg-surface-container-high text-on-surface-variant',
     label: 'Neînceput',
   },
+}
+
+function ProgressRing({ percent }: { percent: number }) {
+  const radius = 30
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference * (1 - Math.min(100, Math.max(0, percent)) / 100)
+
+  return (
+    <span className="clay relative inline-flex h-24 w-24 items-center justify-center rounded-full bg-primary-wash" aria-hidden="true">
+      <svg viewBox="0 0 72 72" className="absolute inset-0 h-full w-full -rotate-90">
+        <circle cx="36" cy="36" r={radius} fill="none" stroke="var(--color-primary-soft)" strokeWidth="7" />
+        <circle
+          cx="36"
+          cy="36"
+          r={radius}
+          fill="none"
+          stroke="var(--color-primary)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className="relative font-headline text-lg font-bold tabular-nums text-on-surface">
+        {percent}%
+      </span>
+    </span>
+  )
 }
 
 function getFirstName(fullName: string): string {
@@ -127,8 +155,15 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                   Etapele tale apar în ordinea progresului. Finalizează jocurile și deschide noi provocări.
                 </p>
               </div>
-              <div className="rounded-md border border-outline-variant bg-surface-container px-4 py-3 text-[18px] font-semibold text-on-surface">
-                {progressPercent}% finalizat
+              <div
+                role="img"
+                aria-label={`${progressPercent}% finalizat`}
+                className="flex items-center gap-4"
+              >
+                <ProgressRing percent={progressPercent} />
+                <span aria-hidden="true" className="text-[18px] font-bold text-on-surface">
+                  finalizat
+                </span>
               </div>
             </div>
           </div>
@@ -180,7 +215,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                     href={ROUTES.STUDENT.REWARDS}
                     className="inline-flex min-h-16 items-center gap-2 clay bg-surface-container-lowest px-5 text-[18px] font-semibold text-on-surface hover:bg-surface-container focus-ring"
                   >
-                    <Icon name="Diamond" size={20} />
+                    <Icon name="Medal" size={20} weight="fill" />
                     Stickere
                   </Link>
                 </div>
@@ -244,10 +279,10 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-md bg-surface-container px-2 py-1 text-base font-semibold text-on-surface-variant">
+                              <span className="rounded-full bg-surface-container-high px-3 py-1 text-base font-bold text-on-surface-variant">
                                 Etapa {index + 1}
                               </span>
-                              <span className={`rounded-md px-2 py-1 text-base font-semibold ${stageStyle.pillClass}`}>
+                              <span className={`rounded-full px-3 py-1 text-base font-bold ${stageStyle.pillClass}`}>
                                 {stageStyle.label}
                               </span>
                             </div>
@@ -306,7 +341,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                   className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary"
                   aria-hidden="true"
                 >
-                  <Icon name="Diamond" size={22} />
+                  <Icon name="Medal" size={22} weight="fill" />
                 </div>
               </div>
             </Link>
@@ -314,7 +349,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
             <div className="clay bg-surface-container-lowest p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 text-base font-bold text-on-primary">
+                  <span className="mb-3 inline-block rounded-full bg-primary-soft px-3 py-1 text-base font-bold text-primary-deep">
                     Rezumat
                   </span>
                   <h3 className="mb-2 text-lg font-semibold text-on-surface">

@@ -30,17 +30,15 @@ export default async function AdminOverviewPage() {
   const snapshot = await getAdminOverviewSnapshot(supabase)
 
   return (
-    <div data-testid="admin-overview-page">
+    <div data-testid="admin-overview-page" className="flex flex-col gap-6">
       <AdminPageHeader fullName={fullName} />
 
       <AdminStatStrip snapshot={snapshot} />
 
-      <div className="grid gap-6 xl:grid-cols-[1.72fr_360px]">
-        <div className="flex flex-col gap-6 min-w-0">
-          <AdminActivityFeed entries={snapshot.recentAuditEntries} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <AdminActivityFeed entries={snapshot.recentAuditEntries} />
+        <aside className="flex min-w-0 flex-col gap-6">
           <AdminQuickShortcuts />
-        </div>
-        <aside className="flex flex-col gap-6 min-w-0">
           <AdminRecentReleases changes={snapshot.recentFlagChanges} />
         </aside>
       </div>

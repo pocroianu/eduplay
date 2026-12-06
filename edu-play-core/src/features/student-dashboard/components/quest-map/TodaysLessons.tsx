@@ -23,7 +23,7 @@ export function TodaysLessons({ lessons, emptyHref }: TodaysLessonsProps) {
         >
           {t('questMap.todaysLessons.empty.title')}
         </h2>
-        <div className="clay bg-surface-container-lowest p-4">
+        <div className="rounded-clay bg-surface-container p-4">
           <p className="text-[18px] font-semibold text-on-surface-variant">
             {t('questMap.todaysLessons.empty.body')}
           </p>

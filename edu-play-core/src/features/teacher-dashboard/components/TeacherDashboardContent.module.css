@@ -17,6 +17,7 @@
     border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
     filter 150ms cubic-bezier(0.4, 0, 0.2, 1),
     opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -26,6 +27,15 @@
   border-color: var(--color-primary);
   background-color: var(--color-surface-hover);
   box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surfaceInteractive:where(a, button):hover {
+    transform: translateY(-2px);
+  }
+  .surfaceInteractive:where(a, button):active {
+    transform: translateY(0);
+  }
 }
 
 .surfaceInteractive:not(input):focus-visible {
@@ -150,7 +160,7 @@ form.librariesControlSurface:focus-within {
 
 .choiceButton {
   display: flex;
-  min-height: 112px;
+  min-height: 80px;
   align-items: flex-start;
   gap: var(--mantine-spacing-sm);
   border: 1px solid var(--color-outline-variant);

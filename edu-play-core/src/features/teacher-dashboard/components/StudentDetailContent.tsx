@@ -529,7 +529,7 @@ export function StudentDetailContent({
           {/* Performance card */}
           <section
             aria-labelledby="performance-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
@@ -619,7 +619,7 @@ export function StudentDetailContent({
             {/* Recent activity */}
             <section
               aria-labelledby="recent-activity-heading"
-              className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm"
+              className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm"
             >
               <div className="flex items-center gap-3 mb-4">
                 <Icon
@@ -678,7 +678,7 @@ export function StudentDetailContent({
         {/* Skills mastery */}
         <section
           aria-labelledby="skills-heading"
-          className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+          className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
         >
           <h2
             id="skills-heading"
@@ -691,7 +691,7 @@ export function StudentDetailContent({
             {skillCards.map((card) => (
               <li
                 key={card.label}
-                className={`rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 text-center shadow-soft-sm ${
+                className={`rounded-xl border border-outline bg-surface-container-lowest p-5 text-center shadow-soft-sm ${
                   card.muted ? "opacity-70" : ""
                 }`}
               >
@@ -717,7 +717,7 @@ export function StudentDetailContent({
           {/* Time spent chart */}
           <section
             aria-labelledby="time-spent-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
           >
             <h2
               id="time-spent-heading"
@@ -771,7 +771,7 @@ export function StudentDetailContent({
           {/* Reward card */}
           <section
             aria-labelledby="reward-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8 flex flex-col"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8 flex flex-col"
           >
             <div className="flex items-start gap-4 mb-6">
               <div
@@ -839,7 +839,7 @@ export function StudentDetailContent({
         {/* Family connection */}
         <section
           aria-labelledby="family-heading"
-          className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+          className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
         >
           <div className="flex flex-col xl:flex-row gap-6 xl:items-start xl:justify-between">
             <div className="max-w-[520px]">

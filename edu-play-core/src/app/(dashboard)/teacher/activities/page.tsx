@@ -82,7 +82,7 @@ export default async function TeacherActivitiesPage({
 
   return (
     <I18nProvider lang={lang} resources={resources}>
-      <div className="p-6 lg:p-10">
+      <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
         {libraryError ? (
           <div
             role="alert"

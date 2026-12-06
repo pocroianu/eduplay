@@ -77,32 +77,36 @@ function QuestUnitRow({
   })
 
   return (
-    <li className="relative flex min-h-[124px] items-center">
+    <li className="relative flex min-h-[104px] items-center">
       {isLast ? null : <QuestConnector fromLeft={isEven} state={unit.state} />}
-      <KidReveal
-        index={index}
-        className={`relative z-10 flex w-full ${isEven ? 'justify-start pl-6' : 'justify-end pr-6'}`}
-      >
-      <div className={`flex items-center gap-3.5 ${isEven ? '' : 'flex-row-reverse'}`}>
-        <QuestNode
-          state={unit.state}
-          color={unit.nodeColor}
-          href={unit.href}
-          ariaLabel={ariaLabel}
-        />
+      <KidReveal index={index} className="relative z-10 w-full">
         <div
-          className={`clay max-w-[220px] px-4 py-2.5 font-headline text-[18px] font-bold tracking-tight ${UNIT_LABEL_CLASS[unit.state]}`}
+          className="flex items-center gap-3"
+          style={{
+            paddingLeft: isEven ? '1.5rem' : 'calc(1.5rem + var(--quest-shift))',
+          }}
         >
-          <span className="block">{unit.label}</span>
-          {unit.state !== 'locked' || showLockHint ? (
-            <span
-              className={`mt-1 inline-flex rounded-full px-2.5 py-0.5 font-body text-[18px] font-bold leading-tight ${GUIDANCE_PILL_CLASS[unit.state]}`}
-            >
-              {stateGuidance}
-            </span>
-          ) : null}
+          <span className="flex w-24 shrink-0 justify-center">
+            <QuestNode
+              state={unit.state}
+              color={unit.nodeColor}
+              href={unit.href}
+              ariaLabel={ariaLabel}
+            />
+          </span>
+          <div
+            className={`clay min-w-0 max-w-[14rem] px-4 py-2.5 font-headline text-[18px] font-bold tracking-tight ${UNIT_LABEL_CLASS[unit.state]}`}
+          >
+            <span className="block">{unit.label}</span>
+            {unit.state !== 'locked' || showLockHint ? (
+              <span
+                className={`mt-1 inline-flex rounded-full px-2.5 py-0.5 font-body text-[18px] font-bold leading-tight ${GUIDANCE_PILL_CLASS[unit.state]}`}
+              >
+                {stateGuidance}
+              </span>
+            ) : null}
+          </div>
         </div>
-      </div>
       </KidReveal>
     </li>
   )
@@ -130,7 +134,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
         aria-labelledby="quest-map-heading"
         className="relative overflow-y-auto px-5 py-5 md:px-8 md:py-6"
       >
-        <header className="clay mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-surface-container-lowest p-4">
+        <header className="clay mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-surface-container-lowest p-4">
           <div className="flex min-w-[min(100%,20rem)] flex-1 items-center gap-3">
             <DuoAvatar name={profile.fullName} size={56} ring="var(--color-gold)" />
             <div>
@@ -142,7 +146,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap">
             <StatBubble
               tone="coral"
               glyph="heart"
@@ -173,8 +177,12 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
 
         <div className="relative">
           <ol
-            className="relative flex flex-col gap-[var(--quest-row-gap)]"
-            style={{ '--quest-row-gap': '16px' } as CSSProperties}
+            className="relative flex flex-col gap-[var(--quest-row-gap)] [--quest-shift:min(14%,3rem)] md:ml-[8%] md:[--quest-shift:min(26%,11rem)]"
+            style={
+              {
+                '--quest-row-gap': '8px',
+              } as CSSProperties
+            }
           >
             {units.map((unit, index) => (
               <QuestUnitRow
@@ -191,7 +199,7 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
 
       <aside
         aria-label="Vulpița și lecțiile de azi"
-        className="clay m-5 flex flex-col gap-4 overflow-y-auto bg-surface-container-lowest px-5 py-5 lg:ml-0"
+        className="clay m-5 flex flex-col gap-4 self-start bg-surface-container-lowest px-5 py-5 lg:sticky lg:top-5 lg:ml-0"
       >
         <VulpitaPanel mood={mood} remainingLessons={remainingLessons} />
 

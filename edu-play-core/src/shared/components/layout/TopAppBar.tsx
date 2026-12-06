@@ -13,7 +13,6 @@ import { cn } from '@/shared/lib/utils/cn'
 import { getInitials } from '@/shared/lib/utils/initials'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
-import { PageHeader } from '@/shared/components/ui/kit/PageHeader'
 import { Popup, PopupRow } from '@/shared/components/ui/kit/Popup'
 import topbarClasses from './TopAppBar.module.css'
 import { AccountMenuModal } from './AccountMenuModal'
@@ -459,17 +458,6 @@ function CommunityLibraryIcon() {
   )
 }
 
-function TeacherLibraryChrome({ label, title, createLabel }: { label: string; title: string; createLabel: string }) {
-  return (
-    <Box component="header" aria-label={label} h={68} className={topbarClasses.libraryTopbar}>
-      <Group className={topbarClasses.libraryTopbarContent} justify="space-between" wrap="nowrap">
-        <LibraryChromeTitle icon="BookOpen" title={title} />
-        <LibraryCreateAction label={createLabel} />
-      </Group>
-    </Box>
-  )
-}
-
 function StandardTopAppBar({
   isTeacherHome,
   isTeacherLibrariesExplore,
@@ -479,7 +467,6 @@ function StandardTopAppBar({
   activeLibrarySource,
   badge,
   action,
-  showLogo,
   teacherLibraryTitle,
   teacherLibrariesExploreTitle,
   createLabel,
@@ -492,7 +479,6 @@ function StandardTopAppBar({
   activeLibrarySource: 'ep' | 'community'
   badge?: TopAppBarProps['badge']
   action?: ReactNode
-  showLogo: boolean
   teacherLibraryTitle: string
   teacherLibrariesExploreTitle: string
   createLabel: string
@@ -512,15 +498,22 @@ function StandardTopAppBar({
     )
   }
 
-  if (isTeacherLibrary) {
-    return <TeacherLibraryChrome label={label} title={teacherLibraryTitle} createLabel={createLabel} />
-  }
+  // The bar shows the section name only; the page's own header carries the specific title
+  // and the primary action (the library page has its own "Creează activitate" button).
+  const headerTitle = (isTeacherLibrary ? teacherLibraryTitle : resolvedTitle) || 'EduPlay'
 
-  const headerTitle = showLogo
-    ? `EduPlay${resolvedTitle ? ` · ${resolvedTitle}` : ''}`
-    : resolvedTitle || 'EduPlay'
-
-  return <PageHeader title={headerTitle} eyebrow={badge?.label} action={action} />
+  return (
+    <header
+      aria-label={badge?.label ?? headerTitle}
+      className="flex h-[72px] items-center justify-between border-b border-outline bg-surface-container-lowest px-6"
+    >
+      <div className="min-w-0">
+        {badge?.label ? <p className="text-xs font-medium text-on-surface-variant">{badge.label}</p> : null}
+        <h1 className="truncate font-headline text-xl font-bold tracking-tight text-on-surface">{headerTitle}</h1>
+      </div>
+      {action ? <div className="ml-4 shrink-0">{action}</div> : null}
+    </header>
+  )
 }
 
 function KidTopAppBar({
@@ -886,7 +879,6 @@ export function TopAppBar({
         activeLibrarySource={chrome.activeLibrarySource}
         badge={badge}
         action={standardAction}
-        showLogo={showLogo}
         teacherLibraryTitle={t('shell.pageTitles.teacherLibrary', { defaultValue: 'Biblioteca mea' })}
         teacherLibrariesExploreTitle={t('shell.pageTitles.teacherLibrariesExplore', { defaultValue: 'Biblioteci' })}
         createLabel={t('shell.createMenu.createActivity', { defaultValue: 'Creează activitate' })}

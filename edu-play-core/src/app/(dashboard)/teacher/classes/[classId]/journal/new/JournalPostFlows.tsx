@@ -280,7 +280,7 @@ export function JournalToolPickerContent({ data, copy }: { data: JournalFlowData
       </header>
 
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-6 lg:py-10">
-        <section aria-labelledby="tool-picker-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+        <section aria-labelledby="tool-picker-title" className="rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4 text-center">
             <h2 id="tool-picker-title" className="font-headline text-xl font-bold text-on-surface">{copy.picker.toolsTitle}</h2>
             <p className="mx-auto mt-1 max-w-2xl text-sm text-on-surface-variant">{copy.picker.description}</p>
@@ -342,7 +342,7 @@ export function JournalNoteEditorContent({ data, copy }: { data: JournalFlowData
       </header>
 
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-6 lg:py-10">
-        <section aria-labelledby="note-editor-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+        <section aria-labelledby="note-editor-title" className="rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4 text-center">
             <p className="text-sm font-semibold text-on-surface-variant">{copy.note.headingLabel}</p>
             <h2 id="note-editor-title" className="font-headline text-xl font-bold text-on-surface">{copy.note.editorTitle}</h2>
@@ -373,7 +373,7 @@ export function JournalNoteEditorContent({ data, copy }: { data: JournalFlowData
           </div>
         </section>
 
-        <section aria-labelledby="note-audience-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+        <section aria-labelledby="note-audience-title" className="rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm">
           <div className="border-b border-outline-variant px-5 py-4">
             <h2 id="note-audience-title" className="text-lg font-bold text-on-surface">{copy.note.audienceTitle}</h2>
             <p className="mt-1 text-sm text-on-surface-variant">{copy.note.audienceDescription}</p>
@@ -425,7 +425,7 @@ function ToolCard({
     </>
   )
 
-  const className = 'flex h-full min-h-56 w-full flex-col items-center rounded-xl border border-outline-variant bg-surface-container-lowest text-center shadow-soft-sm transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  const className = 'flex h-full min-h-56 w-full flex-col items-center rounded-xl border border-outline bg-surface-container-lowest text-center shadow-soft-sm lift-on-hover hover:border-primary hover:bg-primary-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
   if (href) {
     return (

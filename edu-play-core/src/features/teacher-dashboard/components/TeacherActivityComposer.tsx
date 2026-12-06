@@ -4,7 +4,6 @@ import { useMemo, useState, useTransition } from 'react'
 import {
   Alert,
   Anchor,
-  Button,
   Card,
   Group,
   Radio,
@@ -16,7 +15,7 @@ import {
 } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { assignActivity } from '@/features/activities'
-import { FilterSelect } from '@/shared/components/ui/kit'
+import { Button as KitButton, FilterSelect } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -274,9 +273,9 @@ export function TeacherActivityComposer({ classes }: TeacherActivityComposerProp
             <Text size="sm" fw={500} c="var(--color-on-surface-variant)" style={{ flex: '1 1 16rem' }}>
               {selectedOption.description}
             </Text>
-            <Button type="submit" color="purple" disabled={!hasClasses || isPending} loading={isPending}>
+            <KitButton type="submit" disabled={!hasClasses} isPending={isPending}>
               Trimite activitatea
-            </Button>
+            </KitButton>
           </Group>
         </Stack>
       </form>

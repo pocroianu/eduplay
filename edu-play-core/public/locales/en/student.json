@@ -22,7 +22,7 @@
       "guidance": {
         "done": "Done",
         "active": "Play now",
-        "locked": "Locked — play the previous lesson",
+        "locked": "Locked",
         "upcoming": "Up next"
       },
       "ariaLabel": "{{label}}, {{state}}",

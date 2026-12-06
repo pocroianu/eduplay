@@ -182,11 +182,10 @@ export default async function AdminCmsActivitiesPage() {
   ];
 
   return (
-    <div data-testid="admin-cms-activities-page" className="flex flex-col gap-8">
+    <div data-testid="admin-cms-activities-page" className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Administrare CMS"
         title="Activități"
-        description="Filtrează activitățile după status, tip și materie, apoi publică drafturile aprobate sau arhivează conținutul retras."
+        description="Filtrează după status, tip și materie, apoi publică ciornele aprobate sau arhivează conținutul retras."
       />
 
       <StatStrip items={stats} />

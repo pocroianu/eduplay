@@ -29,7 +29,7 @@ export default function TeacherPathsLoading() {
           {Array.from({ length: 3 }).map((_, item) => (
             <article
               key={item}
-              className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4"
+              className="rounded-xl border border-outline bg-surface-container-lowest p-4"
             >
               <div className="space-y-3">
                 <Skeleton className="h-4 w-24" />

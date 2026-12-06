@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { ROUTES } from '@/shared/lib/constants'
 import { DashboardShell } from '@/shared/components/ui/kit'
-import { AdminSearchInput } from '@/features/admin/components/AdminSearchInput'
 import { ADMIN_NAV_ITEMS } from '@/features/admin/config'
 
 interface AdminLayoutProps {
@@ -47,7 +46,6 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
       }}
       topBar={{
         showLogo: true,
-        children: <AdminSearchInput />,
       }}
     >
       {children}

@@ -1,11 +1,10 @@
 'use client';
 
-import { Button, ThemeIcon } from '@mantine/core';
-import Link from 'next/link';
+import { ThemeIcon } from '@mantine/core';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'motion/react';
-import { BackgroundGlyph, DuoAvatar, DuoCard, RewardGlyph } from '@/shared/components/ui/kit';
+import { Button as KitButton, BackgroundGlyph, DuoAvatar, DuoCard, RewardGlyph } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import { ROUTES } from '@/shared/lib/constants';
 
@@ -168,27 +167,15 @@ export function RewardsLeaderboardPanel({
         )}
 
         {leaderboard.length > 0 && classId && (
-          <Button
-            component={Link}
+          <KitButton
             href={ROUTES.TEACHER.STUDENTS}
+            variant="secondary"
             fullWidth
-            radius="xl"
-            variant="subtle"
-            color="purple"
             className="mt-6"
-            leftSection={<Icon name="ChartBar" size="sm" weight="bold" aria-hidden />}
-            styles={{
-              root: {
-                minHeight: 44,
-                backgroundColor: 'var(--color-surface-container)',
-                color: 'var(--color-purple)',
-                fontSize: 'var(--text-body-sm)',
-                fontWeight: 700,
-              },
-            }}
           >
+            <Icon name="ChartBar" size="sm" weight="bold" aria-hidden />
             {t('classes.detail.leaderboard.viewAll')}
-          </Button>
+          </KitButton>
         )}
       </div>
     </DuoCard>

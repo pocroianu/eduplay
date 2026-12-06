@@ -177,20 +177,20 @@ describe('<TeacherActivitiesHub />', () => {
     )
 
     const sourceGroup = screen.getByRole('group', { name: /alege sursa activităților/i })
-    expect(within(sourceGroup).getByRole('button', { name: /bibliotecă eduplay/i })).toHaveAttribute(
+    expect(within(sourceGroup).getByRole('button', { name: /^bibliotecă/i })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    expect(within(sourceGroup).getByRole('button', { name: /bibliotecă eduplay/i })).toHaveTextContent('1')
-    expect(within(sourceGroup).getByRole('button', { name: /activitățile mele/i })).toHaveTextContent('1')
-    await user.click(within(sourceGroup).getByRole('button', { name: /activitățile mele/i }))
+    expect(within(sourceGroup).getByRole('button', { name: /^bibliotecă/i })).toHaveTextContent('1')
+    expect(within(sourceGroup).getByRole('button', { name: /^ale mele/i })).toHaveTextContent('1')
+    await user.click(within(sourceGroup).getByRole('button', { name: /^ale mele/i }))
     expect(navigationMocks.push).toHaveBeenCalledWith('/teacher/activities?tab=my')
     expect(screen.getByRole('heading', { name: 'Activități' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Explorează biblioteca EduPlay' })).toBeInTheDocument()
     expect(screen.getByRole('searchbox', { name: /caută activități/i })).toHaveAttribute('placeholder', 'Ce vrei să predai?')
     expect(screen.getByRole('button', { name: /toate materiile/i })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getAllByRole('button', { name: /litere/i }).length).toBeGreaterThan(0)
-    expect(screen.getByRole('heading', { name: 'Colecții recomandate' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Recomandate' })).toBeInTheDocument()
     expect(screen.getByText('Litere magice')).toBeInTheDocument()
     expect(screen.queryByText('Povestea personajului meu')).not.toBeInTheDocument()
   })
@@ -211,22 +211,21 @@ describe('<TeacherActivitiesHub />', () => {
     )
 
     const sourceGroup = screen.getByRole('group', { name: /alege sursa activităților/i })
-    expect(within(sourceGroup).getByRole('button', { name: /bibliotecă eduplay/i })).toHaveTextContent('1')
-    expect(within(sourceGroup).getByRole('button', { name: /activitățile mele/i })).toHaveAttribute(
+    expect(within(sourceGroup).getByRole('button', { name: /^bibliotecă/i })).toHaveTextContent('1')
+    expect(within(sourceGroup).getByRole('button', { name: /^ale mele/i })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    await user.click(within(sourceGroup).getByRole('button', { name: /bibliotecă eduplay/i }))
+    await user.click(within(sourceGroup).getByRole('button', { name: /^bibliotecă/i }))
     expect(navigationMocks.push).toHaveBeenCalledWith('/teacher/libraries/explore')
-    await user.click(within(sourceGroup).getByRole('button', { name: /activitățile mele/i }))
+    await user.click(within(sourceGroup).getByRole('button', { name: /^ale mele/i }))
     expect(navigationMocks.push).toHaveBeenCalledWith('/teacher/library')
     expect(
-      within(screen.getByRole('group', { name: /filtrează activitățile mele după status/i })).getByRole('button', {
+      within(screen.getByRole('group', { name: /^filtre$/i })).getByRole('button', {
         name: /toate active/i,
       }),
     ).toHaveAttribute('aria-pressed', 'true')
-    expect(within(screen.getByRole('group', { name: /sortare/i })).getByRole('button', { name: /cele mai recente/i }))
-      .toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getAllByText('Cele mai recente').length).toBeGreaterThan(0)
   })
 
   it('shows teacher-owned draft activities when the draft filter is active', () => {
@@ -240,31 +239,25 @@ describe('<TeacherActivitiesHub />', () => {
     )
 
     const sourceGroup = screen.getByRole('group', { name: /alege sursa activităților/i })
-    expect(within(sourceGroup).getByRole('button', { name: /activitățile mele/i })).toHaveAttribute(
+    expect(within(sourceGroup).getByRole('button', { name: /^ale mele/i })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    expect(screen.getByRole('heading', { name: 'Biblioteca mea' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Activități' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Activitățile mele recente' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /toate nivelurile/i })).toBeDisabled()
-    expect(screen.getByRole('button', { name: /toate materiile/i })).toBeDisabled()
-    expect(screen.getByRole('button', { name: /toate limbile/i })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: /toate nivelurile/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /toate limbile/i })).not.toBeInTheDocument()
     expect(screen.getByRole('searchbox', { name: /caută în activitățile mele/i })).toHaveAttribute('placeholder', 'Caută')
-    expect(screen.getByRole('searchbox', { name: /caută în activitățile mele/i })).toHaveClass(
-      'mantine-TextInput-input',
-    )
     expect(screen.getByRole('link', { name: /creează o activitate sau o evaluare automată/i })).toHaveAttribute(
       'href',
       '/teacher/activities/create',
     )
-    expect(screen.getByRole('link', { name: /vezi tot/i })).toHaveAttribute('href', '/teacher/activities?tab=my&view=all')
     expect(screen.getByText(/ai nevoie de inspirație/i)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /descoperă activități în biblioteca comunității/i })).toHaveAttribute('href', '/teacher/libraries/explore')
-    expect(screen.getByText(/colecțiile mele \(0\)/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Colecții' })).toBeInTheDocument()
     expect(screen.getByText('Activități care nu sunt într-o colecție')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /^creează$/i })).toBeDisabled()
     expect(
-      within(screen.getByRole('group', { name: /filtrează activitățile mele după status/i })).getByRole('button', {
+      within(screen.getByRole('group', { name: /^filtre$/i })).getByRole('button', {
         name: /ciorne/i,
       }),
     ).toHaveAttribute('aria-pressed', 'true')
@@ -319,7 +312,7 @@ describe('<TeacherActivitiesHub />', () => {
     )
 
     expect(
-      within(screen.getByRole('group', { name: /filtrează activitățile mele după status/i })).getByRole('button', {
+      within(screen.getByRole('group', { name: /^filtre$/i })).getByRole('button', {
         name: /active/i,
       }),
     ).toHaveAttribute('aria-pressed', 'true')
@@ -336,7 +329,7 @@ describe('<TeacherActivitiesHub />', () => {
     )
 
     expect(
-      within(screen.getByRole('group', { name: /filtrează activitățile mele după status/i })).getByRole('button', {
+      within(screen.getByRole('group', { name: /^filtre$/i })).getByRole('button', {
         name: /arhivate/i,
       }),
     ).toHaveAttribute('aria-pressed', 'true')
@@ -385,8 +378,8 @@ describe('<TeacherActivitiesHub />', () => {
     expect(screen.getByText('Gata')).toBeInTheDocument()
     expect(screen.getByText('Arhivate')).toBeInTheDocument()
     const sourceGroup = screen.getByRole('group', { name: /alege sursa activităților/i })
-    expect(within(sourceGroup).getByRole('button', { name: /bibliotecă eduplay/i })).toHaveTextContent('1')
-    expect(within(sourceGroup).getByRole('button', { name: /activitățile mele/i })).toHaveAttribute(
+    expect(within(sourceGroup).getByRole('button', { name: /^bibliotecă/i })).toHaveTextContent('1')
+    expect(within(sourceGroup).getByRole('button', { name: /^ale mele/i })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
@@ -404,15 +397,16 @@ describe('<TeacherActivitiesHub />', () => {
     expect(offenders).toEqual([])
   })
 
-  it('keeps the owned activity controls on Mantine-backed primitives', () => {
+  it('keeps the owned activity controls on the shared kit toolbar primitives', () => {
     const source = readFileSync(
       join(process.cwd(), 'src/features/teacher-activities/components/TeacherActivitiesHub.tsx'),
       'utf8',
     )
 
-    expect(source).toContain('TextField')
-    expect(source).toContain('FilterChipGroup')
-    expect(source).toContain('MantineButton')
+    expect(source).toContain('ToolbarRow')
+    expect(source).toContain('FilterSelect')
+    expect(source).toContain('SegmentedTabs')
+    expect(source).toContain('PageHeader')
     expect(source).not.toContain('<input')
     expect(source).not.toContain('<button')
   })

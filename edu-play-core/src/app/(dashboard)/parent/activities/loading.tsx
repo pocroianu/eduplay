@@ -18,7 +18,7 @@ export default function ParentActivitiesLoading() {
       className="min-h-screen flex-1 bg-surface p-6 lg:p-10"
     >
       <div className="mx-auto max-w-7xl space-y-5 animate-pulse motion-reduce:animate-none">
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-3">
               <LoadingLine className="h-6 w-48" />
@@ -31,7 +31,7 @@ export default function ParentActivitiesLoading() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-md bg-surface-container" />
@@ -58,7 +58,7 @@ export default function ParentActivitiesLoading() {
           {ACTIVITY_CARDS.map((item) => (
             <article
               key={item}
-              className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest"
+              className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest"
             >
               <div className="border-b border-outline-variant p-4">
                 <LoadingLine className="h-4 w-32" />

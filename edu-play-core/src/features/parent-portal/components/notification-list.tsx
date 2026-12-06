@@ -1,7 +1,8 @@
 'use client';
 
 import { useTransition } from 'react';
-import { ActionIcon, Button } from '@mantine/core';
+import { ActionIcon } from '@mantine/core';
+import { Button, Card, EmptyState, PageHeader } from '@/shared/components/ui/kit';
 import { motion, useReducedMotion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
@@ -80,65 +81,42 @@ export function NotificationList({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-[24px] font-bold text-on-surface">
-            Notificări
-          </h1>
-          <p className="text-sm text-on-surface-variant mt-1">
-            {total === 0
-              ? 'Nicio notificare'
-              : unreadCount > 0
-                ? `${unreadCount} necitit${unreadCount === 1 ? 'ă' : 'e'} din ${total}`
-                : `${total} notificăr${total === 1 ? 'e' : 'i'}`}
-          </p>
-        </div>
-        {unreadCount > 0 && (
-          <Button
-            onClick={handleMarkAllRead}
-            loading={isPending}
-            loaderProps={{ size: 16, color: 'currentColor' }}
-            color="purple"
-            h={44}
-            leftSection={<Icon name="Checks" size={16} />}
-            radius="xl"
-            size="sm"
-            variant="default"
-            classNames={{
-              root: 'bg-surface-container-lowest border-outline-variant shadow-soft-sm text-primary hover:bg-surface-container',
-              label: 'font-bold',
-            }}
-          >
-            Marchează toate ca citite
-          </Button>
-        )}
-      </div>
-
+      <PageHeader
+        title="Notificări"
+        description={
+          total === 0
+            ? 'Nicio notificare'
+            : unreadCount > 0
+              ? `${unreadCount} necitit${unreadCount === 1 ? 'ă' : 'e'} din ${total}`
+              : `${total} notificăr${total === 1 ? 'e' : 'i'}`
+        }
+        actions={
+          unreadCount > 0 ? (
+            <Button
+              onClick={handleMarkAllRead}
+              isPending={isPending}
+              variant="secondary"
+              size="sm"
+              className="gap-2"
+            >
+              <Icon name="Checks" size={16} aria-hidden />
+              Marchează toate ca citite
+            </Button>
+          ) : null
+        }
+      />
+      <div className="mt-6">
       {notifications.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-surface-container-lowest border border-outline-variant shadow-soft-sm rounded-2xl"
-        >
-          <div className="flex flex-col items-center py-16 px-8 text-center">
-            <div className="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-5">
-              <Icon
-                name="BellSlash"
-                size={40}
-                className="text-on-surface-variant/40"
-              />
-            </div>
-            <h3 className="text-lg font-bold text-on-surface mb-2">
-              Nu ai notificări încă
-            </h3>
-            <p className="text-sm text-on-surface-variant max-w-sm">
-              Vei primi notificări aici când copilul tău va primi teme noi sau
-              va atinge realizări importante.
-            </p>
-          </div>
-        </motion.div>
+        <Card>
+          <EmptyState
+            icon="BellSlash"
+            title="Nu ai notificări încă"
+            description="Vei primi notificări aici când copilul tău va primi teme noi sau va atinge realizări importante."
+            className="py-10"
+          />
+        </Card>
       ) : (
-        <div className="bg-surface-container-lowest border border-outline-variant shadow-soft-sm rounded-2xl overflow-hidden divide-y divide-outline-variant/10">
+        <div className="bg-surface-container-lowest border border-outline shadow-soft-sm rounded-xl overflow-hidden divide-y divide-outline-variant">
           {notifications.map((notification, index) => {
             const isUnread = !notification.read_at;
             const type = notification.type as NotificationType;
@@ -153,7 +131,7 @@ export function NotificationList({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.03 }}
                 className={`flex gap-4 px-6 py-5 transition-colors ${
-                  isUnread ? 'bg-primary/[0.03]' : ''
+                  isUnread ? 'bg-primary-wash' : ''
                 }`}
               >
                 <div
@@ -165,7 +143,7 @@ export function NotificationList({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p
-                        className={`text-[15px] leading-snug ${
+                        className={`text-sm leading-snug ${
                           isUnread
                             ? 'font-bold text-on-surface'
                             : 'font-medium text-on-surface-variant'
@@ -182,7 +160,7 @@ export function NotificationList({
                             {notification.student.username}
                           </span>
                         )}
-                        <span className="text-xs text-on-surface-variant/60">
+                        <span className="text-xs text-on-surface-variant">
                           {notification.created_at
                             ? formatRelativeTime(
                                 new Date(notification.created_at),
@@ -219,6 +197,7 @@ export function NotificationList({
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }

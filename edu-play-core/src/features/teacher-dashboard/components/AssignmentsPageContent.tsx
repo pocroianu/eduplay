@@ -13,9 +13,8 @@ import {
   Card,
   ConfirmDialog,
   EmptyState,
-  FilterChipGroup,
-  SegmentedTabs,
-  StatCard,
+  PageHeader,
+  ToolbarRow,
   useToast,
 } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
@@ -57,11 +56,9 @@ export interface AssignmentsPageContentProps {
   classes: Array<{ id: string; name: string }>
 }
 
-type AssignmentsView = 'active' | 'archived'
+type FilterStatus = 'all' | 'active' | 'overdue' | 'mandatory' | 'archived'
 
-type FilterStatus = 'all' | 'active' | 'overdue' | 'mandatory'
-
-const FILTER_STATUSES: FilterStatus[] = ['all', 'active', 'overdue', 'mandatory']
+const FILTER_STATUSES: FilterStatus[] = ['all', 'active', 'overdue', 'mandatory', 'archived']
 
 export function AssignmentsPageContent({
   assignments: serverAssignments,
@@ -71,7 +68,6 @@ export function AssignmentsPageContent({
   const { t } = useTranslation('teacher')
   const { toast } = useToast()
   const [, startTransition] = useTransition()
-  const [view, setView] = useState<AssignmentsView>('active')
   const [filter, setFilter] = useState<FilterStatus>('all')
   // Optimistic archive state keyed by assignment id; null = unarchived.
   const [archivedOverrides, setArchivedOverrides] = useState<Record<string, string | null>>({})
@@ -109,11 +105,18 @@ export function AssignmentsPageContent({
       else active += 1
     }
 
-    return { total: assignments.length, active, overdue, mandatory }
-  }, [assignments, now])
+    return {
+      all: assignments.length,
+      active,
+      overdue,
+      mandatory,
+      archived: archivedAssignments.length,
+    } satisfies Record<FilterStatus, number>
+  }, [assignments, archivedAssignments, now])
 
   const filteredAssignments = useMemo(() => {
     if (filter === 'all') return assignments
+    if (filter === 'archived') return archivedAssignments
 
     return assignments.filter((assignment) => {
       if (filter === 'mandatory') return Boolean(assignment.is_mandatory)
@@ -126,7 +129,7 @@ export function AssignmentsPageContent({
 
       return true
     })
-  }, [assignments, filter, now])
+  }, [assignments, archivedAssignments, filter, now])
 
   function toggleArchive(assignment: AssignmentRow) {
     const wasArchived = Boolean(assignment.archived_at)
@@ -172,79 +175,41 @@ export function AssignmentsPageContent({
   const tileVariants = reduceMotion ? reducedStaggerTile : staggerTile
 
   return (
-    <div className="p-4 sm:p-6 lg:p-10">
+    <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
       <div className="mx-auto max-w-[1440px] space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <SegmentedTabs
-            ariaLabel={t('assignments.view.label')}
-            className="w-full sm:w-auto sm:min-w-[22rem]"
-            value={view}
-            onChange={(value) => setView(value as AssignmentsView)}
-            tabs={[
-              { value: 'active', label: `${t('assignments.view.active')} (${assignments.length})` },
-              { value: 'archived', label: `${t('assignments.view.archived')} (${archivedAssignments.length})`, icon: 'Archive' },
-            ]}
-          />
-          <Button href={ROUTES.TEACHER.ASSIGNMENT_NEW} className="w-full sm:w-auto">
-            <Icon name="Plus" size={18} aria-hidden />
-            {t('assignments.createNew')}
-          </Button>
-        </div>
+        <PageHeader
+          title={t('assignments.title')}
+          description={t('assignments.description')}
+          actions={
+            <Button href={ROUTES.TEACHER.ASSIGNMENT_NEW}>
+              <Icon name="Plus" size={18} aria-hidden />
+              {t('assignments.createNew')}
+            </Button>
+          }
+        />
 
-        <motion.div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-3"
-          variants={gridVariants}
-          initial="initial"
-          animate="animate"
-        >
-          <motion.div variants={tileVariants}>
-            <StatCard
-              label={t('assignments.stats.total')}
-              value={stats.total}
-              icon="ClipboardText"
-              tone="primary"
-            />
-          </motion.div>
-          <motion.div variants={tileVariants}>
-            <StatCard
-              label={t('assignments.stats.active')}
-              value={stats.active}
-              icon="Clock"
-              tone="tertiary"
-            />
-          </motion.div>
-          <motion.div variants={tileVariants}>
-            <StatCard
-              label={t('assignments.stats.overdue')}
-              value={stats.overdue}
-              icon="Warning"
-              tone="warning"
-            />
-          </motion.div>
-        </motion.div>
+        <ToolbarRow
+          filters={FILTER_STATUSES.map((status) => ({
+            key: status,
+            label: t(`assignments.filter.${status}`),
+            count: stats[status],
+          }))}
+          activeFilterKey={filter}
+          onFilterChange={setFilter}
+          filtersLabel="Filtrează teme"
+        />
 
-        {view === 'active' ? (
-          <FilterChipGroup
-            ariaLabel="Filtrează teme"
-            items={FILTER_STATUSES.map((status) => ({
-              value: status,
-              label: t(`assignments.filter.${status}`),
-            }))}
-            value={filter}
-            onChange={(value) => setFilter(value as FilterStatus)}
-            radius="md"
-          />
-        ) : null}
-
-        {view === 'archived' && archivedAssignments.length === 0 ? (
+        {filter === 'archived' && archivedAssignments.length === 0 ? (
           <EmptyState
             icon="Archive"
             title={t('assignments.empty.archivedTitle')}
             description={t('assignments.empty.archivedDescription')}
+            className="py-10"
           />
-        ) : view === 'active' && filteredAssignments.length === 0 ? (
+        ) : filter !== 'archived' && filteredAssignments.length === 0 ? (
           <EmptyState
             icon="ClipboardText"
+            className="py-10"
             title={
               assignments.length === 0
                 ? t('assignments.empty.title')
@@ -265,12 +230,12 @@ export function AssignmentsPageContent({
           />
         ) : (
           <motion.div
-            className="grid gap-4"
+            className="grid gap-3"
             variants={gridVariants}
             initial="initial"
             animate="animate"
           >
-            {(view === 'archived' ? archivedAssignments : filteredAssignments).map((assignment) => (
+            {filteredAssignments.map((assignment) => (
               <AssignmentCard
                 key={assignment.id}
                 assignment={assignment}

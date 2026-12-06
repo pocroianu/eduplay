@@ -15,7 +15,7 @@ export default function TeacherGamesLoading() {
       </p>
 
       <div className="mx-auto max-w-7xl space-y-5" aria-hidden="true">
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
               <Skeleton className="h-6 w-56" />
@@ -25,7 +25,7 @@ export default function TeacherGamesLoading() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <Skeleton className="h-10 w-full max-w-sm" />
             <Skeleton className="h-10 w-48 max-w-full" />
@@ -39,7 +39,7 @@ export default function TeacherGamesLoading() {
             {Array.from({ length: 8 }).map((_, item) => (
               <article
                 key={item}
-                className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest"
+                className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest"
               >
                 <Skeleton className="h-20 rounded-none" />
                 <div className="space-y-3 p-4">

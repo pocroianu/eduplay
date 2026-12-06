@@ -27,3 +27,9 @@
   border-color: var(--color-primary);
   box-shadow: 0 0 0 2px var(--color-purple-soft);
 }
+
+/* Mantine buttons read as the kit Button: same face, same press. */
+.button {
+  font-family: var(--font-headline);
+  letter-spacing: 0;
+}

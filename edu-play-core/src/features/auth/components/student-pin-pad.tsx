@@ -237,7 +237,7 @@ export function StudentPinPad({
     <form onSubmit={handleFormSubmit} className="flex flex-col gap-3">
       {recents.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold text-on-surface-variant">
+          <p className="text-base font-semibold text-on-surface-variant">
             {t('login.studentPad.recentLabel')}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -265,7 +265,7 @@ export function StudentPinPad({
               color="purple"
               radius="xl"
               size="sm"
-              className="ml-1 min-h-11 text-sm font-semibold text-on-surface-variant"
+              className="ml-1 min-h-11 text-base font-semibold text-on-surface-variant"
             >
               {t('login.studentPad.clearRecents')}
             </MantineButton>

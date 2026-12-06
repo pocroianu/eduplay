@@ -98,21 +98,13 @@ export default async function AdminUsersPage() {
       icon: 'UserMinus',
       hint: suspendedCount > 0 ? 'Login blocat la nivelul auth' : 'Niciun cont suspendat',
     },
-    {
-      key: 'roles',
-      label: 'Roluri folosite',
-      value: ADMIN_USER_ROLES.length,
-      icon: 'IdentificationBadge',
-      hint: 'Profesor, părinte, elev, administrator',
-    },
   ]
 
   return (
-    <div data-testid="admin-users-page" className="flex flex-col gap-8">
+    <div data-testid="admin-users-page" className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Administrare"
         title="Utilizatori"
-        description="Gestionează profesori, părinți, elevi și administratori. Acțiuni: suspendă, resetează credențiale, inițiază ștergere."
+        description="Gestionează conturile de profesori, părinți, elevi și administratori."
       />
 
       <StatStrip items={stats} />

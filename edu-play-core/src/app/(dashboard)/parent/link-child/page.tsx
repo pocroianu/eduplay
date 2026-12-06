@@ -37,7 +37,7 @@ export default async function ParentLinkChildPage() {
         </Link>
 
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-start">
-          <section className="min-w-0 max-w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+          <section className="min-w-0 max-w-full overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm">
             <div className="border-b border-outline-variant px-6 py-5">
               <p className="text-xs font-bold text-primary-deep">
                 Adaugă familie

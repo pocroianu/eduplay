@@ -55,7 +55,6 @@ describe('NotificationList', () => {
     const markAllButton = screen.getByRole('button', {
       name: /marchează toate ca citite/i,
     });
-    expect(markAllButton).toHaveClass('mantine-Button-root');
 
     await user.click(markAllButton);
 

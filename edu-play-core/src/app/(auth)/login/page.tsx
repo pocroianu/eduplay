@@ -1,11 +1,12 @@
 'use client';
 
-import { Button as MantineButton, UnstyledButton } from '@mantine/core';
+import { UnstyledButton } from '@mantine/core';
+import { Button as KitButton, TextLink } from '@/shared/components/ui/kit';
 import { useState } from 'react';
 import NextLink from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { AuthShell } from '@/shared/components/ui/kit';
-import { LoginForm, ParentLoginForm } from '@/features/auth';
+import { AuthBrandPanel, LoginForm, ParentLoginForm } from '@/features/auth';
 import { ROUTES } from '@/shared/lib/constants/routes';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
@@ -37,17 +38,10 @@ export default function LoginPage() {
       heroSlot={<LoginHero />}
       footerSlot={<RegisterPrompt />}
     >
-      <MantineButton
-        type="button"
-        variant="subtle"
-        color="purple"
-        size="sm"
-        className="mb-4 -ml-3"
-        leftSection={<Icon name="ArrowLeft" size="sm" aria-hidden />}
-        onClick={() => setView('select')}
-      >
+      <KitButton variant="ghost" className="mb-4 -ml-3" onClick={() => setView('select')}>
+        <Icon name="ArrowLeft" size="sm" aria-hidden />
         {t('login.page.changeRole')}
-      </MantineButton>
+      </KitButton>
       {view === 'teacher' ? <LoginForm idPrefix="teacher" /> : <ParentLoginForm />}
     </AuthShell>
   );
@@ -176,22 +170,17 @@ function LoginHero() {
   ];
 
   return (
-    <div className="text-primary-deep">
-      <h2 className="font-headline text-2xl font-bold leading-tight tracking-tight md:text-3xl">
-        {t('login.page.hero.titleLine1')}<br />{t('login.page.hero.titleLine2')}
-      </h2>
-      <p className="mt-3 text-base leading-relaxed md:text-lg">
-        {t('login.page.hero.subtitle')}
-      </p>
-      <ul className="mt-5 flex flex-col gap-3">
-        {features.map((item) => (
-          <li key={item.label} className="flex items-center gap-3 text-sm font-semibold md:text-base">
-            <Icon name={item.icon} weight="fill" aria-hidden className="text-primary-deep" />
-            <span>{item.label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <AuthBrandPanel
+      title={
+        <>
+          {t('login.page.hero.titleLine1')}
+          <br />
+          {t('login.page.hero.titleLine2')}
+        </>
+      }
+      body={t('login.page.hero.subtitle')}
+      features={features}
+    />
   );
 }
 
@@ -200,16 +189,9 @@ function RegisterPrompt() {
   return (
     <p className="text-center text-on-surface-variant font-medium">
       {t('login.page.noAccountPrompt')}{' '}
-      <MantineButton
-        component={NextLink}
-        href={ROUTES.AUTH.REGISTER}
-        variant="subtle"
-        color="purple"
-        size="sm"
-        className="align-baseline"
-      >
+      <TextLink href={ROUTES.AUTH.REGISTER} variant="inline">
         {t('login.page.registerLink')}
-      </MantineButton>
+      </TextLink>
     </p>
   );
 }

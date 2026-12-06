@@ -11,3 +11,4 @@ export { ForgotPasswordForm } from './forgot-password-form';
 export { ResetPasswordForm } from './reset-password-form';
 export { ResetPasswordError } from './reset-password-error';
 export { PasswordStrengthIndicator } from './password-strength-indicator';
+export { AuthBrandPanel } from './auth-brand-panel';

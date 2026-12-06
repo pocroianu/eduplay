@@ -3,6 +3,7 @@ export {
   AuthInput,
   AuthButton,
   AuthInlineLink,
+  AuthBrandPanel,
   LoginForm,
   RegisterForm,
   StudentPinPad,

@@ -195,7 +195,7 @@ describe('AdminActivitiesTable', () => {
     await user.click(screen.getByRole('button', { name: /^ciornă/i }))
 
     expect(await screen.findByText('Pagina 2 din 3')).toBeInTheDocument()
-    expect(screen.getByText('45 activități găsite')).toBeInTheDocument()
+    expect(screen.getByText('45 de activități găsite')).toBeInTheDocument()
   })
 
   it('renders type and subject filters as Mantine Combobox-backed controls', async () => {

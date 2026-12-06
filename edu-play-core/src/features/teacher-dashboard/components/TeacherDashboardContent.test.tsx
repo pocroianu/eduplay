@@ -118,7 +118,7 @@ describe('TeacherDashboardContent', () => {
   it('renders the Mantine teacher home reference structure', () => {
     renderDashboard()
 
-    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /ce facem azi la clasă/i })).toBeInTheDocument()
     expect(screen.queryByText(/bună, ana/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/învățătoare/i)).not.toBeInTheDocument()
 
@@ -190,10 +190,7 @@ describe('TeacherDashboardContent', () => {
     const column = screen.getByTestId('teacher-home-column')
 
     expect(home).toHaveClass('teacher-scroll-page')
-    expect(column).toHaveStyle({
-      width: 'min(1520px, calc(100% - 48px))',
-      marginInline: 'auto',
-    })
+    expect(column).toHaveClass('mx-auto', 'w-full', 'max-w-[1440px]')
     expect(container.querySelector('.mantine-TextInput-input')).toBeInTheDocument()
     expect(container.querySelectorAll('.mantine-Button-root')).toHaveLength(3)
     expect(container.querySelectorAll('.mantine-Card-root').length).toBeGreaterThanOrEqual(8)
@@ -206,9 +203,9 @@ describe('TeacherDashboardContent', () => {
     const surfaceHoverRule = cssRuleStartingAt(css, '.surfaceInteractive:hover')
     const actionHoverRule = cssRuleStartingAt(css, '.actionInteractive:hover')
 
-    expect(container.querySelectorAll('.teacher-home-interactive').length).toBeGreaterThanOrEqual(13)
+    expect(container.querySelectorAll('.teacher-home-interactive').length).toBeGreaterThanOrEqual(12)
     expect(container.querySelector('.teacher-home-input-interactive')).toBeInTheDocument()
-    expect(container.querySelectorAll('.mantine-Card-root.teacher-home-interactive').length).toBeGreaterThanOrEqual(8)
+    expect(container.querySelectorAll('.mantine-Card-root.teacher-home-interactive').length).toBeGreaterThanOrEqual(7)
     expect(globalsCss()).not.toContain('.teacher-home-surface-interactive.mantine-Card-root')
     expect(hoverRule).toContain('transition:')
     expect(hoverRule).toContain('background-color 150ms cubic-bezier(0.4, 0, 0.2, 1)')
@@ -217,6 +214,7 @@ describe('TeacherDashboardContent', () => {
     expect(surfaceHoverRule).toContain('box-shadow: var(--shadow-soft);')
     expect(actionHoverRule).toContain('box-shadow: var(--shadow-soft);')
     expect(actionHoverRule).toContain('filter: brightness(0.96);')
-    expect(hoverRule).not.toContain('transform')
+    expect(hoverRule).not.toContain('scale')
+    expect(css).toContain('translateY(-2px)')
   })
 })

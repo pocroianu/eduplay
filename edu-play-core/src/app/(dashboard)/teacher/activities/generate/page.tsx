@@ -134,7 +134,7 @@ async function requireTeacher() {
 
 function ModeCard({ mode }: { mode: Mode }) {
   return (
-    <div className="min-h-32 rounded-lg border border-outline-variant bg-surface-container-lowest p-5 text-left">
+    <div className="min-h-32 rounded-xl border border-outline bg-surface-container-lowest p-5 text-left">
       <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-soft text-primary-deep"><Icon name={mode.icon} size="lg" aria-hidden /></span>
       <span className="mt-4 block text-base font-bold text-on-surface">{mode.title}</span>
       <span className="mt-2 block text-sm font-semibold leading-6 text-on-surface-variant">{mode.description}</span>

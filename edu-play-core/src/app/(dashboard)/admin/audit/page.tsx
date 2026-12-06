@@ -137,9 +137,8 @@ export default async function AdminAuditPage() {
   return (
     <div data-testid="admin-audit-page" className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Administrare"
         title="Jurnal de audit"
-        description="Urmărește modificările administrative și de date sensibile. Filtrează după interval, acțiune sau resursă, sau exportă CSV pentru analiză externă."
+        description="Urmărește modificările administrative și de date sensibile; filtrează sau exportă CSV."
       />
 
       <section aria-labelledby="audit-summary-title" className="space-y-3">
@@ -151,7 +150,7 @@ export default async function AdminAuditPage() {
         <StatStrip items={stats} />
       </section>
 
-      <section aria-labelledby="audit-events-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+      <section aria-labelledby="audit-events-title" className="rounded-xl border border-outline bg-surface-container-lowest p-4">
         <div className="mb-4 border-b border-outline-variant pb-3">
           <h2 id="audit-events-title" className="text-[13px] font-bold text-on-surface-variant">
             Evenimente

@@ -471,6 +471,7 @@ export function AdminUsersTable({
             value={roleFilter}
             onChange={(value) => setRoleFilter(value as RoleFilter)}
             options={ROLE_FILTER_OPTIONS}
+            size="sm"
             radius="md"
             width={184}
           />
@@ -491,7 +492,7 @@ export function AdminUsersTable({
       />
 
       {nextCursor ? (
-        <div className="flex justify-end rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3">
+        <div className="flex justify-end rounded-xl border border-outline bg-surface-container-lowest px-4 py-3">
           <Button
             variant="secondary"
             size="sm"

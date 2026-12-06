@@ -110,7 +110,7 @@ export function DuoCard({
   const motionProps =
     interactive && !shouldReduceMotion
       ? {
-          whileHover: { boxShadow: "var(--shadow-soft)" },
+          whileHover: { y: -2, boxShadow: "var(--shadow-soft)" },
 
           transition: { duration: 0.2 },
         }

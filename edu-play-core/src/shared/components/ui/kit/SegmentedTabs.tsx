@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/shared/lib/utils/cn";
+import { CountBadge } from "./CountBadge";
 
 import { Icon } from "@/shared/components/ui/Icon";
 
@@ -18,6 +19,10 @@ export interface SegmentedTab {
   /** Optional Phosphor icon rendered before the label. */
 
   icon?: IconName;
+
+  /** Optional count, rendered as the shared small tabular-nums badge after the label. */
+
+  count?: number;
 }
 
 export interface SegmentedTabsProps {
@@ -98,6 +103,15 @@ function SegmentedTabsContent({
               )}
 
               <span>{tab.label}</span>
+
+              {typeof tab.count === "number" ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full bg-surface-container-lowest px-2 text-sm font-bold leading-none tabular-nums text-primary-deep"
+                >
+                  {tab.count}
+                </span>
+              ) : null}
             </button>
           );
         })}
@@ -110,7 +124,7 @@ function SegmentedTabsContent({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "flex gap-1 rounded-xl border border-outline bg-surface-container p-1",
+        "flex gap-1 rounded-xl border border-outline-variant bg-surface-container-lowest p-1",
         className,
       )}
     >
@@ -124,11 +138,11 @@ function SegmentedTabsContent({
             aria-pressed={selected}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex-1 flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg font-label font-bold text-sm transition-colors focus-ring",
+              "flex flex-1 min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 font-body text-sm font-semibold transition-colors focus-ring",
 
               selected
-                ? "bg-primary text-on-primary shadow-soft-sm"
-                : "text-on-surface-variant hover:bg-primary-soft hover:text-primary-deep",
+                ? "border-primary bg-primary-soft text-primary-deep"
+                : "border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
             )}
           >
             {tab.icon && (
@@ -136,6 +150,10 @@ function SegmentedTabsContent({
             )}
 
             <span>{tab.label}</span>
+
+            {typeof tab.count === "number" ? (
+              <CountBadge count={tab.count} selected={selected} />
+            ) : null}
           </button>
         );
       })}

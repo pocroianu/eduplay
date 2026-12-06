@@ -24,7 +24,7 @@
       "guidance": {
         "done": "Terminat",
         "active": "Joacă acum",
-        "locked": "Blocat — joacă lecția anterioară",
+        "locked": "Blocat",
         "upcoming": "Urmează"
       },
       "ariaLabel": "{{label}}, {{state}}",

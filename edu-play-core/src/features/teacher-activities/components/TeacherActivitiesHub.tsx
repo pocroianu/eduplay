@@ -4,11 +4,21 @@ import Link from 'next/link'
 import { useMemo, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
-import { Button as MantineButton, UnstyledButton } from '@mantine/core'
 
 import { TeacherGamesPageContent, type Game } from '@/features/games'
 import { formatDateShort } from '@/lib/i18n/formatters'
-import { Button, Card, ConfirmDialog, FilterChipGroup, Pill, TextField, useToast } from '@/shared/components/ui/kit'
+import { formatCount } from '@/lib/i18n/plural'
+import {
+  Button,
+  Card,
+  ConfirmDialog,
+  FilterSelect,
+  PageHeader,
+  Pill,
+  SegmentedTabs,
+  ToolbarRow,
+  useToast,
+} from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { ROUTES } from '@/shared/lib/constants'
@@ -142,6 +152,8 @@ function statusHref(ownedHref: string, status: TeacherActivitiesStatusFilter, so
 function sortHref(ownedHref: string, status: TeacherActivitiesStatusFilter, sort: OwnedActivitySort) {
   return hrefWithOwnedFilters(ownedHref, status, sort)
 }
+
+const ACTIVITY_FORMS = { one: 'activitate', few: 'activități', other: 'de activități' } as const
 
 const SORT_OPTIONS: Array<{ value: OwnedActivitySort; label: string }> = [
   { value: 'newest', label: 'Cele mai recente' },
@@ -312,7 +324,7 @@ function TeacherOwnedActivityCard({ activity }: { activity: TeacherOwnedActivity
   ]
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm transition-colors hover:border-primary/60">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm transition-colors hover:border-primary/60">
       <div className={cn('flex h-36 items-center justify-center', statusMeta.iconClass)}>
         <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-surface-container-lowest/85 shadow-soft-sm">
           <Icon name={statusMeta.icon} size={34} weight="fill" aria-hidden />
@@ -400,23 +412,6 @@ function TeacherOwnedActivitiesPanel({
   const [searchQuery, setSearchQuery] = useState('')
   const { t } = useTranslation('teacher')
   const router = useRouter()
-  const readonlyFilters = [
-    {
-      value: 'all-grades',
-      label: t('activities.activitiesOwned.allGrades'),
-      ariaLabel: t('activities.activitiesOwned.allGrades'),
-    },
-    {
-      value: 'all-subjects',
-      label: t('activities.activitiesOwned.allSubjects'),
-      ariaLabel: t('activities.activitiesOwned.allSubjects'),
-    },
-    {
-      value: 'all-languages',
-      label: t('activities.activitiesOwned.allLanguages'),
-      ariaLabel: t('activities.activitiesOwned.allLanguages'),
-    },
-  ]
   const filteredActivities = useMemo(() => {
     const query = searchQuery.trim().toLocaleLowerCase('ro')
     const visibleActivities =
@@ -439,97 +434,39 @@ function TeacherOwnedActivitiesPanel({
   }, [ownedActivities, searchQuery, sortBy, statusFilter])
 
   return (
-    <section className="mx-auto max-w-[1440px] space-y-6" aria-labelledby="my-activities-heading">
-      <header className="flex flex-col gap-4 border-b border-outline-variant bg-surface-container-lowest px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-bold text-primary-deep">
-            {t('activities.activitiesOwned.eyebrow')}
-          </p>
-          <h1 id="my-activities-heading" className="font-headline text-3xl font-bold tracking-tight text-on-surface">
-            {t('activities.activitiesOwned.title')}
-          </h1>
-          <p className="text-sm font-semibold text-on-surface-variant">
-            {t('activities.activitiesOwned.subtitle')}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <ActivityActionButton href={ROUTES.TEACHER.ACTIVITY_REVIEW} tone="secondary">
-            {t('activities.activitiesOwned.review')}
-          </ActivityActionButton>
-          <Button href={ROUTES.TEACHER.ACTIVITY_CREATE} variant="primary" size="md">
-            <Icon name="PlusCircle" size="sm" aria-hidden />
-            {t('activities.createActivity')}
-          </Button>
-        </div>
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 shadow-soft-sm">
-        {readonlyFilters.map((filter) => (
-          <FilterChipGroup
-            key={filter.value}
-            ariaLabel={filter.ariaLabel}
-            items={[{ value: filter.value, label: filter.label, disabled: true }]}
-            value={filter.value}
-            onChange={() => undefined}
-            size="sm"
-            radius="md"
-            styles={{ chip: { cursor: 'default', opacity: 1 } }}
-          />
-        ))}
-        <ActivityActionButton href={`${ownedHref}${ownedHref.includes('?') ? '&' : '?'}view=all`} tone="secondary">
-          {t('activities.activitiesOwned.viewAll', { count: filteredActivities.length })}
-        </ActivityActionButton>
-      </div>
-      </header>
-
-      <div className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm lg:flex-row lg:items-center">
-        <FilterChipGroup
-          ariaLabel="Filtrează activitățile mele după status"
-          items={STATUS_OPTIONS.map((option) => ({
-            value: option.value,
-            label: option.label,
-            count: statusCount(counts, option.value),
-          }))}
-          value={statusFilter}
-          onChange={(value) =>
-            router.push(statusHref(ownedHref, value as TeacherActivitiesStatusFilter, sortBy))
-          }
-        />
-
-        <div className="flex flex-wrap gap-3 lg:ml-auto lg:items-center">
-          <TextField
-            type="search"
-            label={t('activities.activitiesOwned.searchLabel')}
-            labelHidden
-            icon="MagnifyingGlass"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder={t('activities.activitiesOwned.searchPlaceholder')}
-            className="min-w-0 sm:w-64"
-            inputStyle={{
-              backgroundColor: 'var(--color-surface)',
-              borderColor: 'var(--color-outline-variant)',
-              boxShadow: 'none',
-              fontSize: 14,
-              fontWeight: 600,
-              minHeight: 44,
-            }}
-          />
-          <FilterChipGroup
+    <section className="space-y-6" aria-label={t('activities.activitiesOwned.title')}>
+      <ToolbarRow
+        filters={STATUS_OPTIONS.map((option) => ({
+          key: option.value,
+          label: option.label,
+          count: statusCount(counts, option.value),
+        }))}
+        activeFilterKey={statusFilter}
+        onFilterChange={(value) => router.push(statusHref(ownedHref, value, sortBy))}
+        search={{
+          'aria-label': t('activities.activitiesOwned.searchLabel'),
+          placeholder: t('activities.activitiesOwned.searchPlaceholder'),
+          value: searchQuery,
+          onChange: (event) => setSearchQuery(event.target.value),
+        }}
+        trailing={
+          <FilterSelect
             ariaLabel="Sortare"
-            items={SORT_OPTIONS.map((option) => ({
-              value: option.value,
-              label: option.label,
-            }))}
+            icon="ArrowsDownUp"
             value={sortBy}
             onChange={(value) => router.push(sortHref(ownedHref, statusFilter, value as OwnedActivitySort))}
-            size="xs"
+            options={SORT_OPTIONS}
+            size="sm"
+            radius="md"
+            width={188}
           />
-        </div>
-      </div>
+        }
+      />
 
       <div className="flex items-baseline gap-3">
-        <h2 className="text-xl font-bold text-on-surface">{t('activities.activitiesOwned.recent')}</h2>
+        <h2 className="font-headline text-lg font-bold text-on-surface">{t('activities.activitiesOwned.recent')}</h2>
         <span className="ml-auto text-sm font-bold text-on-surface-variant">
-          {t('activities.activitiesOwned.count', { count: filteredActivities.length })}
+          {formatCount(filteredActivities.length, ACTIVITY_FORMS)}
         </span>
       </div>
 
@@ -550,10 +487,9 @@ function TeacherOwnedActivitiesPanel({
       ) : (
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_280px]">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <UnstyledButton
-              component={Link}
+            <Link
               href={ROUTES.TEACHER.ACTIVITY_CREATE}
-              className="flex min-h-72 flex-col justify-center rounded-xl border border-dashed border-primary/50 bg-primary-soft/40 p-5 text-on-surface transition-colors hover:bg-primary-soft"
+              className="focus-ring flex min-h-72 flex-col justify-center rounded-xl border border-dashed border-primary/50 bg-primary-soft/40 p-5 text-on-surface lift-on-hover hover:bg-primary-soft"
             >
               <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-on-primary shadow-soft-sm">
                 <Icon name="PlusCircle" size={28} weight="fill" aria-hidden />
@@ -562,7 +498,7 @@ function TeacherOwnedActivitiesPanel({
               <span className="mt-2 text-sm font-semibold leading-6 text-on-surface-variant">
                 {t('activities.activitiesOwned.createCardBody')}
               </span>
-            </UnstyledButton>
+            </Link>
             {filteredActivities.map((activity) => (
               <TeacherOwnedActivityCard key={activity.id} activity={activity} />
             ))}
@@ -577,25 +513,6 @@ function TeacherOwnedActivitiesPanel({
             <Card className="border border-outline-variant bg-surface-container-lowest" padding="md" shadow={false}>
               <h3 className="font-headline text-lg font-bold text-on-surface">{t('activities.activitiesOwned.collections')}</h3>
               <p className="mt-2 text-sm font-semibold text-on-surface-variant">{t('activities.activitiesOwned.notInCollection')}</p>
-              <MantineButton
-                type="button"
-                disabled
-                className="mt-4"
-                styles={{
-                  root: {
-                    backgroundColor: 'var(--color-surface)',
-                    borderColor: 'var(--color-outline-variant)',
-                    color: 'var(--color-on-surface)',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: 14,
-                    fontWeight: 700,
-                    minHeight: 44,
-                    opacity: 1,
-                  },
-                }}
-              >
-                {t('activities.activitiesOwned.createCollection')}
-              </MantineButton>
             </Card>
           </aside>
         </div>
@@ -604,34 +521,44 @@ function TeacherOwnedActivitiesPanel({
   )
 }
 
-function PublicLibraryHeader({ libraryCount }: { libraryCount: number }) {
+function HubHeader({ activeTab, libraryCount, ownedActiveCount }: { activeTab: TeacherActivitiesTab; libraryCount: number; ownedActiveCount: number }) {
+  const { t } = useTranslation('teacher')
+  const isLibrary = activeTab === 'library'
+  const description = isLibrary
+    ? `${formatCount(libraryCount, ACTIVITY_FORMS)} în biblioteca EduPlay. Alege, previzualizează și atribuie.`
+    : `${formatCount(ownedActiveCount, ACTIVITY_FORMS)} create de tine. Editează, previzualizează și atribuie.`
+
   return (
-    <header className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 pt-5 lg:flex-row lg:items-center lg:justify-between">
-      <div className="space-y-1">
-        <p className="text-xs font-bold text-primary-deep">
-          Bibliotecă profesor
-        </p>
-        <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">Activități</h1>
-        <p className="text-sm font-semibold text-on-surface-variant">
-          {libraryCount === 1 ? '1 activitate disponibilă' : `${libraryCount} activități disponibile`}
-        </p>
-      </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button href={ROUTES.TEACHER.ACTIVITY_CREATE} variant="primary" size="md">
-          <Icon name="PlusCircle" size="sm" aria-hidden />
-          Creează activitate
-        </Button>
-        <Button
-          href={ROUTES.TEACHER.ASSIGNMENTS}
-          variant="ghost"
-          size="lg"
-          className="rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
-        >
-          <Icon name="ClipboardText" size={18} />
-          Istoric atribuiri
-        </Button>
-      </div>
-    </header>
+    <PageHeader
+      title={t('activities.title')}
+      description={description}
+      actions={
+        <div className="flex w-full items-center gap-2 md:w-auto">
+          <Button href={ROUTES.TEACHER.ACTIVITY_CREATE} variant="primary" size="md" className="max-md:flex-1">
+            <Icon name="PlusCircle" size="sm" aria-hidden />
+            {t('activities.createActivity')}
+          </Button>
+          {isLibrary ? null : (
+            <Button href={ROUTES.TEACHER.ACTIVITY_REVIEW} variant="secondary" size="md" className="max-md:hidden">
+              {t('activities.activitiesOwned.review')}
+            </Button>
+          )}
+          <Button href={ROUTES.TEACHER.ASSIGNMENTS} variant="secondary" size="md" className="max-md:hidden">
+            <Icon name="ClipboardText" size="sm" aria-hidden />
+            {t('activities.assignmentHistory')}
+          </Button>
+          <Button
+            href={ROUTES.TEACHER.ASSIGNMENTS}
+            variant="secondary"
+            size="md"
+            aria-label={t('activities.assignmentHistory')}
+            className="min-w-11 px-0 md:hidden"
+          >
+            <Icon name="ClipboardText" size="sm" aria-hidden />
+          </Button>
+        </div>
+      }
+    />
   )
 }
 
@@ -649,48 +576,18 @@ function SourceTabs({
   ownedHref: string
 }) {
   const router = useRouter()
-  const tabs: Array<{
-    value: TeacherActivitiesTab
-    label: string
-    count: number
-    icon: IconName
-  }> = [
-    {
-      value: 'library',
-      label: 'Bibliotecă EduPlay',
-      count: libraryCount,
-      icon: 'Storefront',
-    },
-    {
-      value: 'my',
-      label: 'Activitățile mele',
-      count: ownedActiveCount,
-      icon: 'PencilSimple',
-    },
-  ]
 
   return (
-    <div className="px-5">
-      <FilterChipGroup
-        ariaLabel="Alege sursa activităților"
-        items={tabs}
-        value={activeTab}
-        onChange={(value) =>
-          router.push(tabHref(value as TeacherActivitiesTab, libraryHref, ownedHref))
-        }
-        radius="md"
-        size="lg"
-        styles={{
-          root: {
-            marginInline: 'auto',
-            maxWidth: 1440,
-          },
-          chip: {
-            justifyContent: 'flex-start',
-          },
-        }}
-      />
-    </div>
+    <SegmentedTabs
+      ariaLabel="Alege sursa activităților"
+      className="w-full sm:w-fit sm:min-w-[22rem]"
+      value={activeTab}
+      onChange={(value) => router.push(tabHref(value as TeacherActivitiesTab, libraryHref, ownedHref))}
+      tabs={[
+        { value: 'library', label: 'Bibliotecă', count: libraryCount },
+        { value: 'my', label: 'Ale mele', count: ownedActiveCount },
+      ]}
+    />
   )
 }
 
@@ -706,8 +603,12 @@ export function TeacherActivitiesHub({
   const counts = getCounts(ownedActivities)
 
   return (
-    <div className="space-y-7">
-      {activeTab === 'library' ? <PublicLibraryHeader libraryCount={libraryActivities.length} /> : null}
+    <div className="mx-auto w-full max-w-[1440px] space-y-6">
+      <HubHeader
+        activeTab={activeTab}
+        libraryCount={libraryActivities.length}
+        ownedActiveCount={counts.active}
+      />
       <SourceTabs
         activeTab={activeTab}
         libraryCount={libraryActivities.length}

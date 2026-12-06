@@ -31,10 +31,9 @@ export function StudentLoginMascot({ mood, size = 160 }: StudentLoginMascotProps
     <div
       aria-hidden="true"
       className={cn(
-        // The outer motion wrappers create transformed stacking contexts that
-        // isolate `mix-blend-mode`, so we have to paint a local copy of the
-        // shell background here for the blend to land against.
-        'bg-surface-kid motion-safe:transition-[transform,filter,opacity] motion-safe:duration-[240ms] ease-out',
+        // The PNG's white backdrop multiplies into this white clay disc, so the
+        // fox reads as a round avatar instead of a faint square on the page.
+        'clay overflow-hidden rounded-full bg-surface-container-lowest motion-safe:transition-[transform,filter,opacity] motion-safe:duration-[240ms] ease-out',
         mood === 'cheer' && 'scale-110',
         (mood === 'think' || mood === 'sad') && '-rotate-3 saturate-75',
         mood === 'sleep' && 'grayscale opacity-60',

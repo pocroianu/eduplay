@@ -149,7 +149,7 @@ function ActivitySourceCards({
   return (
     <section aria-label="Conținut activitate" className="grid gap-4 md:grid-cols-2">
       <CardButton
-        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm transition-colors hover:bg-primary-soft focus-ring"
+        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm lift-on-hover hover:bg-primary-soft focus-ring"
         onClick={onSelectUpload}
       >
         <span className="flex items-center gap-3 text-sm font-bold text-on-surface">
@@ -162,7 +162,7 @@ function ActivitySourceCards({
       </CardButton>
       <CardButton
         disabled={linkDisabled}
-        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm transition-colors hover:bg-primary-soft focus-ring disabled:opacity-60"
+        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm lift-on-hover hover:bg-primary-soft focus-ring disabled:opacity-60"
         onClick={onAddLink}
       >
         <span className="flex items-center gap-3 text-sm font-bold text-on-surface">

@@ -114,7 +114,7 @@ function StandardAuthShell({
           </span>
         </Link>
 
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
           {/* Action first on mobile; brand/value panel on the left from lg. */}
           <div className="order-2 lg:order-1">
             {heroSlot ?? <DefaultStandardHero />}

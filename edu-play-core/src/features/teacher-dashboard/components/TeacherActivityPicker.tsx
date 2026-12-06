@@ -10,6 +10,7 @@ import {
   type FilterSelectOption,
 } from '@/shared/components/ui/kit';
 import { assignActivity } from '@/features/activities';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural';
 import { ROUTES } from '@/shared/lib/constants';
 import dashboardClasses from './TeacherDashboardContent.module.css';
 
@@ -65,7 +66,7 @@ export function TeacherActivityPicker({
 
       if (result.success) {
         const count = result.data?.instanceIds.length ?? 0;
-        setStatus(`Activitatea a fost trimisă către ${count} elevi.`);
+        setStatus(`Activitatea a fost trimisă către ${formatCount(count, RO_FORMS.student)}.`);
       } else {
         setStatus(result.error ?? 'Nu am putut atribui activitatea.');
       }
@@ -73,9 +74,9 @@ export function TeacherActivityPicker({
   }
 
   return (
-    <Card className="space-y-4 rounded-2xl p-5">
+    <Card className="space-y-4 p-5">
       <div className="flex flex-col gap-1">
-        <h2 className="text-xl font-bold text-on-surface">
+        <h2 className="font-headline text-lg font-bold text-on-surface">
           Activități creative rapide
         </h2>
         <p className="text-sm font-medium text-on-surface-variant">
@@ -112,26 +113,26 @@ export function TeacherActivityPicker({
         })}
       </div>
 
-      <div className="flex min-w-0 flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
-        <div className="min-w-0 md:w-80">
-          <FilterSelect
-            label="Clasă"
-            icon="Users"
-            value={classId}
-            onChange={setClassId}
-            options={classOptions}
-            placeholder={classes.length === 0 ? 'Nu ai clase active' : 'Alege clasa'}
-            emptyLabel="Nu ai clase active"
-            disabled={isPending || classes.length === 0}
-            fullWidth
-            radius="md"
-            width="100%"
-          />
-        </div>
+      <div className="flex min-w-0 flex-col gap-3 border-t border-outline-variant pt-4 md:flex-row md:items-center">
+        <FilterSelect
+          label="Clasă"
+          icon="Users"
+          value={classId}
+          onChange={setClassId}
+          options={classOptions}
+          placeholder={classes.length === 0 ? 'Nu ai clase active' : 'Alege clasa'}
+          emptyLabel="Nu ai clase active"
+          disabled={isPending || classes.length === 0}
+          size="md"
+          radius="md"
+          width={260}
+          className="max-md:w-full"
+        />
         <Button
           type="button"
           onClick={onSubmit}
           disabled={!classId || isPending}
+          className="max-md:w-full"
         >
           {isPending ? 'Se trimite…' : 'Trimite activitatea'}
         </Button>
@@ -139,8 +140,7 @@ export function TeacherActivityPicker({
           <Button
             href={ROUTES.TEACHER.ACTIVITY_CREATE}
             variant="ghost"
-            size="sm"
-            className="md:ml-auto"
+            className="max-md:w-full md:ml-auto"
           >
             Creează activitate completă
           </Button>

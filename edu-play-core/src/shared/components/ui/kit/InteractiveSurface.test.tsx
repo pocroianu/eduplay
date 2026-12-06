@@ -6,7 +6,7 @@ HOVER_HIGHLIGHT_TRIGGER_CLASS,
 } from './interactionTokens';
 
 describe('InteractiveSurface', () => {
-  it('renders a link with EduPlay hover highlight and no lift transform', () => {
+  it('renders a link with EduPlay hover highlight and the shared 2px lift', () => {
     render(
       <InteractiveSurface href="/teacher" aria-label="Open teacher home" className="p-4">
         <span>Teacher home</span>

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
+import { PageHeader as KitPageHeader } from '@/shared/components/ui/kit';
 import { cn } from '@/shared/lib/utils/cn';
 
 export interface PageHeaderProps {
-  /** Short uppercase label rendered above the title (e.g. "Administrare"). */
+  /** Short sentence-case label rendered above the title (e.g. "Administrare"). */
   eyebrow?: ReactNode;
   /** Page title — kept short and direct. */
   title: ReactNode;
@@ -16,11 +17,9 @@ export interface PageHeaderProps {
 }
 
 /**
- * Per-route admin shell header. In-place admin composition (not a kit
- * primitive); promote only when a second consumer needs the same layout.
- *
- * Editorial density rules: tighter top spacing than student/teacher pages,
- * supports an inline meta row for timestamps or counts.
+ * Per-route admin header. Delegates to the shared kit `PageHeader` so admin
+ * pages use the same header treatment as teacher and parent pages; only the
+ * optional `meta` row (timestamps, counts) is admin-specific.
  */
 export function PageHeader({
   eyebrow,
@@ -31,33 +30,18 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header
-      className={cn(
-        'border-b border-outline-variant bg-surface-container-lowest px-5 py-5 lg:flex lg:items-end lg:justify-between lg:gap-6',
-        className,
-      )}
-    >
-      <div className="space-y-2">
-        {eyebrow ? (
-          <span className="text-xs font-bold text-on-surface-variant">
-            {eyebrow}
-          </span>
-        ) : null}
-        <h1 className="text-[28px] font-bold leading-tight text-on-surface">
-          {title}
-        </h1>
-        {description ? (
-          <p className="max-w-2xl text-[15px] leading-[1.55] text-on-surface-variant">
-            {description}
-          </p>
-        ) : null}
-        {meta ? (
-          <div className="flex flex-wrap items-center gap-3 text-[13px] text-on-surface-variant">
-            {meta}
-          </div>
-        ) : null}
-      </div>
-      {actions ? <div className="mt-4 flex flex-wrap items-center gap-2 lg:mt-0">{actions}</div> : null}
-    </header>
+    <div className={cn('flex flex-col gap-2', className)}>
+      <KitPageHeader
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+        actions={actions}
+      />
+      {meta ? (
+        <div className="flex flex-wrap items-center gap-3 text-sm text-on-surface-variant">
+          {meta}
+        </div>
+      ) : null}
+    </div>
   );
 }

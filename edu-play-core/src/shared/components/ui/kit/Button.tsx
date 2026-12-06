@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/utils/cn";
 
 type Mode = "kid" | "standard";
 type Size = "sm" | "md" | "lg" | "xl";
-type Variant = "primary" | "secondary" | "ghost" | "icon";
+type Variant = "primary" | "secondary" | "ghost" | "icon" | "destructive";
 type KidTone = "lime" | "sun" | "sky" | "cream" | "ink";
 
 const KID_DEFAULT_TONE: Record<Variant, KidTone> = {
@@ -14,6 +14,7 @@ const KID_DEFAULT_TONE: Record<Variant, KidTone> = {
   secondary: "sun",
   ghost: "cream",
   icon: "cream",
+  destructive: "cream",
 };
 
 /**

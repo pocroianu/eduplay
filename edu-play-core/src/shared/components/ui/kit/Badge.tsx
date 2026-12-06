@@ -34,7 +34,7 @@ const STANDARD_TONE_CLASS: Record<Tone, string> = {
 };
 
 const SIZE_CLASS: Record<Size, string> = {
-  sm: "px-2 py-0.5 text-[10px]",
+  sm: "px-2 py-0.5 text-xs",
 
   md: "px-2.5 py-1 text-xs",
 };
@@ -68,8 +68,8 @@ export function Badge({
       shape={isKid ? "pill" : "tag"}
       className={cn(
         isKid
-          ? "font-headline font-bold uppercase tracking-wider"
-          : "font-body font-semibold uppercase tracking-wide",
+          ? "font-headline font-bold"
+          : "font-body font-semibold",
         SIZE_CLASS[size],
         isKid ? KID_TONE_CLASS[tone] : STANDARD_TONE_CLASS[tone],
         className,

@@ -205,7 +205,7 @@ export function AdminActivityEditor({
 
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(360px,440px)]">
-      <section className="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+      <section className="flex flex-col overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-outline-variant px-5 py-4">
           <div>
             <p className="type-label text-on-surface-variant">Editor activitate</p>
@@ -327,7 +327,7 @@ export function AdminActivityEditor({
 
       <section
         aria-label="Istoric versiuni"
-        className="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest"
+        className="flex flex-col overflow-hidden rounded-xl border border-outline bg-surface-container-lowest"
       >
         <div className="border-b border-outline-variant px-5 py-4">
           <p className="type-label text-on-surface-variant">Istoric versiuni</p>

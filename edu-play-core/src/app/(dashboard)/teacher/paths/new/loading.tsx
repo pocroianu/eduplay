@@ -25,7 +25,7 @@ export default function NewTeacherPathLoading() {
           iconTone="primary"
         />
 
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
           <div className="space-y-4">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-20 w-full" />

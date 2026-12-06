@@ -110,7 +110,8 @@ const varsResolver = createVarsResolver<FilterSelectFactory>(
       root: {
         '--filter-select-gap': getSpacing(gap),
         '--filter-select-radius': getRadius(radius),
-        '--filter-select-font-size': getFontSize(size),
+        // Adult controls share one 14px text size across xs-md; only lg/xl scale up.
+        '--filter-select-font-size': getFontSize(size === 'lg' || size === 'xl' ? size : 'sm'),
         '--filter-select-height': selectSize.height,
         '--filter-select-width': resolvedWidth,
       },

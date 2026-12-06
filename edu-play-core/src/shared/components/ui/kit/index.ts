@@ -170,3 +170,5 @@ export { RewardModal } from './RewardModal';
 export type { RewardModalProps, RewardItem, RewardTone } from './RewardModal';
 export type { DuoTooltipProps } from './DuoTooltip';
 export { MantineBoundary } from './MantineBoundary';
+export { TextLink } from './TextLink';
+export type { TextLinkProps } from './TextLink';

@@ -30,7 +30,7 @@ export function StudentActivitiesLane({
       </h2>
 
       {activities.length === 0 ? (
-        <div className="clay bg-surface-container-lowest p-4">
+        <div className="rounded-clay bg-surface-container p-4">
           <p className="text-[18px] font-medium text-on-surface-variant">
             Nu ai activități creative de făcut acum.
           </p>

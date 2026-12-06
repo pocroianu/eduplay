@@ -6,7 +6,7 @@ export default function AssignmentsLoading() {
   return (
     <div className="min-h-screen bg-surface p-6 lg:p-10">
       <div className="mx-auto max-w-[1440px] space-y-5 animate-pulse motion-reduce:animate-none">
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-3">
               <LoadingLine className="h-6 w-48" />
@@ -18,7 +18,7 @@ export default function AssignmentsLoading() {
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[1, 2, 3, 4].map((item) => (
-            <div key={item} className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+            <div key={item} className="rounded-xl border border-outline bg-surface-container-lowest p-4">
               <LoadingLine className="h-5 w-24" />
               <LoadingLine className="mt-4 h-8 w-16" />
               <LoadingLine className="mt-3 w-32" />
@@ -26,7 +26,7 @@ export default function AssignmentsLoading() {
           ))}
         </section>
 
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest">
           <div className="flex flex-wrap items-center gap-3 border-b border-outline-variant p-4">
             <LoadingLine className="h-9 w-64 max-w-full" />
             <LoadingLine className="h-9 w-32" />

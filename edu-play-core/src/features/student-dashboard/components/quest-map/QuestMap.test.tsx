@@ -270,7 +270,7 @@ describe('QuestMap', () => {
 
     expect(screen.getByText('Terminat')).toBeInTheDocument()
     expect(screen.getByText('Urmează')).toBeInTheDocument()
-    expect(screen.getAllByText('Blocat — joacă lecția anterioară')).toHaveLength(1)
+    expect(screen.getAllByText('Blocat')).toHaveLength(1)
   })
 
   it("renders the today's lessons heading with pluralised count", () => {

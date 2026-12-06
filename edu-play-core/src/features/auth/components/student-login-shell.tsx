@@ -22,11 +22,11 @@ export function StudentLoginShell() {
       mode="kid"
       backLink={{ href: ROUTES.AUTH.LOGIN, label: t('login.studentPad.backLink') }}
       className="bg-surface-kid"
-      mascotSlot={<StudentLoginMascot mood={mood} size={96} />}
+      mascotSlot={<StudentLoginMascot mood={mood} size={104} />}
     >
       <div className="flex flex-col gap-3">
         <header className="text-center">
-          <h1 className="font-headline text-xl font-bold tracking-tight text-on-surface md:text-3xl">
+          <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
             {t('login.studentPad.heading')}
           </h1>
         </header>

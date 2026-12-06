@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Button } from '@mantine/core';
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
@@ -296,20 +296,9 @@ export function ActivityFeed({
           variants={staggerItem}
           className="flex justify-center mt-4"
         >
-          <Button
-            color="purple"
-            h={44}
-            radius="md"
-            size="sm"
-            variant="subtle"
-            classNames={{
-              root: 'px-4 text-primary hover:bg-primary-soft/40',
-              label: 'text-sm font-medium',
-            }}
-            onClick={onViewAll}
-          >
-            Vezi Toate ({activities.length})
-          </Button>
+          <KitButton variant="ghost" onClick={onViewAll}>
+            Vezi toate ({activities.length})
+          </KitButton>
         </motion.div>
       )}
     </motion.div>

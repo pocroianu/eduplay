@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { ROUTES } from '@/shared/lib/constants'
 import { fadeIn } from '@/config/animations'
 import { CategoryFilter } from './CategoryFilter'
-import { GameGrid, GameSection } from './GameGrid'
+import { GameSection } from './GameGrid'
 import type { GameWithProgress, GameCategory, Game } from '../types'
 
 interface GamesPageContentProps {
@@ -86,7 +86,7 @@ export function GamesPageContent({
             Înapoi
           </Link>
           <h1 className="font-headline text-3xl font-bold text-on-surface">
-            Toate jocurile
+            Jocuri
           </h1>
         </div>
 
@@ -140,19 +140,12 @@ export function GamesPageContent({
       )}
 
       {/* All Games Grid */}
-      <div>
-        <p className="text-2xl font-bold text-on-surface mb-4 flex items-center gap-2">
-          {selectedCategory === 'all' ? (
-            <>Toate jocurile ({filteredGames.length})</>
-          ) : (
-            <>Jocuri ({filteredGames.length})</>
-          )}
-        </p>
-        <GameGrid
-          games={filteredGames}
-          emptyMessage="Nu există jocuri în această categorie"
-        />
-      </div>
+      <GameSection
+        title={selectedCategory === 'all' ? 'Toate jocurile' : 'Jocuri'}
+        games={filteredGames}
+        showIfEmpty
+        emptyMessage="Nu există jocuri în această categorie"
+      />
     </motion.div>
   )
 }

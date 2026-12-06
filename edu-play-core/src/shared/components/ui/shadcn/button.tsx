@@ -16,7 +16,7 @@ const buttonVariants = cva(
     "text-center leading-snug whitespace-normal sm:whitespace-nowrap",
     "focus-ring disabled:opacity-50 aria-disabled:opacity-50 disabled:cursor-not-allowed",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-    "motion-safe:transition-[background-color,color,box-shadow] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none",
+    "lift-press motion-safe:transition-[background-color,color,box-shadow] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none",
   ],
   {
     variants: {
@@ -29,6 +29,7 @@ const buttonVariants = cva(
         secondary: "",
         ghost: "",
         icon: "",
+        destructive: "",
         /** No colour: callers supply their own surface (ChunkyButton). */
         plain: "",
       },
@@ -52,6 +53,7 @@ const buttonVariants = cva(
       { mode: "standard", variant: "secondary", class: "border border-outline bg-surface-container-lowest text-on-surface shadow-soft-sm hover:bg-primary-soft hover:text-primary-deep" },
       { mode: "standard", variant: "ghost", class: "bg-transparent text-on-surface-variant hover:bg-primary-soft hover:text-primary-deep" },
       { mode: "standard", variant: "icon", class: "border border-outline bg-surface-container-lowest text-on-surface-variant shadow-soft-sm hover:bg-primary-soft hover:text-primary" },
+      { mode: "standard", variant: "destructive", class: "border border-error bg-surface-container-lowest text-error shadow-soft-sm hover:bg-error-soft hover:text-on-error-container" },
       // standard sizes
       { mode: "standard", size: "sm", class: "min-h-11 px-3 text-sm" },
       { mode: "standard", size: "md", class: "min-h-11 px-4 text-sm" },

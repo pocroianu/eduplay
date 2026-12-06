@@ -13,7 +13,7 @@ export interface InsightPanelProps
     HTMLAttributes<HTMLDivElement>,
     "className" | "children" | "title"
   > {
-  /** Short uppercase eyebrow label. Optional; defaults to "INSIGHT". */
+  /** Short sentence-case eyebrow label. Optional; defaults to "Insight". */
 
   eyebrow?: ReactNode;
 

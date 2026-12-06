@@ -48,7 +48,7 @@ export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubblePro
     <div
       role="group"
       aria-label={ariaLabel}
-      className="clay inline-flex min-h-[56px] items-center gap-2 whitespace-nowrap rounded-full px-5 py-2"
+      className="clay inline-flex min-h-[56px] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full px-3 py-2 sm:flex-row sm:gap-2 sm:px-5"
       style={{
         backgroundColor: bg,
         color: fg,
@@ -57,7 +57,7 @@ export function StatBubble({ tone, glyph, big, small, ariaLabel }: StatBubblePro
       <span aria-hidden="true" className="flex items-center">
         {icon}
       </span>
-      <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+      <span className="flex flex-col items-center gap-0.5 whitespace-nowrap sm:flex-row sm:items-baseline sm:gap-1.5">
         <span className="font-headline text-2xl font-bold leading-none tabular-nums">
           {typeof big === 'number' ? <AnimatedNumber value={big} /> : big}
         </span>

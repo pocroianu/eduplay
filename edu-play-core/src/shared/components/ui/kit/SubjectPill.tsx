@@ -151,7 +151,7 @@ export function SubjectPill({
         onClick={interactive ? onClick : undefined}
         aria-pressed={interactive ? selected : undefined}
         className={cn(
-          "inline-flex items-center py-1 px-3 rounded-full font-bold text-xs uppercase tracking-[0.04em]",
+          "inline-flex items-center py-1 px-3 rounded-full font-semibold text-xs",
 
           interactive &&
             "cursor-pointer select-none motion-safe:transition-[background-color,color,border-color,box-shadow] motion-safe:duration-150 ease-out",

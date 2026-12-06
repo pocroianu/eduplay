@@ -22,7 +22,8 @@ export function QuestConnector({ fromLeft, state }: QuestConnectorProps) {
       aria-hidden="true"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute left-[72px] right-[72px] top-1/2 z-0 h-[calc(100%+var(--quest-row-gap))] overflow-visible"
+      style={{ width: 'var(--quest-shift)' }}
+      className="pointer-events-none absolute left-[calc(1.5rem+3rem)] top-1/2 z-0 h-[calc(100%+var(--quest-row-gap))] overflow-visible"
     >
       <path
         d={d}

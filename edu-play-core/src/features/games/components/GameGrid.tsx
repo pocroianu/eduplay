@@ -26,7 +26,7 @@ export function GameGrid({ games, emptyMessage = 'Nu există jocuri în această
 
   return (
     <motion.div
-      className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5 lg:gap-6"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
       variants={staggerContainer}
       initial="initial"
       animate="animate"
@@ -62,17 +62,17 @@ export function GameSection({
   }
 
   return (
-    <div className="mb-8">
-      <p className="text-2xl font-bold text-on-surface mb-4 flex items-center gap-2">
+    <section className="mb-10" aria-label={title}>
+      <h2 className="mb-4 flex items-center gap-2 font-headline text-2xl font-bold text-on-surface">
         {icon && <Icon name={icon} size={24} weight="fill" aria-hidden />}
         {title}
         {games.length > 0 && (
-          <span className="text-lg text-on-surface-variant font-normal">
-            ({games.length})
+          <span className="rounded-full bg-surface-container-high px-3 py-0.5 text-[18px] font-bold tabular-nums text-on-surface-variant">
+            {games.length}
           </span>
         )}
-      </p>
+      </h2>
       <GameGrid games={displayGames} emptyMessage={emptyMessage} />
-    </div>
+    </section>
   )
 }

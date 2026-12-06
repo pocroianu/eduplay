@@ -40,7 +40,7 @@ export default async function TeacherActivityReviewPage() {
     <I18nProvider lang={lang} resources={resources}>
       <div className="p-6 lg:p-10">
         <div className="mx-auto max-w-[1440px] space-y-6">
-          <div className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-xl border border-outline bg-surface-container-lowest p-5 shadow-soft-sm lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-2">
               <Link
                 href={ROUTES.TEACHER.ACTIVITIES}

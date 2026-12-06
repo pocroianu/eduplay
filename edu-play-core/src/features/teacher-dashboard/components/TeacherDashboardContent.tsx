@@ -2,7 +2,6 @@
 
 import {
   ActionIcon,
-  Anchor,
   Avatar,
   Box,
   Button,
@@ -20,7 +19,9 @@ import Link from 'next/link'
 import { useId } from 'react'
 import { CATEGORY_CONFIG, type Game } from '@/features/games'
 import { useTranslation } from 'react-i18next'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 import { Icon } from '@/shared/components/ui/Icon'
+import { Button as KitButton, PageHeader, TextLink } from '@/shared/components/ui/kit'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
 import { ROUTES } from '@/shared/lib/constants'
 import classes from './TeacherDashboardContent.module.css'
@@ -111,11 +112,6 @@ interface EmptyClassesCardProps {
   actionLabel: string
 }
 
-const columnStyle = {
-  width: 'min(1520px, calc(100% - 48px))',
-  marginInline: 'auto',
-} as const
-
 const paperStyle = {
   backgroundColor: 'var(--color-surface-container-lowest)',
   color: 'var(--color-on-surface)',
@@ -196,7 +192,7 @@ function TeacherHomePanel({
       aria-label={label}
       aria-labelledby={labelledBy}
       radius="md"
-      p={{ base: 16, sm: 20, md: 28 }}
+      p={{ base: 16, sm: 20 }}
       style={paperStyle}
     >
       {children}
@@ -243,7 +239,6 @@ function TeacherHomeActionCard({ href, icon, title, subtitle, tone }: HomeAction
 function CommunityActivityCard({ activity }: { activity: TeacherDashboardContentProps['libraryActivities'][number] }) {
   const { t } = useTranslation('teacher')
   const { id, title, category, target_age_min, target_age_max, estimated_duration } = activity
-  const creator = t('dashboard.home.library.creatorEduplay')
   const config = category ? CATEGORY_CONFIG[category] : null
   let meta = t('dashboard.home.library.activity')
   if (target_age_min != null && target_age_max != null) {
@@ -260,48 +255,33 @@ function CommunityActivityCard({ activity }: { activity: TeacherDashboardContent
       radius="md"
       shadow="xs"
       padding="sm"
-      style={{ ...borderedCardStyle, minHeight: 264 }}
+      style={{ ...borderedCardStyle, height: '100%' }}
     >
-      <Card.Section>
+      <Group gap={12} wrap="nowrap" align="center">
         <Box
           aria-hidden="true"
-          pos="relative"
-          h={118}
           style={{
-            overflow: 'hidden',
+            width: 56,
+            height: 56,
+            flexShrink: 0,
+            borderRadius: 'var(--radius-lg)',
             background: config?.bgColor ?? 'var(--color-primary-wash)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', color: config?.color ?? 'var(--color-primary)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: config?.color ?? 'var(--color-primary)',
           }}
         >
-          <Icon name={config?.icon ?? 'BookOpen'} size={44} weight="fill" aria-hidden />
+          <Icon name={config?.icon ?? 'BookOpen'} size={28} weight="fill" aria-hidden />
         </Box>
-      </Card.Section>
-
-      <Group gap={8} mt="sm" wrap="nowrap">
-        <Avatar
-          size={24}
-          radius="xl"
-          color="gray"
-          bg="var(--color-surface-container)"
-          c="var(--color-on-surface)"
-          fz={10}
-          fw={700}
-        >
-          {initials(creator)}
-        </Avatar>
-        <Text size="xs" fw={600} c="var(--color-on-surface-variant)" truncate>
-          {creator}
-        </Text>
-      </Group>
-
-      <Text mt={8} mih={40} size="sm" fw={700} lh={1.25} style={clampedTitleStyle}>
-        {title}
-      </Text>
-
-      <Group mt="xl" justify="space-between" gap="xs" c="var(--color-on-surface-variant)">
-        <Text span size="xs" fw={700}>
-          {meta}
-        </Text>
+        <Box miw={0} style={{ flex: 1 }}>
+          <Text size="sm" fw={700} lh={1.25} style={clampedTitleStyle}>
+            {title}
+          </Text>
+          <Text mt={4} size="xs" fw={600} c="var(--color-on-surface-variant)">
+            {meta}
+          </Text>
+        </Box>
       </Group>
     </Card>
   )
@@ -343,42 +323,54 @@ function TeacherResourceCard({ href, title, meta, icon }: TeacherResource) {
 }
 
 function TeacherClassCard({ classItem, studentCountLabel }: TeacherClassCardProps) {
+  const { t } = useTranslation('teacher')
+
   return (
     <Card
-      component={Link}
-      href={ROUTES.TEACHER.CLASS(classItem.id)}
       withBorder
-      classNames={{ root: surfaceInteractiveClassName }}
       radius="md"
       shadow="xs"
-      padding="xl"
-      style={{
-        ...borderedCardStyle,
-        width: 470,
-        minWidth: 'min(320px, 100%)',
-        minHeight: 156,
-        flex: '0 0 min(470px, 100%)',
-      }}
+      padding="md"
+      style={{ ...borderedCardStyle, height: '100%' }}
     >
-      <Stack align="center" justify="center" gap={4}>
+      <Group gap={12} wrap="nowrap" align="center">
         <Avatar
-          size={64}
+          size={48}
           radius="md"
-          bg="var(--color-purple-dim)"
-          c="var(--color-on-primary)"
-          fz={24}
+          bg="var(--color-primary-soft)"
+          c="var(--color-primary-deep)"
+          fz={18}
           fw={700}
           aria-hidden="true"
         >
           {initials(classItem.name)}
         </Avatar>
-        <Text mt={12} size="md" fw={700} c="var(--color-on-surface)">
-          {classItem.name}
-        </Text>
-        <Text size="sm" fw={600} c="var(--color-on-surface-variant)">
-          {studentCountLabel}
-        </Text>
-      </Stack>
+        <Box miw={0} style={{ flex: 1 }}>
+          <Link
+            href={ROUTES.TEACHER.CLASS(classItem.id)}
+            className="focus-ring block truncate rounded-sm font-headline text-base font-bold text-on-surface no-underline hover:text-primary-deep hover:underline"
+          >
+            {classItem.name}
+          </Link>
+          <Text size="sm" fw={600} c="var(--color-on-surface-variant)">
+            {studentCountLabel}
+          </Text>
+        </Box>
+      </Group>
+      <Group gap="xs" mt="sm">
+        <Link
+          href={ROUTES.TEACHER.CLASS(classItem.id)}
+          className="focus-ring inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-primary underline-offset-4 hover:text-primary-deep hover:underline"
+        >
+          {t('dashboard.home.classes.openCta')}
+        </Link>
+        <Link
+          href={ROUTES.TEACHER.CLASS_JOURNAL_NEW(classItem.id)}
+          className="focus-ring inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-primary underline-offset-4 hover:text-primary-deep hover:underline"
+        >
+          {t('dashboard.home.classes.journalCta')}
+        </Link>
+      </Group>
     </Card>
   )
 }
@@ -400,17 +392,11 @@ function EmptyClassesCard({ title, body, actionLabel }: EmptyClassesCardProps) {
       <Text mt={4} size="sm" fw={600} c="var(--color-on-surface-variant)">
         {body}
       </Text>
-      <Anchor
-        component={Link}
-        className={surfaceInteractiveClassName}
-        href={ROUTES.TEACHER.CLASS_NEW}
-        mt="md"
-        fw={700}
-        c="var(--color-purple-dim)"
-        underline="hover"
-      >
-        {actionLabel}
-      </Anchor>
+      <Box mt="md">
+        <KitButton href={ROUTES.TEACHER.CLASS_NEW} variant="secondary">
+          {actionLabel}
+        </KitButton>
+      </Box>
     </Paper>
   )
 }
@@ -489,7 +475,12 @@ export function TeacherDashboardContent({
       className={`${classes.teacherScrollPage} teacher-scroll-page`}
       data-testid="teacher-home"
     >
-      <Stack gap={16} py={12} pb={32} style={columnStyle} data-testid="teacher-home-column">
+      <Stack gap={20} className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8" data-testid="teacher-home-column">
+        <PageHeader
+          title={t('dashboard.home.actions.title')}
+          description={t('dashboard.home.actions.description')}
+        />
+
         <section aria-label={t('dashboard.home.actions.ariaLabel')}>
           <div className={classes.actionGrid}>
             {actions.map((action) => (
@@ -546,28 +537,21 @@ export function TeacherDashboardContent({
               <Title order={2} size="h4" lh={1.3} c="var(--color-on-surface)">
                 {t('dashboard.home.library.popularTitle')}
               </Title>
-              <Anchor
-                component={Link}
-                className={`${surfaceInteractiveClassName} inline-flex min-h-11 items-center`}
-                href={libraryHref}
-                fw={700}
-                size="sm"
-                style={{ whiteSpace: 'nowrap', flexShrink: 0 }}
-                c="var(--color-purple-dim)"
-                underline="hover"
-              >
-                {t('dashboard.home.library.viewAll')}
-              </Anchor>
+              <TextLink href={libraryHref}>{t('dashboard.home.library.viewAll')}</TextLink>
             </Group>
-            {libraryActivities.length > 0 ? <Box style={{ overflowX: 'auto' }}>
-              <Group gap={18} wrap="nowrap" pb={2}>
-                {libraryActivities.map((activity) => (
-                  <Box key={activity.id} w={191} flex="0 0 191px">
-                    <CommunityActivityCard activity={activity} />
-                  </Box>
-                ))}
-              </Group>
-            </Box> : <Text>{t('dashboard.home.library.empty')}</Text>}
+            {libraryActivities.length > 0 ? (
+              <Box style={{ overflowX: 'auto' }}>
+                <Group gap={12} wrap="nowrap" pb={4} align="stretch">
+                  {libraryActivities.map((activity) => (
+                    <Box key={activity.id} w={280} flex="0 0 280px">
+                      <CommunityActivityCard activity={activity} />
+                    </Box>
+                  ))}
+                </Group>
+              </Box>
+            ) : (
+              <Text size="sm" c="var(--color-on-surface-variant)">{t('dashboard.home.library.empty')}</Text>
+            )}
           </Box>
         </TeacherHomePanel>
 
@@ -576,25 +560,15 @@ export function TeacherDashboardContent({
             {t('dashboard.home.classes.title')}
           </Title>
           {classCards.length > 0 ? (
-            <Box mt={8} style={{ overflowX: 'auto' }}>
-              <Group gap={16} wrap="nowrap" pb={1}>
-                {classCards.map((classItem) => {
-                  const studentCount = countByClass[classItem.id] ?? 0
-                  const studentCountLabel =
-                    studentCount === 1
-                      ? t('dashboard.home.classes.studentOne', { count: studentCount })
-                      : t('dashboard.home.classes.studentOther', { count: studentCount })
-
-                  return (
-                    <TeacherClassCard
-                      key={classItem.id}
-                      classItem={classItem}
-                      studentCountLabel={studentCountLabel}
-                    />
-                  )
-                })}
-              </Group>
-            </Box>
+            <SimpleGrid mt={12} minColWidth={280} spacing={12}>
+              {classCards.map((classItem) => (
+                <TeacherClassCard
+                  key={classItem.id}
+                  classItem={classItem}
+                  studentCountLabel={formatCount(countByClass[classItem.id] ?? 0, RO_FORMS.student)}
+                />
+              ))}
+            </SimpleGrid>
           ) : (
             <EmptyClassesCard
               title={t('dashboard.home.classes.emptyTitle')}
@@ -609,16 +583,7 @@ export function TeacherDashboardContent({
             <Title id={resourcesHeadingId} order={2} size="h3" lh={1.2} c="var(--color-on-surface)">
               {t('dashboard.home.resources.title')}
             </Title>
-            <Anchor
-              component={Link}
-              className={`${surfaceInteractiveClassName} inline-flex min-h-11 items-center`}
-              href={ROUTES.TEACHER.HELP}
-              fw={700}
-              c="var(--color-purple-dim)"
-              underline="hover"
-            >
-              {t('dashboard.home.resources.viewAll')}
-            </Anchor>
+            <TextLink href={ROUTES.TEACHER.HELP}>{t('dashboard.home.resources.viewAll')}</TextLink>
           </Group>
           <SimpleGrid minColWidth={260} spacing={16}>
             {resources.map((resource) => (

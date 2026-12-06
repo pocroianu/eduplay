@@ -13,6 +13,8 @@ import { formatRelativeTime } from '@/lib/i18n/formatters';
 import { staggerContainer, staggerItem } from '@/config/animations';
 import type { EnrichedFeedItem } from '../types';
 
+const MIN_PREVIEW_PX = 16;
+
 export interface FeedTimelineProps {
   items: EnrichedFeedItem[];
 }
@@ -27,7 +29,7 @@ export function FeedTimeline({ items }: FeedTimelineProps) {
   return (
     <motion.ul
       data-testid="family-feed-timeline"
-      className="flex flex-col gap-5 list-none p-0 m-0"
+      className="m-0 flex list-none flex-col gap-4 p-0"
       initial={reduceMotion ? false : 'hidden'}
       animate="visible"
       variants={reduceMotion ? undefined : staggerContainer}
@@ -51,7 +53,7 @@ function FeedCard({ entry }: { entry: EnrichedFeedItem }) {
   return (
     <Card
       padding="none"
-      className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm"
+      className="overflow-hidden"
     >
       <header className="flex items-start gap-3 border-b border-outline-variant bg-surface-container-lowest px-4 py-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-deep">
@@ -73,15 +75,13 @@ function FeedCard({ entry }: { entry: EnrichedFeedItem }) {
       </header>
       <div
         data-testid="feed-card-body"
-        className="bg-surface-alt px-4 py-4"
+        className="px-4 py-4"
       >
-        <div className="max-w-[min(100%,42rem)] rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm">
-          {entry.kind === 'artifact_published' ? (
-            <ArtifactBody entry={entry} />
-          ) : (
-            <GameBody entry={entry} />
-          )}
-        </div>
+        {entry.kind === 'artifact_published' ? (
+          <ArtifactBody entry={entry} />
+        ) : (
+          <GameBody entry={entry} />
+        )}
       </div>
     </Card>
   );
@@ -191,11 +191,13 @@ function ArtifactImage({
   alt: string;
 }) {
   const [failed, setFailed] = useState(false);
+  // A 1x1 placeholder (or other near-empty image) renders as a blank box, so
+  // treat it the same as a failed load.
   if (failed) {
     return <ArtifactMediaUnavailable artifactType={artifactType} />;
   }
   return (
-    <div className="relative w-full overflow-hidden rounded-lg border border-outline-variant bg-surface-container aspect-[4/3] max-h-64">
+    <div className="relative aspect-video max-h-48 w-full overflow-hidden rounded-lg border border-outline-variant bg-surface-container">
       <Image
         src={mediaUrl}
         alt={alt}
@@ -204,6 +206,12 @@ function ArtifactImage({
         sizes="(min-width: 1280px) 640px, 100vw"
         className="object-contain"
         onError={() => setFailed(true)}
+        onLoad={(event) => {
+          const { naturalWidth, naturalHeight } = event.currentTarget;
+          if (naturalWidth < MIN_PREVIEW_PX || naturalHeight < MIN_PREVIEW_PX) {
+            setFailed(true);
+          }
+        }}
       />
     </div>
   );
@@ -221,7 +229,7 @@ function ArtifactMediaUnavailable({ artifactType }: { artifactType: string }) {
           : 'Camera';
   return (
     <div
-      className="flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant gap-2 px-4 py-4"
+      className="flex items-center gap-2 rounded-lg bg-surface-container px-3 py-2 text-on-surface-variant"
       role="status"
     >
       <Icon name={icon} size={20} weight="duotone" />
