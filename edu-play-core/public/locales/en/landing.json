@@ -369,5 +369,121 @@
       },
       "illustrationNote": "Example class dashboard. The numbers are illustrative only."
     }
+  },
+  "lp": {
+    "nav": {
+      "skip": "Skip to content",
+      "brand": "EduPlay",
+      "aria": "Main navigation",
+      "howItWorks": "How it works",
+      "roles": "Roles",
+      "safety": "Safety",
+      "login": "Sign in",
+      "cta": "Get started free"
+    },
+    "hero": {
+      "title": "Free educational games for primary classes",
+      "lead": "Free for teachers: send activities to the class, children aged 3–12 play, and families see the progress.",
+      "cta": "Get started free",
+      "pause": "Pause animation",
+      "play": "Play animation"
+    },
+    "how": {
+      "title": "From activity to progress in three steps",
+      "intro": "The teacher picks, the child plays, the class board updates itself.",
+      "steps": {
+        "class": {
+          "title": "Create the class",
+          "text": "Add pupils with an access code, no email needed."
+        },
+        "send": {
+          "title": "Send an activity",
+          "text": "Pick a game by age and subject."
+        },
+        "progress": {
+          "title": "See the progress",
+          "text": "Each pupil shows as done or in progress."
+        }
+      },
+      "board": {
+        "ariaLabel": "Class I board with each pupil's progress on the Numbers activity",
+        "class": "Class I",
+        "students": "24 pupils",
+        "progress": "Progress on Numbers",
+        "of": "18 of 24",
+        "done": "Done",
+        "doing": "In progress"
+      },
+      "subjectsLabel": "Subjects children practise"
+    },
+    "roles": {
+      "title": "One platform for teachers, children and families",
+      "cards": {
+        "teachers": {
+          "title": "Teachers track progress",
+          "text": "Create classes, send activities and see who needs support.",
+          "cta": "Create a teacher account",
+          "art": "Progress bars for pupils"
+        },
+        "students": {
+          "title": "Children play and earn stars",
+          "text": "Visual games, large text and instant feedback, without ads.",
+          "cta": "Sign in with the class code",
+          "art": "Two of three stars earned"
+        },
+        "families": {
+          "title": "Families see what the child works on",
+          "text": "Get progress in short messages and continue at home.",
+          "cta": "Create a parent account",
+          "art": "13 stars earned"
+        },
+        "schools": {
+          "title": "Schools see every class",
+          "text": "Class activities and progress in one place.",
+          "cta": "Create a school account",
+          "art": "Chart of class progress"
+        }
+      }
+    },
+    "safety": {
+      "title": "Safety for children and data",
+      "intro": "No ads or trackers run on children's pages. Only the class's pupils get in.",
+      "facts": {
+        "ro": "Made in Romania",
+        "eu": "EU servers, in Frankfurt",
+        "ads": "Zero ads",
+        "diacritics": "Correct diacritics"
+      },
+      "diagram": {
+        "ariaLabel": "The class is the centre: the child enters with a code, the teacher and the parent see progress.",
+        "class": "Class",
+        "child": "The child enters with an access code",
+        "teacher": "The teacher sees the class progress",
+        "parent": "The parent sees the child's progress"
+      },
+      "cta": "Get started free"
+    },
+    "close": {
+      "title": "Create your class account in one minute",
+      "text": "Free account for teachers, no bank card and no trial period.",
+      "cta": "Get started free",
+      "login": "Sign in"
+    },
+    "footer": {
+      "description": "Educational games for Romanian primary classes, for children aged 3–12.",
+      "navAria": "Footer navigation",
+      "platform": "Platform",
+      "register": "Create account",
+      "teacherLogin": "Teacher sign in",
+      "studentLogin": "Pupil sign in",
+      "forWho": "Who it is for",
+      "teachers": "Teachers",
+      "families": "Families",
+      "copyright": "© {{year}} EduPlay Romania"
+    },
+    "meta": {
+      "title": "EduPlay: free educational games for primary classes",
+      "description": "Educational games in Romanian for children aged 3–12. Teachers send activities, families see progress. No ads and no trackers."
+    }
   }
 }

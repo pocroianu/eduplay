@@ -11,8 +11,9 @@
 // framed as "stage with gutters" on a colored ground.
 // Kit: ./kit (MIT, Stageshow). Look: EduPlay tokens mapped in eduplay-demo.css.
 
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, Hash, Lock, Palette, Star, TextAa, UsersThree } from '@phosphor-icons/react'
+import { Check, Hash, Lock, Palette, Pause, Play, Star, TextAa, UsersThree } from '@phosphor-icons/react'
 import { Avatar, Badge, Bar, Button, Card, Count, Icon, Meter, Phone, Roll, Row, Stage, Text, Window, type Act } from './kit'
 import './eduplay-demo.css'
 
@@ -82,16 +83,28 @@ async function script(a: Act<S>) {
 
 export function EduPlayDemo() {
   const { t } = useTranslation('landing')
+  // Pausing drops the script, so the stage rests on its poster frame (the result on screen).
+  const [paused, setPaused] = useState(false)
 
   return (
-    <div className="eph" role="img" aria-label={t('hero.demo.ariaLabel')}>
+    <div className="eph relative">
+      <button
+        type="button"
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+        className="absolute right-3 top-3 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-outline bg-surface-container-lowest px-4 text-sm font-semibold text-on-surface hover:bg-surface-hover focus-ring"
+      >
+        {paused ? <Play weight="fill" size={16} aria-hidden /> : <Pause weight="fill" size={16} aria-hidden />}
+        {paused ? t('lp.hero.play') : t('lp.hero.pause')}
+      </button>
+      <div role="img" aria-label={t('hero.demo.ariaLabel')}>
       <Stage
         width={700}
         height={460}
         compact={{ below: 560, width: 358, height: 660 }}
         initial={START}
         poster={POSTER}
-        script={script}
+        script={paused ? undefined : script}
         cursor={{ at: REST, style: 'touch', ripple: true }}
         keys="bottom"
       >
@@ -225,6 +238,7 @@ export function EduPlayDemo() {
           )
         }}
       </Stage>
+      </div>
       <p className="sr-only">{t('hero.demo.description')}</p>
     </div>
   )

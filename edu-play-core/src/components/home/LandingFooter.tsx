@@ -1,131 +1,80 @@
 'use client'
 
-import { useTranslation } from 'react-i18next'
+import Image from 'next/image'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 import { Icon } from '@/shared/components/ui/Icon'
-import type { IconName } from '@/shared/components/ui/Icon.registry'
+import { Button } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 
-const footerColumns = [
-  {
-    key: 'platform',
-    titleKey: 'footer.columns.platform.title',
-    links: [
-      { labelKey: 'footer.columns.platform.register', href: ROUTES.AUTH.REGISTER },
-      { labelKey: 'footer.columns.platform.teacherLogin', href: ROUTES.AUTH.LOGIN },
-      { labelKey: 'footer.columns.platform.studentLogin', href: ROUTES.AUTH.STUDENT_LOGIN },
-    ],
-  },
-  {
-    key: 'learning',
-    titleKey: 'footer.columns.learning.title',
-    links: [
-      { labelKey: 'footer.columns.learning.teachers', href: ROUTES.AUTH.REGISTER },
-      { labelKey: 'footer.columns.learning.families', href: ROUTES.AUTH.REGISTER },
-      { labelKey: 'footer.columns.learning.activities', href: ROUTES.AUTH.REGISTER },
-    ],
-  },
-  // TODO(legal): restore once public privacy/GDPR/contact pages exist
-] as const satisfies ReadonlyArray<{
-  key: string
-  titleKey: string
-  links: readonly FooterLinkConfig[]
-}>
+import { WRAP } from './LandingSection'
 
-const trustBadges = [
-  { labelKey: 'footer.badges.romanian', icon: 'TextAa' as IconName },
-  { labelKey: 'footer.badges.euHosting', icon: 'HardDrives' as IconName },
-  { labelKey: 'footer.badges.primary', icon: 'GraduationCap' as IconName },
+const links = [
+  { labelKey: 'lp.footer.register', href: ROUTES.AUTH.REGISTER },
+  { labelKey: 'lp.footer.teacherLogin', href: ROUTES.AUTH.LOGIN },
+  { labelKey: 'lp.footer.studentLogin', href: ROUTES.AUTH.STUDENT_LOGIN },
 ] as const
 
+// The ring on the blue ground is white, so it still shows.
+const RING = 'focus-visible:outline-surface-container-lowest!'
+
+/** The close and the footer are one screen: row 1 the close, row 2 the links and the legal line. */
 export function LandingFooter() {
   const { t } = useTranslation('landing')
 
   return (
-    <footer className="relative overflow-hidden text-on-surface" style={{ backgroundColor: 'var(--color-surface)' }}>
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 border-b border-outline-variant pb-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+    <footer
+      id="inchidere"
+      aria-labelledby="close-heading"
+      className="closing relative h-[calc(var(--hm)*100lvh)] overflow-hidden bg-primary pb-8 pt-24 text-on-primary lg:h-[100svh] lg:pb-[72px] lg:pt-[120px]"
+      style={{ '--hm': 1 } as React.CSSProperties}
+    >
+      <div className={`${WRAP} flex h-full flex-col justify-between gap-6 lg:gap-10`}>
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-5">
+          <h2 id="close-heading" className="font-headline text-[28px] font-bold leading-tight tracking-tight sm:text-3xl lg:text-5xl">
+            {t('lp.close.title')}
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed">{t('lp.close.text')}</p>
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center lg:mt-8 sm:gap-4">
+            <Button variant="secondary" size="lg" href={ROUTES.AUTH.REGISTER} className="max-sm:w-full focus-visible:outline-surface-container-lowest!">
+              {t('lp.close.cta')}
+              <Icon name="ArrowRight" size="sm" aria-hidden />
+            </Button>
             <Link
-              href={ROUTES.HOME}
-              className="mb-5 inline-flex items-baseline gap-2 rounded-md py-1 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              href={ROUTES.AUTH.LOGIN}
+              className={`inline-flex min-h-11 items-center justify-center rounded-lg px-2 text-base font-bold underline underline-offset-4 decoration-2 hover:opacity-90 focus-ring ${RING}`}
             >
-              <span className="font-headline text-3xl font-bold leading-none tracking-tight text-on-surface">EduPlay</span>
-              <span className="font-headline text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>
-                .ro
-              </span>
+              {t('lp.close.login')}
             </Link>
-            <p className="max-w-md text-base leading-relaxed" style={{ color: 'var(--color-on-surface-variant)' }}>
-              {t('footer.description')}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {trustBadges.map((badge) => (
-                <span
-                  key={badge.labelKey}
-                  className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-2 text-xs font-bold uppercase tracking-wider"
-                >
-                  <Icon name={badge.icon} weight="fill" size="xs" style={{ color: 'var(--color-primary)' }} />
-                  {t(badge.labelKey)}
-                </span>
-              ))}
-            </div>
           </div>
-
-          <nav className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7" aria-label={t('footer.navAria')}>
-            {footerColumns.map((column) => (
-              <FooterColumn key={column.key} title={t(column.titleKey)} links={column.links} />
-            ))}
-          </nav>
+        </div>
+        <div className="hidden rounded-xl bg-surface-container-lowest p-6 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:flex lg:justify-center">
+          <Image src="/mascot/vulpita.png" alt="" width={1024} height={1024} className="h-64 w-64 object-contain" />
+        </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="text-xs font-semibold" style={{ color: 'var(--color-on-surface-variant)' }}>
-              {t('footer.copyright', { year: new Date().getFullYear() })}
-            </p>
-            <p className="inline-flex items-center gap-1 text-xs" style={{ color: 'var(--color-on-surface-variant)' }}>
-              {t('footer.madeInPrefix')}
-              <Icon name="Heart" weight="fill" size="xs" style={{ color: 'var(--color-primary)' }} />
-              {t('footer.madeInSuffix')}
-            </p>
+        <div>
+          <div className="flex flex-col gap-6 border-t border-on-primary/30 pt-8 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-md">
+              <p className="font-headline text-2xl font-bold tracking-tight">EduPlay</p>
+              <p className="mt-3 text-base leading-relaxed max-sm:hidden">{t('lp.footer.description')}</p>
+            </div>
+            <nav aria-label={t('lp.footer.navAria')}>
+              <ul className="flex flex-col lg:flex-row lg:gap-6">
+                {links.map((link) => (
+                  <li key={link.labelKey}>
+                    <Link href={link.href} className={`inline-flex min-h-11 items-center rounded-md text-base font-semibold hover:underline focus-ring ${RING}`}>
+                      {t(link.labelKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface">
-            <span className="text-sm font-bold" style={{ color: 'var(--color-primary)' }}>
-              {t('footer.diacriticsLetters')}
-            </span>
-            <span className="text-xs font-semibold" style={{ color: 'var(--color-on-surface-variant)' }}>
-              {t('footer.diacriticsLabel')}
-            </span>
-          </div>
+          <p className="mt-4 text-sm">{t('lp.footer.copyright', { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>
-  )
-}
-
-interface FooterLinkConfig {
-  readonly labelKey: string
-  readonly href: string
-}
-
-function FooterColumn({ title, links }: { title: string; links: readonly FooterLinkConfig[] }) {
-  const { t } = useTranslation('landing')
-  return (
-    <div>
-      <h2 className="mb-4 font-headline text-base font-bold tracking-tight text-on-surface">{title}</h2>
-      <ul className="flex flex-col gap-2">
-        {links.map((link) => (
-          <li key={link.labelKey}>
-            <Link
-              href={link.href}
-              className="inline-flex min-h-11 items-center rounded-md text-sm font-semibold text-on-surface focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary hover:text-primary"
-            >
-              {t(link.labelKey)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }

@@ -1,19 +1,21 @@
 import { HeroSection } from './HeroSection'
-import { SocialProofBar } from './SocialProofBar'
+import { HowItWorks } from './HowItWorks'
 import { AudienceSplit } from './AudienceSplit'
 import { TrustSection } from './TrustSection'
-import { CTABanner } from './CTABanner'
 import { LandingFooter } from './LandingFooter'
+import { LandingHeader } from './LandingHeader'
 
 export function HomePage() {
   return (
-    <main>
-      <HeroSection />
-      <SocialProofBar />
-      <AudienceSplit />
-      <TrustSection />
-      <CTABanner />
+    <>
+      <LandingHeader />
+      <main id="continut">
+        <HeroSection />
+        <HowItWorks />
+        <AudienceSplit />
+        <TrustSection />
+      </main>
       <LandingFooter />
-    </main>
+    </>
   )
 }
