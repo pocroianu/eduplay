@@ -33,6 +33,11 @@ node .claude/skills/ui-polish-pass/scripts/audit.mjs   <scratch>/a11y-before.jso
    Each prompt lists that area's observed issues by screenshot name. Shared kit files belong to exactly one agent; others report needed changes instead of editing.
 3. **Verify yourself.** Don't trust the reports. From `edu-play-core`, run `npx tsc --noEmit -p .`, `npx vitest run`, `npm run lint`, `npm run check:css-classes` and `npx tsx scripts/check-agent-guardrails.ts`. Grep for damage from regex sweeps (e.g. `font-bold[a-z]`). Then capture `after` and re-run the audit.
 4. **Second pass.** Send a11y findings (contrast, targets, focusable regions) and leftovers to one agent. Send mechanical checklist sweeps to another, scoped so they don't overlap. Verify again.
+   For the public landing page, also run the vendored taste-skill checker (`.claude/skills/design-taste-frontend`, see its `NOTICE.md`) against the dev server, from a scratch folder:
+   ```bash
+   node <repo>/.claude/skills/design-taste-frontend/scripts/consistency.mjs http://localhost:3100/ --widths 1440,390 --rhythm-widths 1440,390 --profile ./.taste-skill/chrome-check --page software --category "jocuri educaționale pentru școli primare" --primary "Începe gratuit"
+   ```
+   Dev-mode noise to ignore: `shader-lint` on webpack bundles, `focus-ring`/`focus-visible` on Mantine classes and `nextjs-portal`, and `cut-text`/`spill` inside the Stageshow demo. The skill's "one system" rules (one button pair, one card style, two boxes deep at most, one link look) apply to app screens too.
 5. **Compare.**
    ```bash
    python .claude/skills/ui-polish-pass/scripts/compare.py <scratch>/before <scratch>/after <scratch>/compare [names...]
