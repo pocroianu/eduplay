@@ -75,6 +75,34 @@ const SUBJECT_ITEMS = [
   },
 ] as const;
 
+interface DemoRound {
+  subject: string;
+  prompt: string;
+  options: readonly string[];
+  answer: string;
+}
+
+const PLAYABLE_DEMO_ROUNDS: readonly DemoRound[] = [
+  {
+    subject: 'Matematică · Clasa I',
+    prompt: '3 + 4 = ?',
+    options: ['6', '7', '8'],
+    answer: '7',
+  },
+  {
+    subject: 'Litere · Pregătitoare',
+    prompt: 'Care literă este vocală în „M _ R”?',
+    options: ['K', 'Ă', 'T'],
+    answer: 'Ă',
+  },
+  {
+    subject: 'Forme · Grădiniță',
+    prompt: 'Câte laturi are un triunghi?',
+    options: ['3', '4', '5'],
+    answer: '3',
+  },
+] as const;
+
 function BrandMark() {
   return (
     <>
@@ -116,6 +144,33 @@ export function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [classCode, setClassCode] = useState('');
   const [activeGrade, setActiveGrade] = useState<GradeKey>('clasele-1-2');
+  const [demoIndex, setDemoIndex] = useState(0);
+  const [demoScore, setDemoScore] = useState(0);
+  const [demoChoice, setDemoChoice] = useState<string | null>(null);
+  const [demoFinished, setDemoFinished] = useState(false);
+
+  const currentDemo = PLAYABLE_DEMO_ROUNDS[demoIndex];
+
+  function handleDemoOption(option: string) {
+    if (demoFinished) return;
+    setDemoChoice(option);
+    if (option === currentDemo.answer) {
+      setDemoScore((prev) => prev + 10);
+      if (demoIndex === PLAYABLE_DEMO_ROUNDS.length - 1) {
+        setDemoFinished(true);
+      } else {
+        setDemoIndex((prev) => prev + 1);
+        setDemoChoice(null);
+      }
+    }
+  }
+
+  function handleDemoReset() {
+    setDemoIndex(0);
+    setDemoScore(0);
+    setDemoChoice(null);
+    setDemoFinished(false);
+  }
 
   useEffect(() => {
     const root = rootRef.current;
@@ -345,6 +400,59 @@ export function HomePage() {
               Vezi toate jocurile
               <ArrowIcon />
             </Link>
+
+            {/* Inline playable 10-second mini-round preview */}
+            <div className={styles.playableDemoCard} aria-label="Încearcă un joc chiar acum">
+              <div className={styles.playableDemoHeader}>
+                <span className={styles.playableDemoTag}>Încearcă live · fără cont</span>
+                <span className={styles.playableDemoScore}>
+                  Scor: {demoScore}
+                </span>
+              </div>
+              {demoFinished ? (
+                <div className={styles.playableDemoDone}>
+                  <p className={styles.playableDemoPrompt}>Bravo! 3 din 3 răspunsuri corecte.</p>
+                  <button
+                    type="button"
+                    onClick={handleDemoReset}
+                    className={cn(styles.btn, styles.btnGreen, 'focus-ring')}
+                  >
+                    Joacă din nou
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <p className={styles.playableDemoSubject}>
+                    {currentDemo.subject} · Runda {demoIndex + 1}/{PLAYABLE_DEMO_ROUNDS.length}
+                  </p>
+                  <p className={styles.playableDemoPrompt}>{currentDemo.prompt}</p>
+                  <div className={styles.playableDemoOptions}>
+                    {currentDemo.options.map((option) => {
+                      const isWrong = demoChoice === option && option !== currentDemo.answer;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => handleDemoOption(option)}
+                          className={cn(
+                            styles.playableDemoBtn,
+                            isWrong && styles.playableDemoBtnWrong,
+                            'focus-ring',
+                          )}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className={styles.playableDemoHint} aria-live="polite">
+                    {demoChoice && demoChoice !== currentDemo.answer
+                      ? 'Mai încearcă o variantă!'
+                      : 'Alege răspunsul corect pentru a trece la runda următoare.'}
+                  </p>
+                </>
+              )}
+            </div>
           </div>
         </section>
 

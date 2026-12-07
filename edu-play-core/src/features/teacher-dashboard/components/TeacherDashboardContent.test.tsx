@@ -217,4 +217,21 @@ describe('TeacherDashboardContent', () => {
     expect(hoverRule).not.toContain('scale')
     expect(css).toContain('translateY(-2px)')
   })
+
+  it('renders the weekly activity chart and prioritized student focus strip', () => {
+    renderDashboard({
+      ...dashboardProps,
+      weeklyActivity: [
+        { label: 'Lun', count: 3, dateLabel: '2026-05-18' },
+        { label: 'Mar', count: 7, dateLabel: '2026-05-19' },
+      ],
+    })
+
+    const pulse = screen.getByRole('region', { name: /pulsul săptămânii/i })
+    expect(within(pulse).getByText('Total: 10')).toBeInTheDocument()
+    expect(within(pulse).getByText('Vlad Stan')).toBeInTheDocument()
+    expect(within(pulse).getByText('48%')).toBeInTheDocument()
+    expect(within(pulse).getByText('Maria Ionescu')).toBeInTheDocument()
+    expect(within(pulse).getByText('92%')).toBeInTheDocument()
+  })
 })

@@ -406,6 +406,8 @@ export function TeacherDashboardContent({
   countByClass,
   libraryActivities,
   stats,
+  studentSummaries,
+  weeklyActivity,
 }: TeacherDashboardContentProps) {
   const { t } = useTranslation('teacher')
   const libraryHeadingId = useId()
@@ -468,6 +470,22 @@ export function TeacherDashboardContent({
     },
   ]
 
+  const weeklyDays =
+    weeklyActivity.length > 0
+      ? weeklyActivity.slice(-7)
+      : [
+          { label: 'Lun', count: 0, dateLabel: '' },
+          { label: 'Mar', count: 0, dateLabel: '' },
+          { label: 'Mie', count: 0, dateLabel: '' },
+          { label: 'Joi', count: 0, dateLabel: '' },
+          { label: 'Vin', count: 0, dateLabel: '' },
+        ]
+  const totalWeeklySessions = weeklyDays.reduce((sum, day) => sum + day.count, 0)
+  const maxWeeklyCount = Math.max(1, ...weeklyDays.map((day) => day.count))
+  const focusStudents = [...studentSummaries]
+    .sort((a, b) => a.averageScore - b.averageScore)
+    .slice(0, 3)
+
   return (
     <Box
       component="div"
@@ -504,6 +522,140 @@ export function TeacherDashboardContent({
             <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
               {stats.gameCount}
             </p>
+          </div>
+        </section>
+
+        {/* Weekly pulse chart + student focus strip powered by real server props */}
+        <section
+          aria-label="Pulsul săptămânii"
+          className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+        >
+          <div className="rounded-2xl border border-outline bg-surface-container-lowest p-5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-headline text-base font-bold text-on-surface">
+                Sesiuni jucate săptămâna aceasta
+              </h2>
+              <span className="text-xs font-semibold tabular-nums text-on-surface-variant">
+                Total: {totalWeeklySessions}
+              </span>
+            </div>
+            <svg
+              viewBox="0 0 320 124"
+              className="mt-3 h-[124px] w-full"
+              role="img"
+              aria-label={`Grafic sesiuni săptămânale, total ${totalWeeklySessions}`}
+            >
+              <line x1="12" y1="96" x2="308" y2="96" stroke="var(--color-outline)" strokeWidth="1" />
+              <line
+                x1="12"
+                y1="56"
+                x2="308"
+                y2="56"
+                stroke="var(--color-outline-variant)"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              {weeklyDays.map((day, idx) => {
+                const slotW = 296 / weeklyDays.length
+                const barW = Math.min(34, slotW * 0.56)
+                const cx = 12 + slotW * idx + slotW / 2
+                const barH = day.count > 0 ? Math.max(10, Math.round((day.count / maxWeeklyCount) * 72)) : 6
+                const y = 96 - barH
+                const isPeak = day.count > 0 && day.count === maxWeeklyCount
+                return (
+                  <g key={`${day.label}-${idx}`}>
+                    <rect
+                      x={cx - barW / 2}
+                      y={y}
+                      width={barW}
+                      height={barH}
+                      rx={6}
+                      fill={isPeak ? 'var(--color-primary)' : 'var(--color-outline)'}
+                    />
+                    <text
+                      x={cx}
+                      y={Math.max(12, y - 6)}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="700"
+                      fill={isPeak ? 'var(--color-primary-deep)' : 'var(--color-on-surface-variant)'}
+                    >
+                      {day.count}
+                    </text>
+                    <text
+                      x={cx}
+                      y="114"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight={isPeak ? '700' : '500'}
+                      fill="var(--color-on-surface-variant)"
+                    >
+                      {day.label}
+                    </text>
+                  </g>
+                )
+              })}
+            </svg>
+            {totalWeeklySessions === 0 ? (
+              <p className="mt-1 text-xs font-medium text-on-surface-variant">
+                Sesiunile apar aici pe măsură ce elevii joacă activitățile trimise.
+              </p>
+            ) : null}
+          </div>
+
+          <div className="rounded-2xl border border-outline bg-surface-container-lowest p-5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-headline text-base font-bold text-on-surface">
+                Elevi de urmărit
+              </h2>
+              <TextLink href={ROUTES.TEACHER.STUDENTS}>Vezi toți elevii</TextLink>
+            </div>
+            {focusStudents.length > 0 ? (
+              <div className="mt-3 flex flex-col gap-2">
+                {focusStudents.map((student) => {
+                  const scoreTone =
+                    student.averageScore >= 80
+                      ? 'bg-success-soft text-success-deep'
+                      : student.averageScore >= 50
+                        ? 'bg-gold-soft text-on-gold'
+                        : 'bg-coral-soft text-coral-deep'
+                  return (
+                    <Link
+                      key={student.id}
+                      href={ROUTES.TEACHER.STUDENTS}
+                      className="focus-ring flex min-h-11 items-center justify-between gap-3 rounded-xl bg-surface-container px-3 py-2 text-on-surface no-underline transition-colors hover:bg-surface-hover"
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-soft text-xs font-bold text-on-gold"
+                        >
+                          {initials(student.name)}
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block truncate text-sm font-bold text-on-surface">
+                            {student.name}
+                          </span>
+                          <span className="block truncate text-xs font-medium text-on-surface-variant">
+                            {student.focusArea}
+                            {student.className ? ` · ${student.className}` : ''}
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${scoreTone}`}
+                      >
+                        {student.averageScore}%
+                      </span>
+                    </Link>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="mt-3 text-sm font-medium text-on-surface-variant">
+                Adaugă elevi într-o clasă pentru a vedea scorurile și zonele de atenție.
+              </p>
+            )}
           </div>
         </section>
 

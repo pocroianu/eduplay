@@ -983,3 +983,100 @@
     animation: none !important;
   }
 }
+
+/* Inline playable mini-demo inside Games section */
+.playableDemoCard {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: var(--bg-banner);
+  border: 1px solid #efe08a;
+}
+
+.playableDemoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.playableDemoTag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.playableDemoScore {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.playableDemoSubject {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.playableDemoPrompt {
+  margin: 6px 0 14px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.playableDemoOptions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.playableDemoBtn {
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #dcdad6;
+  border-bottom-width: 4px;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.playableDemoBtn:hover {
+  border-color: var(--green-play);
+}
+
+.playableDemoBtn:active {
+  transform: translateY(2px);
+}
+
+.playableDemoBtnWrong {
+  border-color: #d63b3b;
+  background-color: #fbe3e3;
+  color: #7a1f1f;
+}
+
+.playableDemoHint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.playableDemoDone {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}

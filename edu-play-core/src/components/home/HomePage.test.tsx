@@ -70,4 +70,13 @@ describe('HomePage', () => {
     expect(progress).toBeGreaterThan(games);
     expect(curriculum).toBeGreaterThan(progress);
   });
+
+  it('lets visitors play the inline 3-round mini-demo directly on the landing page', () => {
+    render(<HomePage />);
+
+    expect(screen.getByText('3 + 4 = ?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '7' }));
+    expect(screen.getByText('Scor: 10')).toBeInTheDocument();
+    expect(screen.getByText(/Care literă este vocală/)).toBeInTheDocument();
+  });
 });

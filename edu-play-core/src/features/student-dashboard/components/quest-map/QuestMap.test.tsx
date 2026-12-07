@@ -437,4 +437,20 @@ describe('QuestMap', () => {
       expect(target?.className).toMatch(/min-h-\[64px\]/)
     }
   })
+
+  it('renders the weekly XP level progress bar and active mission spotlight', () => {
+    render(
+      <QuestMap
+        profile={baseProfile}
+        stats={baseStats}
+        units={makeUnits()}
+        lessons={baseLessons}
+      />,
+    )
+
+    expect(screen.getByRole('progressbar', { name: /Progres nivel 5/ })).toBeInTheDocument()
+    expect(screen.getByText('120 / 200 XP')).toBeInTheDocument()
+    expect(screen.getByText('Misiunea activă')).toBeInTheDocument()
+    expect(screen.getByText('1/3 pași')).toBeInTheDocument()
+  })
 })

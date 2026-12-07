@@ -95,12 +95,30 @@ function QuestUnitRow({
             />
           </span>
           <div
-            className={`clay min-w-0 max-w-[14rem] px-4 py-2.5 font-headline text-[18px] font-bold tracking-tight ${UNIT_LABEL_CLASS[unit.state]}`}
+            className={`clay min-w-0 max-w-[15.5rem] px-4 py-2.5 font-headline text-[18px] font-bold tracking-tight ${UNIT_LABEL_CLASS[unit.state]}`}
           >
             <span className="block">{unit.label}</span>
+            {unit.state !== 'locked' && unit.total > 0 ? (
+              <div className="mt-1.5 flex items-center gap-2">
+                <div
+                  className="h-2 flex-1 overflow-hidden rounded-full bg-surface-container-high"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="h-full rounded-full bg-primary transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, Math.round((unit.progress / unit.total) * 100))}%`,
+                    }}
+                  />
+                </div>
+                <span className="font-body text-sm font-bold tabular-nums text-on-surface-variant">
+                  {unit.progress}/{unit.total}
+                </span>
+              </div>
+            ) : null}
             {unit.state !== 'locked' || showLockHint ? (
               <span
-                className={`mt-1 inline-flex rounded-full px-2.5 py-0.5 font-body text-[18px] font-bold leading-tight ${GUIDANCE_PILL_CLASS[unit.state]}`}
+                className={`mt-1.5 inline-flex rounded-full px-2.5 py-0.5 font-body text-[18px] font-bold leading-tight ${GUIDANCE_PILL_CLASS[unit.state]}`}
               >
                 {stateGuidance}
               </span>
@@ -118,6 +136,14 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
   const remainingLessons = lessons.filter((lesson) => !lesson.done).length
   const firstLockedIndex = units.findIndex((unit) => unit.state === 'locked')
   const mood = pickMood(units, remainingLessons)
+  const levelStep = 200
+  const currentLevel = Math.floor(Math.max(0, stats.weeklyXp) / levelStep) + 1
+  const xpInLevel = Math.max(0, stats.weeklyXp) % levelStep
+  const levelProgressPct = Math.round((xpInLevel / levelStep) * 100)
+  const spotlightUnit =
+    units.find((unit) => unit.state === 'active') ??
+    units.find((unit) => unit.state === 'upcoming') ??
+    null
   const subtitle = profile.className
     ? t('questMap.subtitle', {
         className: profile.className,
@@ -175,6 +201,27 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
               />
             </div>
           </div>
+          <div className="relative z-10 mt-4 max-w-md rounded-xl bg-surface-container-lowest/85 px-4 py-2.5">
+            <div className="flex items-center justify-between gap-2 text-[18px] font-bold leading-tight text-on-surface">
+              <span>Nivel {currentLevel}</span>
+              <span className="tabular-nums text-on-surface-variant">
+                {xpInLevel} / {levelStep} XP
+              </span>
+            </div>
+            <div
+              className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-container"
+              role="progressbar"
+              aria-label={`Progres nivel ${currentLevel}`}
+              aria-valuenow={xpInLevel}
+              aria-valuemin={0}
+              aria-valuemax={levelStep}
+            >
+              <div
+                className="h-full rounded-full bg-primary transition-all duration-300"
+                style={{ width: `${Math.max(6, levelProgressPct)}%` }}
+              />
+            </div>
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/juice/landing/character-jump.webp"
@@ -214,9 +261,40 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
       >
         <VulpitaPanel mood={mood} remainingLessons={remainingLessons} />
 
+        {spotlightUnit ? (
+          <div className="rounded-2xl border border-outline bg-surface-container px-4 py-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-full bg-gold-soft px-2.5 py-0.5 text-sm font-bold text-on-gold">
+                Misiunea activă
+              </span>
+              {spotlightUnit.total > 0 ? (
+                <span className="text-sm font-bold tabular-nums text-on-surface-variant">
+                  {spotlightUnit.progress}/{spotlightUnit.total} pași
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-1.5 font-headline text-[18px] font-bold text-on-surface">
+              {spotlightUnit.label}
+            </p>
+            {spotlightUnit.total > 0 ? (
+              <div
+                className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-surface-container-lowest"
+                aria-hidden="true"
+              >
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  style={{
+                    width: `${Math.min(100, Math.round((spotlightUnit.progress / spotlightUnit.total) * 100))}%`,
+                  }}
+                />
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
         <div>
           <ChunkyButton
-            href={ROUTES.STUDENT.ACTIVITIES}
+            href={spotlightUnit?.href ?? ROUTES.STUDENT.ACTIVITIES}
             variant="green"
             size="lg"
             full
