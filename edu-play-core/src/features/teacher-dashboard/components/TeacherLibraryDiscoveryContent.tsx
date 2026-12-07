@@ -1,10 +1,9 @@
 'use client'
 
-import { Box, Button, Card, Group, SimpleGrid, Stack, Text, TextInput, ThemeIcon, Title } from '@mantine/core'
-import Link from 'next/link'
+import { Box, Card, Group, SimpleGrid, Stack, Text, TextInput, ThemeIcon, Title } from '@mantine/core'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ActivityCard, FilterChipGroup, PageHeader } from '@/shared/components/ui/kit'
+import { ActivityCard, Button as KitButton, FilterChipGroup, PageHeader, TextLink } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -74,9 +73,10 @@ export function TeacherLibraryDiscoveryContent() {
           title={t('activities.library.discovery.title')}
           subtitle={t('activities.library.discoverySubtitle')}
           action={
-            <Button component={Link} href={ROUTES.TEACHER.ACTIVITY_CREATE} color="purple" size="md" leftSection={<Icon name="Plus" size="sm" weight="bold" aria-hidden />}>
+            <KitButton href={ROUTES.TEACHER.ACTIVITY_CREATE}>
+              <Icon name="Plus" size="sm" weight="bold" aria-hidden />
               {t('activities.library.discovery.createCta')}
-            </Button>
+            </KitButton>
           }
         />
 
@@ -122,9 +122,7 @@ export function TeacherLibraryDiscoveryContent() {
         <Stack component="section" aria-label={t('activities.library.featuredTitle')} gap={12}>
           <Group justify="space-between" gap="sm">
             <Title order={2} size="h3" c="var(--color-on-surface)">{t('activities.library.featuredTitle')}</Title>
-            <Button component={Link} href={ROUTES.TEACHER.LIBRARY} variant="subtle" color="purple" size="sm">
-              {t('activities.library.discovery.myLibrary')}
-            </Button>
+            <TextLink href={ROUTES.TEACHER.LIBRARY}>{t('activities.library.discovery.myLibrary')}</TextLink>
           </Group>
           <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
             {featuredCollections.map((collection) => (
@@ -135,7 +133,7 @@ export function TeacherLibraryDiscoveryContent() {
                   </ThemeIcon>
                   <Title order={3} size="h4" c="var(--color-on-surface)">{collection.title}</Title>
                   <Text size="sm" fw={500} c="var(--color-on-surface-variant)">{collection.description}</Text>
-                  <Text size="xs" fw={800} tt="uppercase" c="var(--color-primary-deep)" style={{ letterSpacing: '0.04em' }}>
+                  <Text size="xs" fw={700} tt="" c="var(--color-primary-deep)">
                     {collection.meta}
                   </Text>
                 </Stack>
@@ -147,9 +145,7 @@ export function TeacherLibraryDiscoveryContent() {
         <Stack component="section" aria-label={t('activities.library.popularTitle')} gap={12}>
           <Group justify="space-between" gap="sm">
             <Title order={2} size="h3" c="var(--color-on-surface)">{t('activities.library.popularTitle')}</Title>
-            <Button component={Link} href={ROUTES.TEACHER.LIBRARIES_EXPLORE} variant="light" color="purple" size="sm">
-              {t('activities.library.discovery.viewAll')}
-            </Button>
+            <TextLink href={ROUTES.TEACHER.LIBRARIES_EXPLORE}>{t('activities.library.discovery.viewAll')}</TextLink>
           </Group>
           <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
             {popularActivities.map((activity) => (

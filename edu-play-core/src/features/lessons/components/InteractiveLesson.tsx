@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useRouter } from 'next/navigation'
 import { TextInput, UnstyledButton } from '@mantine/core'
 import { ProgressBar } from '@/shared/components/ui/ProgressBar'
@@ -9,6 +9,7 @@ import { Button, MantineBoundary, RewardModal, Vulpita, type RewardItem } from '
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { ROUTES } from '@/shared/lib/constants/routes'
+import { useRewardConfetti } from '@/shared/components/celebration'
 import {
   fadeIn,
   fadeInUp,
@@ -182,6 +183,7 @@ export function InteractiveLesson({
   const [toastMessage, setToastMessage] = useState('')
   const [isPaused, setIsPaused] = useState(false)
   const [isComplete, setIsComplete] = useState(false)
+  useRewardConfetti(isComplete)
 
   const totalSteps = steps.length
   const currentStep = steps[currentStepIndex]
@@ -301,6 +303,7 @@ export function InteractiveLesson({
       >
         <RewardModal
           open
+          decorativeConfetti={false}
           onDismiss={() => router.push(ROUTES.STUDENT.DASHBOARD)}
           eyebrow="Lecție terminată!"
           title={<>Felicitări, {firstName}!</>}
@@ -377,7 +380,7 @@ export function InteractiveLesson({
               {steps.map((_, idx) => (
                 <div
                   key={idx}
-                  className={`w-3.5 h-3.5 rounded-full transition-all duration-300 ${
+                  className={`w-3.5 h-3.5 rounded-full motion-safe:transition-colors motion-safe:duration-200 ease-out ${
                     idx < currentStepIndex
                       ? 'bg-primary'
                       : idx === currentStepIndex
@@ -414,7 +417,7 @@ export function InteractiveLesson({
           {/* ---- Left Panel: Instructions ---- */}
           <div className="lg:col-span-4 bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-soft flex flex-col">
             <div className="mb-6">
-              <span className={`inline-block text-base font-bold uppercase tracking-wide px-3 py-1 rounded-full ${subjectMeta.color}`}>
+              <span className={`inline-block text-base font-bold px-3 py-1 rounded-full ${subjectMeta.color}`}>
                 {subjectMeta.badge}
               </span>
               <h1 className="text-2xl md:text-3xl font-headline font-bold text-on-surface mt-4 leading-tight">
@@ -478,7 +481,7 @@ export function InteractiveLesson({
                   <Vulpita mood="think" size={56} />
                 </div>
                 <div>
-                  <p className="text-base font-bold text-on-surface-variant uppercase">Sfat de la Vulpița:</p>
+                  <p className="text-base font-bold text-on-surface-variant">Sfat de la Pufi:</p>
                   <p className="text-lg font-medium">
                     Pasul {currentStepIndex + 1} din {totalSteps}. {ENCOURAGEMENTS[currentStepIndex % ENCOURAGEMENTS.length]}
                   </p>
@@ -630,7 +633,7 @@ export function InteractiveLesson({
 
               <div className="flex items-center gap-4 flex-1 justify-end">
                 <div className="flex flex-col items-end mr-2">
-                  <span className="text-base font-bold text-primary uppercase tracking-normal">
+                  <span className="text-base font-bold text-primary tracking-normal">
                     Pas {currentStepIndex + 1}/{totalSteps}
                   </span>
                   <div className="flex gap-1 mt-1">
@@ -796,7 +799,7 @@ function FillInTheBlank({ blanks, values, onChange, answered }: FillInTheBlankPr
         return (
           <div key={blank.id} className="flex flex-col gap-2">
             <div
-              className={`flex items-center gap-3 rounded-2xl bg-surface-container-lowest px-5 py-4 ring-1 ${ringClass} transition-all`}
+              className={`flex items-center gap-3 rounded-2xl bg-surface-container-lowest px-5 py-4 ring-1 ${ringClass} motion-safe:transition-[box-shadow,background-color] motion-safe:duration-150 ease-out`}
             >
               <Icon name="Pencil" size={20} className="text-on-surface-variant shrink-0" />
               <TextInput
@@ -881,7 +884,7 @@ function DragAndDrop({ tokens, dropZones, placements, onPlace, answered }: DragA
               key={token.id}
               onClick={() => handleTokenClick(token.id)}
               disabled={answered}
-                  className={`min-h-[64px] min-w-[80px] px-5 py-3 rounded-2xl font-bold text-lg shadow-soft transition-all disabled:cursor-default ${
+                  className={`min-h-[64px] min-w-[80px] px-5 py-3 rounded-2xl font-bold text-lg shadow-soft motion-safe:transition-[background-color,border-color,box-shadow,transform,opacity] motion-safe:duration-150 ease-out disabled:cursor-default ${
                 isCorrectlyPlaced
                   ? 'bg-primary/20 border border-success text-on-surface'
                   : isIncorrectlyPlaced
@@ -911,7 +914,7 @@ function DragAndDrop({ tokens, dropZones, placements, onPlace, answered }: DragA
               key={zone.id}
               onClick={() => handleZoneClick(zone.id)}
               disabled={answered}
-                className={`min-h-[80px] min-w-[120px] px-6 py-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-1 transition-all disabled:cursor-default ${
+                className={`min-h-[80px] min-w-[120px] px-6 py-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-1 motion-safe:transition-[background-color,border-color,box-shadow,transform,opacity] motion-safe:duration-150 ease-out disabled:cursor-default ${
                 isCorrect
                   ? 'border-success bg-primary/10'
                   : isIncorrect
@@ -923,7 +926,7 @@ function DragAndDrop({ tokens, dropZones, placements, onPlace, answered }: DragA
                         : 'border-outline-variant/30 bg-surface-container/30'
               }`}
             >
-              <span className="text-base font-semibold text-on-surface-variant uppercase">{zone.label}</span>
+              <span className="text-base font-semibold text-on-surface-variant">{zone.label}</span>
               {tokenInZone && (
                 <span className="font-bold text-lg text-on-surface">{tokenInZone.label}</span>
               )}

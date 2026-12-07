@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChunkyButton, Vulpita } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';

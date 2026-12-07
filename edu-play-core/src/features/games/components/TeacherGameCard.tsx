@@ -1,9 +1,9 @@
 "use client";
 
-import { Badge, Box, Button, Card, Group, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
+import { Badge, Box, Card, Group, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
 import Image from "next/image";
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import { ROUTES } from "@/shared/lib/constants";
 import { getCategoryConfig, type Game } from "../types";
@@ -93,10 +93,10 @@ export function TeacherGameCard({
 
         <Group pos="absolute" left={12} top={12} gap={6}>
           {isNew && (
-            <Badge color="lime" variant="filled">{t('activities.card.new')}</Badge>
+            <Badge color="lime" variant="filled" tt="none">{t('activities.card.new')}</Badge>
           )}
           {isPopular && (
-            <Badge color="yellow" variant="filled">{t('activities.card.popular')}</Badge>
+            <Badge color="yellow" variant="filled" tt="none">{t('activities.card.popular')}</Badge>
           )}
         </Group>
         <Badge
@@ -104,6 +104,7 @@ export function TeacherGameCard({
           left={12}
           bottom={12}
           variant="white"
+          tt="none"
           c="var(--color-on-surface)"
           styles={{ root: { boxShadow: 'var(--shadow-soft-sm)' } }}
         >
@@ -113,7 +114,7 @@ export function TeacherGameCard({
 
       <Stack gap="sm" p="md" style={{ flex: 1 }}>
         <Group align="flex-start" justify="space-between" gap="sm" wrap="nowrap">
-          <Text component="h3" fw={800} lh={1.25} c="var(--color-on-surface)" lineClamp={2} style={{ margin: 0 }}>
+          <Text component="h3" fw={700} lh={1.25} c="var(--color-on-surface)" lineClamp={2} style={{ margin: 0 }}>
             {game.title}
           </Text>
           {game.difficulty_level != null ? (
@@ -122,6 +123,7 @@ export function TeacherGameCard({
               bg="var(--color-gold-soft)"
               c="var(--color-gold-deep)"
               leftSection={<Icon name="Star" weight="fill" size={12} aria-hidden />}
+              tt="none"
               style={{ flexShrink: 0 }}
             >
               {DIFFICULTY_LABELS[game.difficulty_level] ?? `Nv. ${game.difficulty_level}`}
@@ -139,7 +141,7 @@ export function TeacherGameCard({
           {game.target_age_min != null && game.target_age_max != null && (
             <Group component="span" gap={4}>
               <Icon name="Baby" size={14} aria-hidden />
-              <Text component="span" size="xs" fw={800}>
+              <Text component="span" size="xs" fw={700}>
                 {t('activities.card.ageRange', {
                   min: game.target_age_min,
                   max: game.target_age_max,
@@ -150,7 +152,7 @@ export function TeacherGameCard({
           {game.estimated_duration != null && (
             <Group component="span" gap={4}>
               <Icon name="Clock" size={14} aria-hidden />
-              <Text component="span" size="xs" fw={800}>
+              <Text component="span" size="xs" fw={700}>
                 {t('activities.card.duration', { minutes: game.estimated_duration })}
               </Text>
             </Group>
@@ -158,23 +160,19 @@ export function TeacherGameCard({
         </Group>
 
         <SimpleGrid cols={2} spacing="xs" mt="auto" pt="sm">
-          <Button
-            type="button"
+          <KitButton
             aria-label={t('activities.card.assignActivityAria', { title: game.title })}
-            color="purple"
             onClick={() => onAssign?.(game.id)}
           >
             {t('activities.card.assign')}
-          </Button>
-          <Button
-            component={Link}
+          </KitButton>
+          <KitButton
             href={ROUTES.PLAY.ACTIVITY(game.id)}
             aria-label={t('activities.card.previewActivityAria', { title: game.title })}
-            variant="outline"
-            color="purple"
+            variant="secondary"
           >
             {t('activities.card.preview')}
-          </Button>
+          </KitButton>
         </SimpleGrid>
       </Stack>
     </Card>

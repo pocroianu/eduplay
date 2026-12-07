@@ -140,6 +140,13 @@ Default workflow:
   comma-below diacritics.
 - Use centralized i18n/date/number formatters; do not call locale formatters
   directly in UI code when a project formatter exists.
+- **Show before/after side-by-side screenshots for UI changes:** Whenever a task
+  changes visual design, layout, styling, or UI components, capture before and
+  after screenshots of the affected surfaces (via
+  `../.claude/skills/ui-polish-pass/scripts/capture.mjs`), build side-by-side
+  comparisons (`../.claude/skills/ui-polish-pass/scripts/compare.py`), inspect
+  them for regressions, and embed the side-by-side before/after PNGs in your
+  response to the user.
 
 ## Database And Migrations
 

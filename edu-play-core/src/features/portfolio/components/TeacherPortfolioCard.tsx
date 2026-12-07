@@ -152,7 +152,7 @@ export function TeacherPortfolioCard({
 
         {activityContext ? (
           <div className="rounded-md border border-outline-variant bg-surface-container p-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary-deep">
+            <p className="text-xs font-bold text-primary-deep">
               Răspuns activitate
             </p>
             <div className="mt-2 flex flex-wrap gap-2">

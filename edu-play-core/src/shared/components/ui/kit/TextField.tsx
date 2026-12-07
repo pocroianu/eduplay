@@ -46,7 +46,7 @@ const inputStyles = (hasError: boolean, inputStyle?: CSSProperties) => ({
   root: { width: '100%' },
   label: {
     color: 'var(--color-on-surface-variant)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontSize: 14,
     fontWeight: 600,
     marginBottom: 8,
@@ -54,7 +54,7 @@ const inputStyles = (hasError: boolean, inputStyle?: CSSProperties) => ({
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',
     borderColor: hasError ? 'var(--color-error)' : 'var(--color-outline)',
-    borderRadius: 6,
+    borderRadius: 'var(--radius-lg)',
     boxShadow: 'var(--shadow-soft-sm)',
     color: 'var(--color-on-surface)',
     fontWeight: 400,

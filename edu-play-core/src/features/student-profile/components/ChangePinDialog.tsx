@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Modal, UnstyledButton } from "@mantine/core";
 import { Button, MantineBoundary, PinDotRow, Numpad } from "@/shared/components/ui/kit";
 import { Icon } from "@/shared/components/ui/Icon";
@@ -163,7 +163,7 @@ function ChangePinDialogBody({
             <Icon name="X" size={20} />
           </UnstyledButton>
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-on-surface-variant">
+            <span className="inline-flex items-center gap-2 text-base font-bold text-on-surface-variant">
               Pasul {stepIndex + 1} din {ORDER.length}
             </span>
             <h2

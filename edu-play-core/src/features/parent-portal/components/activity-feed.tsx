@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Button } from '@mantine/core';
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { staggerContainer, staggerItem } from '@/config/animations';
@@ -186,42 +186,33 @@ function ArtifactRow({ activity }: { activity: ArtifactFeedItem }) {
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex gap-3">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-alt flex items-center justify-center">
-            {activity.thumbnailUrl ? (
-              <Image
-                src={activity.thumbnailUrl}
-                alt={title}
-                fill
-                unoptimized
-                sizes="48px"
-                className="object-cover"
-              />
-            ) : (
-              <Icon
-                name={typeIcon}
-                size={22}
-                className="text-on-surface-variant"
-              />
-            )}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm text-on-surface line-clamp-2">
-              <span className="font-bold">{activity.studentName}</span>{' '}
-              are o lucrare nouă: „{title}”.
-            </p>
-            <div className="flex items-center gap-2 mt-1 flex-wrap">
-              <span className="text-xs text-on-surface-variant">
-                {formatTime(activity.timestamp)}
-              </span>
-              <span className="inline-flex items-center gap-1 bg-primary-soft text-primary-deep text-xs px-2 rounded-full">
-                <Icon name={typeIcon} size={12} />
-                {typeLabel}
-              </span>
-            </div>
-          </div>
+        <p className="text-sm text-on-surface line-clamp-2">
+          <span className="font-bold">{activity.studentName}</span>{' '}
+          are o lucrare nouă: „{title}”.
+        </p>
+        <div className="flex items-center gap-2 mt-1 flex-wrap">
+          <span className="text-xs text-on-surface-variant">
+            {formatTime(activity.timestamp)}
+          </span>
+          <span className="inline-flex items-center gap-1 bg-primary-soft text-primary-deep text-xs px-2 rounded-full">
+            <Icon name={typeIcon} size={12} />
+            {typeLabel}
+          </span>
         </div>
       </div>
+
+      {activity.thumbnailUrl && (
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-alt">
+          <Image
+            src={activity.thumbnailUrl}
+            alt={title}
+            fill
+            unoptimized
+            sizes="48px"
+            className="object-cover"
+          />
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -243,7 +234,7 @@ function DateGroup({ label, items }: DateGroupProps) {
     <div>
       <div className="mb-2 mt-4 flex items-center gap-2">
         <Icon name="Calendar" size={14} className="text-outline" />
-        <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+        <span className="text-xs font-bold text-on-surface-variant">
           {label}
         </span>
       </div>
@@ -305,20 +296,9 @@ export function ActivityFeed({
           variants={staggerItem}
           className="flex justify-center mt-4"
         >
-          <Button
-            color="purple"
-            h={44}
-            radius="md"
-            size="sm"
-            variant="subtle"
-            classNames={{
-              root: 'px-4 text-primary hover:bg-primary-soft/40',
-              label: 'text-sm font-medium',
-            }}
-            onClick={onViewAll}
-          >
-            Vezi Toate ({activities.length})
-          </Button>
+          <KitButton variant="ghost" onClick={onViewAll}>
+            Vezi toate ({activities.length})
+          </KitButton>
         </motion.div>
       )}
     </motion.div>

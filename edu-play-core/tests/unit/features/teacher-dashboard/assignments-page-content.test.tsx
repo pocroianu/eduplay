@@ -63,7 +63,7 @@ function makeAssignment(overrides: Partial<AssignmentRow> = {}): AssignmentRow {
 }
 
 describe('AssignmentsPageContent', () => {
-  it('renders assignment filters with the shared Mantine chip group', () => {
+  it('renders assignment filters in the shared kit toolbar', () => {
     renderWithMantine(
       <AssignmentsPageContent
         profile={{ id: 'teacher-1', full_name: 'Ana', email: 'ana@example.test', role: 'teacher' }}
@@ -72,10 +72,8 @@ describe('AssignmentsPageContent', () => {
       />,
     )
 
-    expect(screen.getByRole('group', { name: 'Filtrează teme' })).toHaveClass(
-      'mantine-FilterChipGroup-root',
-    )
-    expect(screen.getByRole('button', { name: 'Toate' })).toHaveAttribute('aria-pressed', 'true')
+    const group = screen.getByRole('group', { name: 'Filtrează teme' })
+    expect(within(group).getByRole('button', { name: /^Toate/ })).toHaveAttribute('aria-pressed', 'true')
     expect(componentSource).not.toContain('<button')
   })
 

@@ -1,17 +1,22 @@
 "use client";
 
 import type { ChangeEvent, HTMLAttributes, ReactNode } from "react";
-import { Input, UnstyledButton } from "@mantine/core";
+import { Input } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 
 import { Icon } from "@/shared/components/ui/Icon";
 
 import { cn } from "@/shared/lib/utils/cn";
+import { CountBadge } from "./CountBadge";
 
 export interface ToolbarFilter<TKey extends string = string> {
   key: TKey;
 
   label: string;
+
+  /** Optional count, rendered as the shared small tabular-nums badge. */
+
+  count?: number;
 }
 
 export interface ToolbarSearch {
@@ -34,6 +39,10 @@ export interface ToolbarRowProps<TKey extends string = string>
   activeFilterKey?: TKey;
 
   onFilterChange?: (key: TKey) => void;
+
+  /** Accessible name for the filter group. Defaults to "Filtre". */
+
+  filtersLabel?: string;
 
   search?: ToolbarSearch;
 
@@ -58,6 +67,8 @@ export function ToolbarRow<TKey extends string = string>({
   activeFilterKey,
 
   onFilterChange,
+
+  filtersLabel = "Filtre",
 
   search,
 
@@ -86,37 +97,39 @@ export function ToolbarRow<TKey extends string = string>({
         {hasFilters ? (
           <div
             role="group"
-            aria-label="Filtre"
-            className="flex flex-wrap gap-2"
+            aria-label={filtersLabel}
+            className="flex flex-wrap items-center gap-5 border-b border-outline"
           >
             {filters!.map((filter) => {
               const selected = filter.key === activeFilterKey;
 
               return (
-                <UnstyledButton
+                <button
                   key={filter.key}
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onFilterChange?.(filter.key)}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
-
+                    "relative -mb-px inline-flex min-h-11 items-center gap-2 border-b-2 px-1 py-2 font-body text-sm font-semibold transition-colors",
                     "focus-ring",
-
                     selected
-                      ? "border-primary bg-primary text-on-primary"
-                      : "border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary-wash",
+                      ? "border-ink text-primary-deep"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface",
                   )}
                 >
                   {filter.label}
-                </UnstyledButton>
+
+                  {typeof filter.count === "number" ? (
+                    <CountBadge count={filter.count} selected={selected} />
+                  ) : null}
+                </button>
               );
             })}
           </div>
         ) : null}
 
         {hasSearch ? (
-          <label className="relative flex min-h-[44px] flex-1 items-center md:max-w-sm">
+          <label className="relative flex min-h-11 flex-1 items-center md:max-w-sm">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-3 z-10 text-on-surface-variant"
@@ -135,11 +148,9 @@ export function ToolbarRow<TKey extends string = string>({
               onChange={search!.onChange}
               classNames={{
                 input: cn(
-                  "w-full rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 pl-10 pr-4 shadow-soft-sm",
-
-                  "text-sm font-medium text-on-surface placeholder:text-on-surface-variant",
-
-                  "focus:border-primary focus-ring",
+                  "min-h-11 w-full rounded-lg border border-outline bg-surface-container py-2.5 pl-10 pr-4",
+                  "text-sm font-medium text-on-surface placeholder:font-normal placeholder:text-on-surface-muted",
+                  "focus:border-ink focus:bg-surface-container-lowest focus-ring",
                 ),
               }}
             />

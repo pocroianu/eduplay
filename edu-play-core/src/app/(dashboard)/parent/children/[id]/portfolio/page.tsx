@@ -108,7 +108,7 @@ export default async function ParentChildPortfolioPage({
                 >
                   <h2
                     id={`parent-portfolio-month-${group.key}`}
-                    className="text-sm font-bold uppercase tracking-widest text-on-surface-variant"
+                    className="text-sm font-bold text-on-surface-variant"
                   >
                     {group.label}
                   </h2>

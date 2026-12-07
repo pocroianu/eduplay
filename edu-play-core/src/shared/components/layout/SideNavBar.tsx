@@ -12,6 +12,7 @@ import {
   Box,
   Button,
   Divider,
+  Group,
   NavLink,
   Paper,
   Stack,
@@ -84,7 +85,7 @@ const standardLogoutButtonStyle: CSSProperties = {
   minHeight: 44,
   borderRadius: 12,
   color: 'var(--color-on-surface-variant)',
-  fontWeight: 650,
+  fontWeight: 500,
 }
 
 const standardLogoutButtonCollapsedStyle: CSSProperties = {
@@ -92,59 +93,70 @@ const standardLogoutButtonCollapsedStyle: CSSProperties = {
   justifyContent: 'center',
 }
 
-const studentRailStyle: CSSProperties = {
-  width: 288,
-  height: '100vh',
+const stickyRailStyle: CSSProperties = {
+  position: 'sticky',
+  top: 0,
+  alignSelf: 'flex-start',
   flexShrink: 0,
+  height: '100dvh',
+}
+
+const studentRailStyle: CSSProperties = {
+  ...stickyRailStyle,
+  width: 288,
+  overflowY: 'auto',
   borderRight: '1px solid var(--color-outline-variant)',
   background: 'var(--color-surface-container-lowest)',
   boxShadow: 'var(--shadow-soft-sm)',
 }
 
 const studentProfileStyle: CSSProperties = {
-  border: '1px solid var(--color-outline-variant)',
+  border: 'var(--border-clay) solid var(--color-surface-container-lowest)',
+  boxShadow: 'var(--shadow-clay)',
+  borderRadius: 'var(--radius-clay)',
   background: 'var(--color-surface-container-lowest)',
-  boxShadow: 'var(--shadow-soft-sm)',
 }
 
-const studentAvatarOuterStyle: CSSProperties = {
+const studentAvatarStyle: CSSProperties = {
   background: 'var(--color-primary-soft)',
-  padding: 4,
-}
-
-const studentAvatarInnerStyle: CSSProperties = {
-  background: 'var(--color-surface-container-lowest)',
-  color: 'var(--color-primary)',
-  fontSize: 28,
-  fontWeight: 800,
+  color: 'var(--color-primary-deep)',
+  fontSize: 18,
+  fontWeight: 600,
 }
 
 const studentNavStyle: StyleWithVars = {
   minHeight: 64,
-  borderRadius: 24,
+  borderRadius: 'var(--radius-clay)',
+  border: 'var(--border-clay) solid transparent',
+  fontFamily: 'var(--font-display)',
+  fontSize: 18,
   color: 'var(--color-on-surface-variant)',
-  fontSize: 16,
-  fontWeight: 700,
+  fontWeight: 600,
   '--nl-hover': 'var(--color-surface-container)',
 }
 
 const studentNavActiveStyle: StyleWithVars = {
   ...studentNavStyle,
   color: 'var(--color-primary-deep)',
-  boxShadow: 'var(--shadow-soft-sm)',
+  fontWeight: 700,
   '--nl-bg': 'var(--color-primary-soft)',
   '--nl-color': 'var(--color-primary-deep)',
+  borderColor: 'var(--color-surface-container-lowest)',
+  boxShadow: 'var(--shadow-clay)',
 }
+
+const studentNavLabelStyles = { label: { fontSize: 18 } }
 
 const studentLogoutStyle: CSSProperties = {
   minHeight: 64,
-  borderRadius: 24,
+  borderRadius: 'var(--radius-clay)',
   justifyContent: 'flex-start',
-  color: 'var(--color-coral)',
-  fontWeight: 700,
+  color: 'var(--color-coral-deep)',
+  fontSize: 18,
+  fontWeight: 600,
 }
 
-const studentFirstNameFallback = 'exploratorule'
+const studentNameFallback = 'Exploratorule'
 
 function translateNavItem(item: NavItem, t: TFunction<'common'>): NavItem {
   return {
@@ -298,7 +310,7 @@ function StandardSideNav({
     <>
       <Box
         visibleFrom="md"
-        pos="relative"
+        style={stickyRailStyle}
         data-testid="sidebar"
         data-nav-variant={variant}
         data-collapsed={collapsed ? 'true' : undefined}
@@ -312,12 +324,12 @@ function StandardSideNav({
           utilityItems={buildUtilityRailItems(variant, t)}
           onToggleCollapsed={onToggleCollapsed}
           onProfileClick={variant === 'teacher' && profile ? onToggleAccountMenu : undefined}
+          footer={
+            variant !== 'teacher' ? (
+              <StandardLogoutButton collapsed={collapsed} label={signOutLabel} onLogout={onLogout} />
+            ) : undefined
+          }
         />
-        {variant !== 'teacher' ? (
-          <Box pos="absolute" bottom={16} left={12} right={12}>
-            <StandardLogoutButton collapsed={collapsed} label={signOutLabel} onLogout={onLogout} />
-          </Box>
-        ) : null}
       </Box>
 
       {variant === 'teacher' && profile ? (
@@ -351,8 +363,6 @@ function StudentSideNav({
   signOutLabel: string
   onLogout: () => void | Promise<void>
 }) {
-  const firstName = profile?.full_name?.split(' ')[0] ?? studentFirstNameFallback
-
   return (
     <>
       <Box
@@ -363,27 +373,27 @@ function StudentSideNav({
         data-testid="side-nav"
         data-nav-variant="student"
       >
-        <Stack h="100%" gap="md" p="md">
-          <Paper radius={24} p="md" style={studentProfileStyle}>
-            <Stack align="center" gap="xs">
-              <Avatar radius="xl" size={80} style={studentAvatarOuterStyle}>
-                <Avatar radius="xl" size={72} style={studentAvatarInnerStyle}>
-                  {profile?.avatar_url ? (
-                    <Image src={profile.avatar_url} alt={profile.full_name} width={72} height={72} style={imageAvatarStyle} />
-                  ) : (
-                    profile?.full_name?.charAt(0) ?? '?'
-                  )}
-                </Avatar>
+        <Stack h="100%" w="100%" gap="md" p="md">
+          <Paper p="sm" style={studentProfileStyle}>
+            <Group gap="sm" wrap="nowrap">
+              <Avatar radius="xl" size={44} style={studentAvatarStyle}>
+                {profile?.avatar_url ? (
+                  <Image src={profile.avatar_url} alt={profile.full_name} width={44} height={44} style={imageAvatarStyle} />
+                ) : (
+                  getInitials(profile?.full_name ?? '')
+                )}
               </Avatar>
-              <Text component="h2" ta="center" size="lg" fw={800} style={{ color: 'var(--color-primary)' }}>
-                Salut, {firstName}!
-              </Text>
-              {levelLabel ? (
-                <Text size="sm" fw={800} tt="uppercase" ta="center" style={{ color: 'var(--color-on-surface-variant)', letterSpacing: '0.12em' }}>
-                  {levelLabel}
+              <Box miw={0}>
+                <Text component="h2" size="md" fw={600} truncate style={{ color: 'var(--color-on-surface)' }}>
+                  {profile?.full_name || studentNameFallback}
                 </Text>
-              ) : null}
-            </Stack>
+                {levelLabel ? (
+                  <Text size="sm" truncate style={{ color: 'var(--color-on-surface-variant)' }}>
+                    {levelLabel}
+                  </Text>
+                ) : null}
+              </Box>
+            </Group>
           </Paper>
 
           <Stack component="nav" aria-label="Navigare principală" gap={6}>
@@ -399,6 +409,7 @@ function StudentSideNav({
                   noWrap
                   label={item.label}
                   leftSection={<Icon name={item.icon} weight={isActive || item.filled ? 'fill' : 'regular'} aria-hidden />}
+                  styles={studentNavLabelStyles}
                   style={isActive ? studentNavActiveStyle : studentNavStyle}
                 />
               )

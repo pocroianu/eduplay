@@ -10,6 +10,7 @@ import { ROLE_NAV_CONFIG } from '@/config/navigation'
 import { ToastProvider } from '@/shared/components/ui/kit/Toast'
 
 import { pathIsClassWorkspace, pathOwnsShell } from './path-owns-shell'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 function sidebarClassInitials(name: string) {
   return (
@@ -24,7 +25,7 @@ function sidebarClassInitials(name: string) {
 
 function teacherClassCountLabel(count: number) {
   if (count === 1) return 'Profesor - o clasă'
-  return `Profesor - ${count} clase`
+  return `Profesor - ${formatCount(count, RO_FORMS.class)}`
 }
 
 function SkipLink() {
@@ -119,7 +120,7 @@ export default async function DashboardLayout({
           profileSubtitle={profile.role === 'teacher' ? teacherClassCountLabel(teacherClassItems?.length ?? 0) : undefined}
           classes={teacherClassItems}
         />
-        <div className="flex min-w-0 flex-1 flex-col bg-surface pb-28 md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col bg-surface pb-bottom-nav md:pb-0">
           {pathIsClassWorkspace(pathname) ? null : (
             <TopAppBar
               mode={navConfig.variant === 'student' ? 'kid' : 'standard'}

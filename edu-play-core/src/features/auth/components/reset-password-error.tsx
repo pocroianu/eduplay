@@ -1,7 +1,6 @@
 'use client';
 
-import { Button as MantineButton } from '@mantine/core';
-import NextLink from 'next/link';
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/shared/components/ui/Icon';
 import { ROUTES } from '@/shared/lib/constants/routes';
@@ -15,16 +14,16 @@ export function ResetPasswordError({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+      <div className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <p className="text-xs font-semibold text-on-surface-variant">
             {t('resetPassword.error.label')}
           </p>
         </div>
         <div className="flex items-start gap-3 p-4">
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-error-soft text-error"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-error-soft text-on-error-container"
           >
             <Icon name="Link" weight="fill" size={22} />
           </span>
@@ -42,23 +41,13 @@ export function ResetPasswordError({
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-        <MantineButton
-          component={NextLink}
-          href={ROUTES.AUTH.FORGOT_PASSWORD}
-          data-testid="request-new-link"
-          color="purple"
-        >
+        <KitButton href={ROUTES.AUTH.FORGOT_PASSWORD} data-testid="request-new-link">
           {t('resetPassword.error.requestNewLink')}
-        </MantineButton>
+        </KitButton>
 
-        <MantineButton
-          component={NextLink}
-          href={ROUTES.AUTH.LOGIN}
-          variant="subtle"
-          color="purple"
-        >
+        <KitButton href={ROUTES.AUTH.LOGIN} variant="ghost">
           {t('resetPassword.error.backToLogin')}
-        </MantineButton>
+        </KitButton>
       </div>
     </div>
   );

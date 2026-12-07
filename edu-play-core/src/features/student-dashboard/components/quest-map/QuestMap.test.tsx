@@ -117,7 +117,7 @@ function render(element: ReactElement) {
 }
 
 describe('QuestMap', () => {
-  it('uses the Lexend body font instead of Baloo on the kid-mode root', () => {
+  it('uses the Nunito body font (font-body) rather than the display font on the kid-mode root', () => {
     const { container } = render(
       <QuestMap
         profile={baseProfile}
@@ -196,7 +196,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByText(/Vulpița spune:/)).toHaveClass('text-[18px]')
+    expect(screen.getByText(/Pufi spune:/)).toHaveClass('text-[18px]')
     expect(screen.getByText(/Hai să alegem împreună o lecție/)).toHaveClass(
       'text-[18px]',
     )
@@ -214,9 +214,31 @@ describe('QuestMap', () => {
     )
 
     const doneNode = screen.getByLabelText(/Matematică, Finalizat/)
-    const nodeFace = doneNode.querySelector('span[style*="background-color"]')
-    expect(nodeFace).toHaveStyle({ backgroundColor: 'var(--color-status-done)' })
-    expect(nodeFace).toHaveStyle({ boxShadow: 'var(--shadow-soft-sm)' })
+    const nodeFace = doneNode.querySelector('[data-node-state]')
+    expect(nodeFace).toHaveAttribute('data-node-state', 'done')
+    expect(nodeFace).toHaveStyle({ backgroundColor: 'var(--color-success)' })
+    expect(nodeFace).toHaveClass('clay', 'clay-press')
+  })
+
+  it('makes the current node the largest and keeps locked nodes quiet', () => {
+    render(
+      <QuestMap
+        profile={baseProfile}
+        stats={baseStats}
+        units={makeUnits()}
+        lessons={baseLessons}
+      />,
+    )
+
+    const activeFace = screen
+      .getByLabelText(/Română, În progres/)
+      .querySelector('[data-node-state]')
+    expect(activeFace).toHaveAttribute('data-node-state', 'active')
+    expect(activeFace).toHaveStyle({ width: '96px', height: '96px' })
+
+    const lockedFaces = document.querySelectorAll('[data-node-state="locked"]')
+    expect(lockedFaces.length).toBeGreaterThan(0)
+    lockedFaces.forEach((face) => expect(face).not.toHaveClass('clay'))
   })
 
   it('uses soft token shadows instead of hard offset shadows in quest map chrome', () => {
@@ -236,7 +258,7 @@ describe('QuestMap', () => {
     expectMantineSkeletonLoading('src/app/(dashboard)/student/map/loading.tsx')
   })
 
-  it('shows state guidance pills for done, upcoming, and locked nodes', () => {
+  it('shows guidance pills for done and upcoming nodes and a single lock hint', () => {
     render(
       <QuestMap
         profile={baseProfile}
@@ -248,7 +270,7 @@ describe('QuestMap', () => {
 
     expect(screen.getByText('Terminat')).toBeInTheDocument()
     expect(screen.getByText('Urmează')).toBeInTheDocument()
-    expect(screen.getAllByText('Blocat — joacă lecția anterioară')).toHaveLength(2)
+    expect(screen.getAllByText('Blocat')).toHaveLength(1)
   })
 
   it("renders the today's lessons heading with pluralised count", () => {
@@ -289,7 +311,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByText(/Vulpița spune:/)).toBeInTheDocument()
+    expect(screen.getByText(/Pufi spune:/)).toBeInTheDocument()
     expect(screen.getByText(/Hai să continuăm!/)).toBeInTheDocument()
     expect(screen.getByText(/2 lecții ca să-ți ții streak-ul/)).toBeInTheDocument()
   })
@@ -304,7 +326,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByRole('img', { name: /Vulpița, vulpea EduPlay/ })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /Pufi, mascota EduPlay/ })).toHaveAttribute(
       'width',
       '160',
     )
@@ -414,5 +436,21 @@ describe('QuestMap', () => {
       const target = card.querySelector('div[class*="min-h"]') as HTMLElement | null
       expect(target?.className).toMatch(/min-h-\[64px\]/)
     }
+  })
+
+  it('renders the weekly XP level progress bar and active mission spotlight', () => {
+    render(
+      <QuestMap
+        profile={baseProfile}
+        stats={baseStats}
+        units={makeUnits()}
+        lessons={baseLessons}
+      />,
+    )
+
+    expect(screen.getByRole('progressbar', { name: /Progres nivel 5/ })).toBeInTheDocument()
+    expect(screen.getByText('120 / 200 XP')).toBeInTheDocument()
+    expect(screen.getByText('Misiunea activă')).toBeInTheDocument()
+    expect(screen.getByText('1/3 pași')).toBeInTheDocument()
   })
 })

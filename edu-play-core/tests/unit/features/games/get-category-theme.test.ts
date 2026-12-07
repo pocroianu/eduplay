@@ -57,7 +57,7 @@ describe('useCategoryTheme', () => {
       expect(result.current.subtitle).toBeTruthy()
       expect(result.current.quote).toBeTruthy()
       expect(result.current.steps).toHaveLength(3)
-      expect(result.current.coach).toBe('Sfat de la Vulpița:')
+      expect(result.current.coach).toBe('Sfat de la Pufi:')
     }
   })
 

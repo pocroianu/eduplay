@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { ChunkyButton } from './ChunkyButton';
 import { Icon } from '@/shared/components/ui/Icon';
 import { cn } from '@/shared/lib/utils/cn';
@@ -65,9 +65,9 @@ export function Numpad({
       }
     : {};
 
-  const densityClass =
-    density === 'compact'
-      ? 'gap-2.5 max-w-[260px]'
+  const densityClass =
+    density === 'compact'
+      ? 'gap-2.5 max-w-[276px]'
       : 'gap-3 max-w-[320px]';
 
   return (

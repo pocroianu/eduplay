@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { BackgroundGlyph, DuoCard, DuoProgress } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 
@@ -56,7 +56,7 @@ export function WeeklyGoalPanel({
                   <motion.div
                     key={stepNum}
                     className={`
-                      flex items-center justify-center rounded-full font-bold text-xs transition-all
+                      flex items-center justify-center rounded-full font-bold text-xs motion-safe:transition-[width,height,background-color,box-shadow] motion-safe:duration-200 ease-out
                       ${isCurrent ? 'w-12 h-12 bg-gold text-on-gold shadow-md' : ''}
                       ${isCompleted ? 'w-8 h-8 bg-primary text-on-primary' : ''}
                       ${!isCurrent && !isCompleted ? 'w-8 h-8 bg-surface-container text-on-surface-variant' : ''}
@@ -85,7 +85,7 @@ export function WeeklyGoalPanel({
             {/* Progress bar */}
             <DuoProgress value={percent} tone="green" height={8} className="mb-4" />
 
-            <p className="text-center text-xs font-bold text-gold uppercase tracking-widest">
+            <p className="text-center text-xs font-bold text-gold">
               {t('classes.detail.weeklyGoal.progress', { percent })}
             </p>
           </>

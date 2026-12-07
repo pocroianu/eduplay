@@ -12,7 +12,7 @@ import {
   ThemeIcon,
   UnstyledButton,
 } from '@mantine/core';
-import Link from 'next/link';
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { ROUTES } from '@/shared/lib/constants';
@@ -186,24 +186,15 @@ export function NotificationDropdown({
       <Divider color="var(--color-outline-variant)" />
 
       <Box className={classes.footer}>
-        <Button
-          component={Link}
+        <KitButton
           href={ROUTES.PARENT.NOTIFICATIONS}
           onClick={onClose}
+          variant="ghost"
           fullWidth
-          radius="md"
-          variant="subtle"
-          rightSection={<Icon name="ArrowRight" size={16} aria-hidden />}
-          styles={{
-            root: {
-              color: 'var(--color-primary)',
-              fontWeight: 700,
-              minHeight: 44,
-            },
-          }}
         >
           Vezi toate notificările
-        </Button>
+          <Icon name="ArrowRight" size={16} aria-hidden />
+        </KitButton>
       </Box>
     </Box>
   );

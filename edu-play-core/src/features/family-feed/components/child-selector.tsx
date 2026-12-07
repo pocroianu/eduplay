@@ -2,9 +2,7 @@
 
 import { useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { UnstyledButton } from '@mantine/core';
-import { MantineBoundary, Pill } from '@/shared/components/ui/kit';
-import { cn } from '@/shared/lib/utils/cn';
+import { FilterChipGroup, MantineBoundary } from '@/shared/components/ui/kit';
 
 export interface ChildOption {
   id: string;
@@ -25,6 +23,7 @@ export interface ChildSelectorProps {
 }
 
 const QUERY_KEY = 'child';
+const ALL_VALUE = '__all__';
 
 /**
  * Pill row at the top of the parent feed. "Toți copiii" is always first,
@@ -64,52 +63,21 @@ export function ChildSelector({
     });
   };
 
+  const items = [
+    { value: ALL_VALUE, label: 'Toți copiii' },
+    ...childOptions.map((child) => ({ value: child.id, label: child.name })),
+  ];
+
   return (
     <MantineBoundary>
-    <div
-      data-testid="family-feed-child-selector"
-      role="group"
-      aria-label="Filtrează după copil"
-      className={cn('flex flex-wrap items-center gap-2', className)}
-    >
-      <SelectorPill
-        active={selectedChildId === null}
-        onClick={() => apply(null)}
-      >
-        Toți copiii
-      </SelectorPill>
-      {childOptions.map((child) => (
-        <SelectorPill
-          key={child.id}
-          active={selectedChildId === child.id}
-          onClick={() => apply(child.id)}
-        >
-          {child.name}
-        </SelectorPill>
-      ))}
-    </div>
+      <FilterChipGroup
+        data-testid="family-feed-child-selector"
+        ariaLabel="Filtrează după copil"
+        className={className}
+        items={items}
+        value={selectedChildId ?? ALL_VALUE}
+        onChange={(value) => apply(value === ALL_VALUE ? null : value)}
+      />
     </MantineBoundary>
-  );
-}
-
-function SelectorPill({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <UnstyledButton
-      type="button"
-      aria-pressed={active}
-      data-active={active}
-      onClick={onClick}
-      className="min-h-16 min-w-16 rounded-full focus-ring"
-    >
-      <Pill tone={active ? 'lime' : 'neutral'}>{children}</Pill>
-    </UnstyledButton>
   );
 }

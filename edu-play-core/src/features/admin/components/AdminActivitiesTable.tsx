@@ -8,6 +8,7 @@ import type {
   ActivityTypeRow,
 } from '@/features/api';
 import { formatDateShort } from '@/lib/i18n/formatters';
+import { formatCount } from '@/lib/i18n/plural';
 import {
   Button,
   ConfirmDialog,
@@ -221,7 +222,7 @@ export function AdminActivitiesTable({
     if (failed.length === 0) {
       toast({
         message: 'Activități publicate',
-        description: `${publishedCount} activități sunt acum vizibile în catalog.`,
+        description: `${formatCount(publishedCount, { one: 'activitate este acum vizibilă', few: 'activități sunt acum vizibile', other: 'de activități sunt acum vizibile' })} în catalog.`,
         variant: 'success',
       });
       return;
@@ -344,7 +345,7 @@ export function AdminActivitiesTable({
       key: 'type',
       header: 'Tip',
       cell: (activity) => (
-        <span className="text-[13px] font-semibold text-on-surface-variant">
+        <span className="text-sm font-semibold text-on-surface-variant">
           {getTypeLabel(activityTypes, activity.template)}
         </span>
       ),
@@ -465,11 +466,11 @@ export function AdminActivitiesTable({
         }
       />
 
-      <div className="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 md:flex-row md:items-center md:justify-between">
-        <div className="text-[13px] font-semibold text-on-surface-variant">
+      <div className="flex flex-col gap-3 rounded-xl border border-outline bg-surface-container-lowest px-4 py-3 md:flex-row md:items-center md:justify-between">
+        <div className="text-sm font-semibold text-on-surface-variant">
           {selectedDrafts.length > 0
-            ? `${selectedDrafts.length} ciorne selectate`
-            : `${meta.total} activități găsite`}
+            ? `${formatCount(selectedDrafts.length, { one: 'ciornă selectată', few: 'ciorne selectate', other: 'de ciorne selectate' })}`
+            : `${formatCount(meta.total, { one: 'activitate găsită', few: 'activități găsite', other: 'de activități găsite' })}`}
         </div>
         <Button
           type="button"
@@ -497,7 +498,7 @@ export function AdminActivitiesTable({
         }}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 text-[13px] text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline bg-surface-container-lowest px-4 py-3 text-sm text-on-surface-variant">
         <span>
           Pagina {meta.page} din {Math.max(meta.totalPages, 1)}
         </span>

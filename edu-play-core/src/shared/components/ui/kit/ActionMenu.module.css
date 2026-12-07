@@ -26,7 +26,7 @@
 .item {
   border-radius: var(--mantine-radius-sm);
   color: var(--color-on-surface);
-  font-family: var(--font-lexend);
+  font-family: var(--font-body);
   font-size: var(--mantine-font-size-sm);
   font-weight: 700;
   min-height: 2.75rem;

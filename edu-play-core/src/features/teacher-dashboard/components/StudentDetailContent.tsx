@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Progress } from "@mantine/core";
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Icon } from "@/shared/components/ui/Icon";
 import type { IconName } from "@/shared/components/ui/Icon.registry";
 import {
@@ -468,7 +468,7 @@ export function StudentDetailContent({
                 className="w-12 h-12 text-sm shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Raport elev
                 </p>
                 <h1
@@ -529,7 +529,7 @@ export function StudentDetailContent({
           {/* Performance card */}
           <section
             aria-labelledby="performance-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
@@ -619,7 +619,7 @@ export function StudentDetailContent({
             {/* Recent activity */}
             <section
               aria-labelledby="recent-activity-heading"
-              className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm"
+              className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm"
             >
               <div className="flex items-center gap-3 mb-4">
                 <Icon
@@ -678,7 +678,7 @@ export function StudentDetailContent({
         {/* Skills mastery */}
         <section
           aria-labelledby="skills-heading"
-          className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+          className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
         >
           <h2
             id="skills-heading"
@@ -691,7 +691,7 @@ export function StudentDetailContent({
             {skillCards.map((card) => (
               <li
                 key={card.label}
-                className={`rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 text-center shadow-soft-sm ${
+                className={`rounded-xl border border-outline bg-surface-container-lowest p-5 text-center shadow-soft-sm ${
                   card.muted ? "opacity-70" : ""
                 }`}
               >
@@ -717,7 +717,7 @@ export function StudentDetailContent({
           {/* Time spent chart */}
           <section
             aria-labelledby="time-spent-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
           >
             <h2
               id="time-spent-heading"
@@ -759,7 +759,7 @@ export function StudentDetailContent({
                       style={{ height: `${height}px` }}
                       aria-label={`${subject.label}: ${formatHours(subject.timeMinutes)}`}
                     />
-                    <span className="mt-3 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    <span className="mt-3 text-xs font-bold text-on-surface-variant">
                       {shortLabel}
                     </span>
                   </div>
@@ -771,7 +771,7 @@ export function StudentDetailContent({
           {/* Reward card */}
           <section
             aria-labelledby="reward-heading"
-            className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8 flex flex-col"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8 flex flex-col"
           >
             <div className="flex items-start gap-4 mb-6">
               <div
@@ -839,7 +839,7 @@ export function StudentDetailContent({
         {/* Family connection */}
         <section
           aria-labelledby="family-heading"
-          className="rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
+          className="rounded-xl border border-outline bg-surface-container-lowest p-6 shadow-soft-sm lg:p-8"
         >
           <div className="flex flex-col xl:flex-row gap-6 xl:items-start xl:justify-between">
             <div className="max-w-[520px]">

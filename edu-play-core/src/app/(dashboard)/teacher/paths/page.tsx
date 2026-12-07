@@ -3,12 +3,15 @@ import { formatRelativeTime } from '@/lib/i18n/formatters';
 import { getPathsForTeacher } from '@/features/learning-paths/server';
 import { PathAssignmentDialog } from '@/features/learning-paths';
 import { ROUTES } from '@/shared/lib/constants/routes';
+import { formatCount } from '@/lib/i18n/plural';
 import {
   Button,
   Card,
   EmptyState,
+  PageHeader,
   Pill,
 } from '@/shared/components/ui/kit';
+import { PathStatusFilter, type PathStatusFilterValue } from './PathStatusFilter';
 import {
   getStepCountByPath,
   getTeacherPathAssignmentOptions,
@@ -18,6 +21,12 @@ import { requireTeacherPathPageContext } from './teacher-path-page-auth';
 export const metadata = {
   title: 'Parcursuri · EduPlay',
 };
+
+const STEP_FORMS = { one: 'pas', few: 'pași', other: 'de pași' } as const;
+
+function parseStatusFilter(value: string | string[] | undefined): PathStatusFilterValue {
+  return value === 'published' || value === 'draft' || value === 'archived' ? value : 'all';
+}
 
 function statusLabel(status: string) {
   if (status === 'published') return 'Publicat';
@@ -31,7 +40,12 @@ function statusTone(status: string) {
   return 'sun';
 }
 
-export default async function TeacherPathsPage() {
+export default async function TeacherPathsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const statusFilter = parseStatusFilter(((await searchParams) ?? {}).status);
   const { supabase, user } = await requireTeacherPathPageContext();
 
   const paths = await getPathsForTeacher(supabase, user.id);
@@ -43,48 +57,29 @@ export default async function TeacherPathsPage() {
   const publishedCount = paths.filter((path) => path.status === 'published').length;
   const draftCount = paths.filter((path) => path.status === 'draft').length;
   const archivedCount = paths.filter((path) => path.status === 'archived').length;
+  const visiblePaths = statusFilter === 'all' ? paths : paths.filter((path) => path.status === statusFilter);
 
   return (
-    <div className="min-h-screen bg-surface-container text-on-surface">
-      <div className="sticky top-0 z-10 border-b border-outline-variant bg-surface-container-lowest px-6 py-4 lg:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
-              Biblioteca mea
-            </p>
-            <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface md:text-3xl">
-              Parcursuri
-            </h1>
-            <p className="mt-1 text-sm font-medium text-on-surface-variant">
-              Organizează parcursurile pentru lecțiile tale și atribuie activități publicate.
-            </p>
-          </div>
-          <Button
-            href={ROUTES.TEACHER.PATH_NEW}
-            size="sm"
-            data-testid="learning-path-new"
-          >
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 text-on-surface sm:px-6 lg:px-10 lg:py-8">
+      <PageHeader
+        title="Parcursuri de învățare"
+        description="Organizează parcursurile pentru lecțiile tale și atribuie activități publicate."
+        actions={
+          <Button href={ROUTES.TEACHER.PATH_NEW} data-testid="learning-path-new">
             Creează parcurs
           </Button>
-        </div>
-        <div className="mx-auto mt-4 flex max-w-6xl gap-2 overflow-x-auto">
-          <span className="rounded-md border border-primary bg-primary-soft px-4 py-2 text-sm font-bold text-primary-deep">
-            Toate · {paths.length}
-          </span>
-          <span className="rounded-md border border-outline-variant bg-surface px-4 py-2 text-sm font-bold text-on-surface-variant">
-            Publicate · {publishedCount}
-          </span>
-          <span className="rounded-md border border-outline-variant bg-surface px-4 py-2 text-sm font-bold text-on-surface-variant">
-            Ciorne · {draftCount}
-          </span>
-          <span className="rounded-md border border-outline-variant bg-surface px-4 py-2 text-sm font-bold text-on-surface-variant">
-            Arhivate · {archivedCount}
-          </span>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="px-6 py-6 lg:px-10">
-        <div className="mx-auto max-w-6xl">
+      {paths.length > 0 ? (
+        <PathStatusFilter
+          active={statusFilter}
+          counts={{ all: paths.length, published: publishedCount, draft: draftCount, archived: archivedCount }}
+        />
+      ) : null}
+
+      <div>
+        <div>
           {paths.length === 0 ? (
             <EmptyState
               icon="MapTrifold"
@@ -99,7 +94,12 @@ export default async function TeacherPathsPage() {
           ) : (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
               <div className="space-y-3" data-testid="learning-path-list">
-                {paths.map((path) => (
+                {visiblePaths.length === 0 ? (
+                  <p className="rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest px-4 py-8 text-center text-sm text-on-surface-variant">
+                    Nu ai parcursuri în această categorie.
+                  </p>
+                ) : null}
+                {visiblePaths.map((path) => (
                   <Card
                     key={path.id}
                     padding="none"
@@ -118,7 +118,7 @@ export default async function TeacherPathsPage() {
                               {statusLabel(path.status)}
                             </Pill>
                             <Pill tone="sky">
-                              {stepCountByPath.get(path.id) ?? 0} pași
+                              {formatCount(stepCountByPath.get(path.id) ?? 0, STEP_FORMS)}
                             </Pill>
                           </div>
                           <div>
@@ -134,7 +134,7 @@ export default async function TeacherPathsPage() {
                         </div>
                       </Link>
                       <div className="flex flex-wrap items-center gap-3 border-t border-outline-variant pt-4 md:border-l md:border-t-0 md:pl-4 md:pt-0">
-                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-on-surface-variant">
+                        <p className="text-xs font-bold text-on-surface-variant">
                           Actualizat {formatRelativeTime(path.updatedAt).toLowerCase()}
                         </p>
                         <PathAssignmentDialog
@@ -150,10 +150,10 @@ export default async function TeacherPathsPage() {
                 ))}
               </div>
 
-              <aside className="lg:sticky lg:top-36 lg:self-start">
+              <aside className="lg:sticky lg:top-6 lg:self-start">
                 <Card className="space-y-4 border border-outline-variant bg-surface-container-lowest" shadow={false}>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="text-xs font-bold text-on-surface-variant">
                       Status clasă
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-on-surface">

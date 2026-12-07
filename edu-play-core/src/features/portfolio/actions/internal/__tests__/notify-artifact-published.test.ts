@@ -42,17 +42,17 @@ function fakeSupabase({
 describe('buildArtifactPublishedMessage', () => {
   it('uses child name and artifact title when present', () => {
     const message = buildArtifactPublishedMessage('Maria', 'Steaua mea');
-    expect(message).toBe('Vulpița a publicat „Steaua mea” pentru Maria.');
+    expect(message).toBe('Pufi a publicat „Steaua mea” pentru Maria.');
   });
 
   it('falls back to a generic phrase when artifact has no title', () => {
     const message = buildArtifactPublishedMessage('Maria', null);
-    expect(message).toBe('Vulpița a publicat o lucrare nouă pentru Maria.');
+    expect(message).toBe('Pufi a publicat o lucrare nouă pentru Maria.');
   });
 
   it('uses a polite fallback when child name is missing', () => {
     const message = buildArtifactPublishedMessage(null, 'Steaua mea');
-    expect(message).toBe('Vulpița a publicat „Steaua mea” pentru copilul tău.');
+    expect(message).toBe('Pufi a publicat „Steaua mea” pentru copilul tău.');
   });
 });
 
@@ -81,7 +81,7 @@ describe('notifyArtifactPublished', () => {
       p_student_id: ARTIFACT.student_id,
       p_type: 'artifact_published',
       p_title: 'Lucrare nouă publicată',
-      p_message: 'Vulpița a publicat „Casa mea” pentru Maria.',
+      p_message: 'Pufi a publicat „Casa mea” pentru Maria.',
       p_data: {
         artifact_id: ARTIFACT.id,
         artifact_type: 'drawing',
@@ -98,7 +98,7 @@ describe('notifyArtifactPublished', () => {
     await notifyArtifactPublished({ supabase: client, artifact: ARTIFACT });
 
     expect(capture.args?.p_message).toBe(
-      'Vulpița a publicat „Casa mea” pentru copilul tău.',
+      'Pufi a publicat „Casa mea” pentru copilul tău.',
     );
   });
 

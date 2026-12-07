@@ -33,6 +33,5 @@ describe('ParentGamesPageContent', () => {
 
     expect(screen.getByText('Culori vesele')).toBeInTheDocument();
     expect(playLink).toHaveAttribute('href', '/play/activity-1');
-    expect(playLink).toHaveClass('mantine-Button-root');
   });
 });

@@ -13,7 +13,7 @@ export interface InsightPanelProps
     HTMLAttributes<HTMLDivElement>,
     "className" | "children" | "title"
   > {
-  /** Short uppercase eyebrow label. Optional; defaults to "INSIGHT". */
+  /** Short sentence-case eyebrow label. Optional; defaults to "Insight". */
 
   eyebrow?: ReactNode;
 
@@ -37,7 +37,7 @@ export interface InsightPanelProps
 }
 
 export function InsightPanel({
-  eyebrow = "INSIGHT",
+  eyebrow = "Insight",
 
   icon,
 
@@ -73,7 +73,7 @@ export function InsightPanel({
           </div>
 
           <div className="flex flex-col gap-1 min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+            <p className="text-xs font-bold text-primary">
               {eyebrow}
             </p>
 

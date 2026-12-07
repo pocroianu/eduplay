@@ -80,7 +80,7 @@ export function LoginForm({ idPrefix = 'teacher' }: LoginFormProps) {
       {form.formState.errors.root && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-error"
+          className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-on-error-container"
         >
           <Icon name="XCircle" aria-hidden />
           <span>{form.formState.errors.root.message}</span>

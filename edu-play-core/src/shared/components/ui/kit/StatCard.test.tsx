@@ -54,7 +54,7 @@ describe('StatCard (standard)', () => {
     expect(card.className).toContain('border-outline-variant');
     expect(card.className).toContain('shadow-soft-sm');
     expect(card.className).toContain('rounded-xl');
-    expect(card.className).toContain('min-h-[146px]');
+    expect(card.className).not.toContain('min-h-[146px]');
   });
 
   it('marks the icon chip aria-hidden', () => {

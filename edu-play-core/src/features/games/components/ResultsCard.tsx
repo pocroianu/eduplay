@@ -1,13 +1,14 @@
 "use client";
 
 import { useId } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { fadeInUp, staggerContainer, staggerItem } from "@/config/animations";
 import { formatDuration } from "@/lib/i18n/formatters";
 import { Button } from "@/shared/components/ui/kit";
 import { ProgressSaveNotice } from './ProgressSaveNotice';
 import { Icon } from "@/shared/components/ui/Icon";
+import { useRewardConfetti } from "@/shared/components/celebration";
 import type { GameCompleteResult } from "@/features/games/types/game.types";
 import {
   reducedFade,
@@ -51,6 +52,7 @@ export function ResultsCard({
         ? "results.encouragement.mid"
         : "results.encouragement.low";
   const starsLabel = t("results.stars", { count: result.starRating });
+  useRewardConfetti(safeScore >= 70);
 
   return (
     <motion.div
@@ -98,7 +100,7 @@ export function ResultsCard({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-headline text-2xl font-bold text-on-surface leading-none">
+          <span className="font-headline text-2xl tabular-nums font-bold text-on-surface leading-none">
             {safeScore}%
           </span>
           <span
@@ -129,10 +131,10 @@ export function ResultsCard({
           variants={reduceMotion ? reducedStaggerItem : staggerItem}
           className="text-center"
         >
-          <div className="font-headline text-lg font-bold text-on-surface leading-none">
+          <div className="font-headline text-lg tabular-nums font-bold text-on-surface leading-none">
             {safeScore}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.points")}
           </div>
         </motion.div>
@@ -143,7 +145,7 @@ export function ResultsCard({
           <div className="font-headline text-lg font-bold text-on-surface leading-none">
             {formatDuration(result.timeSpent)}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.time")}
           </div>
         </motion.div>
@@ -154,7 +156,7 @@ export function ResultsCard({
           <div className="font-headline text-lg font-bold text-on-surface leading-none">
             {Math.max(1, attempts)}
           </div>
-          <div className="text-base uppercase font-bold tracking-wider text-on-surface-variant mt-1">
+          <div className="text-base font-bold text-on-surface-variant mt-1">
             {t("results.labels.attempts")}
           </div>
         </motion.div>

@@ -82,15 +82,22 @@ export const KidTextField = forwardRef<HTMLInputElement, KidTextFieldProps>(
               attributes={{ input: { id: inputId, disabled } }}
               aria-invalid={error ? true : undefined}
               aria-describedby={describedBy}
+              styles={{
+                input: {
+                  borderColor: error
+                    ? "var(--color-error)"
+                    : "var(--color-outline-strong)",
+                },
+              }}
               classNames={{
                 input: cn(
-                  "h-[64px] w-full rounded-full border-2 bg-surface-container-lowest pl-[60px] pr-5 font-label text-xl font-semibold text-on-surface outline-none transition-all duration-150 disabled:opacity-60",
+                  "h-[64px] w-full rounded-2xl border-2 bg-surface-container-lowest pl-[60px] pr-5 font-label text-xl font-semibold text-on-surface outline-none motion-safe:transition-[border-color,background-color,box-shadow] motion-safe:duration-150 ease-out disabled:opacity-60",
 
                   "focus-ring",
 
                   error
-                    ? "border-error focus-visible:border-error "
-                    : "border-outline-variant focus-visible:border-primary",
+                    ? "border-error"
+                    : "border-outline-strong",
                 ),
               }}
               {...rest}

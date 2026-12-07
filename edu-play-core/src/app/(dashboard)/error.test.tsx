@@ -18,12 +18,12 @@ function renderError(reset = vi.fn()) {
 }
 
 describe('DashboardError', () => {
-  it('uses Mantine actions for retry and home navigation', async () => {
+  it('uses kit actions for retry and home navigation', async () => {
     const user = userEvent.setup();
     const { reset } = renderError();
 
     const retry = screen.getByRole('button', { name: /încearcă din nou/i });
-    expect(retry).toHaveClass('mantine-Button-root');
+    expect(retry).toHaveAttribute('data-slot', 'button');
 
     await user.click(retry);
 

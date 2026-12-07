@@ -6,14 +6,15 @@ import tailwindPostcss from "@tailwindcss/postcss";
 import ts from "typescript";
 
 // These are component hooks, rather than Tailwind utilities.
-const CSS_HOOK_PREFIXES = ["mantine-", "teacher-", "ep-progress-"];
+// "ss-" and "eph-" are the vendored Stageshow kit and the landing hero demo, styled by their own scoped CSS.
+const CSS_HOOK_PREFIXES = ["mantine-", "teacher-", "ep-progress-", "ss-", "eph-"];
 // Classes used in code that never existed in any build (they silently do nothing today).
 // Each needs its call site fixed or a token added; shrink this list, never grow it.
 const ALLOWED_MISSING: Record<string, string> = {};
 // Defined at runtime by Mantine, or scoped to a component; not expected in globals.css.
-const RUNTIME_VAR_PREFIXES = ["--mantine-"];
+const RUNTIME_VAR_PREFIXES = ["--mantine-", "--ss-"];
 // RingProgress sets this on each SVG curve at runtime.
-const RUNTIME_VARS = new Set(["--curve-color"]);
+const RUNTIME_VARS = new Set(["--curve-color", "--n", "--ps"]);
 // Theme tokens deliberately changed or removed since the baseline snapshot. Keep each reason; shrink, never grow.
 const ALLOWED_TOKEN_CHANGES: Record<string, string> = {
   "--font-mono": "now leads with the next/font variable --font-jetbrains-mono (set on <html> at runtime, so unresolvable here)",

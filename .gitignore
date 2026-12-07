@@ -6,3 +6,10 @@
 # Temporary captures and account-bearing design references
 /edu-play-core/.tmp/
 /edu-play-core/src/shared/components/ui/seesaw-design-system/project/uploads/
+
+# Stageshow skill dev dependencies (installed locally to film demos)
+.claude/skills/stageshow/node_modules/
+
+# taste-skill working folders (checker profiles, histories, shots)
+.taste-skill/
+**/.taste-skill/

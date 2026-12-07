@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Tabs } from '@mantine/core';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
@@ -25,6 +25,7 @@ interface ChildInfo {
 }
 
 import type { FeedItem as ActivityItemForFeed } from './activity-feed';
+import { formatCount } from '@/lib/i18n/plural'
 
 const CHILD_DETAIL_TABS = [
   {
@@ -86,7 +87,7 @@ function OverviewStatCard({ label, value, icon, iconClassName }: OverviewStatCar
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">
+            <p className="text-xs font-bold text-on-surface-variant mb-1">
               {label}
             </p>
             <p className="text-[28px] leading-none font-bold text-on-surface">
@@ -168,7 +169,7 @@ export function ChildDetailContent({
           initial={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft-sm"
+          className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm"
         >
           <div className="flex flex-col gap-5 border-b border-outline-variant px-5 py-5 md:flex-row md:items-center md:justify-between">
             <div className="flex min-w-0 items-center gap-4">
@@ -180,7 +181,7 @@ export function ChildDetailContent({
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   Fir copil
                 </p>
                 <h1 className="mt-1 truncate text-[28px] font-bold leading-tight text-on-surface md:text-[34px]">
@@ -194,7 +195,7 @@ export function ChildDetailContent({
             {streak > 0 && (
               <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-alt px-4 py-2 text-sm font-bold text-on-surface">
                 <Icon name="Fire" size={18} aria-hidden />
-                {streak === 1 ? '1 zi consecutivă' : `${streak} zile consecutive`}
+                {formatCount(streak, { one: 'zi consecutivă', few: 'zile consecutive', other: 'de zile consecutive' })}
               </div>
             )}
           </div>
@@ -229,7 +230,7 @@ export function ChildDetailContent({
           >
             <aside className={classes.tabsNav}>
               <div className="border-b border-outline-variant px-4 py-4">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Navigare
                 </p>
                 <h2 className="mt-1 text-xl font-bold text-on-surface">
@@ -251,7 +252,7 @@ export function ChildDetailContent({
 
             <section className={classes.tabsContent}>
               <div className="border-b border-outline-variant bg-surface-container-lowest px-5 py-4">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   {activeTabDefinition.eyebrow}
                 </p>
                 <h2 className="mt-1 text-2xl font-bold text-on-surface">
@@ -259,7 +260,7 @@ export function ChildDetailContent({
                 </h2>
               </div>
               <div className="flex-1 p-4 md:p-6">
-                <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm md:p-6">
+                <div className="rounded-xl border border-outline bg-surface-container-lowest p-4 shadow-soft-sm md:p-6">
                   <Tabs.Panel value="progress">
                     <GameProgressList
                       studentId={child.id}

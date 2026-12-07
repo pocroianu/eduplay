@@ -37,7 +37,7 @@ export const ROLE_NAV_CONFIG: Record<string, RoleNavConfig> = {
     items: [
       { icon: 'SquaresFour', label: 'Panou principal', href: ROUTES.PARENT.DASHBOARD },
       { icon: 'GameController', label: 'Jocuri', href: ROUTES.PARENT.ACTIVITIES },
-      { icon: 'Link', label: 'Conectare Copil', href: ROUTES.PARENT.LINK_CHILD },
+      { icon: 'Link', label: 'Conectare copil', href: ROUTES.PARENT.LINK_CHILD },
     ],
   },
   admin: {

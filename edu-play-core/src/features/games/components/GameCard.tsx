@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { Icon } from '@/shared/components/ui/Icon';
 import NextLink from "next/link";
 import { ROUTES } from '@/shared/lib/constants/routes';
@@ -31,7 +31,6 @@ export function GameCard({ game, index = 0 }: GameCardProps) {
   const reduceMotion = useReducedMotion();
   const categoryConfig = getCategoryConfig(game.category);
   const statusBadge = getStatusBadge(game.progress?.status);
-  const isCompleted = game.progress?.status === "completed";
   const href = game.launchHref || game.game_url || ROUTES.PLAY.ACTIVITY(game.id);
 
   return (
@@ -50,53 +49,45 @@ export function GameCard({ game, index = 0 }: GameCardProps) {
       }}
     >
       <motion.div
-        className="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant shadow-soft-sm relative min-h-[180px] cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
+        className="clay clay-press relative min-h-[240px] cursor-pointer overflow-hidden bg-surface-container-lowest focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
         variants={reduceMotion ? undefined : { ...cardHover, ...cardTap }}
       >
-        {/* Status Badge */}
+        {/* Single status badge */}
         <span
-          className={`absolute top-3 right-3 rounded-full px-3 py-1 text-base font-bold z-[1] ${statusBadge.className}`}
+          className={`absolute right-3 top-3 z-[1] inline-flex items-center gap-1 rounded-full px-3 py-1 text-base font-bold ${statusBadge.className}`}
         >
-          {statusBadge.icon && <Icon name={statusBadge.icon} size={14} aria-hidden />} {statusBadge.label}
+          {statusBadge.icon && <Icon name={statusBadge.icon} size={16} weight="bold" aria-hidden />}
+          {statusBadge.label}
         </span>
 
-        {/* Category Background with Emoji */}
+        {/* Subject tile */}
         <div
-          className="h-[100px] flex items-center justify-center relative overflow-hidden"
+          className="relative flex h-[132px] items-center justify-center overflow-hidden"
           style={{ backgroundColor: categoryConfig.bgColor }}
         >
-          {/* Decorative circles */}
           <div
-            className="absolute -top-5 -right-5 w-20 h-20 rounded-full opacity-50"
+            aria-hidden="true"
+            className="absolute -left-4 -top-6 h-24 w-24 rounded-full opacity-60"
             style={{ backgroundColor: categoryConfig.hoverColor }}
           />
           <div
-            className="absolute -bottom-[30px] -left-2.5 w-[60px] h-[60px] rounded-full opacity-30"
+            aria-hidden="true"
+            className="absolute -bottom-8 right-6 h-20 w-20 rounded-full opacity-40"
             style={{ backgroundColor: categoryConfig.hoverColor }}
           />
-
-          {/* Category Emoji */}
           <motion.span
             variants={reduceMotion ? undefined : thumbnailZoom}
-            className="text-[50px]"
-            style={{ filter: isCompleted ? "none" : "grayscale(0)" }}
+            className={`clay relative flex h-20 w-20 items-center justify-center rounded-full ${categoryConfig.badgeClass}`}
           >
-            <Icon name={categoryConfig.icon} size={50} weight="fill" aria-hidden />
+            <Icon name={categoryConfig.icon} size={44} weight="fill" aria-hidden />
           </motion.span>
-
-          {/* Completion Checkmark Overlay */}
-          {isCompleted && (
-            <div className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-primary text-on-primary shadow-soft-sm">
-              <Icon name="Check" size={20} aria-hidden />
-            </div>
-          )}
         </div>
 
         {/* Game Info */}
-        <div className="p-4">
+        <div className="p-5">
           {/* Title with Link */}
           <NextLink href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
-            <p className="font-bold text-lg line-clamp-2 leading-snug mb-2 text-on-surface">
+            <p className="font-headline font-bold text-[22px] line-clamp-2 leading-snug mb-2 text-on-surface">
               {game.title}
             </p>
           </NextLink>

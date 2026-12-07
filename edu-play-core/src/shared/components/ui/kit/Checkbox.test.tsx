@@ -37,7 +37,7 @@ describe('Checkbox', () => {
     );
   });
 
-  it('renders through Mantine while preserving native props and input ref', () => {
+  it('stays a native input while preserving native props and input ref', () => {
     const ref = createRef<HTMLInputElement>();
     renderWithMantine(
       <Checkbox
@@ -50,7 +50,7 @@ describe('Checkbox', () => {
     );
 
     const input = screen.getByLabelText(/trimite raportul/i);
-    expect(input).toHaveClass('mantine-Checkbox-input');
+    expect(input).toHaveAttribute('type', 'checkbox');
     expect(input).toHaveAttribute('name', 'weeklyReport');
     expect(input).toBeRequired();
     expect(input).toBeDisabled();

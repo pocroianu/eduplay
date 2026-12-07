@@ -1,8 +1,7 @@
 "use client";
 
-import { UnstyledButton } from "@mantine/core";
-import { MantineBoundary } from "./MantineBoundary";
 import { cn } from "@/shared/lib/utils/cn";
+import { CountBadge } from "./CountBadge";
 
 import { Icon } from "@/shared/components/ui/Icon";
 
@@ -20,6 +19,10 @@ export interface SegmentedTab {
   /** Optional Phosphor icon rendered before the label. */
 
   icon?: IconName;
+
+  /** Optional count, rendered as the shared small tabular-nums badge after the label. */
+
+  count?: number;
 }
 
 export interface SegmentedTabsProps {
@@ -51,11 +54,7 @@ export interface SegmentedTabsProps {
  */
 
 export function SegmentedTabs(props: SegmentedTabsProps) {
-  return (
-    <MantineBoundary>
-      <SegmentedTabsContent {...props} />
-    </MantineBoundary>
-  );
+  return <SegmentedTabsContent {...props} />;
 }
 
 function SegmentedTabsContent({
@@ -77,7 +76,7 @@ function SegmentedTabsContent({
         role="group"
         aria-label={ariaLabel}
         className={cn(
-          "flex gap-2 rounded-2xl border border-outline-variant bg-surface-container-lowest p-1 shadow-soft-sm",
+          "clay flex gap-2 bg-surface-container-lowest p-1",
 
           className,
         )}
@@ -86,17 +85,17 @@ function SegmentedTabsContent({
           const selected = tab.value === value;
 
           return (
-            <UnstyledButton
+            <button
               key={tab.value}
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(tab.value)}
               className={cn(
-                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold uppercase text-sm tracking-wide transition-colors focus-ring",
+                "flex-1 flex min-h-16 items-center justify-center gap-2 rounded-xl py-3 font-headline font-bold text-lg transition-colors focus-ring clay-press",
 
                 selected
-                  ? "bg-primary text-on-primary shadow-soft-sm"
-                  : "text-on-surface hover:bg-surface-container",
+                  ? "bg-primary text-on-primary shadow-soft"
+                  : "text-on-surface hover:bg-primary-soft hover:text-primary-deep",
               )}
             >
               {tab.icon && (
@@ -104,7 +103,16 @@ function SegmentedTabsContent({
               )}
 
               <span>{tab.label}</span>
-            </UnstyledButton>
+
+              {typeof tab.count === "number" ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full bg-surface-container-lowest px-2 text-sm font-bold leading-none tabular-nums text-primary-deep"
+                >
+                  {tab.count}
+                </span>
+              ) : null}
+            </button>
           );
         })}
       </div>
@@ -116,7 +124,7 @@ function SegmentedTabsContent({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "flex gap-1 p-1 rounded-full bg-surface-container",
+        "flex gap-1 rounded-xl border border-outline-variant bg-surface-container-lowest p-1",
         className,
       )}
     >
@@ -124,17 +132,17 @@ function SegmentedTabsContent({
         const selected = tab.value === value;
 
         return (
-          <UnstyledButton
+          <button
             key={tab.value}
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex-1 flex items-center justify-center gap-2 py-3 rounded-full font-label font-bold text-sm transition-colors focus-ring",
+              "flex flex-1 min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 font-body text-sm font-semibold transition-colors focus-ring",
 
               selected
-                ? "bg-surface-container-lowest shadow-soft text-primary"
-                : "text-on-surface-variant hover:bg-surface-container-high",
+                ? "border-primary bg-primary-soft text-primary-deep"
+                : "border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
             )}
           >
             {tab.icon && (
@@ -142,7 +150,11 @@ function SegmentedTabsContent({
             )}
 
             <span>{tab.label}</span>
-          </UnstyledButton>
+
+            {typeof tab.count === "number" ? (
+              <CountBadge count={tab.count} selected={selected} />
+            ) : null}
+          </button>
         );
       })}
     </div>

@@ -1,0 +1,32 @@
+/* Magic UI marquee keyframes, kept local (no global @theme entry needed). */
+.root {
+  --duration: 40s;
+  --gap: 1rem;
+}
+
+.track {
+  animation: scroll var(--duration) linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+/* Pausable by hover, keyboard focus, or the `paused` prop (WCAG 2.2.2) */
+.root:hover .track,
+.root:focus-within .track,
+.paused .track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { flex-wrap: wrap; justify-content: center; }
+  .track { animation: none; flex-wrap: wrap; justify-content: center; }
+  /* Only the first copy is shown when nothing scrolls */
+  .track:not(:first-child) { display: none; }
+}

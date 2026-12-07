@@ -73,7 +73,7 @@ function getError(error: unknown) {
 const inputStyles = {
   label: {
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontSize: rem(14),
     fontWeight: 700,
   },
@@ -83,7 +83,7 @@ const inputStyles = {
     borderRadius: rem(6),
     boxShadow: 'var(--shadow-soft-sm)',
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     minHeight: rem(48),
   },
 };
@@ -139,7 +139,7 @@ export function TeacherPathCreateForm({ initialError }: TeacherPathCreateFormPro
             },
             message: {
               color: 'var(--color-on-error-container)',
-              fontFamily: 'var(--font-lexend)',
+              fontFamily: 'var(--font-body)',
               fontWeight: 700,
             },
           }}
@@ -218,7 +218,7 @@ export function TeacherPathCreateForm({ initialError }: TeacherPathCreateFormPro
               backgroundColor: 'var(--color-primary)',
               borderRadius: rem(6),
               color: 'var(--color-on-primary)',
-              fontFamily: 'var(--font-lexend)',
+              fontFamily: 'var(--font-body)',
               fontWeight: 700,
               minHeight: rem(44),
             },
@@ -234,7 +234,7 @@ export function TeacherPathCreateForm({ initialError }: TeacherPathCreateFormPro
             root: {
               borderRadius: rem(6),
               color: 'var(--color-on-surface-variant)',
-              fontFamily: 'var(--font-lexend)',
+              fontFamily: 'var(--font-body)',
               fontWeight: 700,
               minHeight: rem(44),
             },

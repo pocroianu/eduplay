@@ -241,7 +241,7 @@ function ClassSettingsContent({ data, copy }: { data: SettingsPageData; copy: Se
               {classInitials}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold uppercase tracking-wide text-on-surface-variant">{copy.settingsMenu}</p>
+              <p className="text-sm font-semibold text-on-surface-variant">{copy.settingsMenu}</p>
               <h1 className="font-headline text-2xl font-bold text-on-surface md:text-3xl">{copy.heading}</h1>
               <p className="mt-1 truncate text-sm text-on-surface-variant">{classData.name}</p>
             </div>
@@ -266,7 +266,7 @@ function ClassSettingsContent({ data, copy }: { data: SettingsPageData; copy: Se
           <nav aria-label={copy.navAria} className="divide-y divide-outline-variant">
             {sectionLinks.map((section) => (
               <section key={section.group} aria-labelledby={`${slugify(section.group)}-title`} className="p-4">
-                <h2 id={`${slugify(section.group)}-title`} className="mb-2 text-xs font-bold uppercase tracking-wide text-on-surface-variant">
+                <h2 id={`${slugify(section.group)}-title`} className="mb-2 text-xs font-bold text-on-surface-variant">
                   {section.group}
                 </h2>
                 <div className="overflow-hidden rounded-md border border-outline-variant bg-surface">

@@ -43,12 +43,12 @@ it('uses pressed filter chips for class status filters', async () => {
     </MantineProvider>,
   );
 
-  const group = screen.getByRole('group', { name: /filtrează clasele/i });
+  const group = screen.getByRole('group', { name: /^filtre$/i });
   expect(within(group).getByRole('button', { name: /toate/i })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
-  expect(screen.queryByRole('tablist', { name: /filtrează clasele/i })).not.toBeInTheDocument();
+  expect(screen.queryByRole('tablist', { name: /^filtre$/i })).not.toBeInTheDocument();
 
   await user.click(within(group).getByRole('button', { name: /arhivate/i }));
 

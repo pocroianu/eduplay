@@ -3,7 +3,7 @@
     "title": "Assignments",
     "stats": {
       "total": "Total assignments",
-      "active": "Active",
+      "active": "On time",
       "overdue": "Overdue",
       "mandatory": "Mandatory"
     },
@@ -11,9 +11,10 @@
     "createFirst": "Create first assignment",
     "filter": {
       "all": "All",
-      "active": "Active",
+      "active": "On time",
       "overdue": "Overdue",
-      "mandatory": "Mandatory"
+      "mandatory": "Mandatory",
+      "archived": "Archived"
     },
     "empty": {
       "title": "No assignments created",
@@ -75,7 +76,8 @@
         "studentCount_one": "{{count}} student selected",
         "studentCount_other": "{{count}} students selected",
         "status": "Status"
-      }
+      },
+      "dueDateSet": "Due date: {{date}}."
     },
     "view": {
       "label": "View assignments",
@@ -88,7 +90,8 @@
       "archived": "“{{title}}” was archived.",
       "unarchived": "“{{title}}” was unarchived.",
       "error": "Couldn't update the assignment."
-    }
+    },
+    "description": "Assignments for your classes and students. Track due dates and archive what is finished."
   },
   "dashboard": {
     "topAppBarTitle": "Dashboard",
@@ -197,7 +200,8 @@
         "generateActivity": {
           "title": "Generate with AI",
           "body": "Tell EduPlay AI what you are teaching today"
-        }
+        },
+        "description": "Pick a quick action or pick up where your class left off."
       },
       "library": {
         "ariaLabel": "Ready-to-teach activities",
@@ -218,12 +222,13 @@
         "title": "My classes",
         "createClass": "Create class",
         "openClass": "Open class {{name}}",
-        "openCta": "Open",
+        "openCta": "Open class",
         "studentOne": "{{count}} student",
         "studentOther": "{{count}} students",
         "emptyTitle": "No classes yet",
         "emptyFilteredTitle": "Classes appear here",
-        "emptyBody": "Create a class to see student activities and progress."
+        "emptyBody": "Create a class to see student activities and progress.",
+        "journalCta": "Post to journal"
       },
       "resources": {
         "ariaLabel": "Teacher resources",
@@ -251,8 +256,7 @@
   "classes": {
     "topBarTitle": "My Classes",
     "header": {
-      "eyebrow": "Management",
-      "title": "Your classes",
+      "title": "My classes",
       "subtitle": "Organise students into classes, track progress, and create new classes.",
       "newClassCta": "New class"
     },
@@ -638,9 +642,15 @@
         "exploreTitle": "Discover activities in the community library",
         "exploreCreator": "Need inspiration?",
         "collectionsAria": "My collections",
-        "collectionsTitle": "My collections (0)",
-        "collectionsSoon": "Collections are coming soon."
-      }
+        "collectionsTitle": "Collections",
+        "collectionsSoon": "Collections are coming soon",
+        "pageTitle": "My library",
+        "exploreBody": "Ideas and activities shared by other teachers.",
+        "recentEmptyTitle": "You haven't created any activities yet",
+        "recentEmptyBody": "Create your first activity or start from one in the EduPlay library.",
+        "collectionsBody": "You will be able to group activities by topic. Until then, you can find them all in the list above."
+      },
+      "recommendedTitle": "Recommended"
     },
     "activitiesOwned": {
       "eyebrow": "My Library",
@@ -663,7 +673,7 @@
       "createCardBody": "Start from scratch or use the EduPlay generator.",
       "needIdeas": "Looking for inspiration?",
       "browseCommunity": "Discover activities in the community library",
-      "collections": "My Collections (0)",
+      "collections": "Collections",
       "notInCollection": "Activities not in a collection",
       "createCollection": "Create"
     },
@@ -951,7 +961,7 @@
       "classes": "Classes",
       "currentClasses": "Current Classes",
       "addToClass": "Add to Class",
-      "premiumHeading": "EDUPLAY PREMIUM FEATURES",
+      "premiumHeading": "EduPlay Premium features",
       "tryTrial": "Try Free for 60 Days",
       "previewPremium": "Preview Premium Features",
       "learnMore": "Learn More",

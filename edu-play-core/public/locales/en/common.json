@@ -55,7 +55,7 @@
     "pageTitles": {
       "teacher": "Dashboard",
       "teacherClasses": "My classes",
-      "teacherStudents": "Students",
+      "teacherStudents": "My students",
       "teacherActivities": "Activities",
       "teacherLibrariesExplore": "Libraries",
       "teacherLibrary": "My library",
@@ -72,7 +72,7 @@
       "teacherAccountDevice": "Device information",
       "parent": "Parent home",
       "parentChildren": "My children",
-      "parentActivities": "Activities",
+      "parentActivities": "Games",
       "parentNotifications": "Notifications",
       "admin": "Administration",
       "adminUsers": "Users",

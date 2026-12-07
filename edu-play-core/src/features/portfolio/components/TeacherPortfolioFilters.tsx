@@ -17,11 +17,9 @@ export interface TeacherPortfolioFiltersProps {
 const filterFieldStyles = {
   label: {
     color: 'var(--color-on-surface-variant)',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    letterSpacing: '0.12em',
     marginBottom: 4,
-    textTransform: 'uppercase' as const,
   },
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',

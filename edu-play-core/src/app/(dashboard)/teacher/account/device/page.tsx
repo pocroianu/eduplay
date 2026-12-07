@@ -172,7 +172,7 @@ export default async function TeacherAccountDevicePage() {
               <Icon name="ArrowLeft" size="lg" aria-hidden />
             </Link>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant">{copy.eyebrow}</p>
+              <p className="text-xs font-bold text-on-surface-variant">{copy.eyebrow}</p>
               <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">{copy.heading}</h1>
             </div>
           </div>

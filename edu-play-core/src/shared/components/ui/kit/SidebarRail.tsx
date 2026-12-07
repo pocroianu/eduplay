@@ -19,6 +19,7 @@ import {
 } from '@mantine/core';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
+import { EduPlayLogo } from './EduPlayLogo';
 
 export interface SidebarRailProfile {
   name: string;
@@ -46,13 +47,17 @@ export interface SidebarRailProps {
   utilityItems?: ReadonlyArray<SidebarRailItem>;
   onToggleCollapsed?: () => void;
   onProfileClick?: () => void;
+  /** Pinned to the bottom of the rail, below utility links (e.g. sign out). */
+  footer?: ReactNode;
 }
 type StyleWithVars = CSSProperties & Record<`--${string}`, string | number>;
 
 
 const railBaseStyle: CSSProperties = {
-  minHeight: '100vh',
-  background: 'var(--color-surface-container-lowest)',
+  height: '100%',
+  minHeight: 0,
+  flexDirection: 'column',
+  background: 'var(--color-surface-container)',
   borderRight: '1px solid var(--color-outline)',
   transition: 'var(--sidebar-rail-transition, opacity 160ms ease, transform 160ms ease)',
 };
@@ -68,10 +73,11 @@ const railCollapsedStyle: CSSProperties = {
 };
 
 const headingStyle: CSSProperties = {
-  color: 'var(--color-purple-deep)',
-  fontFamily: 'var(--font-headline)',
-  fontSize: 18,
-  fontWeight: 800,
+  color: 'var(--color-primary)',
+  fontFamily: 'var(--font-display)',
+  fontSize: 24,
+  fontWeight: 700,
+  letterSpacing: '-0.01em',
   lineHeight: 1.2,
   margin: 0,
 };
@@ -84,7 +90,7 @@ const controlStyle: CSSProperties = {
 const profileButtonBaseStyle: CSSProperties = {
   width: 'calc(100% - 24px)',
   margin: '0 12px 12px',
-  border: '1px solid var(--color-outline)',
+  border: '1px solid var(--color-outline-variant)',
   borderRadius: 14,
   color: 'var(--color-on-surface)',
   background: 'var(--color-surface-container-lowest)',
@@ -109,21 +115,25 @@ const profileButtonCollapsedStyle: CSSProperties = {
 
 const navLinkBaseStyle: StyleWithVars = {
   minHeight: 44,
-  borderRadius: 12,
+  borderRadius: 10,
   color: 'var(--color-on-surface-variant)',
-  fontWeight: 650,
-  '--nl-hover': 'var(--color-purple-wash)',
+  fontWeight: 500,
+  '--nl-hover': 'var(--color-surface-hover)',
 };
 
 const navLinkActiveStyle: StyleWithVars = {
   ...navLinkBaseStyle,
-  color: 'var(--color-purple-deep)',
-  '--nl-bg': 'var(--color-purple-wash)',
-  '--nl-color': 'var(--color-purple-deep)',
+  color: 'var(--color-on-surface)',
+  fontWeight: 700,
+  background: 'var(--color-surface-container-lowest)',
+  border: '1px solid var(--color-outline)',
+  boxShadow: 'var(--shadow-soft-sm)',
+  '--nl-bg': 'var(--color-surface-container-lowest)',
+  '--nl-color': 'var(--color-on-surface)',
 };
 
 const collapsedIconStyle: CSSProperties = {
-  borderRadius: 12,
+  borderRadius: 10,
   color: 'var(--color-on-surface-variant)',
   height: 44,
   padding: 0,
@@ -132,33 +142,35 @@ const collapsedIconStyle: CSSProperties = {
 
 const collapsedIconActiveStyle: CSSProperties = {
   ...collapsedIconStyle,
-  background: 'var(--color-purple-wash)',
-  color: 'var(--color-purple-deep)',
+  background: 'var(--color-surface-container-lowest)',
+  border: '1px solid var(--color-outline)',
+  boxShadow: 'var(--shadow-soft-sm)',
+  color: 'var(--color-primary)',
 };
 
 const avatarStyle: CSSProperties = {
-  background: 'var(--color-surface-container)',
+  background: 'var(--color-gold-soft)',
   color: 'var(--color-on-surface)',
-  fontWeight: 800,
+  fontWeight: 700,
 };
 
 const classAvatarStyle: CSSProperties = {
-  background: 'var(--color-purple-deep)',
-  color: 'var(--color-surface-container-lowest)',
-  fontWeight: 800,
+  background: 'var(--color-gold-soft)',
+  color: 'var(--color-on-surface)',
+  fontWeight: 700,
 };
 
 const badgeStyle: CSSProperties = {
-  background: 'var(--color-gold)',
-  color: 'var(--color-on-gold)',
+  background: 'var(--color-primary-soft)',
+  color: 'var(--color-primary-deep)',
 };
 
 const sectionLabelStyle: CSSProperties = {
   color: 'var(--color-on-surface-variant)',
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   lineHeight: 1.2,
-  paddingInline: 4,
+  paddingInline: 12,
 };
 
 const dotStyle: CSSProperties = {
@@ -180,12 +192,14 @@ function iconWeight(active?: boolean) {
 function ItemIcon({ item }: { item: SidebarRailItem }) {
   return item.initials ? (
     <ThemeIcon size={24} radius="sm" style={classAvatarStyle} aria-hidden>
-      <Text component="span" size="xs" fw={800}>
+      <Text component="span" size="xs" fw={600}>
         {item.initials}
       </Text>
     </ThemeIcon>
   ) : (
-    <Icon name={item.icon} size="md" weight={iconWeight(item.active)} aria-hidden />
+    <span style={item.active ? { color: 'var(--color-primary)', display: 'inline-flex' } : { display: 'inline-flex' }}>
+      <Icon name={item.icon} size="md" weight={iconWeight(item.active)} aria-hidden />
+    </span>
   );
 }
 
@@ -259,7 +273,7 @@ function ProfileContent({ profile, collapsed }: { profile: SidebarRailProfile; c
       )}
       {!collapsed ? (
         <Box miw={0}>
-          <Text size="sm" fw={800} truncate style={{ color: 'var(--color-on-surface)' }}>
+          <Text size="sm" fw={600} truncate style={{ color: 'var(--color-on-surface)' }}>
             {profile.name}
           </Text>
           {profile.subtitle ? (
@@ -282,6 +296,7 @@ export function SidebarRail({
   utilityItems = [],
   onToggleCollapsed,
   onProfileClick,
+  footer,
 }: SidebarRailProps) {
   const railStyle = collapsed ? railCollapsedStyle : railExpandedStyle;
   const profileStyle = collapsed ? profileButtonCollapsedStyle : profileButtonExpandedStyle;
@@ -293,8 +308,8 @@ export function SidebarRail({
       display="flex"
       style={railStyle}
     >
-      <Stack h="100%" gap={0}>
-        <Group h={brandHeaderHeight} px="md" justify={collapsed ? 'center' : 'space-between'} wrap="nowrap">
+      <Stack h="100%" gap={0} style={{ minHeight: 0, flex: 1 }}>
+        <Group h={brandHeaderHeight} style={{ flexShrink: 0 }} px="md" justify={collapsed ? 'center' : 'space-between'} wrap="nowrap">
           {collapsed ? (
             <VisuallyHidden>
               <Text component="h2" style={headingStyle}>
@@ -302,9 +317,9 @@ export function SidebarRail({
               </Text>
             </VisuallyHidden>
           ) : (
-            <Text component="h2" style={headingStyle}>
-              {brandLabel}
-            </Text>
+            <h2 style={{ margin: 0, lineHeight: 1 }}>
+              <EduPlayLogo label={brandLabel} size="sm" />
+            </h2>
           )}
           {onToggleCollapsed ? (
             <ActionIcon
@@ -321,6 +336,7 @@ export function SidebarRail({
           ) : null}
         </Group>
 
+        <Box style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain' }}>
         {profile ? (
           onProfileClick ? (
             <UnstyledButton type="button" onClick={onProfileClick} aria-label={collapsed ? `${profile.initials} ${profile.name}: Deschide meniul contului` : undefined} style={profileStyle}>
@@ -356,14 +372,23 @@ export function SidebarRail({
           </Box>
         ) : null}
 
+        </Box>
+
         {utilityItems.length > 0 ? (
-          <Box mt="auto" px="sm" py="md">
+          <Box px="sm" pt="sm" pb={footer ? 'xs' : 'md'} style={{ flexShrink: 0 }}>
             <Divider mb="sm" color="var(--color-outline-variant)" />
             <Stack component="nav" aria-label="Navigare rapidă" gap={4}>
               {utilityItems.map((item) => (
                 <SidebarItem key={item.href} item={item} collapsed={collapsed} />
               ))}
             </Stack>
+          </Box>
+        ) : null}
+
+        {footer ? (
+          <Box px="sm" pb="md" pt={utilityItems.length > 0 ? 0 : 'sm'} style={{ flexShrink: 0 }}>
+            {utilityItems.length === 0 ? <Divider mb="sm" color="var(--color-outline-variant)" /> : null}
+            {footer}
           </Box>
         ) : null}
       </Stack>

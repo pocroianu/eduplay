@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Progress, Table } from '@mantine/core'
 import { Button, MantineBoundary } from '@/shared/components/ui/kit'
 import {
@@ -360,7 +360,7 @@ function SkillsMastery({ skills }: { skills: SkillBadge[] }) {
           return (
           <div
             key={skill.label}
-            className={`bg-surface-container-lowest border border-outline-variant shadow-soft-sm flex flex-col items-center rounded-lg p-4 text-center transition-all ${
+            className={`bg-surface-container-lowest border border-outline-variant shadow-soft-sm flex flex-col items-center rounded-lg p-4 text-center motion-safe:transition-[opacity,filter] motion-safe:duration-200 ease-out ${
               skill.unlocked ? '' : 'grayscale opacity-60'
             }`}
           >
@@ -493,19 +493,19 @@ function GameHistoryTable({ games }: { games: GameHistoryItem[] }) {
         <Table className="w-full text-sm">
           <Table.Thead>
             <Table.Tr className="bg-surface-container">
-              <Table.Th className="text-left px-6 lg:px-8 py-3 font-bold text-on-surface-variant text-xs uppercase tracking-wider">
+              <Table.Th className="text-left px-6 lg:px-8 py-3 font-bold text-on-surface-variant text-xs">
                 Joc
               </Table.Th>
-              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs uppercase tracking-wider">
+              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs">
                 Disciplina
               </Table.Th>
-              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs uppercase tracking-wider">
+              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs">
                 Scor
               </Table.Th>
-              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs uppercase tracking-wider">
+              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs">
                 Durata
               </Table.Th>
-              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs uppercase tracking-wider">
+              <Table.Th className="text-left px-4 py-3 font-bold text-on-surface-variant text-xs">
                 Data
               </Table.Th>
             </Table.Tr>
@@ -540,7 +540,7 @@ function GameHistoryTable({ games }: { games: GameHistoryItem[] }) {
                       </span>
                     </div>
                   </Table.Td>
-                  <Table.Td className="px-4 py-4 text-on-surface-variant">{game.duration}</Table.Td>
+                  <Table.Td className="px-4 py-4 tabular-nums text-on-surface-variant">{game.duration}</Table.Td>
                   <Table.Td className="px-4 py-4 text-on-surface-variant">{game.completedAt}</Table.Td>
                 </Table.Tr>
               )

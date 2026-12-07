@@ -27,7 +27,7 @@ export default function PlayError({ error, reset }: ErrorProps) {
           <div className="flex flex-col items-center gap-5">
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 items-center justify-center rounded-lg bg-error-soft text-error"
+              className="flex h-12 w-12 items-center justify-center rounded-lg bg-error-soft text-on-error-container"
             >
               <Icon name="WarningCircle" size="lg" />
             </div>

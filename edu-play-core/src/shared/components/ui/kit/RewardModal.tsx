@@ -4,7 +4,7 @@ import { useId, type ReactNode } from "react";
 import { Modal } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 
 import { Button } from "./Button";
 
@@ -49,6 +49,12 @@ export interface RewardItem {
 }
 
 export interface RewardModalProps {
+  /**
+   * Decorative in-modal confetti pieces. Set false when the caller already fires
+   * the canvas burst (`useRewardConfetti`) so one reward shows one burst.
+   */
+  decorativeConfetti?: boolean;
+
   /** Controls visibility. The modal mounts the AnimatePresence subtree. */
 
   open: boolean;
@@ -173,6 +179,8 @@ export function RewardModal({
 
   mascotMood = "cheer",
 
+  decorativeConfetti = true,
+
   ctaLabel = "Mai departe!",
 
   actions,
@@ -203,7 +211,7 @@ export function RewardModal({
           <Modal.Body p={0}>
             {" "}
             {/* Confetti — purely decorative */}
-            {CONFETTI.map((c, i) => (
+            {(decorativeConfetti ? CONFETTI : []).map((c, i) => (
               <motion.div
                 key={`confetti-${i}`}
                 aria-hidden="true"

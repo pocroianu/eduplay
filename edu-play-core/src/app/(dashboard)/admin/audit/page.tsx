@@ -137,23 +137,22 @@ export default async function AdminAuditPage() {
   return (
     <div data-testid="admin-audit-page" className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Administrare"
         title="Jurnal de audit"
-        description="Urmărește modificările administrative și de date sensibile. Filtrează după interval, acțiune sau resursă, sau exportă CSV pentru analiză externă."
+        description="Urmărește modificările administrative și de date sensibile; filtrează sau exportă CSV."
       />
 
       <section aria-labelledby="audit-summary-title" className="space-y-3">
         <div className="px-1">
-          <h2 id="audit-summary-title" className="text-[13px] font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+          <h2 id="audit-summary-title" className="text-[13px] font-bold text-on-surface-variant">
             Rezumat jurnal
           </h2>
         </div>
         <StatStrip items={stats} />
       </section>
 
-      <section aria-labelledby="audit-events-title" className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+      <section aria-labelledby="audit-events-title" className="rounded-xl border border-outline bg-surface-container-lowest p-4">
         <div className="mb-4 border-b border-outline-variant pb-3">
-          <h2 id="audit-events-title" className="text-[13px] font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+          <h2 id="audit-events-title" className="text-[13px] font-bold text-on-surface-variant">
             Evenimente
           </h2>
           <p className="mt-1 text-sm text-on-surface-variant">

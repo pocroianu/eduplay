@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   CloseButton,
   FileButton,
@@ -48,17 +48,15 @@ interface UploadFormValues {
 }
 
 const FIELD_LABEL =
-  'mb-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-on-surface-variant';
+  'mb-1 block text-xs font-bold text-on-surface-variant';
 const MAX_PHOTO_MB = Math.floor(MAX_PHOTO_BYTES / 1024 / 1024);
 
 const uploadFieldStyles = {
   label: {
     color: 'var(--color-on-surface-variant)',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    letterSpacing: '0.12em',
     marginBottom: 4,
-    textTransform: 'uppercase' as const,
   },
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',
@@ -297,7 +295,7 @@ export function TeacherUploadModal({
               }}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-primary/70">
+              <p className="text-xs font-bold text-on-primary/70">
                 Jurnal
               </p>
               <h2
@@ -337,7 +335,7 @@ export function TeacherUploadModal({
 
                 <Card padding="none" shadow={false} className="overflow-hidden border border-outline-variant bg-surface-container-lowest">
                   <div className="border-b border-outline-variant px-4 py-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="text-xs font-bold text-on-surface-variant">
                       Conținut postare
                     </p>
                   </div>
@@ -425,7 +423,7 @@ export function TeacherUploadModal({
               <aside className="hidden border-l border-outline-variant bg-surface-container-lowest p-5 lg:block">
                 <div className="sticky top-5 space-y-4">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="text-xs font-bold text-on-surface-variant">
                       Publicare
                     </p>
                     <h3 className="mt-1 text-lg font-bold text-on-surface">

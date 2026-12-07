@@ -24,7 +24,7 @@ export default function RootError({ error, reset }: ErrorProps) {
           className="w-full max-w-md text-center"
         >
           <div className="flex flex-col items-center gap-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-error-soft text-error">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-error-soft text-on-error-container">
               <Icon name="WarningCircle" size="lg" aria-hidden />
             </div>
             <div className="flex flex-col gap-2">

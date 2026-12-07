@@ -94,7 +94,8 @@ const varsResolver = createVarsResolver<FilterChipGroupFactory>(
   (_theme, { gap, radius, size }) => {
     const resolvedSize = size ?? defaultProps.size;
     const chipSize = CHIP_SIZES[resolvedSize];
-    const fontSize = resolvedSize === 'kid' ? getFontSize('md') : getFontSize(resolvedSize);
+    // Adult chips share one 14px label size whatever the height; kid chips use the 18px kid body size.
+    const fontSize = resolvedSize === 'kid' ? getFontSize('lg') : getFontSize('sm');
 
     return {
       root: {
@@ -153,6 +154,7 @@ export const FilterChipGroup = factory<FilterChipGroupFactory>((_props) => {
       role="group"
       aria-label={ariaLabel}
       data-wrap={wrap ? 'true' : 'false'}
+      data-kid={_size === 'kid' || undefined}
       {...others}
     >
       {items.map((item) => {

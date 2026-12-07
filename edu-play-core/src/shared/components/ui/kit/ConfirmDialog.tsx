@@ -179,7 +179,7 @@ function ConfirmDialogContent({
                         flex: 1,
                         fontFamily: 'var(--font-display)',
                         fontSize: 22,
-                        fontWeight: 800,
+                        fontWeight: 700,
                         lineHeight: 1.15,
                       },
                     }}

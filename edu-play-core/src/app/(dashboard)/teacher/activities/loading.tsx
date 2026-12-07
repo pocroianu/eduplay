@@ -19,7 +19,7 @@ export default function TeacherActivitiesLoading() {
       className="min-h-screen bg-surface p-6 lg:p-10"
     >
       <div className="mx-auto max-w-7xl space-y-5 animate-pulse motion-reduce:animate-none">
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-3">
               <LoadingLine className="h-6 w-52" />
@@ -36,7 +36,7 @@ export default function TeacherActivitiesLoading() {
           {STAT_CARDS.map((item) => (
             <div
               key={item}
-              className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4"
+              className="rounded-xl border border-outline bg-surface-container-lowest p-4"
             >
               <LoadingLine className="h-4 w-24" />
               <LoadingLine className="mt-4 h-7 w-16" />
@@ -45,7 +45,7 @@ export default function TeacherActivitiesLoading() {
           ))}
         </section>
 
-        <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <section className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
           <div className="flex flex-wrap gap-2 border-b border-outline-variant p-4">
             {FILTER_CHIPS.map((item) => (
               <LoadingLine key={item} className="h-8 w-24" />

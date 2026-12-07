@@ -8,6 +8,7 @@ import { getServerLanguage, preloadNamespaces } from '@/lib/i18n/server'
 import { createClient } from '@/lib/supabase/server'
 import { ROUTES } from '@/shared/lib/constants'
 import { Icon } from '@/shared/components/ui/Icon'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 export default async function TeacherActivityReviewPage() {
   const supabase = await createClient()
@@ -39,7 +40,7 @@ export default async function TeacherActivityReviewPage() {
     <I18nProvider lang={lang} resources={resources}>
       <div className="p-6 lg:p-10">
         <div className="mx-auto max-w-[1440px] space-y-6">
-          <div className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-soft lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-xl border border-outline bg-surface-container-lowest p-5 shadow-soft-sm lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-2">
               <Link
                 href={ROUTES.TEACHER.ACTIVITIES}
@@ -49,7 +50,7 @@ export default async function TeacherActivityReviewPage() {
                 Activități
               </Link>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
+                <p className="text-xs font-bold text-primary-deep">
                   Coada profesorului
                 </p>
                 <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">
@@ -61,7 +62,7 @@ export default async function TeacherActivityReviewPage() {
               </div>
             </div>
             <div className="rounded-2xl bg-primary-soft px-4 py-3 text-sm font-bold text-primary-deep">
-              {items.length === 1 ? '1 răspuns de verificat' : `${items.length} răspunsuri de verificat`}
+              {formatCount(items.length, RO_FORMS.answerToReview)}
             </div>
           </div>
 

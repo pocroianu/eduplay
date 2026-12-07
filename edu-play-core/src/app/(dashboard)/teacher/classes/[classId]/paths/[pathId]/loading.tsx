@@ -25,7 +25,7 @@ export default function TeacherClassPathProgressLoading() {
           iconTone="primary"
         />
 
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest">
           <div className="border-b border-outline-variant p-4">
             <Skeleton className="h-6 w-56 max-w-full" />
           </div>

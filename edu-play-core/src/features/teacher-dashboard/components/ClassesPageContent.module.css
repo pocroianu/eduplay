@@ -1,6 +1,7 @@
 .classCardLink {
   border-radius: var(--mantine-radius-md);
   display: block;
+  height: 100%;
 }
 
 .classCardLink:focus {

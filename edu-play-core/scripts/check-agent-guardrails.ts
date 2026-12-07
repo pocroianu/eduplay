@@ -249,8 +249,14 @@ function checkDeepImports(file: FileSnapshot, violations: GuardrailViolation[]):
   }
 }
 
+// Vendored shadcn/ui + Magic UI source; wrapped by the kit and exempt from UI token rules.
+const VENDORED_UI_DIR = 'src/shared/components/ui/shadcn/';
+// Vendored Stageshow kit (MIT) for the landing hero demo.
+const VENDORED_STAGESHOW_DIR = 'src/components/home/stageshow/kit/';
+
 function isUiFile(filePath: string): boolean {
   if (!filePath.startsWith('src/')) return false;
+  if (filePath.startsWith(VENDORED_UI_DIR) || filePath.startsWith(VENDORED_STAGESHOW_DIR)) return false;
   if (filePath.startsWith('src/app/api/')) return false;
   if (filePath.includes('/queries/') || filePath.includes('/actions/') || filePath.includes('/server')) {
     return false;

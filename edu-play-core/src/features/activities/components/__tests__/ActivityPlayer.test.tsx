@@ -82,7 +82,7 @@ describe('<ActivityPlayer /> gate', () => {
       />,
     );
 
-    expect(screen.getAllByRole('img', { name: /vulpi/i })).toHaveLength(1);
+    expect(screen.getAllByRole('img', { name: /pufi/i })).toHaveLength(1);
   });
 
   it('keeps the header Vulpita when the activity is playable', () => {
@@ -90,7 +90,7 @@ describe('<ActivityPlayer /> gate', () => {
 
     render(<ActivityPlayer instance={INSTANCE} gateResult={{ allowed: true }} />);
 
-    expect(screen.getAllByRole('img', { name: /vulpi/i })).toHaveLength(1);
+    expect(screen.getAllByRole('img', { name: /pufi/i })).toHaveLength(1);
   });
 
   it('renders the consent_required empty state and hides the renderer', () => {

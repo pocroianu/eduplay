@@ -24,14 +24,14 @@
       "guidance": {
         "done": "Terminat",
         "active": "Joacă acum",
-        "locked": "Blocat — joacă lecția anterioară",
+        "locked": "Blocat",
         "upcoming": "Urmează"
       },
       "ariaLabel": "{{label}}, {{state}}",
       "startNow": "Începe acum"
     },
     "vulpita": {
-      "title": "Vulpița spune:",
+      "title": "Pufi spune:",
       "cheer": "„Hai să continuăm! Mai ai {{count}} ca să-ți ții streak-ul azi.”",
       "cheer_one": "„Hai să continuăm! Mai ai {{count}} lecție ca să-ți ții streak-ul azi.”",
       "cheer_few": "„Hai să continuăm! Mai ai {{count}} lecții ca să-ți ții streak-ul azi.”",
@@ -114,7 +114,7 @@
     "featured": {
       "badge": "Recomandat",
       "fallbackTitle": "Descoperire nouă",
-      "playNow": "JOACĂ ACUM"
+      "playNow": "Joacă acum"
     },
     "dailyMission": {
       "title": "Misiunea de azi",

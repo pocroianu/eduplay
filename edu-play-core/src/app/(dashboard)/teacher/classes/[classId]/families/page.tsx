@@ -161,7 +161,7 @@ function ClassFamiliesContent({ data, copy }: { data: FamiliesPageData; copy: Fa
                 <h2 className="font-headline text-2xl font-bold text-on-surface">{copy.connectTitle}</h2>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {[copy.benefit1, copy.benefit2, copy.benefit3, copy.benefit4].map((benefit) => (
-                    <li key={benefit} className="flex gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-3 text-sm leading-6 text-on-surface">
+                    <li key={benefit} className="flex gap-3 rounded-xl border border-outline bg-surface-container-lowest p-3 text-sm leading-6 text-on-surface">
                       <Icon name="CheckCircle" size="md" className="mt-0.5 shrink-0 text-primary" aria-hidden />
                       <span>{benefit}</span>
                     </li>

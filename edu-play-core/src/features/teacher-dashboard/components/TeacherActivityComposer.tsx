@@ -4,7 +4,6 @@ import { useMemo, useState, useTransition } from 'react'
 import {
   Alert,
   Anchor,
-  Button,
   Card,
   Group,
   Radio,
@@ -16,7 +15,7 @@ import {
 } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { assignActivity } from '@/features/activities'
-import { FilterSelect } from '@/shared/components/ui/kit'
+import { Button as KitButton, FilterSelect } from '@/shared/components/ui/kit'
 import { Icon } from '@/shared/components/ui/Icon'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -75,14 +74,14 @@ function getError(error: unknown) {
 const composerInputStyles = {
   label: {
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 700,
   },
   input: {
     backgroundColor: 'var(--color-surface)',
     borderColor: 'var(--color-outline-variant)',
     color: 'var(--color-on-surface)',
-    fontFamily: 'var(--font-lexend)',
+    fontFamily: 'var(--font-body)',
     fontWeight: 600,
     minHeight: 48,
   },
@@ -150,7 +149,7 @@ export function TeacherActivityComposer({ classes }: TeacherActivityComposerProp
         <Stack gap={24}>
           <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
             <Stack gap={12}>
-              <Text component="legend" size="sm" fw={800} tt="uppercase" c="var(--color-primary-deep)" style={{ letterSpacing: '0.12em' }}>
+              <Text component="legend" size="sm" fw={700} tt="" c="var(--color-primary-deep)">
                 Tip răspuns
               </Text>
               <Radio.Group
@@ -200,7 +199,7 @@ export function TeacherActivityComposer({ classes }: TeacherActivityComposerProp
                             <Icon name={option.icon} size={22} weight={checked ? 'fill' : 'regular'} aria-hidden />
                           </ThemeIcon>
                           <Stack gap={4}>
-                            <Text fw={800}>{option.label}</Text>
+                            <Text fw={700}>{option.label}</Text>
                             <Text size="sm" fw={500} c="var(--color-on-surface-variant)">
                               {option.description}
                             </Text>
@@ -257,7 +256,7 @@ export function TeacherActivityComposer({ classes }: TeacherActivityComposerProp
             <Alert role="alert" color="red" styles={{ root: { backgroundColor: 'var(--color-error-soft)', color: 'var(--color-error)' } }}>
               {error}{' '}
               {!hasClasses ? (
-                <Anchor href={ROUTES.TEACHER.CLASS_NEW} fw={800} c="var(--color-error)" td="underline">
+                <Anchor href={ROUTES.TEACHER.CLASS_NEW} fw={700} c="var(--color-error)" td="underline">
                   Creează clasă
                 </Anchor>
               ) : null}
@@ -274,9 +273,9 @@ export function TeacherActivityComposer({ classes }: TeacherActivityComposerProp
             <Text size="sm" fw={500} c="var(--color-on-surface-variant)" style={{ flex: '1 1 16rem' }}>
               {selectedOption.description}
             </Text>
-            <Button type="submit" color="purple" disabled={!hasClasses || isPending} loading={isPending}>
+            <KitButton type="submit" disabled={!hasClasses} isPending={isPending}>
               Trimite activitatea
-            </Button>
+            </KitButton>
           </Group>
         </Stack>
       </form>

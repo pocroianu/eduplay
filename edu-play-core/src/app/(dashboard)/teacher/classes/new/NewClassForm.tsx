@@ -1,8 +1,7 @@
 'use client'
 
-import { Button as MantineButton, rem } from '@mantine/core'
+import { Button as KitButton } from '@/shared/components/ui/kit'
 import { useForm } from '@mantine/form'
-import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
@@ -96,24 +95,10 @@ export default function NewClassForm() {
     <div className="min-h-screen bg-surface-container text-on-surface">
       <div className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-5 py-8">
         <nav aria-label="Navigation" className="mb-4">
-          <MantineButton
-            component={Link}
-            href={ROUTES.TEACHER.CLASSES}
-            variant="subtle"
-            leftSection={<Icon name="ArrowLeft" size="sm" aria-hidden />}
-            styles={{
-              root: {
-                borderRadius: rem(6),
-                color: 'var(--color-on-surface-variant)',
-                fontFamily: 'var(--font-lexend)',
-                fontWeight: 700,
-                minHeight: rem(44),
-                paddingInline: rem(12),
-              },
-            }}
-          >
+          <KitButton href={ROUTES.TEACHER.CLASSES} variant="ghost">
+            <Icon name="ArrowLeft" size="sm" aria-hidden />
             {t('createClass.back')}
-          </MantineButton>
+          </KitButton>
         </nav>
 
         <Card padding="none" shadow={false} className="overflow-hidden border border-outline-variant bg-surface-container-lowest">
@@ -166,38 +151,12 @@ export default function NewClassForm() {
             </div>
 
             <div className="flex flex-col-reverse gap-3 border-t border-outline-variant bg-surface-container px-6 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-10">
-              <MantineButton
-                component={Link}
-                href={ROUTES.TEACHER.CLASSES}
-                variant="subtle"
-                styles={{
-                  root: {
-                    borderRadius: rem(6),
-                    color: 'var(--color-on-surface-variant)',
-                    fontFamily: 'var(--font-lexend)',
-                    fontWeight: 700,
-                    minHeight: rem(44),
-                  },
-                }}
-              >
+              <KitButton href={ROUTES.TEACHER.CLASSES} variant="secondary">
                 {t('createClass.cancel')}
-              </MantineButton>
-              <MantineButton
-                type="submit"
-                loading={isLoading}
-                styles={{
-                  root: {
-                    backgroundColor: 'var(--color-primary)',
-                    borderRadius: rem(6),
-                    color: 'var(--color-on-primary)',
-                    fontFamily: 'var(--font-lexend)',
-                    fontWeight: 700,
-                    minHeight: rem(44),
-                  },
-                }}
-              >
+              </KitButton>
+              <KitButton type="submit" isPending={isLoading}>
                 {isLoading ? t('createClass.submitting') : t('createClass.submit')}
-              </MantineButton>
+              </KitButton>
             </div>
           </form>
         </Card>

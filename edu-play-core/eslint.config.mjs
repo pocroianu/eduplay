@@ -96,6 +96,8 @@ const eslintConfig = defineConfig([
     // README files state these prototypes should be recreated, not copied verbatim.
     "design_handoff_eduplay_duo/**",
     "docs/archive/legacy-prototype/**",
+    // Vendored Stageshow kit (MIT), used by the landing hero demo.
+    "src/components/home/stageshow/kit/**",
   ]),
 ]);
 

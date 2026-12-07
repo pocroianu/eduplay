@@ -1,8 +1,9 @@
 "use client";
 
-import { Paper } from "@mantine/core";
-import { MantineBoundary } from "./MantineBoundary";
 import type { ReactNode } from "react";
+
+import { Card } from "@/shared/components/ui/shadcn/card";
+import { NumberTicker } from "@/shared/components/ui/shadcn/number-ticker";
 
 import { cn } from "@/shared/lib/utils/cn";
 
@@ -52,6 +53,18 @@ const VARIANT_CLASS: Record<
   },
 };
 
+/**
+ * Metric value: finite numbers count up with the Magic UI NumberTicker
+ * (final value is rendered on the server, in tests and under reduced motion);
+ * anything else renders as-is.
+ */
+export function StatValue({ value }: { value: ReactNode }) {
+  if (typeof value === "number" && Number.isInteger(value)) {
+    return <NumberTicker value={value} />;
+  }
+  return <>{value}</>;
+}
+
 export interface StatBlockProps {
   label: ReactNode;
 
@@ -93,47 +106,36 @@ export function StatBlock({
   const palette = VARIANT_CLASS[variant];
 
   return (
-    <MantineBoundary>
-      <Paper
-        unstyled
-        className={cn(
-          "flex items-center justify-between gap-4",
+    <Card
+      className={cn(
+        "flex items-center justify-between gap-4",
+        "rounded-xl border border-outline-variant bg-surface-container-lowest p-4",
+        "shadow-soft-sm transition-shadow hover:shadow-soft",
+        "focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
+        className,
+      )}
+    >
+      <div className="min-w-0 flex-1">
+        <p className="font-body text-sm font-medium text-on-surface-variant">
+          {label}
+        </p>
 
-          "rounded-lg bg-surface-container-lowest p-6",
+        <p className="font-headline text-3xl font-bold leading-tight tabular-nums text-on-background">
+          <StatValue value={value} />
+        </p>
+      </div>
 
-          "shadow-soft-sm transition-shadow hover:shadow-soft",
-
-          "focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
-
-          className,
-        )}
+      <div
+        className={cn("shrink-0 rounded-lg p-2", palette.chip)}
+        aria-hidden="true"
       >
-        <div className="min-w-0 flex-1">
-          <p className="font-body text-xs font-bold uppercase tracking-wide text-on-surface-variant">
-            {label}
-          </p>
-
-          <p className="font-headline text-3xl font-bold leading-tight text-on-background">
-            {value}
-          </p>
-        </div>
-
-        <div
-          className={cn(
-            "shrink-0 rounded-lg p-3 shadow-soft-sm",
-
-            palette.chip,
-          )}
-          aria-hidden="true"
-        >
-          <Icon
-            name={icon}
-            className={palette.iconClass}
-            size={28}
-            weight="fill"
-          />
-        </div>
-      </Paper>
-    </MantineBoundary>
+        <Icon
+          name={icon}
+          className={palette.iconClass}
+          size={20}
+          weight="fill"
+        />
+      </div>
+    </Card>
   );
 }

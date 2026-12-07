@@ -80,7 +80,7 @@ export function DashboardShell({
   const topBarMode = isStandard ? 'standard' : 'kid'
 
   const shell = (
-    <div className={cn('flex min-w-0 flex-1 flex-col bg-surface pb-28 md:pb-0', !includeSideNav && 'min-h-screen')}>
+    <div className={cn('flex min-w-0 flex-1 flex-col bg-surface pb-bottom-nav md:pb-0', !includeSideNav && 'min-h-screen')}>
       {topBar ? (
         <TopAppBar
           title={topBar.title}
@@ -97,7 +97,7 @@ export function DashboardShell({
       <div
         data-testid="dashboard-shell-content"
         className={cn(
-          'mx-auto w-full flex-1 overflow-y-auto bg-surface px-4 py-6 pb-28 md:px-8 md:pb-12',
+          'mx-auto w-full flex-1 bg-surface px-4 py-6 md:px-8 md:pb-12',
           contentClassName ?? 'max-w-6xl',
         )}
       >

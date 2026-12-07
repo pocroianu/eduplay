@@ -149,7 +149,7 @@ export default async function TeacherHelpPage() {
           </div>
 
           <div className="border-b border-outline-variant bg-surface px-5 py-3">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant">{whatsNew}</p>
+            <p className="text-xs font-bold text-on-surface-variant">{whatsNew}</p>
             <p className="mt-1 text-sm font-semibold text-on-surface">{whatsNewCount}</p>
           </div>
 

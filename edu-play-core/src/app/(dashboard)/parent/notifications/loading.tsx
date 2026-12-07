@@ -27,7 +27,7 @@ export default function NotificationsLoading() {
 
       <div className="bg-surface p-6 lg:p-10">
         <div className="mx-auto max-w-7xl space-y-5 animate-pulse motion-reduce:animate-none">
-          <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+          <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-3">
                 <LoadingLine className="h-6 w-40" />
@@ -37,7 +37,7 @@ export default function NotificationsLoading() {
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+          <section className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
             {NOTIFICATION_ROWS.map((item) => (
               <div
                 key={item}

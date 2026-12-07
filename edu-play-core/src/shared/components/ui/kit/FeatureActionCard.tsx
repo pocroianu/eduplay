@@ -50,7 +50,7 @@ export function FeatureActionCard({
     <MantineCard component={Link} unstyled
       href={href}
       className={cn(
-        'group flex min-h-32 flex-col justify-between rounded-xl p-5 shadow-soft-sm transition-[background-color,box-shadow,color] duration-200 ease-standard hover:shadow-soft-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'group flex min-h-32 flex-col justify-between rounded-xl p-5 shadow-soft-sm lift-on-hover hover:shadow-soft-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         TONE_CLASS[tone],
         className,
       )}

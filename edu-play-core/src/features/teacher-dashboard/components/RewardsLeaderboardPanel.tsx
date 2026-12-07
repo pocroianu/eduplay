@@ -1,11 +1,10 @@
 'use client';
 
-import { Button, ThemeIcon } from '@mantine/core';
-import Link from 'next/link';
+import { ThemeIcon } from '@mantine/core';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
-import { BackgroundGlyph, DuoAvatar, DuoCard, RewardGlyph } from '@/shared/components/ui/kit';
+import { motion, useReducedMotion } from 'motion/react';
+import { Button as KitButton, BackgroundGlyph, DuoAvatar, DuoCard, RewardGlyph } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 import { ROUTES } from '@/shared/lib/constants';
 
@@ -53,7 +52,7 @@ function RankBadge({ index }: { index: number }) {
   const style = RANK_STYLES[index];
   if (!style) {
     return (
-      <span className="text-lg font-bold w-7 text-center text-on-surface-variant">
+      <span className="text-lg font-bold tabular-nums w-7 text-center text-on-surface-variant">
         #{index + 1}
       </span>
     );
@@ -114,7 +113,7 @@ function LeaderboardRow({
       <RankBadge index={index} />
       <LeaderboardAvatar entry={entry} />
       <span className="text-sm font-bold flex-1 truncate">{entry.fullName}</span>
-      <span className="text-sm font-bold text-on-surface-variant">{pointsLabel}</span>
+      <span className="text-sm font-bold tabular-nums text-on-surface-variant">{pointsLabel}</span>
     </motion.div>
   );
 }
@@ -168,27 +167,15 @@ export function RewardsLeaderboardPanel({
         )}
 
         {leaderboard.length > 0 && classId && (
-          <Button
-            component={Link}
+          <KitButton
             href={ROUTES.TEACHER.STUDENTS}
+            variant="secondary"
             fullWidth
-            radius="xl"
-            variant="subtle"
-            color="purple"
             className="mt-6"
-            leftSection={<Icon name="ChartBar" size="sm" weight="bold" aria-hidden />}
-            styles={{
-              root: {
-                minHeight: 44,
-                backgroundColor: 'var(--color-surface-container)',
-                color: 'var(--color-purple)',
-                fontSize: 'var(--text-body-sm)',
-                fontWeight: 700,
-              },
-            }}
           >
+            <Icon name="ChartBar" size="sm" weight="bold" aria-hidden />
             {t('classes.detail.leaderboard.viewAll')}
-          </Button>
+          </KitButton>
         )}
       </div>
     </DuoCard>

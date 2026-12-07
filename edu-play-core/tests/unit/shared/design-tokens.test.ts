@@ -5,21 +5,20 @@ import { describe, expect, it } from 'vitest';
 const globalsCss = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8');
 
 describe('global design tokens', () => {
-  it('uses the EduPlay token spine for standard surfaces', () => {
-    expect(globalsCss).toContain('--color-primary:       #4A3AD4;');
+  it('uses the EduPlay Juice token spine for standard surfaces', () => {
+    expect(globalsCss).toContain('--color-primary:       #00B578;');
     expect(globalsCss).toContain('--ep-purple-600: var(--color-primary);');
-    expect(globalsCss).toContain('--color-success-journal: #2F7A2F;');
-    expect(globalsCss).toContain('--font-body:    var(--font-lexend), "Lexend"');
+    expect(globalsCss).toContain('--color-success-journal: #166534;');
+    expect(globalsCss).toContain('--font-body:    var(--font-roboto), "Roboto"');
   });
 
-  it('keeps the primary spine purple instead of retired primary colors', () => {
-    expect(globalsCss).toContain('--color-fun-green:       #2F7A2F;');
+  it('keeps the primary spine on Juice emerald instead of retired primary colors', () => {
+    expect(globalsCss).toContain('--color-fun-green:       #00B578;');
     expect(globalsCss).not.toContain('--color-primary:       #22C55E;');
     expect(globalsCss).not.toContain('--color-primary:       #0E7C8C;');
     expect(globalsCss).not.toContain('--ep-teal-600: var(--color-primary);');
     expect(globalsCss).not.toContain('--font-body:    var(--font-baloo)');
-    expect(globalsCss).not.toContain('--font-baloo');
-    expect(globalsCss).not.toContain('font-baloo');
+    expect(globalsCss).not.toContain('--font-lexend');
   });
 });
 
@@ -74,8 +73,6 @@ describe('product design conformance', () => {
       'rounded-3xl',
       'backdrop-blur',
       'bg-gradient',
-      "type: 'spring'",
-      'type: "spring"',
       'springBouncy',
       'bounceIn',
       'shadow-2xl',

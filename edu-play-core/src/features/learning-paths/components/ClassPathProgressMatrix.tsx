@@ -14,6 +14,7 @@ import type {
 } from '../queries/get-class-path-progress';
 import type { StudentPathProgressStatus } from '../types';
 import { ProgressOverrideControl } from './ProgressOverrideControl';
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface ClassPathProgressMatrixProps {
   classId: string;
@@ -150,7 +151,7 @@ export function ClassPathProgressMatrix({
                 </p>
               </div>
               <Pill tone={hasProgress ? 'lime' : 'neutral'}>
-                {rows.length === 1 ? '1 elev' : `${rows.length} elevi`}
+                {formatCount(rows.length, RO_FORMS.student)}
               </Pill>
             </div>
 
@@ -160,7 +161,7 @@ export function ClassPathProgressMatrix({
                   Progresul clasei pentru {result.path.title}
                 </Table.Caption>
                 <Table.Thead>
-                  <Table.Tr className="text-xs font-bold uppercase text-on-surface-variant">
+                  <Table.Tr className="text-xs font-bold text-on-surface-variant">
                     <Table.Th scope="col" className="border-b-2 border-outline-variant px-4 py-3">
                       Elev
                     </Table.Th>
@@ -204,7 +205,7 @@ export function ClassPathProgressMatrix({
                         <Table.Td className="border-b border-outline-variant px-4 py-4">
                           <Pill tone={meta.tone}>{meta.label}</Pill>
                         </Table.Td>
-                        <Table.Td className="border-b border-outline-variant px-4 py-4 font-mono text-sm font-bold text-on-surface">
+                        <Table.Td className="border-b border-outline-variant px-4 py-4 tabular-nums text-sm font-bold text-on-surface">
                           {stepLabel(row.progress?.currentStepId, stepLabels)}
                         </Table.Td>
                         <Table.Td className="border-b border-outline-variant px-4 py-4 font-mono text-sm font-bold text-on-surface">

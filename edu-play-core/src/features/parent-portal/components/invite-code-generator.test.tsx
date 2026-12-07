@@ -47,7 +47,7 @@ describe('InviteCodeGenerator', () => {
     const generateButton = screen.getByRole('button', {
       name: /generează cod de invitare pentru ana/i,
     });
-    expect(generateButton).toHaveClass('mantine-Button-root');
+    expect(generateButton).toHaveAttribute('data-slot', 'button');
 
     await user.click(generateButton);
 

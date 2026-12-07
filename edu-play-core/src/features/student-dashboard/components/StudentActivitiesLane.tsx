@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
-import { Card } from '@/shared/components/ui/kit';
 import { ROUTES } from '@/shared/lib/constants/routes';
 
 export interface StudentActivityCard {
@@ -23,37 +22,30 @@ export function StudentActivitiesLane({
 }: StudentActivitiesLaneProps) {
   return (
     <section aria-labelledby="student-activities-heading">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div>
-          <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
-            Lucru de clasă
-          </p>
-          <h2
-            id="student-activities-heading"
-            className="mt-1 text-2xl font-semibold text-on-surface"
-          >
-            Activități
-          </h2>
-        </div>
-      </div>
+      <h2
+        id="student-activities-heading"
+        className="mb-2 font-headline text-[20px] font-bold text-on-surface"
+      >
+        Activități de clasă
+      </h2>
 
       {activities.length === 0 ? (
-        <Card className="border border-outline-variant bg-surface-container-lowest text-center">
+        <div className="rounded-clay bg-surface-container p-4">
           <p className="text-[18px] font-medium text-on-surface-variant">
             Nu ai activități creative de făcut acum.
           </p>
-        </Card>
+        </div>
       ) : (
-        <ul className="divide-y divide-outline-variant rounded-lg border border-outline-variant bg-surface-container-lowest shadow-soft-sm">
+        <ul className="flex flex-col gap-3">
           {activities.map((activity) => (
-            <li key={activity.id}>
+            <li key={activity.id} className="clay clay-press overflow-hidden bg-surface-container-lowest">
               <Link
                 href={ROUTES.STUDENT.ACTIVITY_PLAY(activity.id)}
-                className="flex min-h-16 items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-surface-container focus-ring"
+                className="flex min-h-16 items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-primary-wash focus-ring"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-primary shadow-soft-sm"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-deep"
                 >
                   <Icon name={activity.icon} weight="fill" />
                 </span>

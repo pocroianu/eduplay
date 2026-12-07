@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
 import { ParentDashboardContent } from './ParentDashboardContent'
 
-vi.mock('framer-motion', () => ({
+vi.mock('motion/react', () => ({
   motion: {
     create: (component: unknown) => component,
     div: ({ children, ...props }: React.ComponentProps<'div'>) => <div {...props}>{children}</div>,
@@ -61,7 +61,6 @@ const resources = {
           averageScore: 'Average Score',
         },
         familyShell: {
-          eyebrow: 'Family EduPlay',
           childrenHeading: 'Copiii mei',
           summary: 'Follow your children in a simple feed, similar to class messages.',
           threadsTitle: 'Family Threads',
@@ -84,18 +83,17 @@ describe('ParentDashboardContent', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Copiii mei', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Family EduPlay')).toBeInTheDocument()
+    expect(screen.queryByText('Family EduPlay')).not.toBeInTheDocument()
     expect(screen.getAllByText('Connected Children').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('Add Another Child')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family Threads' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family Feed' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'For Families' })).toBeInTheDocument()
     expect(screen.getByText('Recommendation')).toBeInTheDocument()
     const main = screen.getByTestId('parent-dashboard-surface')
     expect(main).toHaveClass('bg-surface')
 
     const dashboardShell = screen.getByTestId('parent-dashboard-shell')
-    expect(dashboardShell).toHaveClass('rounded-xl', 'bg-surface-container-lowest', 'shadow-soft-sm')
+    expect(dashboardShell).toHaveClass('grid', 'items-start')
     const overviewCards = screen.getAllByTestId('parent-overview-card')
     expect(overviewCards).toHaveLength(3)
     expect(overviewCards[0]).toHaveTextContent('Connected Children')
@@ -103,12 +101,11 @@ describe('ParentDashboardContent', () => {
       expect(card.textContent).not.toBe('')
     }
     const parentCards = [
-      screen.getByTestId('parent-action-card'),
       ...screen.getAllByTestId('parent-detail-card'),
     ]
     expect(parentCards.length).toBeGreaterThan(0)
     for (const card of parentCards) {
-      expect(card).toHaveClass('mantine-Card-root', 'rounded-xl', 'shadow-soft-sm')
+      expect(card).toHaveClass('rounded-xl', 'shadow-soft-sm')
     }
   })
 

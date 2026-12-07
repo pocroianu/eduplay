@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Notification } from "@mantine/core";
 import { MantineBoundary } from "./MantineBoundary";
 
@@ -122,7 +122,7 @@ const VARIANT_STYLE: Record<
 
     text: "text-on-surface",
 
-    iconBg: "bg-error-soft text-error",
+    iconBg: "bg-error-soft text-on-error-container",
 
     icon: "Warning",
 

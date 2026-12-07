@@ -1,114 +1,82 @@
-import { render, screen } from '@testing-library/react'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { GamePreviewCarousel } from './GamePreviewCarousel'
-import { HomePage } from './HomePage'
+import { HomePage } from './HomePage';
+
+const pushMock = vi.fn();
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: pushMock }),
+}));
 
 beforeAll(() => {
   class MockIntersectionObserver {
-    observe = vi.fn()
-    unobserve = vi.fn()
-    disconnect = vi.fn()
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
   }
 
   Object.defineProperty(window, 'IntersectionObserver', {
     configurable: true,
     writable: true,
     value: MockIntersectionObserver,
-  })
-})
+  });
+});
 
 describe('HomePage', () => {
-  it('renders EduPlay above-fold landing structure with Romanian copy', () => {
-    render(<HomePage />)
+  it('renders the Juice EduPlay landing hierarchy, class-code entry, and auth links', () => {
+    render(<HomePage />);
 
     expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Copiii învață jucându-se. Serios.',
-      }),
-    ).toHaveAttribute('aria-label', 'Copiii învață jucându-se. Serios.')
-    expect(screen.getByText('Creat pentru școli primare')).toBeInTheDocument()
-    expect(
-      screen.getByText('Jocuri sigure, progres vizibil și limba română corectă.'),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Vezi platforma' })).toHaveAttribute(
-      'href',
-      '/login',
-    )
-    expect(
-      screen.getAllByRole('link', {
-        name: 'Începe gratuit',
-      })[0],
-    ).toHaveAttribute('href', '/register')
-    expect(
-      screen.getAllByRole('link', {
-        name: 'Am deja cont',
-      })[0],
-    ).toHaveAttribute('href', '/login')
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Jocuri educaționale',
-      }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Începe într-un minut.',
-      }),
-    ).toHaveAttribute('aria-label', 'Începe într-un minut.')
-    expect(screen.getByRole('link', { name: 'Autentifică-te' })).toHaveAttribute('href', '/login')
-    expect(screen.getByText('Fără reclame și trackere')).toBeInTheDocument()
-    expect(screen.queryByText('100%')).not.toBeInTheDocument()
-    expect(screen.queryByText(/GDPR/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/săptămânal/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/testat/i)).not.toBeInTheDocument()
-    expect(screen.getByText(`© ${new Date().getFullYear()} EduPlay România`)).toBeInTheDocument()
-    expect(screen.getAllByText('Diacritice corecte').length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('link', { name: 'Începe gratuit' })[0]).toHaveClass(
-      'bg-primary',
-      'text-on-primary',
-    )
-    expect(screen.getByTestId('landing-final-cta-card')).toHaveClass(
-      'rounded-xl',
-      'bg-surface-container-lowest',
-      'shadow-soft',
-    )
-    expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
-  })
+      screen.getByRole('heading', { level: 1, name: /O platformă de jocuri distractive și educative/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Introdu codul clasei')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Joacă-te/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Creează cont/ })[0]).toHaveAttribute('href', '/register');
+    expect(screen.getAllByRole('link', { name: 'Intră în cont' })[0]).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: 'Sari la conținut' })).toHaveAttribute('href', '#continut');
+    expect(screen.getByText(`© ${new Date().getFullYear()} EduPlay România. Toate drepturile rezervate.`)).toBeInTheDocument();
+  });
 
-  it('orders landing sections like the EduPlay homepage flow', () => {
-    const { container } = render(<HomePage />)
+  it('routes student class-code submission to the student login page', () => {
+    pushMock.mockClear();
+    render(<HomePage />);
 
-    const text = container.textContent ?? ''
-    const learningLoopIndex = text.indexOf('EduPlay îi ține pe toți conectați la învățare.')
-    const evidenceIndex = text.indexOf('Sprijin pentru clasă, nu doar încă o aplicație.')
-    const finalCtaIndex = text.indexOf('Începe într-un minut.')
+    fireEvent.change(screen.getByLabelText('Introdu codul clasei'), { target: { value: 'ib-482' } });
+    fireEvent.click(screen.getByRole('button', { name: /Joacă-te/ }));
 
-    expect(learningLoopIndex).toBeGreaterThan(-1)
-    expect(evidenceIndex).toBeGreaterThan(learningLoopIndex)
-    expect(finalCtaIndex).toBeGreaterThan(evidenceIndex)
-  })
+    expect(pushMock).toHaveBeenCalledWith('/login/elev?classCode=IB-482');
+  });
 
-  it('renders landing audience cards on the modest white-card contract', () => {
-    render(<HomePage />)
+  it('switches class level tabs in the real-time progress preview panel', () => {
+    render(<HomePage />);
 
-    for (const role of ['teachers', 'students', 'families', 'admins']) {
-      const card = screen.getByTestId(`landing-audience-card-${role}`)
+    const gradinitaTab = screen.getByRole('tab', { name: 'Grădiniță' });
+    expect(gradinitaTab).toHaveAttribute('aria-selected', 'false');
+    fireEvent.click(gradinitaTab);
+    expect(gradinitaTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Forme și culori')).toBeInTheDocument();
+  });
 
-      expect(card).toHaveClass('rounded-xl', 'bg-surface-container-lowest', 'shadow-soft-sm')
-      expect(card).not.toHaveClass('rounded-2xl')
-    }
+  it('orders the landing sections: hero, games, classroom progress, curriculum', () => {
+    const { container } = render(<HomePage />);
+    const text = container.textContent ?? '';
 
-    expect(screen.getByTestId('landing-role-card')).toHaveClass('rounded-xl', 'bg-primary-wash')
-  })
+    const games = text.indexOf('O platformă de jocuri');
+    const progress = text.indexOf('Înțelege progresul clasei tale în timp real');
+    const curriculum = text.indexOf('Cursuri și lecții pentru');
 
-  it('labels the dashboard preview card as an illustration', () => {
-    render(<GamePreviewCarousel />)
+    expect(games).toBeGreaterThan(-1);
+    expect(progress).toBeGreaterThan(games);
+    expect(curriculum).toBeGreaterThan(progress);
+  });
 
-    expect(screen.getByText('Exemplu')).toBeInTheDocument()
-    expect(screen.queryByText('Live')).not.toBeInTheDocument()
-    expect(screen.getByText(/Exemplu de panou pentru o clasă/)).toBeInTheDocument()
-  })
-})
+  it('lets visitors play the inline 3-round mini-demo directly on the landing page', () => {
+    render(<HomePage />);
+
+    expect(screen.getByText('3 + 4 = ?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '7' }));
+    expect(screen.getByText('Scor: 10')).toBeInTheDocument();
+    expect(screen.getByText(/Care literă este vocală/)).toBeInTheDocument();
+  });
+});

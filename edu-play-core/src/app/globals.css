@@ -2,10 +2,37 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@custom-variant dark (&:is(.dark *));
+
+/* Clears the fixed mobile bottom nav (plus the device safe-area inset) so the
+   last row of page content is never covered. Pair with `md:pb-0`. */
+@utility pb-bottom-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+/* One hover answer for linked cards: lift 2px (transform only), settle on press.
+   Reduced motion rests. Pair with a card surface that already has its own shadow. */
+@utility lift-on-hover {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
   }
 }
 
@@ -17,11 +44,15 @@ html .mantine-focus-auto:focus-visible {
   outline-offset: 2px;
 }
 
-/* EduPlay design tokens. `static` keeps every token in the output even when no
-   utility uses it, because CSS modules and inline styles read them via var(). */
+/* EduPlay design tokens (Juice visual system). `static` keeps every token in the
+   output even when no utility uses it, because CSS modules and inline styles read
+   them via var(). Crisp white canvas (#FFFFFF), whisper well (#FAF8F8), butter yellow
+   (#FFF4B3 / #FFDC55), emerald green (#00B578), ink dark (#222222), Roboto. */
 @theme static {
     --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --text-display-sm: 1.5rem;
+    --text-display-sm--line-height: 1.2;
     --text-2xl: 1.75rem;
     --text-2xl--line-height: 1.2;
     --text-3xl: 2.125rem;
@@ -33,27 +64,35 @@ html .mantine-focus-auto:focus-visible {
     --radius-lg: 12px;
     --radius-xl: 16px;
     --radius-2xl: 20px;
+    --radius-clay: 22px;
     --radius-pill: 999px;
-    --default-font-family: var(--font-lexend), "Lexend", system-ui, sans-serif;
+    --default-font-family: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
     --default-mono-font-family: var(--font-mono);
-    --color-primary:       #4A3AD4;
+
+    /* Primary: EduPlay Juice emerald green (#00B578). */
+    --color-primary:       #00B578;
     --ep-purple-600: var(--color-primary);
-    --color-primary-dim: #3B2DB0;
-    --color-primary-deep: #261A7A;
-    --color-primary-soft: #E2DFFC;
-    --color-primary-wash: #F1EFFE;
+    --color-primary-dim: #009B65;
+    --color-primary-deep: #007A4F;
+    --color-primary-soft: #E6F7F0;
+    --color-primary-wash: #F2FBF7;
     --color-on-primary: #FFFFFF;
-    --color-gold: #FFB400;
-    --color-gold-dim: #D4A012;
-    --color-gold-deep: #7A5200;
-    --color-gold-soft: #FFF1CC;
-    --color-gold-wash: #FFFAE5;
-    --color-on-gold: #4A3700;
-    --color-blue: #1F6FB8;
-    --color-blue-dim: #3E8FD6;
-    --color-blue-deep: #0E3A57;
-    --color-blue-soft: #DAEAF7;
-    --color-blue-wash: #F4FAFB;
+
+    /* Secondary: warm butter yellow & sunny hero gold. Token names stay `gold` for compatibility. */
+    --color-gold: #FFDC55;
+    --color-gold-dim: #F4D03F;
+    --color-gold-deep: #7A5C00;
+    --color-gold-soft: #FFF4B3;
+    --color-gold-wash: #FFFBE6;
+    --color-on-gold: #202020;
+
+    /* Board sky blue (game cards & active path states). */
+    --color-blue: #4C9EF7;
+    --color-blue-dim: #32A1D8;
+    --color-blue-deep: #1D5CA8;
+    --color-blue-soft: #EAF3FF;
+    --color-blue-wash: #F4F9FF;
+
     --color-coral: #D63B3B;
     --color-coral-dim: #B83C3C;
     --color-coral-deep: #7A1F1F;
@@ -61,86 +100,119 @@ html .mantine-focus-auto:focus-visible {
     --color-coral-wash: #FFF1F1;
     --color-coral-bright: #FF6B6B;
     --color-on-coral: #FFFFFF;
-    --color-success: #3E8E2F;
-    --color-success-dim: #2F7A2F;
-    --color-success-deep: #1F4A1F;
-    --color-success-soft: #E9F2DF;
-    --color-success-journal: #2F7A2F;
+
+    --color-success: #42A544;
+    --color-success-dim: #338B35;
+    --color-success-deep: #1E6420;
+    --color-success-soft: #E8F6E8;
+    --color-success-journal: #166534;
     --color-on-success: #FFFFFF;
+
+    /* Legacy purple aliases keep pointing at primary. */
     --color-purple: var(--color-primary);
     --color-purple-dim: var(--color-primary-dim);
     --color-purple-deep: var(--color-primary-deep);
     --color-purple-soft: var(--color-primary-soft);
     --color-purple-wash: var(--color-primary-wash);
-    --color-pink: #FF7EB9;
-    --color-pink-dim: #E04F95;
-    --color-pink-deep: #8A2661;
-    --color-pink-soft: #FFE1EE;
-    --color-pink-wash: #FFF1F7;
+
+    /* Accent: playful board pink. */
+    --color-pink: #ECA8C7;
+    --color-pink-dim: #F88CC5;
+    --color-pink-deep: #8C2D5A;
+    --color-pink-soft: #FDF0F6;
+    --color-pink-wash: #FEF7FA;
+    --color-accent: var(--color-pink);
+    --color-accent-soft: var(--color-pink-soft);
+    --color-accent-deep: var(--color-pink-deep);
+    --color-on-accent: #202020;
+
+    /* Juice dark CTA & board tokens. */
+    --color-btn-dark: #222222;
+    --color-btn-dark-hover: #111111;
+    --color-board-yellow: #FDE036;
+    --color-board-blue: #4C9EF7;
+    --color-board-pink: #ECA8C7;
+
     --color-error: #DC2626;
-    --color-class-header: var(--color-primary-deep);
+    --color-class-header: #202020;
     --color-gold-container: var(--color-gold-soft);
     --color-gold-fixed: var(--color-gold);
     --color-warning: var(--color-gold-deep);
     --color-notification: var(--color-error);
-    --color-surface: #F5F7F8;
-    --color-surface-alt: #EEF3F5;
+
+    /* Surfaces: crisp white page ground, warm whisper-gray sidebar/wells (#FAF8F8), soft panel (#F7F6F7). */
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #FAF8F8;
+    --color-surface-kid: #FFFFFF;
     --color-surface-container-lowest: #FFFFFF;
-    --color-surface-container: #F3F7F8;
-    --color-surface-container-high: #EEF3F5;
-    --color-surface-hover: #E5E1E6;
-    --color-on-surface: #0E1B22;
-    --color-on-surface-variant: #455661;
-    --color-on-surface-muted: #7B8993;
-    --color-on-surface-faint: #ABB4BB;
-    --color-outline: #D3DBE0;
-    --color-outline-strong: #7D8D97;
-    --color-outline-variant: #E3E8EC;
-    --color-ink: #1F2937;
+    --color-surface-container: #FAF8F8;
+    --color-surface-container-high: #F7F6F7;
+    --color-surface-hover: #F2F2F2;
+    --color-on-surface: #202020;
+    --color-on-surface-variant: #666666;
+    --color-on-surface-muted: #666666;
+    --color-on-surface-faint: #999999;
+    --color-outline: #ECECEC;
+    --color-outline-strong: #CCCCCC;
+    --color-outline-variant: #ECECEC;
+    --color-ink: #111111;
+
     --color-vulpita-fur: #FF8C42;
     --color-vulpita-fur-light: #F89A5E;
     --color-vulpita-cream: #FFE1CC;
     --color-vulpita-mouth: #BC2C2C;
-    --color-status-done: #22C55E;
-    --color-status-active: #FFC93C;
-    --color-status-locked: #D1D5DB;
-    --font-display: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
-    --font-body:    var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
-    --shadow-soft-sm: 0 1px 3px rgba(14, 27, 34, 0.08), 0 1px 2px rgba(14, 27, 34, 0.04);
-    --shadow-soft: 0 4px 12px rgba(14, 27, 34, 0.08), 0 1px 2px rgba(14, 27, 34, 0.04);
+    --color-status-done: #42A544;
+    --color-status-active: #FFDC55;
+    --color-status-locked: #DCDCDC;
+
+    --font-display: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body:    var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Clean quiet elevation matching Juice's white-on-white + hairline border craft. */
+    --shadow-soft-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-soft-md: var(--shadow-soft);
-    --shadow-soft-lg: 0 16px 40px rgba(14, 27, 34, 0.12), 0 4px 10px rgba(14, 27, 34, 0.06);
-    --shadow-popover: 0 8px 24px rgba(14, 27, 34, 0.14), 0 2px 6px rgba(14, 27, 34, 0.06);
+    --shadow-soft-lg: 0 12px 32px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
     --shadow-modal: var(--shadow-soft-lg);
-    --shadow-inner-soft: inset 0 1px 3px color-mix(in srgb, var(--color-ink) 8%, transparent);
+    --shadow-inner-soft: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    /* Kid card elevation: crisp tactile lift without muddy blue-tint halos. */
+    --shadow-clay: 0 6px 18px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-clay-pressed: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    --border-clay: 2px;
+
     --ease-standard: var(--motion-ease-standard);
-    --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --t-base: 240ms;
+    --t-base: 220ms;
     --layout-max: 1440px;
     --nav-rail: 64px;
-    --nav-rail-wide: 240px;
+    --nav-rail-wide: 248px;
     --color-primary-container: var(--color-primary-soft);
     --color-secondary: var(--color-gold);
     --color-secondary-container: var(--color-gold-soft);
     --color-tertiary-container: var(--color-success-soft);
-    --color-fun-pink: #FF7EB9;
+    --color-fun-pink: #ECA8C7;
     --color-fun-purple: var(--color-primary);
-    --color-fun-green:       #2F7A2F;
+    --color-fun-green:       #00B578;
     --color-fun-yellow: var(--color-gold);
     --color-fun-orange: var(--color-coral);
-    --font-headline: var(--font-lexend), "Lexend", system-ui, sans-serif;
-    --font-lexend-fallback: var(--font-lexend), "Lexend", system-ui, sans-serif;
-    --gradient-celebration: linear-gradient(135deg, var(--color-status-active) 0%, var(--color-coral-bright) 50%, var(--color-pink) 100%);
+    --font-headline: var(--font-display);
+    --gradient-celebration: linear-gradient(135deg, var(--color-gold) 0%, var(--color-board-pink) 50%, var(--color-board-blue) 100%);
 }
 
 /* Values the previous compiled stylesheet baked into utilities but that had no
    token. Declared here so Tailwind keeps generating the same output. */
 @theme static {
-  /* EduPlay's weight scale is heavier than Tailwind's defaults. */
-  --font-weight-medium: 600;
+  /* EduPlay weight scale: calm, not shouty. Bold tops out at 700. */
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 800;
+  --font-weight-bold: 700;
+  /* Wide-tracked uppercase eyebrows read as shouting; keep the utilities but soften them. */
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.02em;
+  --tracking-widest: 0.03em;
   --font-label: var(--font-headline);
   --radius-kid-button: 18px;
   --text-body: 14px;
@@ -148,13 +220,98 @@ html .mantine-focus-auto:focus-visible {
   --text-title: 18px;
   --color-background: var(--color-surface);
   --color-on-background: var(--color-on-surface);
-  --color-error-container: #FECACA;
-  --color-error-soft: #FECACA;
+  --color-error-container: #FEE2E2;
+  --color-error-soft: #FEE2E2;
   --color-on-error: #FFFFFF;
-  --color-on-error-container: #8C1D1D;
+  --color-on-error-container: #991B1B;
   --color-on-primary-container: var(--color-primary-deep);
-  --color-on-secondary-container: #7A5200;
+  --color-on-secondary-container: var(--color-gold-deep);
   --color-on-tertiary-container: var(--color-primary-deep);
+}
+
+/* shadcn/ui variable layer, mapped onto EduPlay tokens (references, never copies).
+   Components copied from shadcn/Magic UI live in src/shared/components/ui/shadcn/.
+   Deliberate deviation: shadcn `accent` (a hover surface) is NOT exported to Tailwind,
+   because `bg-accent` already means EduPlay fun pink. In copied components replace
+   `bg-accent text-accent-foreground` with `bg-primary-soft text-primary-deep`. */
+:root {
+  --radius: 12px;
+  --background: var(--color-surface);
+  --foreground: var(--color-on-surface);
+  --card: var(--color-surface-container-lowest);
+  --card-foreground: var(--color-on-surface);
+  --popover: var(--color-surface-container-lowest);
+  --popover-foreground: var(--color-on-surface);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-gold);
+  --secondary-foreground: var(--color-on-gold);
+  --muted: var(--color-surface-container-high);
+  --muted-foreground: var(--color-on-surface-muted);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-primary-deep);
+  --destructive: var(--color-error);
+  --border: var(--color-outline);
+  --input: var(--color-outline-strong);
+  --ring: var(--color-primary);
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-gold);
+  --chart-3: var(--color-pink);
+  --chart-4: var(--color-success);
+  --chart-5: var(--color-blue);
+}
+
+/* `inline` makes utilities emit the var() reference directly. Names that already exist
+   as EduPlay tokens (primary, secondary, background) are intentionally not redefined. */
+@theme static inline {
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--color-on-error);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+/* Clay: soft 3D surface for KID routes (student, /login/elev, games shell, rewards).
+   Adults use plain flat-soft shadows (shadow-soft*) instead. */
+@utility clay {
+  border: var(--border-clay) solid var(--color-surface-container-lowest);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  transition: transform 200ms var(--ease-press), box-shadow 200ms var(--ease-press);
+}
+
+/* Standard buttons: settle 1px on press. Reduced motion rests. */
+@utility lift-press {
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      transform: translateY(1px);
+    }
+  }
+}
+
+/* Soft press for clay controls. Pair with `clay`. */
+@utility clay-press {
+  &:active {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-clay-pressed);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active { transform: none; }
+  }
 }
 
 /* Preflight + EduPlay base rules (kept from the previous stylesheet). */
@@ -322,8 +479,8 @@ body {
 }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 * {
@@ -344,28 +501,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 .type-display-xl {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 64px;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
 .type-display-lg {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 48px;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 .type-display-md {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 36px;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 .type-display-sm {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -407,16 +564,14 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   font-size: 12px;
   line-height: 1.3;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .type-label-sm {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .type-mono {
   font-family: var(--font-mono);
@@ -486,10 +641,6 @@ h1, h2, h3, h4, h5, h6 {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
-
-
-
-
 
   .ep-explore-card {
     position: relative;
@@ -638,5 +789,20 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--color-primary);
     background-color: var(--color-primary-wash);
     color: var(--color-primary);
+  }
+}
+
+@theme inline {
+  --animate-shine: shine var(--duration) infinite linear;
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;
+    }
+  50% {
+    background-position: 100% 100%;
+    }
+  to {
+    background-position: 0% 0%;
+    }
   }
 }

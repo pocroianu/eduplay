@@ -164,9 +164,13 @@ export type {
   BackgroundGlyphKind,
   BackgroundGlyphTone,
 } from './BackgroundGlyph';
-export { Vulpita } from './Vulpita';
+export { Pufi, Vulpita } from './Vulpita';
 export type { VulpitaProps, VulpitaMood, VulpitaBandana } from './Vulpita';
 export { RewardModal } from './RewardModal';
 export type { RewardModalProps, RewardItem, RewardTone } from './RewardModal';
 export type { DuoTooltipProps } from './DuoTooltip';
 export { MantineBoundary } from './MantineBoundary';
+export { TextLink } from './TextLink';
+export type { TextLinkProps } from './TextLink';
+export { EduPlayLogo } from './EduPlayLogo';
+export type { EduPlayLogoProps } from './EduPlayLogo';

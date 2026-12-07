@@ -71,6 +71,8 @@ export interface FilterSelectProps
   fullWidth?: boolean;
   icon?: IconName;
   inputId?: string;
+  /** Stack the label above the control instead of inline. */
+  stacked?: boolean;
   ariaDescribedBy?: string;
   invalid?: boolean;
 }
@@ -108,7 +110,8 @@ const varsResolver = createVarsResolver<FilterSelectFactory>(
       root: {
         '--filter-select-gap': getSpacing(gap),
         '--filter-select-radius': getRadius(radius),
-        '--filter-select-font-size': getFontSize(size),
+        // Adult controls share one 14px text size across xs-md; only lg/xl scale up.
+        '--filter-select-font-size': getFontSize(size === 'lg' || size === 'xl' ? size : 'sm'),
         '--filter-select-height': selectSize.height,
         '--filter-select-width': resolvedWidth,
       },
@@ -142,6 +145,7 @@ export const FilterSelect = factory<FilterSelectFactory>((_props) => {
     fullWidth,
     icon,
     inputId,
+    stacked,
     ariaDescribedBy,
     invalid,
     ...others
@@ -170,6 +174,8 @@ export const FilterSelect = factory<FilterSelectFactory>((_props) => {
     varsResolver,
   });
 
+  const inputStyles = getStyles('input');
+
   const handleOptionSubmit = (nextValue: string) => {
     const nextOption = options.find((option) => option.value === nextValue);
     if (!nextOption || nextOption.disabled) return;
@@ -183,6 +189,7 @@ export const FilterSelect = factory<FilterSelectFactory>((_props) => {
       ref={ref}
       {...getStyles('root')}
       data-full-width={fullWidth || undefined}
+      data-stacked={stacked || undefined}
       {...others}
     >
       {label ? (
@@ -219,7 +226,8 @@ export const FilterSelect = factory<FilterSelectFactory>((_props) => {
             leftSection={icon ? <Icon name={icon} size="sm" aria-hidden /> : undefined}
             rightSection={<Combobox.Chevron />}
             onClick={() => combobox.toggleDropdown()}
-            {...getStyles('input')}
+            classNames={{ input: inputStyles.className }}
+            styles={{ input: inputStyles.style }}
           >
             <span
               id={valueId}

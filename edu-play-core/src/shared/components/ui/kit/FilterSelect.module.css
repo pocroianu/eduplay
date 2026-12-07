@@ -19,11 +19,18 @@
   min-width: 0;
 }
 
+.root[data-stacked] {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  flex-direction: column;
+}
+
 .label {
   flex-shrink: 0;
   color: var(--color-on-surface-variant);
   font-size: var(--filter-select-font-size);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -35,7 +42,7 @@
   background: var(--color-surface);
   color: var(--color-on-surface);
   font-size: var(--filter-select-font-size);
-  font-weight: 700;
+  font-weight: 600;
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -67,7 +74,9 @@
 }
 
 .value[data-placeholder] {
-  color: var(--color-on-surface-variant);
+  /* Placeholder stays AA on the control background (muted token is 7:1 on white). */
+  color: var(--color-on-surface-muted);
+  font-weight: 500;
 }
 
 .dropdown {
@@ -88,13 +97,13 @@
 
 .option:hover,
 .option[data-combobox-active] {
-  background: var(--color-purple-soft);
-  color: var(--color-purple-deep);
+  background: var(--color-primary-wash);
+  color: var(--color-primary-deep);
 }
 
 .option[data-selected] {
-  background: var(--color-primary);
-  color: white;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-deep);
 }
 
 .optionLabel {

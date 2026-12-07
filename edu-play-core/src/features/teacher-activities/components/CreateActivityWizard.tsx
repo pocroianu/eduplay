@@ -149,7 +149,7 @@ function ActivitySourceCards({
   return (
     <section aria-label="Conținut activitate" className="grid gap-4 md:grid-cols-2">
       <CardButton
-        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm transition-colors hover:bg-primary-soft focus-ring"
+        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm lift-on-hover hover:bg-primary-soft focus-ring"
         onClick={onSelectUpload}
       >
         <span className="flex items-center gap-3 text-sm font-bold text-on-surface">
@@ -162,7 +162,7 @@ function ActivitySourceCards({
       </CardButton>
       <CardButton
         disabled={linkDisabled}
-        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm transition-colors hover:bg-primary-soft focus-ring disabled:opacity-60"
+        className="rounded-lg border border-outline bg-surface-container-lowest p-4 text-left shadow-soft-sm lift-on-hover hover:bg-primary-soft focus-ring disabled:opacity-60"
         onClick={onAddLink}
       >
         <span className="flex items-center gap-3 text-sm font-bold text-on-surface">
@@ -284,7 +284,7 @@ function InteractiveTypesSection({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="font-bold text-on-surface">{activityType.displayName}</h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
+                <p className="mt-1 text-xs font-semibold text-on-surface-variant">
                   {activityType.category ?? 'Interactiv'}
                 </p>
               </div>
@@ -375,7 +375,7 @@ function ResultBanner({
       role={savedActivityId ? 'status' : 'alert'}
       className={cn(
         'rounded-lg p-4 text-sm font-semibold leading-6',
-        savedActivityId ? 'bg-primary-soft text-primary-deep' : 'bg-error-soft text-error',
+        savedActivityId ? 'bg-primary-soft text-primary-deep' : 'bg-error-soft text-on-error-container',
       )}
     >
       {message}{' '}
@@ -409,7 +409,7 @@ function StudentPreview({
       className="sticky top-24 overflow-hidden rounded-xl border border-outline bg-surface-container-lowest p-0 shadow-soft-sm"
     >
       <div className="border-b border-outline bg-surface-container px-5 py-4">
-        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">Previzualizare elev</h2>
+        <h2 className="text-xs font-bold text-on-surface-variant">Previzualizare elev</h2>
       </div>
       <div className="space-y-4 p-5">
         <div className="rounded-xl border border-outline-variant bg-primary-soft p-4">

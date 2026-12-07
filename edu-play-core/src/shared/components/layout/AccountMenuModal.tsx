@@ -54,7 +54,7 @@ const avatarStyle: CSSProperties = {
   background: 'var(--color-surface-container)',
   border: '1px solid var(--color-outline-variant)',
   color: 'var(--color-primary-deep)',
-  fontWeight: 800,
+  fontWeight: 700,
 }
 
 function AccountMenuRow({ icon, label, onClick, tone = 'default' }: AccountMenuRowProps) {

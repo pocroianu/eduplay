@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { DuoCard, Pill } from '@/shared/components/ui/kit';
-import { Icon } from '@/shared/components/ui/Icon';
+import { StatBlock } from '@/shared/components/ui/kit';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
 import { cn } from '@/shared/lib/utils/cn';
 
@@ -15,9 +14,12 @@ export interface StatStripItem {
   value: ReactNode;
   /** Optional Phosphor icon name displayed in a soft badge. */
   icon?: IconName;
-  /** Optional supporting copy under the value. */
+  /**
+   * Supporting copy. Not rendered: admin stats stay as short as every other
+   * StatBlock row. Kept on the type so existing call sites keep compiling.
+   */
   hint?: ReactNode;
-  /** Optional delta pill (e.g. "+12 săptămâna asta"). */
+  /** Optional delta pill. Not rendered; kept for call-site compatibility. */
   delta?: {
     label: ReactNode;
     tone?: StatDeltaTone;
@@ -29,58 +31,37 @@ export interface StatStripProps {
   className?: string;
 }
 
-const DELTA_TONE: Record<StatDeltaTone, 'lime' | 'cream' | 'neutral'> = {
-  positive: 'lime',
-  negative: 'cream',
-  neutral: 'neutral',
+const COLUMNS_CLASS: Record<number, string> = {
+  1: 'lg:grid-cols-1',
+  2: 'lg:grid-cols-2',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
 };
 
 /**
- * Editorial density stat row. Composes Duo `DuoCard` + `Pill` from the kit;
- * lives in-place under `/admin` until a second consumer surface needs the
- * same layout.
- *
- * Auto-grids 1 / 2 / 4 columns at sm/md/lg so admins see the full strip on a
- * desk and a stacked column on tablets.
+ * Admin stat row built from the shared kit `StatBlock`, so admin metrics look
+ * identical to teacher and parent ones. Stacks on mobile, then one column per
+ * item (max four) from `lg`.
  */
 export function StatStrip({ items, className }: StatStripProps) {
   return (
     <section
       aria-label="Statistici"
       className={cn(
-        'grid gap-4 sm:grid-cols-2 lg:grid-cols-4',
+        'grid grid-cols-1 gap-4 sm:grid-cols-2',
+        COLUMNS_CLASS[Math.min(Math.max(items.length, 1), 4)],
         className,
       )}
     >
       {items.map((item) => (
-        <DuoCard key={item.key} className="flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-3">
-            <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-on-surface-variant">
-              {item.label}
-            </span>
-            {item.icon ? (
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-outline-variant/40 bg-surface-container text-on-surface"
-              >
-                <Icon name={item.icon} size="md" />
-              </span>
-            ) : null}
-          </div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-[30px] font-bold leading-none text-on-surface">
-              {item.value}
-            </span>
-            {item.delta ? (
-              <Pill tone={DELTA_TONE[item.delta.tone ?? 'neutral']}>
-                {item.delta.label}
-              </Pill>
-            ) : null}
-          </div>
-          {item.hint ? (
-            <p className="text-[13px] leading-[1.5] text-on-surface-variant">{item.hint}</p>
-          ) : null}
-        </DuoCard>
+        <StatBlock
+          key={item.key}
+          label={item.label}
+          value={item.value}
+          icon={item.icon ?? 'ListChecks'}
+          variant="primary"
+          className="h-full"
+        />
       ))}
     </section>
   );

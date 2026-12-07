@@ -66,7 +66,7 @@ describe('AssignmentsPageContent', () => {
     expect(screen.getByRole('heading', { name: 'Fructe' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Culori' })).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: /assignments\.view\.archived/ }))
+    fireEvent.click(screen.getByRole('button', { name: /assignments.filter.archived/ }))
     expect(screen.getByRole('heading', { name: 'Culori' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Fructe' })).not.toBeInTheDocument()
   })
@@ -85,7 +85,7 @@ describe('AssignmentsPageContent', () => {
     unarchiveMock.mockResolvedValue({ success: true })
     renderPage([row({ id: 'b', title: 'Culori', class_id: 'c1', archived_at: '2026-12-01T10:00:00.000Z' })])
 
-    fireEvent.click(screen.getByRole('button', { name: /assignments\.view\.archived/ }))
+    fireEvent.click(screen.getByRole('button', { name: /assignments.filter.archived/ }))
     fireEvent.click(screen.getByRole('button', { name: 'assignments.unarchive' }))
 
     expect(unarchiveMock).toHaveBeenCalledWith({ assignmentId: 'b', classId: 'c1' })

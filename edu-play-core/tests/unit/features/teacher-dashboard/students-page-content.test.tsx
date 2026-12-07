@@ -189,7 +189,7 @@ describe('StudentsPageContent', () => {
     expect(screen.getByRole('button', { name: 'Toți' })).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('uses Mantine-backed filter and search controls', () => {
+  it('uses the shared kit toolbar for filter and search controls', () => {
     render(
       <StudentsPageContent
         profile={profile}
@@ -198,10 +198,8 @@ describe('StudentsPageContent', () => {
       />,
     )
 
-    expect(screen.getByRole('group', { name: 'Filtrează elevi' })).toHaveClass(
-      'mantine-FilterChipGroup-root',
-    )
-    expect(screen.getByPlaceholderText('Caută elevi…')).toHaveClass('mantine-TextInput-input')
+    expect(screen.getByRole('group', { name: 'Filtrează elevi' })).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Caută elevi…')).toHaveClass('mantine-Input-input')
     expect(componentSource).not.toContain('<button')
     expect(componentSource).not.toContain('<input')
   })

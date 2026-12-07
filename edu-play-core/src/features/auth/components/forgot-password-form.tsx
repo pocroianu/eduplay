@@ -1,8 +1,7 @@
 'use client';
 
-import { Button as MantineButton } from '@mantine/core';
+import { Button as KitButton } from '@/shared/components/ui/kit';
 import { useState, useTransition } from 'react';
-import NextLink from 'next/link';
 import { useForm, type UseFormRegisterReturn, type UseFormReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSearchParams } from 'next/navigation';
@@ -157,9 +156,9 @@ function ForgotPasswordSuccess({
 
   return (
     <div className="flex flex-col gap-4" data-testid="success-message">
-      <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+      <div className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
         <div className="border-b border-outline-variant px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <p className="text-xs font-semibold text-on-surface-variant">
             {t('forgotPassword.form.success.label')}
           </p>
         </div>
@@ -194,19 +193,13 @@ function ForgotPasswordSuccessActions({ onResend }: { onResend: () => void }) {
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-      <MantineButton type="button" onClick={onResend} variant="outline" color="purple" size="sm">
+      <KitButton variant="secondary" onClick={onResend}>
         {t('forgotPassword.form.success.resend')}
-      </MantineButton>
-      <MantineButton
-        component={NextLink}
-        href={ROUTES.AUTH.LOGIN}
-        variant="subtle"
-        color="purple"
-        size="sm"
-        leftSection={<Icon name="ArrowLeft" size={16} aria-hidden />}
-      >
+      </KitButton>
+      <KitButton href={ROUTES.AUTH.LOGIN} variant="ghost">
+        <Icon name="ArrowLeft" size={16} aria-hidden />
         {t('forgotPassword.form.success.backToLogin')}
-      </MantineButton>
+      </KitButton>
     </div>
   );
 }
@@ -226,7 +219,7 @@ function ForgotPasswordServerError({ message }: { message: string }) {
     <div
       role="alert"
       data-testid="error-message"
-      className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-error"
+      className="flex items-center gap-2 rounded-md border border-error bg-error-soft p-3 text-sm font-medium text-on-error-container"
     >
       <Icon name="XCircle" aria-hidden />
       <span>{message}</span>
@@ -270,16 +263,15 @@ function ForgotPasswordSubmitRow({ isPending }: { isPending: boolean }) {
 
   return (
     <div className="flex justify-end border-t border-outline-variant pt-4">
-      <MantineButton
+      <KitButton
         type="submit"
         disabled={isPending}
         aria-busy={isPending || undefined}
         data-testid="submit-button"
-        color="purple"
         className="w-full sm:w-auto"
       >
         {isPending ? t('forgotPassword.form.submitting') : t('forgotPassword.form.submit')}
-      </MantineButton>
+      </KitButton>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
  * Shared interaction baseline for EduPlay cards and controls.
  * Keep these values centralized so card, link, and button hover behavior stays
 
- * reusable: colour/highlight changes, no hover lift transform.
+ * reusable: colour/highlight changes plus the shared 2px `lift-on-hover` for linked cards.
  */
 
 export const EASING_CLASS = 'motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)]';
@@ -16,7 +16,7 @@ export const HOVER_HIGHLIGHT_TRIGGER_CLASS =
 
 export const SURFACE_INTERACTION_CLASS =
 
-  `group relative overflow-hidden motion-safe:transition-colors motion-safe:duration-150 ${EASING_CLASS} ${HOVER_HIGHLIGHT_TRIGGER_CLASS} motion-reduce:transition-none`;
+  `group relative overflow-hidden lift-on-hover motion-reduce:transition-none ${HOVER_HIGHLIGHT_TRIGGER_CLASS}`;
 
 export const HOVER_HIGHLIGHT_CLASS =
 

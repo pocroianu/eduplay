@@ -96,11 +96,9 @@ const EMPTY_FILTERS: QueryFilters = {
 const queryFilterStyles = {
   label: {
     color: 'var(--color-on-surface-variant)',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    letterSpacing: '0.16em',
     marginBottom: 4,
-    textTransform: 'uppercase' as const,
   },
   input: {
     backgroundColor: 'var(--color-surface-container-lowest)',
@@ -355,7 +353,7 @@ export function AdminAuditTable({
         }
       />
 
-      <div className="grid gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-outline bg-surface-container-lowest p-4 sm:grid-cols-2 lg:grid-cols-4">
         <TextInput
           type="date"
           label="De la"

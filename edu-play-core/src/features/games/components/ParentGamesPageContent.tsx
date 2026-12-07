@@ -1,11 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@mantine/core'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
-import { FilterSelect } from '@/shared/components/ui/kit'
+import {
+  Button,
+  Card,
+  EmptyState,
+  FilterSelect,
+  PageHeader,
+  StatBlock,
+} from '@/shared/components/ui/kit'
 import { staggerContainer, staggerItem } from '@/config/animations'
 import { ROUTES } from '@/shared/lib/constants'
 import {
@@ -16,6 +21,7 @@ import {
   type GameStatus,
   type GameWithProgress,
 } from '../types'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 
 interface ChildProgress {
   id: string
@@ -81,118 +87,58 @@ export function ParentGamesPageContent({
   }
 
   return (
-    <div className="space-y-12">
-      {/* Header */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex-1">
-          <h2 className="text-2xl font-bold mb-1">
-            Progresul la Jocuri
-          </h2>
-          <p className="text-on-surface-variant">
-            Urmărește progresul copilului tău și joacă orice activitate din bibliotecă
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Progresul la jocuri"
+        description="Urmărește progresul copilului tău și joacă orice activitate din bibliotecă"
+        actions={
+          childProgress.length > 1 ? (
+            <FilterSelect
+              ariaLabel="Selectează copilul"
+              className="w-full md:w-64"
+              width="100%"
+              value={selectedChildId}
+              onChange={setSelectedChildId}
+              options={childProgress.map((child) => ({
+                value: child.id,
+                label: child.name,
+              }))}
+              size="sm"
+              radius="md"
+            />
+          ) : null
+        }
+      />
+
+      {selectedChild ? (
+        <section aria-label={selectedChild.name} className="flex flex-col gap-3">
+          <p className="text-sm text-on-surface-variant">
+            <span className="font-bold text-on-surface">{selectedChild.name}</span>
+            {' · '}
+            {formatCount(gamesWithProgress.length, RO_FORMS.game)}{' '}
+            {gamesWithProgress.length === 1 ? 'disponibil' : 'disponibile'}
           </p>
-        </div>
-
-        {/* Child Selector */}
-        {childProgress.length > 1 && (
-          <FilterSelect
-            ariaLabel="Selectează copilul"
-            fullWidth
-            className="shrink-0 md:w-[250px] md:max-w-[250px]"
-            width="100%"
-            value={selectedChildId}
-            onChange={setSelectedChildId}
-            options={childProgress.map((child) => ({
-              value: child.id,
-              label: child.name,
-            }))}
-            size="md"
-            radius="md"
-          />
-        )}
-      </div>
-
-      {/* Selected Child Info */}
-      {selectedChild && (
-        <div className="bg-surface-container-lowest border border-outline-variant shadow-soft-sm rounded-xl p-6">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl font-bold shrink-0">
-              {selectedChild.name.charAt(0).toUpperCase()}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-bold text-lg">
-                {selectedChild.name}
-              </p>
-              <p className="text-on-surface-variant text-sm">
-                {gamesWithProgress.length} jocuri disponibile
-              </p>
-            </div>
-
-            {/* Stats */}
-            <div className="flex flex-wrap gap-4 md:gap-6 justify-start lg:justify-end flex-1 w-full" style={{ flexBasis: '320px' }}>
-              <div className="text-center min-w-[88px]">
-                <div className="flex items-center justify-center gap-1 mb-1">
-                  <Icon name="Trophy" size={18} className="text-primary" />
-                  <span className="font-bold text-2xl">
-                    {completedGames}
-                  </span>
-                </div>
-                <span className="text-xs text-on-surface-variant">
-                  Completate
-                </span>
-              </div>
-              <div className="text-center min-w-[88px]">
-                <div className="flex items-center justify-center gap-1 mb-1">
-                  <Icon name="GameController" size={18} className="text-primary" />
-                  <span className="font-bold text-2xl">
-                    {inProgressGames}
-                  </span>
-                </div>
-                <span className="text-xs text-on-surface-variant">
-                  În progres
-                </span>
-              </div>
-              <div className="text-center min-w-[88px]">
-                <div className="flex items-center justify-center gap-1 mb-1">
-                  <Icon name="Clock" size={18} className="text-on-surface-variant" />
-                  <span className="font-bold text-2xl">
-                    {formatTime(totalPlayTime)}
-                  </span>
-                </div>
-                <span className="text-xs text-on-surface-variant">
-                  Timp jucat
-                </span>
-              </div>
-              <div className="text-center min-w-[88px]">
-                <div className="flex items-center justify-center gap-1 mb-1">
-                  <Icon name="Star" size={18} className="text-gold" />
-                  <span className="font-bold text-2xl">
-                    {averageScore}%
-                  </span>
-                </div>
-                <span className="text-xs text-on-surface-variant">
-                  Scor mediu
-                </span>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatBlock label="Completate" value={completedGames} icon="Trophy" variant="primary" className="h-full" />
+            <StatBlock label="În progres" value={inProgressGames} icon="GameController" variant="primary" className="h-full" />
+            <StatBlock label="Timp jucat" value={formatTime(totalPlayTime)} icon="Clock" variant="primary" className="h-full" />
+            <StatBlock label="Scor mediu" value={`${averageScore}%`} icon="Star" variant="secondary" className="h-full" />
           </div>
-        </div>
-      )}
+        </section>
+      ) : null}
 
-      {/* Games Grid */}
       {gamesWithProgress.length === 0 ? (
-        <div className="bg-surface-container-lowest border border-outline-variant shadow-soft-sm flex flex-col items-center justify-center rounded-xl py-16">
-          <Icon name="GameController" size={64} className="text-outline-variant mb-4" />
-          <h3 className="text-lg font-semibold text-on-surface-variant mb-2">
-            Nu există jocuri disponibile
-          </h3>
-          <p className="text-on-surface-variant">
-            Jocurile vor apărea aici când sunt publicate în bibliotecă
-          </p>
-        </div>
+        <Card>
+          <EmptyState
+            icon="GameController"
+            title="Nu există jocuri disponibile"
+            description="Jocurile vor apărea aici când sunt publicate în bibliotecă."
+            className="py-10"
+          />
+        </Card>
       ) : (
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           variants={staggerContainer}
           initial="initial"
           animate="animate"
@@ -341,7 +287,7 @@ function ProgressStats({ progress }: { progress: GameProgress }) {
           <span>{Math.floor(progress.time_spent / 60)}m jucat</span>
         </div>
       ) : null}
-      {progress.attempts ? <span>{progress.attempts} încercări</span> : null}
+      {progress.attempts ? <span>{formatCount(progress.attempts, RO_FORMS.attempt)}</span> : null}
     </div>
   )
 }
@@ -355,7 +301,7 @@ function GameProgressDetails({
 }: GameProgressDetailsProps) {
   if (!hasStarted(progress)) {
     return (
-      <p className="text-xs text-on-surface-variant text-center py-2">
+      <p className="text-sm text-on-surface-variant">
         Încă nu a jucat acest joc
       </p>
     )
@@ -373,20 +319,12 @@ function GameProgressDetails({
 function ParentGameLaunchButton({ game }: { game: GameWithProgress }) {
   return (
     <Button
-      component={Link}
       href={game.launchHref ?? ROUTES.PLAY.ACTIVITY(game.id)}
-      color="purple"
       fullWidth
-      h={44}
-      mt="md"
-      radius="md"
-      rightSection={<Icon name="Play" size={16} weight="fill" />}
-      classNames={{
-        root: 'text-on-primary hover:bg-primary-dim',
-        label: 'text-sm font-bold',
-      }}
+      className="mt-4 gap-2"
     >
       Joacă
+      <Icon name="Play" size={16} weight="fill" aria-hidden />
     </Button>
   )
 }
@@ -399,12 +337,12 @@ function ParentGameCard({ game, index }: ParentGameCardProps) {
     <motion.div
       variants={staggerItem}
       custom={index}
-      className="bg-surface-container-lowest border border-outline-variant shadow-soft-sm overflow-hidden rounded-xl"
+      className="flex h-full flex-col overflow-hidden rounded-xl border border-outline bg-surface-container-lowest shadow-soft-sm"
     >
       <ParentGameCardHeader categoryConfig={categoryConfig} status={status} />
 
-      <div className="p-4">
-        <p className="font-bold text-sm truncate mb-2">
+      <div className="flex flex-1 flex-col p-4">
+        <p className="mb-2 truncate text-sm font-bold text-on-surface">
           {game.title}
         </p>
 
@@ -415,7 +353,9 @@ function ParentGameCard({ game, index }: ParentGameCardProps) {
         <GameProgressDetails
           progress={game.progress}
         />
-        <ParentGameLaunchButton game={game} />
+        <div className="mt-auto">
+          <ParentGameLaunchButton game={game} />
+        </div>
       </div>
     </motion.div>
   )

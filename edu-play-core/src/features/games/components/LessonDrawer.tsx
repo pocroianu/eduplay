@@ -1,7 +1,7 @@
 "use client";
 
 import { Drawer } from "@mantine/core";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/shared/components/ui/Icon";
 import { MantineBoundary } from "@/shared/components/ui/kit";
@@ -111,7 +111,7 @@ export function LessonDrawer({
                     />
                   </div>
                   <div>
-                    <span className="text-base font-semibold uppercase text-on-surface-variant">
+                    <span className="text-base font-semibold text-on-surface-variant">
                       {theme.coach}
                     </span>
                     <p className="text-base font-medium">{helperText}</p>

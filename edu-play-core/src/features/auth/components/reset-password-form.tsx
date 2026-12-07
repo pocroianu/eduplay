@@ -69,7 +69,7 @@ export function ResetPasswordForm() {
         <div
           role="alert"
           data-testid="error-message"
-          className="flex items-start gap-2 p-3 rounded-2xl bg-error-soft text-error text-sm font-medium"
+          className="flex items-start gap-2 p-3 rounded-2xl bg-error-soft text-on-error-container text-sm font-medium"
         >
           <Icon name="XCircle" className="flex-shrink-0" aria-hidden />
           <div className="flex flex-col">

@@ -23,7 +23,7 @@ export default function ParentChildPortfolioError({
             <Icon name="WarningCircle" size="lg" aria-hidden />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant">
+            <p className="text-xs font-bold text-on-surface-variant">
               Portofoliu
             </p>
             <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface">

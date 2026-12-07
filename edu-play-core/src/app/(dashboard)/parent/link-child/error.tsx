@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@mantine/core';
+import { Button } from '@/shared/components/ui/kit';
 import { Icon } from '@/shared/components/ui/Icon';
 
 interface ErrorProps {
@@ -27,15 +27,7 @@ export default function ParentLinkChildError({ reset }: ErrorProps) {
               <p className="text-on-surface-variant text-sm">
                 Nu am putut încărca pagina de conectare. Încearcă din nou.
               </p>
-              <Button
-                color="purple"
-                radius="xl"
-                classNames={{
-                  root: 'px-4 text-on-primary',
-                  label: 'text-sm font-medium',
-                }}
-                onClick={reset}
-              >
+              <Button onClick={reset}>
                 Încearcă din nou
               </Button>
             </div>

@@ -26,18 +26,20 @@ describe('TeacherLibraryContent', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders unavailable library filters as static Mantine badges', () => {
+  it('does not render placeholder filters that do nothing', () => {
     renderContent();
 
-    expect(screen.getByText('Toate clasele')).toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /toate clasele/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /toate subiectele/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /toate limbile/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText('Toate clasele')).not.toBeInTheDocument();
+    expect(screen.queryByText('Toate subiectele')).not.toBeInTheDocument();
+    expect(screen.queryByText('Toate limbile')).not.toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Caută' })).toBeInTheDocument();
+  });
+
+  it('shows a calm empty state for recent activities and collections', () => {
+    renderContent();
+
+    expect(screen.getByText('Nu ai încă activități create')).toBeInTheDocument();
+    expect(screen.getByText('Colecțiile vin în curând')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '0 activități fără colecție' })).toBeInTheDocument();
   });
 });

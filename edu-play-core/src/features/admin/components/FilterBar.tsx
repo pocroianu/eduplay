@@ -35,10 +35,10 @@ export interface FilterBarProps<TValue extends string = string> {
 
 const searchInputStyles = {
   input: {
-    backgroundColor: 'var(--color-surface)',
+    backgroundColor: 'var(--color-surface-container-lowest)',
     borderColor: 'var(--color-outline-variant)',
     color: 'var(--color-on-surface)',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 600,
     minHeight: 44,
   },
@@ -49,7 +49,7 @@ const searchInputStyles = {
  *
  * Per the EDU-134 scope note, this does NOT expose a "density" prop — admin
  * editorial density is encoded directly into the layout (compact spacing,
- * 13px input text, side-by-side chips and search). If a teacher/parent
+ * 14px input text, side-by-side chips and search). If a teacher/parent
  * surface needs the same affordance with different spacing, it should ship
  * its own composition rather than parameterising this one.
  */
@@ -67,7 +67,7 @@ export function FilterBar<TValue extends string = string>({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-4 lg:flex-row lg:items-center lg:justify-between',
+        'flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between',
         className,
       )}
     >
@@ -95,7 +95,7 @@ export function FilterBar<TValue extends string = string>({
             }))}
             value={activeChip ?? ''}
             onChange={(value) => onChipChange?.(value as TValue)}
-            size="xs"
+            size="sm"
           />
         ) : null}
         {trailing}

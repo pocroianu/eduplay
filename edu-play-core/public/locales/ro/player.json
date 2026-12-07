@@ -68,8 +68,8 @@
     "close": "Închide"
   },
   "coach": {
-    "open": "Sfaturi de la Vulpița",
-    "byline": "Sfat de la Vulpița:"
+    "open": "Sfaturi de la Pufi",
+    "byline": "Sfat de la Pufi:"
   },
   "helper": {
     "fresh": "Începe fără grabă. Jocul îți va arăta pe parcurs ce este important.",
@@ -94,7 +94,7 @@
   },
   "emptyState": {
     "title": "Aproape gata!",
-    "subtitle": "Acest joc este încă în pregătire. Vulpița îl pregătește cu grijă.",
+    "subtitle": "Acest joc este încă în pregătire. Pufi îl pregătește cu grijă.",
     "coachQuote": "„Între timp, alege alt joc din colecție — sunt multe aventuri care te așteaptă!”"
   },
   "themes": {

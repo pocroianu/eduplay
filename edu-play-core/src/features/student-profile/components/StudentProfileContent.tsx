@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { Progress, Radio, Switch } from "@mantine/core";
 import {
   Button,
-  Card,
   ConfirmDialog,
   MantineBoundary,
   ToastProvider,
@@ -133,7 +132,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
 
   return (
     <div className="space-y-8 bg-surface md:space-y-10">
-      <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+      <div className="clay bg-surface-container-lowest overflow-hidden p-0">
         <div className="flex flex-col gap-5 p-5 md:flex-row md:items-center md:p-6">
           <div className="relative shrink-0">
             <div className="h-24 w-24 overflow-hidden rounded-lg border border-outline-variant bg-surface-container md:h-28 md:w-28">
@@ -146,16 +145,16 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
                 priority
               />
             </div>
-            <span className="absolute -bottom-2 -right-2 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-base font-semibold text-on-surface shadow-soft-sm">
+            <span className="absolute -bottom-2 -right-2 clay bg-surface-container-lowest px-2.5 py-1 text-base font-semibold text-on-surface shadow-soft-sm">
               Nivel {profile.stats.level}
             </span>
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+            <p className="text-base font-semibold text-on-surface-variant">
               {stageLabel}
             </p>
-            <h1 className="mt-1 text-3xl font-semibold text-on-surface md:text-4xl">
+            <h1 className="mt-1 text-3xl font-headline font-bold text-on-surface md:text-4xl">
               {firstName}
             </h1>
             <p className="mt-2 text-[18px] text-on-surface-variant">
@@ -202,16 +201,15 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
             Schimbă avatarul
           </Button>
         </div>
-      </Card>
+      </div>
 
       <section aria-labelledby="profile-rezumat-heading" className="space-y-3">
         <SectionTitle
           id="profile-rezumat-heading"
-          eyebrow="Rezumat"
           title="Progresul tău"
           description="Câte progrese ai făcut până acum"
         />
-        <Card className="grid grid-cols-1 divide-y divide-outline-variant border border-outline-variant bg-surface-container-lowest p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
+        <div className="clay bg-surface-container-lowest grid grid-cols-1 divide-y divide-outline-variant/60 p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
           <SummaryCell
             icon="GameController"
             label="Jocuri jucate"
@@ -232,17 +230,16 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
             label="Nivel actual"
             value={profile.stats.level}
           />
-        </Card>
+        </div>
       </section>
 
       <section aria-labelledby="profile-setari-heading" className="space-y-3">
         <SectionTitle
           id="profile-setari-heading"
-          eyebrow="Setări"
           title="Preferințe"
           description="Personalizează cum arată și sună aplicația"
         />
-        <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+        <div className="clay bg-surface-container-lowest overflow-hidden p-0">
           <ToggleRow
             label="Sunete"
             description="Efecte sonore în jocuri și pe ecranul de premii"
@@ -272,7 +269,7 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
           />
           <Divider />
           <LanguageRow />
-        </Card>
+        </div>
       </section>
 
       <section
@@ -281,11 +278,10 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
       >
         <SectionTitle
           id="profile-securitate-heading"
-          eyebrow="Securitate"
           title="Cont"
           description="PIN-ul tău și ieșirea din cont"
         />
-        <Card className="overflow-hidden border border-outline-variant bg-surface-container-lowest p-0">
+        <div className="clay bg-surface-container-lowest overflow-hidden p-0">
           <SecurityRow
             icon="Key"
             title="Schimbă PIN-ul"
@@ -301,8 +297,8 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
                 <Icon name="SignOut" size={22} />
               </span>
               <div>
-                <p className="text-[18px] font-semibold text-error">
-                  Deconectează-mă
+                <p className="text-[18px] font-semibold text-on-surface">
+                  Ieșire din cont
                 </p>
                 <p className="text-base text-on-surface-variant">
                   Vei reveni la ecranul de conectare.
@@ -315,12 +311,12 @@ function StudentProfileBody({ profile }: StudentProfileContentProps) {
               size="lg"
               onClick={() => setLogoutOpen(true)}
               data-testid="open-logout"
-              className="h-16 text-error hover:bg-error-container/20 hover:text-error"
+              className="h-16 border border-error text-error hover:bg-error-container/20 hover:text-error"
             >
               Deconectează-mă
             </Button>
           </div>
-        </Card>
+        </div>
       </section>
 
       <AvatarPickerDialog
@@ -371,18 +367,14 @@ function Divider() {
 
 interface SectionTitleProps {
   id: string;
-  eyebrow: string;
   title: string;
   description: string;
 }
 
-function SectionTitle({ id, eyebrow, title, description }: SectionTitleProps) {
+function SectionTitle({ id, title, description }: SectionTitleProps) {
   return (
     <div>
-      <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
-        {eyebrow}
-      </p>
-      <h2 id={id} className="mt-1 text-2xl font-semibold text-on-surface">
+      <h2 id={id} className="text-2xl font-headline font-bold text-on-surface">
         {title}
       </h2>
       <p className="mt-1 text-[18px] text-on-surface-variant">{description}</p>
@@ -481,37 +473,40 @@ function ThemeRow({ value, onChange, disabled }: ThemeRowProps) {
         value={value}
         onChange={(next) => onChange(next as ThemeMode)}
         aria-label="Temă"
-        className="grid grid-cols-3 gap-2"
       >
+        <div className="grid grid-cols-3 gap-3">
         {THEME_OPTIONS.map((option) => {
           const isActive = option.value === value;
           return (
             <Radio
               key={option.value}
               value={option.value}
+              size="lg"
               disabled={disabled}
               data-testid={option.value}
               label={
-                <span className="flex min-h-16 flex-col items-center justify-center gap-2 text-base font-bold">
-                  <Icon name={option.icon} size={24} />
+                <span className="flex min-h-24 w-full flex-col items-center justify-center gap-2 text-[18px] font-bold">
+                  <Icon name={option.icon} size={32} weight="fill" />
                   {option.label}
                 </span>
               }
               className={cn(
-                "w-full rounded-lg border px-3 py-3 transition-colors duration-150",
+                "clay clay-press w-full rounded-clay border-2 px-2 py-3 transition-colors duration-150",
                 "focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
                 isActive
-                  ? "border-primary bg-primary-container/40 text-on-primary-container"
-                  : "border-outline-variant bg-surface-container text-on-surface hover:border-primary",
+                  ? "border-primary bg-primary-soft text-primary-deep"
+                  : "border-transparent bg-surface-container-lowest text-on-surface hover:border-primary",
                 disabled && "opacity-60",
               )}
               classNames={{
-                body: "flex items-center gap-2",
-                label: "flex-1 p-0",
+                body: "block",
+                inner: "sr-only",
+                label: "block w-full cursor-pointer p-0 text-center",
               }}
             />
           );
         })}
+        </div>
       </Radio.Group>
     </div>
   );

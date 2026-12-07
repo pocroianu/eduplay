@@ -11,7 +11,7 @@ const SHORTCUT_ROUTES = [
 ] as const
 
 /**
- * Three quick navigation shortcuts under the activity feed. Routes to the
+ * Three quick navigation shortcuts beside the activity feed. Routes to the
  * users, feature-flags, and privacy admin surfaces. Copy comes from the
  * shared `ADMIN_OVERVIEW_PANELS.quickShortcuts.items` tuple — the order
  * matches `SHORTCUT_ROUTES` so we don't drift between copy and href.
@@ -20,11 +20,11 @@ export function AdminQuickShortcuts() {
   const copy = ADMIN_OVERVIEW_PANELS.quickShortcuts
 
   return (
-    <Card padding="md" className="flex flex-col gap-4">
-      <h2 className="font-headline text-lg font-bold text-on-surface">
+    <Card padding="sm" className="flex flex-col gap-2">
+      <h2 className="px-2 pt-1 font-headline text-lg font-bold text-on-surface">
         {copy.title}
       </h2>
-      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="list">
+      <ul className="flex flex-col" role="list">
         {copy.items.map((item, index) => {
           const route = SHORTCUT_ROUTES[index]
           if (!route) return null
@@ -32,16 +32,19 @@ export function AdminQuickShortcuts() {
             <li key={route.href}>
               <Link
                 href={route.href}
-                className="flex h-full flex-col gap-2 rounded-2xl bg-surface-container/60 p-4 transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="focus-ring flex min-h-14 items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface-container"
               >
                 <span
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-deep"
                   aria-hidden="true"
                 >
                   <Icon name={route.icon} size={20} />
                 </span>
-                <span className="text-sm font-bold text-on-surface">{item.label}</span>
-                <span className="text-xs text-on-surface-variant">{item.helper}</span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-sm font-bold text-on-surface">{item.label}</span>
+                  <span className="text-xs text-on-surface-variant">{item.helper}</span>
+                </span>
+                <Icon name="CaretRight" size={16} className="text-outline" aria-hidden />
               </Link>
             </li>
           )

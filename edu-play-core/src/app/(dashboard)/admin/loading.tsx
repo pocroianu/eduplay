@@ -13,7 +13,7 @@ export default function AdminOverviewLoading() {
         Se încarcă panoul de administrare.
       </p>
 
-      <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+      <section className="rounded-xl border border-outline bg-surface-container-lowest p-5">
         <div className="space-y-2">
           <Skeleton label={ADMIN_OVERVIEW_LOADING.panelSkeletonLabel} className="h-3 w-36" />
           <Skeleton label={ADMIN_OVERVIEW_LOADING.panelSkeletonLabel} className="h-7 w-64 max-w-full" />
@@ -25,7 +25,7 @@ export default function AdminOverviewLoading() {
         {Array.from({ length: 4 }).map((_, item) => (
           <div
             key={item}
-            className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4"
+            className="rounded-xl border border-outline bg-surface-container-lowest p-4"
           >
             <div className="space-y-3">
               <Skeleton label={ADMIN_OVERVIEW_LOADING.statSkeletonLabel} className="h-4 w-24" />
@@ -37,7 +37,7 @@ export default function AdminOverviewLoading() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.72fr_320px]">
-        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <section className="rounded-xl border border-outline bg-surface-container-lowest">
           <div className="border-b border-outline-variant p-4">
             <Skeleton label={ADMIN_OVERVIEW_LOADING.feedSkeletonLabel} className="h-5 w-40" />
           </div>
@@ -56,7 +56,7 @@ export default function AdminOverviewLoading() {
           {[0, 1].map((item) => (
             <section
               key={item}
-              className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4"
+              className="rounded-xl border border-outline bg-surface-container-lowest p-4"
             >
               <div className="space-y-3">
                 <Skeleton label={ADMIN_OVERVIEW_LOADING.panelSkeletonLabel} className="h-5 w-32" />

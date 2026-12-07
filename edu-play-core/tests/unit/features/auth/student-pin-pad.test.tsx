@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockStudentLogin = vi.fn();
 
-vi.mock('framer-motion', () => {
+vi.mock('motion/react', () => {
   type AnyProps = Record<string, unknown> & { children?: React.ReactNode };
   const factory = (tag: keyof React.JSX.IntrinsicElements) => {
     const MotionComponent = ({ children, ...props }: AnyProps) => {

@@ -41,7 +41,7 @@ export function ChildConsentSection({
   return (
     <section
       aria-labelledby="child-consents-heading"
-      className="space-y-5 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-soft-sm sm:p-6"
+      className="space-y-5 rounded-xl border border-outline bg-surface-container-lowest p-4 shadow-soft-sm sm:p-6"
     >
       <header className="flex items-start gap-3">
         <span

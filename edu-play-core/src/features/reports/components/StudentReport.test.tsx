@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { StudentReport } from './StudentReport';
 
-vi.mock('framer-motion', () => ({
+vi.mock('motion/react', () => ({
   motion: {
     create: (component: unknown) => component,
     div: ({ children, ...props }: React.ComponentProps<'div'>) => <div {...props}>{children}</div>,

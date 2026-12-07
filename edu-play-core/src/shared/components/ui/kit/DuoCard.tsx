@@ -13,7 +13,7 @@ import type {
   ReactNode,
 } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/shared/lib/utils/cn";
 
@@ -110,7 +110,7 @@ export function DuoCard({
   const motionProps =
     interactive && !shouldReduceMotion
       ? {
-          whileHover: { boxShadow: "var(--shadow-soft)" },
+          whileHover: { y: -2, boxShadow: "var(--shadow-soft)" },
 
           transition: { duration: 0.2 },
         }

@@ -8,46 +8,42 @@ export interface StudentLoginMascotProps {
   size?: number;
 }
 
+const LOGIN_MOOD_SRC: Record<VulpitaMood, string> = {
+  idle: '/mascot/pufi-happy.webp',
+  happy: '/mascot/pufi-happy.webp',
+  cheer: '/mascot/pufi-cheer.webp',
+  think: '/mascot/pufi-think.webp',
+  sad: '/mascot/pufi-think.webp',
+  sleep: '/mascot/pufi-sleep.webp',
+};
+
 /**
- * Image-based mascot used exclusively on the student login surface. Mood is
- * communicated through CSS transforms on a single static fox illustration:
- *
- *   • happy / idle  → resting tone
- *   • cheer         → slight scale-up, signals success
- *   • think / sad   → small left tilt + softened saturation
- *   • sleep         → grayscale + reduced opacity (lockout)
- *
- * We trade per-mood SVG variants for a single high-quality illustration; the
- * Vulpița SVG mascot is still authoritative on other surfaces (dashboards,
- * RewardModal). One mascot per viewport rule still holds — the shell renders
- * this; the PIN pad never renders its own.
+ * High-craft Nano Banana 3D clay mascot ("Pufi") rendered on the student login
+ * surface. Swaps between dedicated mood poses (`happy`, `cheer`, `think`, `sleep`)
+ * inside a crisp white clay medallion that stands out on EduPlay's sunny gold panel.
  */
-export function StudentLoginMascot({ mood, size = 160 }: StudentLoginMascotProps) {
+export function StudentLoginMascot({ mood, size = 176 }: StudentLoginMascotProps) {
+  const src = LOGIN_MOOD_SRC[mood] ?? LOGIN_MOOD_SRC.happy;
+
   return (
-    // The wrapper carries the mood transform; the inner `<img>` carries
-    // `mix-blend-multiply` so the white background bundled with the source
-    // PNG drops into the page surface without us re-exporting the asset
-    // with an alpha channel.
     <div
       aria-hidden="true"
       className={cn(
-        // The outer motion wrappers create transformed stacking contexts that
-        // isolate `mix-blend-mode`, so we have to paint a local copy of the
-        // shell background here for the blend to land against.
-        'bg-primary-wash transition-all duration-300 ease-out',
-        mood === 'cheer' && 'scale-110',
-        (mood === 'think' || mood === 'sad') && '-rotate-3 saturate-75',
-        mood === 'sleep' && 'grayscale opacity-60',
+        'clay flex items-center justify-center overflow-hidden rounded-full bg-surface-container-lowest p-3 shadow-soft motion-safe:transition-[transform,filter,opacity] motion-safe:duration-[240ms] ease-out',
+        mood === 'cheer' && 'scale-105',
+        (mood === 'think' || mood === 'sad') && '-rotate-2',
+        mood === 'sleep' && 'opacity-85',
       )}
       style={{ width: size, height: size }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- mix-blend-multiply needs to apply to the raw <img>, not the Next.js Image wrapper. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/mascot/vulpita.png"
+        src={src}
         alt=""
         width={size}
         height={size}
-        className="h-full w-full object-contain mix-blend-multiply"
+        data-mascot-mood={mood}
+        className="h-full w-full rounded-full object-contain"
       />
     </div>
   );

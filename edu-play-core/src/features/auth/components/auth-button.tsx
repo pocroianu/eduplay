@@ -42,6 +42,7 @@ export function AuthButton({
       disabled={isDisabled}
       aria-busy={isPending || undefined}
       color="purple"
+      c={variant === 'primary' ? 'white' : undefined}
       fullWidth
       variant={variant === 'primary' ? 'filled' : 'default'}
       {...props}

@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/ui/kit'
 import { ADMIN_OVERVIEW_HEADER, getAdminGreeting } from '@/features/admin/copy/overview'
 
 export interface AdminPageHeaderProps {
@@ -8,29 +9,18 @@ export interface AdminPageHeaderProps {
 }
 
 /**
- * Editorial header for the `/admin` overview surface. Eyebrow → greeting →
- * subtitle on the left; muted maintenance CTA pinned to the right. The CTA
- * is wired but disabled until the maintenance route ships in a follow-up
- * ticket — copy comes from `ADMIN_OVERVIEW_HEADER` so the same Romanian
- * strings cover the page render and visual review.
+ * Header for the `/admin` overview surface: the shared kit `PageHeader` with
+ * the time-of-day greeting as the title. Copy comes from `ADMIN_OVERVIEW_HEADER`
+ * so the Romanian strings stay reviewed in one place.
  */
 export function AdminPageHeader({ fullName, now }: AdminPageHeaderProps) {
   const greeting = ADMIN_OVERVIEW_HEADER.greeting(getAdminGreeting(now), fullName)
 
   return (
-    <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-8">
-      <div className="flex flex-col gap-2 max-w-2xl">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
-          {ADMIN_OVERVIEW_HEADER.eyebrow}
-        </p>
-        <h1 className="text-[clamp(28px,4vw,40px)] font-bold tracking-tight font-headline text-on-surface">
-          {greeting}
-        </h1>
-        <p className="text-base text-on-surface-variant">
-          {ADMIN_OVERVIEW_HEADER.subtitle}
-        </p>
-      </div>
-
-    </header>
+    <PageHeader
+      eyebrow={ADMIN_OVERVIEW_HEADER.eyebrow}
+      title={greeting}
+      description={ADMIN_OVERVIEW_HEADER.subtitle}
+    />
   )
 }

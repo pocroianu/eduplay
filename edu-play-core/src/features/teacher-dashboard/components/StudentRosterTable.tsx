@@ -13,6 +13,7 @@ import {
   ToolbarRow,
   type DataTableColumn,
   type ToolbarFilter,
+  TextLink,
 } from '@/shared/components/ui/kit'
 import { StudentStatusBadge } from './StudentStatusBadge'
 import { ROUTES } from '@/shared/lib/constants'
@@ -273,12 +274,7 @@ export function StudentRosterTable({ students, classId }: StudentRosterTableProp
       />
 
       <div className="text-center">
-        <Link
-          href={ROUTES.TEACHER.STUDENTS}
-          className={`text-sm font-bold text-primary hover:underline ${FOCUS_RING}`}
-        >
-          {viewAllLabel}
-        </Link>
+        <TextLink href={ROUTES.TEACHER.STUDENTS}>{viewAllLabel}</TextLink>
       </div>
     </section>
   )

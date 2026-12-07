@@ -8,21 +8,21 @@ describe('Badge', () => {
     expect(screen.getByText('New')).toBeInTheDocument();
   });
 
-  it('applies kid-mode border via inline style when mode=kid', () => {
+  it('applies the raised kid chip border when mode=kid', () => {
     const { container } = render(
       <Badge mode="kid" tone="success">
         Live
       </Badge>,
     );
-    const badge = container.querySelector('.mantine-Badge-root') as HTMLElement;
-    expect(badge.style.border).toContain('2px');
+    const badge = container.querySelector('[data-slot="badge"]') as HTMLElement;
+    expect(badge).toHaveClass('border-2', 'shadow-soft');
   });
 
   it('renders danger tone with EduPlay error-soft classes', () => {
     render(<Badge tone="danger">Err</Badge>);
-    const badge = screen.getByText('Err').closest('.mantine-Badge-root')!;
+    const badge = screen.getByText('Err').closest('[data-slot="badge"]')!;
     expect(badge.className).toContain('bg-error-soft');
-    expect(badge.className).toContain('text-error');
+    expect(badge.className).toContain('text-on-error-container');
     expect(badge.className).not.toContain('text-coral-deep');
   });
 });

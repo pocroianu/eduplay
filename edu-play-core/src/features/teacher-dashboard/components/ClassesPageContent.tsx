@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
-import { TextInput } from '@mantine/core'
+import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/shared/components/ui/Icon'
-import { Button, Card, EmptyState, FilterChipGroup, Pill } from '@/shared/components/ui/kit'
+import { Button, Card, EmptyState, PageHeader, Pill, ToolbarRow } from '@/shared/components/ui/kit'
+import { formatCount, RO_FORMS } from '@/lib/i18n/plural'
 import { ROUTES } from '@/shared/lib/constants'
 import classes from './ClassesPageContent.module.css'
 
@@ -32,16 +32,6 @@ interface ClassesPageContentProps {
   classes: ClassItem[]
   countByClass: Record<string, number>
 }
-
-const searchInputStyles = {
-  input: {
-    backgroundColor: 'var(--color-surface-container-lowest)',
-    borderColor: 'var(--color-outline-variant)',
-    color: 'var(--color-on-surface)',
-    fontWeight: 600,
-    minHeight: 44,
-  },
-} as const
 
 export function ClassesPageContent({ classes, countByClass }: ClassesPageContentProps) {
   const { t } = useTranslation('teacher')
@@ -76,61 +66,75 @@ export function ClassesPageContent({ classes, countByClass }: ClassesPageContent
   const hasAnyClass = classes.length > 0
   const hasFiltered = filtered.length > 0
 
+  const filterCounts = useMemo(
+    () => ({
+      all: classes.length,
+      active: classes.filter((cls) => cls.is_active).length,
+      archived: classes.filter((cls) => !cls.is_active).length,
+    }),
+    [classes],
+  )
+  const totalStudents = useMemo(
+    () => classes.reduce((sum, cls) => sum + (countByClass[cls.id] ?? 0), 0),
+    [classes, countByClass],
+  )
+
   return (
-    <div className="flex h-full min-h-screen flex-col bg-surface-container text-on-surface">
-      <header className="border-b border-outline-variant bg-surface-container-lowest" aria-label={t('classes.header.eyebrow')}>
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-          <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
-              {t('classes.header.eyebrow')}
-            </p>
-            <h1 className="mt-1 font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">
-              {t('classes.header.title')}
-            </h1>
-            <p className="mt-1 max-w-2xl text-sm font-medium text-on-surface-variant">
-              {t('classes.header.subtitle')}
-            </p>
-          </div>
-          <Button href={ROUTES.TEACHER.CLASS_NEW} size="md" className="shrink-0">
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 text-on-surface sm:px-6 lg:px-10 lg:py-8">
+      <PageHeader
+        title={t('classes.header.title')}
+        description={t('classes.header.subtitle')}
+        actions={
+          <Button href={ROUTES.TEACHER.CLASS_NEW} size="md">
             <Icon name="Plus" size="sm" weight="bold" aria-hidden />
             {t('classes.header.newClassCta')}
           </Button>
-        </div>
-      </header>
+        }
+      />
 
-      <div className="mx-auto w-full max-w-[1440px] flex-1 space-y-5 px-6 py-6 lg:px-10">
+      {hasAnyClass ? (
+        <section
+          aria-label="Rezumat clase"
+          className="grid grid-cols-1 gap-3 rounded-2xl bg-gold-soft p-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Total clase</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.all}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Clase active</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.active}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Elevi înscriși</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {totalStudents}
+            </p>
+          </div>
+        </section>
+      ) : null}
+
+      <div className="space-y-5">
         {hasAnyClass ? (
           <>
-            <Card className="p-4">
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <FilterChipGroup
-                  ariaLabel={t('classes.filters.ariaLabel')}
-                  items={filters.map((option) => ({
-                    value: option.key,
-                    label: option.label,
-                  }))}
-                  value={filter}
-                  onChange={(value) => setFilter(value as FilterKey)}
-                />
-
-                <TextInput
-                  type="search"
-                  aria-label={t('classes.search.ariaLabel')}
-                  placeholder={t('classes.search.placeholder')}
-                  value={search}
-                  onChange={(event) => setSearch(event.currentTarget.value)}
-                  radius={8}
-                  size="md"
-                  leftSection={<Icon name="MagnifyingGlass" size="sm" aria-hidden />}
-                  leftSectionPointerEvents="none"
-                  className="w-full lg:w-96"
-                  styles={searchInputStyles}
-                />
-              </div>
-            </Card>
+            <ToolbarRow
+              filters={filters.map((option) => ({ ...option, count: filterCounts[option.key] }))}
+              activeFilterKey={filter}
+              onFilterChange={setFilter}
+              search={{
+                'aria-label': t('classes.search.ariaLabel'),
+                placeholder: t('classes.search.placeholder'),
+                value: search,
+                onChange: (event) => setSearch(event.target.value),
+              }}
+            />
 
             {hasFiltered ? (
-              <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 xl:grid-cols-3">
+              <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
                 {filtered.map((cls, i) => (
                   <ClassCard
                     key={cls.id}
@@ -192,10 +196,14 @@ interface ClassCardProps {
 
 function ClassCard({ cls, studentCount, reduceMotion, index }: ClassCardProps) {
   const { t } = useTranslation('teacher')
-  const studentText =
-    studentCount === 1
-      ? t('classes.card.studentsOne', { count: studentCount })
-      : t('classes.card.studentsOther', { count: studentCount })
+  const studentText = formatCount(studentCount, RO_FORMS.student)
+  const initials =
+    cls.name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toLocaleUpperCase('ro-RO') ?? '')
+      .join('') || '?'
   const gradeLabel =
     cls.grade_level
       ? t(`classes.gradeLevel.${cls.grade_level}`, { defaultValue: cls.grade_level })
@@ -210,37 +218,39 @@ function ClassCard({ cls, studentCount, reduceMotion, index }: ClassCardProps) {
     >
       <Link
         href={ROUTES.TEACHER.CLASS(cls.id)}
+        aria-label={t('classes.card.openClass', { name: cls.name })}
         className={classes.classCardLink}
       >
-        <Card className="h-full p-5 transition-shadow hover:shadow-soft">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <Card className="h-full p-4 transition-all hover:border-primary hover:shadow-soft">
+          <div className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-primary-soft text-primary-deep"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-soft font-headline text-base font-bold text-on-gold"
             >
-              <Icon name="BookOpen" size="xl" weight="bold" />
+              {initials}
             </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate font-headline text-base font-bold leading-tight text-on-surface">
+                {cls.name}
+              </h3>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant">
+                <Icon name="Users" size="sm" weight="bold" aria-hidden />
+                <span>{studentText}</span>
+              </p>
+            </div>
             <Pill tone={cls.is_active ? 'lime' : 'cream'}>
               {cls.is_active ? t('classes.card.statusActive') : t('classes.card.statusArchived')}
             </Pill>
           </div>
 
-          <h3 className="font-headline text-[1.125rem] font-bold leading-tight text-on-surface">
-            {cls.name}
-          </h3>
-
-          {cls.description ? (
-            <p className="mt-2 line-clamp-2 text-sm text-on-surface-variant">
-              {cls.description}
-            </p>
-          ) : null}
-
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            {gradeLabel ? <Pill tone="sky">{gradeLabel}</Pill> : null}
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant">
-              <Icon name="Users" size="md" weight="bold" />
-              <span>{studentText}</span>
-            </span>
+          <div className="mt-3 flex min-w-0 items-center justify-between gap-2 border-t border-outline-variant pt-3">
+            <div className="flex min-w-0 items-center gap-2">
+              {gradeLabel ? <Pill tone="sky">{gradeLabel}</Pill> : null}
+              {cls.description ? (
+                <p className="min-w-0 truncate text-sm text-on-surface-variant">{cls.description}</p>
+              ) : null}
+            </div>
+            <Icon name="CaretRight" size="sm" className="shrink-0 text-on-surface-variant" aria-hidden />
           </div>
         </Card>
       </Link>

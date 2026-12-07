@@ -35,6 +35,23 @@
       "numbers": "Numere",
       "animals": "Animale",
       "letters": "Litere"
+    },
+    "demo": {
+      "ariaLabel": "Demonstrație EduPlay: profesorul trimite activitatea Numere clasei I, copilul o termină pe telefon și câștigă o stea, iar progresul clasei crește de la 17 la 18 din 24.",
+      "description": "Profesorul trimite activitatea Numere clasei I. Pe telefonul Mariei lecția devine disponibilă, ea o termină și câștigă o stea. În tabloul profesorului, progresul clasei crește de la 17 la 18 din 24.",
+      "class": "Clasa I",
+      "students": "24 elevi",
+      "activity": "Numere",
+      "activityMeta": "1–10 · 5 min",
+      "send": "Trimite",
+      "sent": "Trimis",
+      "progress": "Progres clasă",
+      "of": "din {{total}}",
+      "doing": "În curs",
+      "done": "Terminat",
+      "greeting": "Bună, Maria!",
+      "new": "Nou",
+      "bravo": "Bravo!"
     }
   },
   "socialProof": {
@@ -58,7 +75,10 @@
         "short": "în RO",
         "label": "Diacritice corecte"
       }
-    }
+    },
+    "pause": "Oprește derularea",
+    "play": "Pornește derularea",
+    "subjectsLabel": "Materii pe care le exersează copiii"
   },
   "carousel": {
     "badge": "Biblioteca de jocuri",
@@ -348,6 +368,122 @@
         }
       },
       "illustrationNote": "Exemplu de panou pentru o clasă. Cifrele sunt doar ilustrative."
+    }
+  },
+  "lp": {
+    "nav": {
+      "skip": "Sari la conținut",
+      "brand": "EduPlay",
+      "aria": "Navigare principală",
+      "howItWorks": "Cum funcționează",
+      "roles": "Roluri",
+      "safety": "Siguranță",
+      "login": "Intră în cont",
+      "cta": "Începe gratuit"
+    },
+    "hero": {
+      "title": "Jocuri educaționale gratuite pentru clasele primare",
+      "lead": "Gratuit pentru profesori: trimiți activități clasei, copiii de 3–12 ani se joacă, iar familiile văd progresul.",
+      "cta": "Începe gratuit",
+      "pause": "Oprește animația",
+      "play": "Pornește animația"
+    },
+    "how": {
+      "title": "Din activitate în progres, în trei pași",
+      "intro": "Profesorul alege, copilul se joacă, tabloul clasei se actualizează singur.",
+      "steps": {
+        "class": {
+          "title": "Creezi clasa",
+          "text": "Adaugi elevii cu un cod de acces, fără email."
+        },
+        "send": {
+          "title": "Trimiți o activitate",
+          "text": "Alegi jocul după vârstă și materie."
+        },
+        "progress": {
+          "title": "Vezi progresul",
+          "text": "Fiecare elev apare terminat sau în curs."
+        }
+      },
+      "board": {
+        "ariaLabel": "Tabloul clasei I cu progresul elevilor la activitatea Numere",
+        "class": "Clasa I",
+        "students": "24 elevi",
+        "progress": "Progres la Numere",
+        "of": "18 din 24",
+        "done": "Terminat",
+        "doing": "În curs"
+      },
+      "subjectsLabel": "Materii pe care le exersează copiii"
+    },
+    "roles": {
+      "title": "O platformă pentru profesori, copii și familii",
+      "cards": {
+        "teachers": {
+          "title": "Profesorii urmăresc progresul",
+          "text": "Creează clase, trimite activități și vezi cine are nevoie de sprijin.",
+          "cta": "Creează cont de profesor",
+          "art": "Bare de progres ale elevilor"
+        },
+        "students": {
+          "title": "Copiii se joacă și câștigă stele",
+          "text": "Jocuri vizuale, text mare și feedback imediat, fără reclame.",
+          "cta": "Intră cu codul clasei",
+          "art": "Două din trei stele câștigate"
+        },
+        "families": {
+          "title": "Familiile văd ce lucrează copilul",
+          "text": "Primești progresul în mesaje scurte și poți continua acasă.",
+          "cta": "Creează cont de părinte",
+          "art": "13 stele câștigate"
+        },
+        "schools": {
+          "title": "Școlile văd toate clasele",
+          "text": "Activitățile și progresul clasei, într-un singur loc.",
+          "cta": "Creează cont pentru școală",
+          "art": "Grafic cu progresul claselor"
+        }
+      }
+    },
+    "safety": {
+      "title": "Siguranță pentru copii și date",
+      "intro": "Pe paginile copiilor nu rulează reclame și nu există trackere. Intră doar elevii clasei.",
+      "facts": {
+        "ro": "Făcut în România",
+        "eu": "Servere în UE, la Frankfurt",
+        "ads": "Zero reclame",
+        "diacritics": "Diacritice corecte"
+      },
+      "diagram": {
+        "ariaLabel": "Clasa este centrul: copilul intră cu cod, profesorul și părintele văd progresul.",
+        "class": "Clasa",
+        "child": "Copilul intră cu cod de acces",
+        "teacher": "Profesorul vede progresul clasei",
+        "parent": "Părintele vede progresul copilului"
+      },
+      "cta": "Începe gratuit"
+    },
+    "close": {
+      "title": "Creează contul clasei într-un minut",
+      "text": "Cont gratuit pentru profesori, fără card bancar și fără perioadă de probă.",
+      "cta": "Începe gratuit",
+      "login": "Intră în cont"
+    },
+    "footer": {
+      "description": "Jocuri educaționale pentru clasele primare din România, pentru copii de 3–12 ani.",
+      "navAria": "Navigare în subsol",
+      "platform": "Platformă",
+      "register": "Creează cont",
+      "teacherLogin": "Autentificare profesor",
+      "studentLogin": "Autentificare elev",
+      "forWho": "Pentru cine",
+      "teachers": "Profesori",
+      "families": "Familii",
+      "copyright": "© {{year}} EduPlay România"
+    },
+    "meta": {
+      "title": "EduPlay: jocuri educaționale gratuite pentru clasele primare",
+      "description": "Jocuri educaționale în limba română pentru copii de 3–12 ani. Profesorii trimit activități, familiile văd progresul. Fără reclame și trackere."
     }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Avatar, Button, Progress } from "@/shared/components/ui/kit";
 import { Icon } from "@/shared/components/ui/Icon";
@@ -65,7 +65,7 @@ export function ActivityNavbar({
 
       <div className="order-2 min-w-0 rounded-kid-button border border-outline-variant bg-primary-soft px-4 py-3 sm:order-3 sm:col-span-2 md:order-none md:col-span-1">
         <div className="mb-2 flex items-center justify-between gap-3">
-          <span className="text-base font-bold uppercase tracking-widest text-primary-deep">
+          <span className="text-base font-bold text-primary-deep">
             {t("pauseOverlay.progress")}
           </span>
           <span className="font-mono text-lg font-bold leading-none text-primary-deep">

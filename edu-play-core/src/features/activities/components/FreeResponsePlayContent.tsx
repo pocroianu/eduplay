@@ -310,7 +310,7 @@ function FreeResponseHeader({ backUrl, isPreview }: { backUrl: string; isPreview
 function PromptCard({ title, prompt }: { title: string; prompt: string }) {
   return (
     <section className="rounded-2xl bg-surface-container-lowest p-6 shadow-soft sm:p-8">
-      <p className="text-base font-bold uppercase tracking-[0.18em] text-primary-deep">Răspuns liber</p>
+      <p className="text-base font-bold text-primary-deep">Răspuns liber</p>
       <h1 className="mt-2 font-headline text-3xl font-bold tracking-tight text-on-surface sm:text-5xl">
         {title}
       </h1>
@@ -671,7 +671,7 @@ function StatusMessages({
       ) : null}
 
       {status === 'error' ? (
-        <p role="alert" className="rounded-2xl bg-error-soft px-4 py-3 text-base font-semibold text-error">
+        <p role="alert" className="rounded-2xl bg-error-soft px-4 py-3 text-base font-semibold text-on-error-container">
           {errorMessage}
         </p>
       ) : null}

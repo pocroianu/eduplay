@@ -24,7 +24,7 @@ export default async function StudentProfilePage() {
       }}
       navItems={STUDENT_NAV_ITEMS}
       levelLabel={levelLabel}
-      topBar={{ showLogo: true, title: 'Profilul meu' }}
+      topBar={{ showLogo: true }}
     >
       <StudentProfileContent profile={summary} />
     </DashboardShell>

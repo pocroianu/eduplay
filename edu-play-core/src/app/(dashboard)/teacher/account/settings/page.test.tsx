@@ -59,7 +59,7 @@ vi.mock('@/lib/i18n/server', () => ({
     'account.settings.classes': 'Classes',
     'account.settings.currentClasses': 'Current Classes',
     'account.settings.addToClass': 'Add to Class',
-    'account.settings.premiumHeading': 'EDUPLAY PREMIUM FEATURES',
+    'account.settings.premiumHeading': 'EduPlay Premium features',
     'account.settings.tryTrial': 'Try Free for 60 Days',
     'account.settings.previewPremium': 'Preview Premium Features',
     'account.settings.learnMore': 'Learn More',
@@ -151,7 +151,7 @@ describe('/teacher/account/settings', () => {
     expect(screen.getByText('Account Activity Details')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /School Directory/i })).toHaveAttribute('href', '/teacher/account/school');
     expect(screen.getByText('Current Classes')).toBeInTheDocument();
-    expect(screen.getByText('EDUPLAY PREMIUM FEATURES')).toBeInTheDocument();
+    expect(screen.getByText('EduPlay Premium features')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Try Free for 60 Days/i })).toHaveAttribute('href', '/teacher/trial');
     expect(screen.queryByRole('button', { name: /Change|Manage|Save/i })).not.toBeInTheDocument();
     expect(screen.getByText('Class notifications')).toBeInTheDocument();

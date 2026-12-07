@@ -18,7 +18,7 @@ describe('Button (standard mode)', () => {
     const className = button.getAttribute('class') ?? '';
 
     expect(className).toContain('bg-surface-container-lowest');
-    expect(className).toContain('rounded-md');
+    expect(className).toContain('rounded-lg');
     expect(className).toContain('shadow-soft-sm');
     expect(className).not.toContain('active:translate-y-px');
     expect(className).not.toContain('shadow-chunk-green');
@@ -128,7 +128,7 @@ describe('Button (kid mode)', () => {
       </Button>,
     );
     const btn = screen.getByRole('button', { name: /go/i });
-    expect(btn).toBeInTheDocument();
+    expect(btn).toHaveClass('clay', 'clay-press', 'bg-primary');
   });
 
   it('uses default lime tone for primary variant', () => {
@@ -149,7 +149,7 @@ describe('Button (kid mode)', () => {
     );
 
     const button = screen.getByRole('button', { name: /repetă/i });
-    expect(button).toHaveStyle({ minHeight: '64px', minWidth: '64px' });
+    expect(button).toHaveClass('min-h-16', 'min-w-16');
   });
 
   it('clamps kid small buttons to the 64px touch-target floor', () => {
@@ -160,7 +160,7 @@ describe('Button (kid mode)', () => {
     );
 
     const button = screen.getByRole('button', { name: /start/i });
-    expect(button).toHaveStyle({ minHeight: '64px', minWidth: '64px' });
+    expect(button).toHaveClass('min-h-16', 'min-w-16');
   });
 
   it('renders as link with href', () => {
@@ -185,13 +185,7 @@ describe('Button (legacy ink tone)', () => {
     );
 
     const button = screen.getByRole('button', { name: /înapoi/i });
-    expect(button).toHaveStyle({
-      backgroundColor: 'var(--color-surface-container)',
-      color: 'var(--color-on-surface)',
-    });
-    expect(button).not.toHaveStyle({
-      backgroundColor: 'var(--color-on-surface)',
-      color: 'var(--color-surface)',
-    });
+    expect(button).toHaveClass('bg-surface-container', 'text-on-surface');
+    expect(button).not.toHaveClass('bg-on-surface');
   });
 });

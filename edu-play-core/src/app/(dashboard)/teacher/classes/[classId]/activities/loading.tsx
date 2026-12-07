@@ -10,7 +10,7 @@ export default function ClassActivitiesLoading() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[1, 2, 3].map((item) => (
-            <div key={item} className="h-64 animate-pulse rounded-lg border border-outline-variant bg-surface-container-lowest motion-reduce:animate-none" />
+            <div key={item} className="h-64 animate-pulse rounded-xl border border-outline bg-surface-container-lowest motion-reduce:animate-none" />
           ))}
         </div>
       </div>

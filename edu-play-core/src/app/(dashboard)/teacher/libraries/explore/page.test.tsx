@@ -302,21 +302,26 @@ describe('/teacher/library page', () => {
     expect(screen.queryByRole('heading', { name: 'Activități recente', level: 1 })).not.toBeInTheDocument()
 
     const content = screen.getByRole('region', { name: /conținut biblioteca mea/i })
-    expect(content.parentElement).toHaveClass('teacher-scroll-page')
-    expect(within(content).getByText('Toate clasele').closest('.mantine-Badge-root')).toBeInTheDocument()
-    expect(within(content).getByText('Toate subiectele').closest('.mantine-Badge-root')).toBeInTheDocument()
-    expect(within(content).getByText('Toate limbile').closest('.mantine-Badge-root')).toBeInTheDocument()
-    expect(within(content).queryByRole('button', { name: 'Toate clasele' })).not.toBeInTheDocument()
-    expect(within(content).getByRole('searchbox', { name: 'Caută' })).toHaveClass('mantine-Input-input')
+    expect(screen.getByTestId('teacher-library-content')).toContainElement(content)
+    expect(screen.getByRole('heading', { name: 'Biblioteca mea', level: 1 })).toBeInTheDocument()
+    expect(within(content).queryByText('Toate clasele')).not.toBeInTheDocument()
+    expect(within(content).queryByText('Toate subiectele')).not.toBeInTheDocument()
+    expect(within(content).queryByText('Toate limbile')).not.toBeInTheDocument()
     expect(within(content).getByRole('searchbox', { name: 'Caută' })).toHaveValue('')
 
-    const recent = within(content).getByRole('region', { name: /activitățile mele recente/i })
-    expect(within(recent).getByRole('link', { name: /vezi toate activitățile recente/i })).toHaveClass(
-      'mantine-Anchor-root',
-    )
-    expect(within(recent).getByRole('link', { name: /creează o activitate sau evaluare automată/i })).toHaveAttribute(
+    expect(within(content).getByRole('link', { name: /creează o activitate sau evaluare automată/i })).toHaveAttribute(
       'href',
       '/teacher/activities/create',
+    )
+    expect(within(content).getByRole('link', { name: /descoperă activități în biblioteca comunității/i })).toHaveAttribute(
+      'href',
+      '/teacher/libraries/explore',
+    )
+
+    const recent = within(content).getByRole('region', { name: /activitățile mele recente/i })
+    expect(within(recent).getByRole('link', { name: /vezi toate activitățile recente/i })).toHaveAttribute(
+      'href',
+      '/teacher/library?status=published&sort=title',
     )
     expect(within(recent).getByRole('article', { name: /povestea personajului meu/i })).toHaveClass(
       'mantine-Card-root',
@@ -326,23 +331,14 @@ describe('/teacher/library page', () => {
       'href',
       '/teacher/assignments/new?activityId=activity-1',
     )
-    expect(within(recent).getByRole('link', { name: /descoperă activități în biblioteca comunității/i })).toHaveAttribute(
-      'href',
-      '/teacher/libraries/explore',
-    )
 
     const collections = within(content).getByRole('region', { name: /colecțiile mele/i })
-    expect(within(collections).getByRole('heading', { name: 'Colecțiile mele (0)', level: 2 })).toBeInTheDocument()
-    expect(within(collections).getByRole('link', { name: /1 activitate fără colecție/i })).toHaveClass(
-      'mantine-UnstyledButton-root',
-    )
-    expect(within(collections).getByText('Colecțiile vin în curând.')).toBeInTheDocument()
+    expect(within(collections).getByRole('heading', { name: 'Colecții', level: 2 })).toBeInTheDocument()
+    expect(within(collections).getByRole('link', { name: /1 activitate fără colecție/i })).toBeInTheDocument()
+    expect(within(collections).getByText('Colecțiile vin în curând')).toBeInTheDocument()
     expect(within(collections).queryByRole('button', { name: 'Creează' })).not.toBeInTheDocument()
     expect(content.querySelector('[class*="ep-library"]')).toBeNull()
-    expect(container.querySelectorAll('.teacher-library-interactive').length).toBeGreaterThanOrEqual(4)
-    expect(container.querySelectorAll('.mantine-Card-root.teacher-library-interactive').length).toBeGreaterThanOrEqual(
-      3,
-    )
+    expect(container.querySelectorAll('.teacher-library-interactive').length).toBeGreaterThanOrEqual(2)
     expect(getTeacherOwnedActivitiesMock).toHaveBeenCalledWith(expect.anything(), 'teacher-1')
   })
 
@@ -368,10 +364,10 @@ describe('teacher library reference layout CSS', () => {
     const surfaceHoverRule = cssRuleStartingAt(css, '.surfaceInteractive:hover')
     const actionHoverRule = cssRuleStartingAt(css, '.actionInteractive:hover')
 
-    expect(screen.getByRole('region', { name: /conținut biblioteca mea/i }).parentElement).toHaveClass('teacher-scroll-page')
-    expect(container.querySelectorAll('.teacher-library-interactive').length).toBeGreaterThanOrEqual(6)
-    expect(container.querySelectorAll('.teacher-library-surface-interactive').length).toBeGreaterThanOrEqual(4)
-    expect(container.querySelectorAll('.teacher-library-action-interactive').length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByTestId('teacher-library-content')).toBeInTheDocument()
+    expect(container.querySelectorAll('.teacher-library-interactive').length).toBeGreaterThanOrEqual(2)
+    expect(container.querySelectorAll('.teacher-library-surface-interactive').length).toBeGreaterThanOrEqual(1)
+    expect(container.querySelectorAll('.teacher-library-action-interactive').length).toBeGreaterThanOrEqual(1)
     expect(baseRule).toContain('transition:')
     expect(surfaceHoverRule).toContain('background-color: var(--color-surface-hover);')
     expect(surfaceHoverRule).toContain('box-shadow: var(--shadow-soft);')

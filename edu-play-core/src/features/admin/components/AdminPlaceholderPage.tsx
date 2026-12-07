@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Icon } from '@/shared/components/ui/Icon'
 import type { IconName } from '@/shared/components/ui/Icon.registry'
-import { Card } from '@/shared/components/ui/kit'
+import { Card, PageHeader } from '@/shared/components/ui/kit'
 
 export interface AdminPlaceholderRow {
   label: string
@@ -17,7 +17,7 @@ export interface AdminPlaceholderStatusCard {
 }
 
 export interface AdminPlaceholderPageProps {
-  /** Section eyebrow, e.g. `PANOU ADMINISTRATIV / UTILIZATORI`. */
+  /** Section eyebrow, e.g. `Panou administrativ / Utilizatori`. */
   eyebrow: string
   title: string
   subtitle: string
@@ -51,15 +51,7 @@ export function AdminPlaceholderPage({
 }: AdminPlaceholderPageProps) {
   return (
     <div className="max-w-4xl space-y-6" data-testid="admin-placeholder-page" data-tracking-ticket={trackingTicket}>
-      <header className="border-b border-outline-variant bg-surface-container-lowest px-5 py-5">
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-          {eyebrow}
-        </p>
-        <h1 className="font-headline text-[clamp(28px,4vw,36px)] font-bold tracking-tight text-on-surface">
-          {title}
-        </h1>
-        <p className="mt-2 max-w-2xl text-base leading-relaxed text-on-surface-variant">{subtitle}</p>
-      </header>
+      <PageHeader eyebrow={eyebrow} title={title} description={subtitle} />
 
       {statusCards.length > 0 ? (
         <section aria-label="Stare" className="grid gap-3 sm:grid-cols-3">
@@ -67,7 +59,7 @@ export function AdminPlaceholderPage({
             <Card key={card.label} padding="md" shadow={false} className="border border-outline-variant bg-surface-container-lowest">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+                  <p className="text-xs font-bold text-on-surface-variant">
                     {card.label}
                   </p>
                   <p className="mt-2 text-xl font-bold text-on-surface">{card.value}</p>
@@ -88,9 +80,9 @@ export function AdminPlaceholderPage({
       ) : null}
 
       {rows.length > 0 ? (
-        <section aria-labelledby="admin-placeholder-settings-title" className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
+        <section aria-labelledby="admin-placeholder-settings-title" className="overflow-hidden rounded-xl border border-outline bg-surface-container-lowest">
           <div className="border-b border-outline-variant px-5 py-3">
-            <h2 id="admin-placeholder-settings-title" className="text-sm font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+            <h2 id="admin-placeholder-settings-title" className="text-sm font-bold text-on-surface-variant">
               {sectionTitle}
             </h2>
           </div>

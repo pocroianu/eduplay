@@ -234,10 +234,10 @@ export function StudentPinPad({
   }, [isLocked, lockoutResetMs]);
 
   const formMarkup = (
-    <form onSubmit={handleFormSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleFormSubmit} className="flex flex-col gap-3">
       {recents.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold text-on-surface-variant">
+          <p className="text-base font-semibold text-on-surface-variant">
             {t('login.studentPad.recentLabel')}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -265,7 +265,7 @@ export function StudentPinPad({
               color="purple"
               radius="xl"
               size="sm"
-              className="ml-1 min-h-11 text-sm font-semibold text-on-surface-variant"
+              className="ml-1 min-h-11 text-base font-semibold text-on-surface-variant"
             >
               {t('login.studentPad.clearRecents')}
             </MantineButton>
@@ -291,7 +291,7 @@ export function StudentPinPad({
         {...usernameField}
       />
 
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-col items-center gap-2">
         <p className="text-center font-headline text-lg font-bold text-on-surface">
           {t('login.studentPad.pinPrompt')}
         </p>
@@ -306,7 +306,7 @@ export function StudentPinPad({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-2xl bg-error-soft p-3 text-base font-semibold text-error"
+          className="flex items-start gap-2 rounded-2xl bg-error-soft p-3 text-base font-semibold text-on-error-container"
         >
           <span aria-hidden="true" className="mt-0.5 shrink-0">
             <Icon name="WarningCircle" weight="fill" aria-hidden />

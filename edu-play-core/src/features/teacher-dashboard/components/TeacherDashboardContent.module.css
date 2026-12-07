@@ -17,6 +17,7 @@
     border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
     filter 150ms cubic-bezier(0.4, 0, 0.2, 1),
     opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -26,6 +27,15 @@
   border-color: var(--color-primary);
   background-color: var(--color-surface-hover);
   box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surfaceInteractive:where(a, button):hover {
+    transform: translateY(-2px);
+  }
+  .surfaceInteractive:where(a, button):active {
+    transform: translateY(0);
+  }
 }
 
 .surfaceInteractive:not(input):focus-visible {
@@ -150,10 +160,10 @@ form.librariesControlSurface:focus-within {
 
 .choiceButton {
   display: flex;
-  min-height: 112px;
+  min-height: 80px;
   align-items: flex-start;
   gap: var(--mantine-spacing-sm);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--color-outline-strong);
   border-radius: var(--radius-lg);
   padding: var(--mantine-spacing-md);
   background: var(--color-surface-container-lowest);
@@ -224,7 +234,7 @@ form.librariesControlSurface:focus-within {
   width: min(1020px, calc(100% - 48px));
   max-width: none;
   margin-inline: auto;
-  padding: 8px 0 48px;
+  padding: 24px 0 48px;
 }
 
 .libraryToolbar {
@@ -262,8 +272,9 @@ form.librariesControlSurface:focus-within {
 .librarySearchSurface {
   display: flex;
   min-height: 44px;
-  width: 196px;
-  flex: 0 0 196px;
+  width: 260px;
+  flex: 0 1 260px;
+  min-width: 0;
   align-items: center;
   overflow: hidden;
   border: 1px solid var(--color-outline);
@@ -279,6 +290,7 @@ form.librariesControlSurface:focus-within {
 }
 
 .librarySearchButton {
+  flex-shrink: 0;
   min-height: 44px;
   border-left: 1px solid var(--color-outline);
   border-radius: 0;
@@ -305,11 +317,15 @@ form.librariesControlSurface:focus-within {
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
 }
 
 .libraryActivityGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(191px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, 191px);
+  justify-content: start;
   gap: 16px;
   max-width: 100%;
   overflow-x: auto;
@@ -323,7 +339,7 @@ form.librariesControlSurface:focus-within {
 .libraryCollectionRow {
   display: flex;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   border-top: 1px solid var(--color-outline);
@@ -333,19 +349,6 @@ form.librariesControlSurface:focus-within {
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
-}
-
-.libraryCollectionCount {
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background-color: var(--color-coral);
-  color: var(--color-on-coral);
-  font-size: 13px;
-  font-weight: 800;
 }
 
 .libraryCreateCollection {
@@ -403,7 +406,23 @@ form.librariesControlSurface:focus-within {
 
   .libraryColumn {
     width: calc(100% - 24px);
-    padding: 12px 12px 88px;
+    padding: 16px 12px 88px;
+  }
+
+  .libraryToolbar {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .librarySearchSurface {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .librarySectionHeading {
+    margin: 20px 0 8px;
+    font-size: 20px;
+    line-height: 28px;
   }
 
   .libraryActivityGrid {
@@ -516,4 +535,17 @@ form.librariesControlSurface:focus-within {
   color: var(--color-on-surface-variant);
   font-size: var(--mantine-font-size-md);
   font-weight: 600;
+}
+
+.actionGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 48em) {
+  .actionGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
 }

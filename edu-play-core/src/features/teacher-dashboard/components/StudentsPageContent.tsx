@@ -2,20 +2,19 @@
 
 import Image from "next/image";
 import { Progress } from "@mantine/core";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Icon } from "@/shared/components/ui/Icon";
 import {
   Button,
-  Card,
   DataTable,
   EmptyState,
-  FilterChipGroup,
   MantineBoundary,
+  PageHeader,
   Pill,
   SubjectPill,
-  TextField,
+  TextLink,
+  ToolbarRow,
   type DataTableColumn,
   type SortDirection,
 } from "@/shared/components/ui/kit";
@@ -64,9 +63,6 @@ const SORT_KEYS = [
   "lastActive",
 ] as const;
 type SortKey = (typeof SORT_KEYS)[number];
-
-const STUDENT_DETAILS_LINK_CLASS =
-  "inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-primary focus-ring";
 
 function isFilterValue(value: string | null): value is FilterValue {
   return value === "active" || value === "inactive" || value === "all";
@@ -150,6 +146,20 @@ export function StudentsPageContent({
     }
   }
 
+  const filterCounts = useMemo(
+    () => ({
+      all: students.length,
+      active: students.filter((student) => student.isActive).length,
+      inactive: students.filter((student) => !student.isActive).length,
+    }),
+    [students],
+  );
+  const averageProgress = useMemo(() => {
+    if (students.length === 0) return 0;
+    const sum = students.reduce((acc, student) => acc + student.progressPercent, 0);
+    return Math.round(sum / students.length);
+  }, [students]);
+
   const isFiltered = filter !== "all" || search.trim() !== "";
 
   const columns: DataTableColumn<StudentRow>[] = [
@@ -225,23 +235,11 @@ export function StudentsPageContent({
       header: <span className="sr-only">Acțiuni</span>,
       align: "right",
       cell: (row) => (
-        <Link
-          href={ROUTES.TEACHER.STUDENT(row.id)}
-          className={`${STUDENT_DETAILS_LINK_CLASS} hover:text-primary-dim`}
-        >
-          Vezi detalii
-          <Icon name="CaretRight" size={18} aria-hidden />
-        </Link>
+        <TextLink href={ROUTES.TEACHER.STUDENT(row.id)}>Vezi detalii</TextLink>
       ),
       mobileLabel: " ",
       mobileRender: (row) => (
-        <Link
-          href={ROUTES.TEACHER.STUDENT(row.id)}
-          className={STUDENT_DETAILS_LINK_CLASS}
-        >
-          Vezi detalii
-          <Icon name="CaretRight" size={18} aria-hidden />
-        </Link>
+        <TextLink href={ROUTES.TEACHER.STUDENT(row.id)}>Vezi detalii</TextLink>
       ),
     },
   ];
@@ -268,50 +266,62 @@ export function StudentsPageContent({
     );
 
   return (
-    <div className="min-h-screen bg-surface-container text-on-surface">
-      <header className="border-b border-outline-variant bg-surface-container-lowest">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-          <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-deep">
-              Portofolii elevi
-            </p>
-            <h1 className="font-headline text-2xl font-bold leading-tight text-on-surface md:text-3xl">
-              Elevii Mei
-            </h1>
-            <p className="text-sm font-medium text-on-surface-variant">
-              Gestionează conturile elevilor tăi
-            </p>
-          </div>
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 text-on-surface sm:px-6 lg:px-10 lg:py-8">
+      <PageHeader
+        title="Elevii mei"
+        description="Gestionează conturile elevilor tăi și urmărește progresul lor."
+        actions={
           <Button href={ROUTES.TEACHER.STUDENT_NEW}>
             <Icon name="Plus" size={20} aria-hidden />
             Elev nou
           </Button>
-        </div>
-      </header>
+        }
+      />
 
-      <div className="mx-auto max-w-[1440px] space-y-5 px-6 py-6 lg:px-10">
+      {students.length > 0 && (
+        <section
+          aria-label="Rezumat elevi"
+          className="grid grid-cols-1 gap-3 rounded-2xl bg-gold-soft p-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Total elevi</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.all}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Elevi activi</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.active}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Progres mediu</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {formatPercent(averageProgress)}
+            </p>
+          </div>
+        </section>
+      )}
+
+      <div className="space-y-5">
         {students.length > 0 && (
-          <Card className="p-4">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <FilterChipGroup
-                ariaLabel="Filtrează elevi"
-                items={FILTER_OPTIONS}
-                value={filter}
-                onChange={(next) => setFilter(next as FilterValue)}
-                radius="md"
-              />
-              <TextField
-                label="Caută elevi"
-                labelHidden
-                icon="MagnifyingGlass"
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Caută elevi…"
-                className="w-full md:w-96"
-              />
-            </div>
-          </Card>
+          <ToolbarRow
+            filters={FILTER_OPTIONS.map((option) => ({
+              key: option.value,
+              label: option.label,
+              count: filterCounts[option.value],
+            }))}
+            activeFilterKey={filter}
+            onFilterChange={setFilter}
+            filtersLabel="Filtrează elevi"
+            search={{
+              'aria-label': 'Caută elevi',
+              placeholder: 'Caută elevi…',
+              value: search,
+              onChange: (event) => setSearch(event.target.value),
+            }}
+          />
         )}
 
         <DataTable<StudentRow>
@@ -327,6 +337,21 @@ export function StudentsPageContent({
       </div>
     </div>
   );
+}
+
+const STUDENT_AVATAR_TONES = [
+  "bg-gold-soft text-on-gold",
+  "bg-blue-soft text-blue-deep",
+  "bg-accent-soft text-accent-deep",
+  "bg-primary-soft text-primary-deep",
+] as const;
+
+function avatarToneFor(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return STUDENT_AVATAR_TONES[hash % STUDENT_AVATAR_TONES.length];
 }
 
 function StudentAvatar({ row }: { row: StudentRow }) {
@@ -346,7 +371,9 @@ function StudentAvatar({ row }: { row: StudentRow }) {
     );
   }
   return (
-    <div className="w-10 h-10 rounded-full bg-primary-wash text-primary-deep flex items-center justify-center text-sm font-bold border border-outline-variant">
+    <div
+      className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${avatarToneFor(row.id)}`}
+    >
       {displayName.charAt(0).toUpperCase()}
     </div>
   );

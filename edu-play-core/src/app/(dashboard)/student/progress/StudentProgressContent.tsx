@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
-import { Card, DashboardShell } from '@/shared/components/ui/kit'
+import { DashboardShell } from '@/shared/components/ui/kit'
 import { getCategoryConfig, type GameWithProgress } from '@/features/games'
 import { STUDENT_NAV_ITEMS } from '@/features/student-dashboard/config'
 import { formatAgeBand, type AgeBand } from '@/shared/lib/utils/age'
@@ -32,17 +32,45 @@ interface StageStyle {
 
 const STAGE_STYLES: Record<StageStatus, StageStyle> = {
   completed: {
-    pillClass: 'bg-primary text-on-primary',
+    pillClass: 'bg-success-soft text-success-deep',
     label: 'Finalizat',
   },
   in_progress: {
-    pillClass: 'bg-primary text-on-primary',
+    pillClass: 'bg-primary-soft text-primary-deep',
     label: 'În progres',
   },
   not_started: {
-    pillClass: 'bg-surface-container text-on-surface-variant',
+    pillClass: 'bg-surface-container-high text-on-surface-variant',
     label: 'Neînceput',
   },
+}
+
+function ProgressRing({ percent }: { percent: number }) {
+  const radius = 30
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference * (1 - Math.min(100, Math.max(0, percent)) / 100)
+
+  return (
+    <span className="clay relative inline-flex h-24 w-24 items-center justify-center rounded-full bg-primary-wash" aria-hidden="true">
+      <svg viewBox="0 0 72 72" className="absolute inset-0 h-full w-full -rotate-90">
+        <circle cx="36" cy="36" r={radius} fill="none" stroke="var(--color-primary-soft)" strokeWidth="7" />
+        <circle
+          cx="36"
+          cy="36"
+          r={radius}
+          fill="none"
+          stroke="var(--color-primary)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className="relative font-headline text-lg font-bold tabular-nums text-on-surface">
+        {percent}%
+      </span>
+    </span>
+  )
 }
 
 function getFirstName(fullName: string): string {
@@ -114,28 +142,35 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
         className="flex flex-col gap-6"
       >
         <motion.section variants={fadeInUp}>
-          <Card shadow={false} className="border border-outline-variant p-0">
+          <div className="clay bg-surface-container-lowest p-0">
             <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div>
-                <p className="text-base font-semibold uppercase tracking-wide text-on-surface-variant">
+                <p className="text-base font-semibold text-on-surface-variant">
                   Harta învățării
                 </p>
-                <h1 className="mt-1 text-3xl font-semibold text-on-surface">
+                <h1 className="mt-1 text-3xl font-headline font-bold text-on-surface">
                   Urmărește traseul tău prin jocuri
                 </h1>
                 <p className="mt-2 max-w-3xl text-[18px] text-on-surface-variant">
                   Etapele tale apar în ordinea progresului. Finalizează jocurile și deschide noi provocări.
                 </p>
               </div>
-              <div className="rounded-md border border-outline-variant bg-surface-container px-4 py-3 text-[18px] font-semibold text-on-surface">
-                {progressPercent}% finalizat
+              <div
+                role="img"
+                aria-label={`${progressPercent}% finalizat`}
+                className="flex items-center gap-4"
+              >
+                <ProgressRing percent={progressPercent} />
+                <span aria-hidden="true" className="text-[18px] font-bold text-on-surface">
+                  finalizat
+                </span>
               </div>
             </div>
-          </Card>
+          </div>
         </motion.section>
 
         <motion.section variants={staggerItem}>
-          <Card shadow={false} className="grid grid-cols-1 divide-y divide-outline-variant border border-outline-variant p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="clay bg-surface-container-lowest grid grid-cols-1 divide-y divide-outline-variant/60 p-0 md:grid-cols-4 md:divide-x md:divide-y-0">
             {([
               { icon: 'Star', label: 'Cel mai bun scor', value: `${bestScore}%` },
               { icon: 'Trophy', label: 'Jocuri terminate', value: `${completedGames.length}` },
@@ -152,11 +187,11 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                 </div>
               </div>
             ))}
-          </Card>
+          </div>
         </motion.section>
 
         <motion.section variants={fadeInUp}>
-          <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5 md:p-6">
+          <div className="clay bg-surface-container-lowest p-5 md:p-6">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary">
                 <Icon name="RocketLaunch" size={22} />
@@ -165,22 +200,22 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                 <p className="mb-1 text-base font-semibold text-on-surface-variant">
                   Următorul pas
                 </p>
-                <h2 className="mb-3 text-2xl font-semibold text-on-surface">
+                <h2 className="mb-3 text-2xl font-headline font-bold text-on-surface">
                   {nextGame ? nextGame.title : 'Alege un joc'}
                 </h2>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href={nextGame ? ROUTES.PLAY.ACTIVITY(nextGame.id) : ROUTES.STUDENT.ACTIVITIES}
-                    className="inline-flex min-h-16 items-center gap-2 rounded-lg bg-primary px-5 text-[18px] font-semibold text-on-primary hover:bg-primary-dim focus-ring"
+                    className="clay clay-press inline-flex min-h-16 items-center gap-2 rounded-full bg-primary px-5 font-headline text-[20px] font-bold text-on-primary hover:bg-primary-dim focus-ring"
                   >
                     <Icon name="PlayCircle" size={20} />
                     {nextGame?.progress?.status === 'completed' ? 'Vezi jocul' : 'Continuă'}
                   </Link>
                   <Link
                     href={ROUTES.STUDENT.REWARDS}
-                    className="inline-flex min-h-16 items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest px-5 text-[18px] font-semibold text-on-surface hover:bg-surface-container focus-ring"
+                    className="inline-flex min-h-16 items-center gap-2 clay bg-surface-container-lowest px-5 text-[18px] font-semibold text-on-surface hover:bg-surface-container focus-ring"
                   >
-                    <Icon name="Diamond" size={20} />
+                    <Icon name="Medal" size={20} weight="fill" />
                     Stickere
                   </Link>
                 </div>
@@ -190,10 +225,10 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
         </motion.section>
 
         <motion.section variants={fadeInUp}>
-          <Card shadow={false} className="border border-outline-variant p-0">
+          <div className="clay bg-surface-container-lowest p-0">
             <div className="flex flex-col gap-3 border-b border-outline-variant p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div>
-                <h2 className="text-2xl font-semibold text-on-surface">Traseul tău</h2>
+                <h2 className="text-2xl font-headline font-bold text-on-surface">Traseul tău</h2>
                 <p className="text-[18px] text-on-surface-variant">
                   Fiecare etapă urmează ordinea progresului.
                 </p>
@@ -209,7 +244,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
 
             {isEmpty ? (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary" aria-hidden="true">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-deep" aria-hidden="true">
                   <Icon name="MapPin" size={22} />
                 </span>
                 <p className="max-w-md text-[18px] text-on-surface-variant">
@@ -217,7 +252,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                 </p>
                 <Link
                   href={ROUTES.STUDENT.ACTIVITIES}
-                  className="inline-flex min-h-16 items-center gap-2 rounded-lg bg-primary px-5 text-[18px] font-semibold text-on-primary hover:bg-primary-dim focus-ring"
+                  className="clay clay-press inline-flex min-h-16 items-center gap-2 rounded-full bg-primary px-5 font-headline text-[20px] font-bold text-on-primary hover:bg-primary-dim focus-ring"
                 >
                   <Icon name="GameController" size={20} />
                   Alege un joc
@@ -244,10 +279,10 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-md bg-surface-container px-2 py-1 text-base font-semibold text-on-surface-variant">
+                              <span className="rounded-full bg-surface-container-high px-3 py-1 text-base font-bold text-on-surface-variant">
                                 Etapa {index + 1}
                               </span>
-                              <span className={`rounded-md px-2 py-1 text-base font-semibold ${stageStyle.pillClass}`}>
+                              <span className={`rounded-full px-3 py-1 text-base font-bold ${stageStyle.pillClass}`}>
                                 {stageStyle.label}
                               </span>
                             </div>
@@ -265,7 +300,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                             <span className="text-base text-on-surface-variant">Scor: {score}%</span>
                             <Link
                               href={ROUTES.PLAY.ACTIVITY(game.id)}
-                              className="inline-flex min-h-16 items-center gap-2 rounded-lg bg-primary px-4 text-[18px] font-semibold text-on-primary hover:bg-primary-dim focus-ring"
+                              className="clay clay-press inline-flex min-h-16 items-center gap-2 rounded-full bg-primary px-4 font-headline text-[20px] font-bold text-on-primary hover:bg-primary-dim focus-ring"
                             >
                               {status === 'completed' ? 'Revino' : 'Joacă'}
                               <Icon name="ArrowRight" size={18} />
@@ -278,7 +313,7 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                 })}
               </div>
             )}
-          </Card>
+          </div>
         </motion.section>
 
         {!isEmpty && (
@@ -288,11 +323,11 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
           >
             <Link
               href={ROUTES.STUDENT.REWARDS}
-              className="block rounded-lg border border-outline-variant bg-surface-container-lowest p-5 hover:bg-surface-container focus-ring"
+              className="block clay bg-surface-container-lowest p-5 hover:bg-surface-container focus-ring"
             >
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <span className="mb-3 inline-block rounded-md bg-gold-container px-3 py-1 text-base font-semibold text-on-secondary-container">
+                  <span className="mb-3 inline-block rounded-full bg-gold-soft px-3 py-1 text-base font-bold text-gold-deep">
                     Stickere
                   </span>
                   <h3 className="mb-2 text-lg font-semibold text-on-surface">
@@ -306,15 +341,15 @@ export function StudentProgressContent({ profile, ageBand, games }: StudentProgr
                   className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary"
                   aria-hidden="true"
                 >
-                  <Icon name="Diamond" size={22} />
+                  <Icon name="Medal" size={22} weight="fill" />
                 </div>
               </div>
             </Link>
 
-            <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+            <div className="clay bg-surface-container-lowest p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <span className="mb-3 inline-block rounded-md bg-primary px-3 py-1 text-base font-semibold text-on-primary">
+                  <span className="mb-3 inline-block rounded-full bg-primary-soft px-3 py-1 text-base font-bold text-primary-deep">
                     Rezumat
                   </span>
                   <h3 className="mb-2 text-lg font-semibold text-on-surface">

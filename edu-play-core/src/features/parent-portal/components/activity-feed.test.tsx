@@ -41,13 +41,13 @@ describe('ActivityFeed', () => {
     ).toBeInTheDocument();
   });
 
-  it('keeps the overflow action on a Mantine Button', () => {
+  it('keeps the overflow action on the kit Button', () => {
     const source = readFileSync(
       join(process.cwd(), 'src/features/parent-portal/components/activity-feed.tsx'),
       'utf8',
     );
 
     expect(source).not.toMatch(/<button\b/);
-    expect(source).toContain('<Button');
+    expect(source).toContain('<KitButton');
   });
 });

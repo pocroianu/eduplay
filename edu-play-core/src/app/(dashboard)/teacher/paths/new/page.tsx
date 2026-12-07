@@ -30,7 +30,7 @@ export default async function TeacherPathNewPage({
       <div className="sticky top-0 z-10 border-b border-outline-variant bg-surface-container-lowest px-6 py-4 lg:px-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+            <p className="text-xs font-bold text-on-surface-variant">
               Biblioteca mea
             </p>
             <h1 className="mt-1 font-headline text-2xl font-bold text-on-surface md:text-3xl">
@@ -76,7 +76,7 @@ export default async function TeacherPathNewPage({
           <aside className="lg:sticky lg:top-36 lg:self-start">
             <Card className="space-y-4 border border-outline-variant bg-surface-container-lowest" shadow={false}>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-on-surface-variant">
+                <p className="text-xs font-bold text-on-surface-variant">
                   Previzualizare
                 </p>
                 <h2 className="mt-1 text-lg font-bold text-on-surface">

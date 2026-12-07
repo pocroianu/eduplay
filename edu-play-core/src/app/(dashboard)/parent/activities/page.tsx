@@ -40,7 +40,7 @@ export default async function ParentActivitiesPage() {
   }
 
   return (
-    <div className="p-6 lg:p-10">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 p-6 lg:p-10">
       <ParentGamesPageContent childProgress={childrenProgress} catalogGames={catalogGames} />
     </div>
   )

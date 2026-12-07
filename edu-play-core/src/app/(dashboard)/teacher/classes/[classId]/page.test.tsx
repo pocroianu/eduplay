@@ -29,7 +29,7 @@ vi.mock('next/navigation', () => ({
   notFound: () => notFoundMock(),
 }))
 
-vi.mock('framer-motion', () => ({
+vi.mock('motion/react', () => ({
   motion: {
     button: ({ children, ...props }: ComponentPropsWithoutRef<'button'>) => (
       <button {...props}>{children}</button>

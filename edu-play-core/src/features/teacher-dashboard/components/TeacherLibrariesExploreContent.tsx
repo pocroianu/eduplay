@@ -4,9 +4,9 @@ import { useCallback, useDeferredValue, useId, useMemo, useState, type FormEvent
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { ActionIcon, Box, Button, Card, Group, Input, SimpleGrid, Stack, Text, Tooltip, UnstyledButton } from '@mantine/core'
+import { ActionIcon, Box, Card, Group, Input, SimpleGrid, Stack, Text, Tooltip, UnstyledButton } from '@mantine/core'
 import { Icon } from '@/shared/components/ui/Icon'
-import { FilterSelect as KitFilterSelect } from '@/shared/components/ui/kit'
+import { Button, FilterSelect as KitFilterSelect } from '@/shared/components/ui/kit'
 import { ROUTES } from '@/shared/lib/constants'
 import classes from './TeacherDashboardContent.module.css'
 import { CATEGORY_CONFIG, type Game, type GameCategory } from '@/features/games'
@@ -482,7 +482,7 @@ export function TeacherLibrariesExploreContent({ games }: TeacherLibrariesExplor
               {t('libraries.explore.empty')}
             </Text>
           )}
-          {visibleCount < filteredGames.length && <Button mt="md" variant="default" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>{t('libraries.explore.showMore')}</Button>}
+          {visibleCount < filteredGames.length && <Button className="mt-4" variant="secondary" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>{t('libraries.explore.showMore')}</Button>}
         </Box>
       </Stack>
     </Box>
