@@ -1,3 +1,12 @@
+---
+version: alpha
+name: EduPlay Design System
+description: >
+  Single-system design spec for EduPlay product UI (Romanian primary-school
+  learning platform): Baloo 2 + Nunito, learning blue / play amber / fun pink,
+  flat-soft adult surfaces and soft-3D clay kid surfaces, WCAG 2.1 AA floor.
+---
+
 # DESIGN.md — EduPlay Design System
 
 > Single-system spec for EduPlay product UI. Teacher, parent, admin, public,
@@ -123,6 +132,70 @@ tokens; `--shadow-soft-md` aliases `--shadow-soft`. Run `npm run
 check:css-classes` after changing tokens or utility classes; it checks missing
 classes, unresolved custom properties, and declaration drift.
 
+```yaml
+colors:
+  primary: "#2563EB"
+  primary-dim: "#1D4ED8"
+  primary-deep: "#1E3A8A"
+  primary-soft: "#DBEAFE"
+  primary-wash: "#EFF6FF"
+  on-primary: "#FFFFFF"
+  gold: "#F59E0B"
+  gold-dim: "#D97706"
+  gold-deep: "#92400E"
+  gold-soft: "#FEF3C7"
+  gold-wash: "#FFFBEB"
+  on-gold: "#0F172A"
+  blue: "#0369A1"
+  blue-dim: "#0EA5E9"
+  blue-deep: "#0C4A6E"
+  blue-soft: "#E0F2FE"
+  blue-wash: "#F0F9FF"
+  coral: "#D63B3B"
+  coral-dim: "#B83C3C"
+  coral-deep: "#7A1F1F"
+  coral-soft: "#FBE3E3"
+  coral-wash: "#FFF1F1"
+  coral-bright: "#FF6B6B"
+  on-coral: "#FFFFFF"
+  success: "#15803D"
+  success-dim: "#166534"
+  success-deep: "#14532D"
+  success-soft: "#DCFCE7"
+  on-success: "#FFFFFF"
+  accent: "#EC4899"
+  accent-dim: "#DB2777"
+  accent-deep: "#9D174D"
+  accent-soft: "#FCE7F3"
+  accent-wash: "#FDF2F8"
+  on-accent: "#0F172A"
+  error: "#DC2626"
+  error-container: "#FEE2E2"
+  on-error: "#FFFFFF"
+  on-error-container: "#991B1B"
+  surface: "#F1F5FB"
+  surface-alt: "#E8EEF8"
+  surface-kid: "#EFF6FF"
+  surface-container-lowest: "#FFFFFF"
+  surface-container: "#F5F8FD"
+  surface-container-high: "#E7EEF8"
+  surface-hover: "#E2EAF6"
+  on-surface: "#0F172A"
+  on-surface-variant: "#334155"
+  on-surface-muted: "#475569"
+  on-surface-faint: "#94A3B8"
+  outline: "#D3DDEF"
+  outline-strong: "#64748B"
+  outline-variant: "#E2E9F5"
+  vulpita-fur: "#FF8C42"
+  vulpita-fur-light: "#F89A5E"
+  vulpita-cream: "#FFE1CC"
+  vulpita-mouth: "#BC2C2C"
+  status-done: "#22C55E"
+  status-active: "#F59E0B"
+  status-locked: "#CBD5E1"
+```
+
 ### Typography
 
 - Headings/display use Baloo 2 (`--font-display`, `--font-headline`); body and UI use Nunito (`--font-body`, the default family). JetBrains Mono is for code and numeric readouts only.
@@ -134,6 +207,83 @@ classes, unresolved custom properties, and declaration drift.
   `on-surface-variant`, and sentence case. Do not combine uppercase with wide
   tracking; the `tracking-wide/wider/widest` tokens are deliberately soft
   (0.01-0.03em).
+
+```yaml
+typography:
+  display-4xl:
+    fontFamily: Baloo 2
+    fontSize: 2.75rem
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -0.015em
+  display-3xl:
+    fontFamily: Baloo 2
+    fontSize: 2.125rem
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -0.015em
+  display-2xl:
+    fontFamily: Baloo 2
+    fontSize: 1.75rem
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  display-sm:
+    fontFamily: Baloo 2
+    fontSize: 1.5rem
+    fontWeight: 700
+    lineHeight: 1.2
+  title:
+    fontFamily: Baloo 2
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.3
+  body-kid:
+    fontFamily: Nunito
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.5
+  body:
+    fontFamily: Nunito
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  body-sm:
+    fontFamily: Nunito
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.45
+  label:
+    fontFamily: Baloo 2
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.3
+  mono:
+    fontFamily: JetBrains Mono
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.4
+```
+
+### Shapes & Spacing
+
+```yaml
+rounded:
+  sm: 6px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  2xl: 20px
+  kid-button: 18px
+  clay: 22px
+  pill: 999px
+spacing:
+  layout-max: 1440px
+  nav-rail: 64px
+  nav-rail-wide: 240px
+  touch-target-standard: 44px
+  touch-target-kid: 64px
+```
 
 ## 4. Layout
 
@@ -169,6 +319,30 @@ visible native controls. Import counts measure dependencies, not visual quality.
 - Use `DashboardShell`, `TopAppBar`, and `SideNavBar` for dashboard chrome.
 - Use `Icon`; do not use emoji as icons or raw icon-font names.
 
+```yaml
+components:
+  button-standard:
+    background: "{colors.primary}"
+    color: "{colors.on-primary}"
+    radius: "{rounded.lg}"
+    minHeight: "{spacing.touch-target-standard}"
+    typography: "{typography.label}"
+  button-kid:
+    background: "{colors.primary}"
+    color: "{colors.on-primary}"
+    radius: "{rounded.clay}"
+    minHeight: "{spacing.touch-target-kid}"
+    typography: "{typography.body-kid}"
+  card:
+    background: "{colors.surface-container-lowest}"
+    borderColor: "{colors.outline}"
+    radius: "{rounded.xl}"
+  focus-ring:
+    color: "{colors.primary}"
+    width: 2px
+    offset: 2px
+```
+
 ### shadcn/ui and Magic UI
 
 `components.json` configures the shadcn CLI (new-york, RSC, aliases `@/shared/components/ui/shadcn`). Copied shadcn and Magic UI source lives only in `src/shared/components/ui/shadcn/`; app code imports the kit wrappers from `@/shared/components/ui/kit`, never that folder directly. That folder is exempt from the raw-token guardrail but must still pass `check:css-classes`. The shadcn variable layer (`--background`, `--card`, `--muted-foreground`, `--ring`, ...) in `globals.css` only references EduPlay tokens. `accent` is the exception: `bg-accent` is fun pink, so replace `bg-accent text-accent-foreground` in copied components with `bg-primary-soft text-primary-deep`. `cn()` (`@/shared/lib/utils/cn`) is clsx + a tailwind-merge configured for EduPlay tokens.
@@ -180,6 +354,26 @@ visible native controls. Import counts measure dependencies, not visual quality.
 - Standard transitions are 120-200ms for color/shadow and 300ms for layout.
 - Standard hover raises or softens shadow; it does not bounce or scale.
 - Respect `prefers-reduced-motion` for all non-essential motion.
+
+```yaml
+motion:
+  interaction:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  press:
+    duration: 200ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  base:
+    duration: 240ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  layout:
+    duration: 300ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+```
 
 ## 7. Copy
 
