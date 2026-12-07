@@ -50,7 +50,7 @@ export function LandingFooter() {
           </div>
         </div>
         <div className="hidden rounded-xl bg-surface-container-lowest p-6 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:flex lg:justify-center">
-          <Image src="/mascot/vulpita.png" alt="" width={1024} height={1024} className="h-64 w-64 object-contain" />
+          <Image src="/mascot/pufi-happy.webp" alt="" width={512} height={512} className="h-64 w-64 object-contain" />
         </div>
         </div>
 

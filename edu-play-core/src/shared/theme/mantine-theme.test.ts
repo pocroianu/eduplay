@@ -14,12 +14,12 @@ describe('eduPlayMantineTheme', () => {
     }
   });
 
-  it('uses the configured EduPlay learning blue as the primary Mantine shade', () => {
+  it('uses the configured EduPlay emerald green as the primary Mantine shade', () => {
     const blue = eduPlayMantineTheme.colors?.blue;
 
     expect(eduPlayMantineTheme.primaryColor).toBe('blue');
     expect(eduPlayMantineTheme.primaryShade).toBe(6);
-    expect(blue?.[6]).toBe('#2563EB');
+    expect(blue?.[6]).toBe('#00B578');
     // Legacy color="purple" call sites resolve to the same scale.
     expect(eduPlayMantineTheme.colors?.purple).toEqual(blue);
   });

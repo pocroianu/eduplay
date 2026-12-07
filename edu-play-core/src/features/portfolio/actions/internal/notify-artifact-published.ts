@@ -16,9 +16,9 @@ export function buildArtifactPublishedMessage(
   const child = childName?.trim() ? childName.trim() : 'copilul tău';
   const title = artifactTitle?.trim();
   if (title) {
-    return `Vulpița a publicat „${title}” pentru ${child}.`;
+    return `Pufi a publicat „${title}” pentru ${child}.`;
   }
-  return `Vulpița a publicat o lucrare nouă pentru ${child}.`;
+  return `Pufi a publicat o lucrare nouă pentru ${child}.`;
 }
 
 /**
