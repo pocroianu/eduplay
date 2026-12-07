@@ -142,7 +142,7 @@ export function TeacherLibraryContent({
           <input type="hidden" name="sort" value={sortBy === 'newest' ? '' : sortBy} />
         </form>
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-3 rounded-2xl bg-gold-soft p-4 md:grid-cols-2">
           <ShortcutTile
             href={ROUTES.TEACHER.ACTIVITY_CREATE}
             icon="Lightbulb"
@@ -186,13 +186,22 @@ export function TeacherLibraryContent({
               })}
             </div>
           ) : (
-            <Card className="flex flex-col items-center gap-2 px-6 py-8 text-center">
+            <Card className="flex flex-col items-center gap-3 px-6 py-8 text-center">
               <p className="font-headline text-base font-bold text-on-surface">
                 {t('activities.library.mine.recentEmptyTitle')}
               </p>
               <p className="max-w-md text-sm text-on-surface-variant">
                 {t('activities.library.mine.recentEmptyBody')}
               </p>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
+                <Button href={ROUTES.TEACHER.ACTIVITY_CREATE} size="sm">
+                  <Icon name="PlusCircle" size="sm" aria-hidden />
+                  {t('activities.createActivity')}
+                </Button>
+                <Button href={ROUTES.TEACHER.LIBRARIES_EXPLORE} variant="secondary" size="sm">
+                  Explorează biblioteca
+                </Button>
+              </div>
             </Card>
           )}
         </section>

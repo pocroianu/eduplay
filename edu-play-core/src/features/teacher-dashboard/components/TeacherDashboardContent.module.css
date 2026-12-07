@@ -163,7 +163,7 @@ form.librariesControlSurface:focus-within {
   min-height: 80px;
   align-items: flex-start;
   gap: var(--mantine-spacing-sm);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--color-outline-strong);
   border-radius: var(--radius-lg);
   padding: var(--mantine-spacing-md);
   background: var(--color-surface-container-lowest);

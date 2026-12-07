@@ -74,6 +74,10 @@ export function ClassesPageContent({ classes, countByClass }: ClassesPageContent
     }),
     [classes],
   )
+  const totalStudents = useMemo(
+    () => classes.reduce((sum, cls) => sum + (countByClass[cls.id] ?? 0), 0),
+    [classes, countByClass],
+  )
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 text-on-surface sm:px-6 lg:px-10 lg:py-8">
@@ -87,6 +91,32 @@ export function ClassesPageContent({ classes, countByClass }: ClassesPageContent
           </Button>
         }
       />
+
+      {hasAnyClass ? (
+        <section
+          aria-label="Rezumat clase"
+          className="grid grid-cols-1 gap-3 rounded-2xl bg-gold-soft p-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Total clase</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.all}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Clase active</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.active}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Elevi înscriși</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {totalStudents}
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       <div className="space-y-5">
         {hasAnyClass ? (
@@ -191,11 +221,11 @@ function ClassCard({ cls, studentCount, reduceMotion, index }: ClassCardProps) {
         aria-label={t('classes.card.openClass', { name: cls.name })}
         className={classes.classCardLink}
       >
-        <Card className="h-full p-4 transition-shadow hover:shadow-soft">
+        <Card className="h-full p-4 transition-all hover:border-primary hover:shadow-soft">
           <div className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-soft font-headline text-base font-bold text-primary-deep"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-soft font-headline text-base font-bold text-on-gold"
             >
               {initials}
             </span>
@@ -213,14 +243,15 @@ function ClassCard({ cls, studentCount, reduceMotion, index }: ClassCardProps) {
             </Pill>
           </div>
 
-          {cls.description || gradeLabel ? (
-            <div className="mt-3 flex min-w-0 items-center gap-2">
+          <div className="mt-3 flex min-w-0 items-center justify-between gap-2 border-t border-outline-variant pt-3">
+            <div className="flex min-w-0 items-center gap-2">
               {gradeLabel ? <Pill tone="sky">{gradeLabel}</Pill> : null}
               {cls.description ? (
                 <p className="min-w-0 truncate text-sm text-on-surface-variant">{cls.description}</p>
               ) : null}
             </div>
-          ) : null}
+            <Icon name="CaretRight" size="sm" className="shrink-0 text-on-surface-variant" aria-hidden />
+          </div>
         </Card>
       </Link>
     </motion.li>

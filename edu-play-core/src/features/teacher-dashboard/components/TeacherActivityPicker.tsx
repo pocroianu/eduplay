@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   FilterSelect,
+  TextLink,
   type FilterSelectOption,
 } from '@/shared/components/ui/kit';
 import { assignActivity } from '@/features/activities';
@@ -137,13 +138,11 @@ export function TeacherActivityPicker({
           {isPending ? 'Se trimite…' : 'Trimite activitatea'}
         </Button>
         {showFullCreateLink ? (
-          <Button
-            href={ROUTES.TEACHER.ACTIVITY_CREATE}
-            variant="ghost"
-            className="max-md:w-full md:ml-auto"
-          >
-            Creează activitate completă
-          </Button>
+          <div className="md:ml-auto">
+            <TextLink href={ROUTES.TEACHER.ACTIVITY_CREATE}>
+              Creează activitate completă
+            </TextLink>
+          </div>
         ) : null}
       </div>
 

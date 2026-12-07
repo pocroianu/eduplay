@@ -154,6 +154,11 @@ export function StudentsPageContent({
     }),
     [students],
   );
+  const averageProgress = useMemo(() => {
+    if (students.length === 0) return 0;
+    const sum = students.reduce((acc, student) => acc + student.progressPercent, 0);
+    return Math.round(sum / students.length);
+  }, [students]);
 
   const isFiltered = filter !== "all" || search.trim() !== "";
 
@@ -273,6 +278,32 @@ export function StudentsPageContent({
         }
       />
 
+      {students.length > 0 && (
+        <section
+          aria-label="Rezumat elevi"
+          className="grid grid-cols-1 gap-3 rounded-2xl bg-gold-soft p-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Total elevi</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.all}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Elevi activi</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {filterCounts.active}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Progres mediu</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {formatPercent(averageProgress)}
+            </p>
+          </div>
+        </section>
+      )}
+
       <div className="space-y-5">
         {students.length > 0 && (
           <ToolbarRow
@@ -308,6 +339,21 @@ export function StudentsPageContent({
   );
 }
 
+const STUDENT_AVATAR_TONES = [
+  "bg-gold-soft text-on-gold",
+  "bg-blue-soft text-blue-deep",
+  "bg-accent-soft text-accent-deep",
+  "bg-primary-soft text-primary-deep",
+] as const;
+
+function avatarToneFor(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return STUDENT_AVATAR_TONES[hash % STUDENT_AVATAR_TONES.length];
+}
+
 function StudentAvatar({ row }: { row: StudentRow }) {
   const profileData = row.profiles;
   const displayName = profileData?.full_name || row.username;
@@ -325,7 +371,9 @@ function StudentAvatar({ row }: { row: StudentRow }) {
     );
   }
   return (
-    <div className="w-10 h-10 rounded-full bg-primary-wash text-primary-deep flex items-center justify-center text-sm font-bold border border-outline-variant">
+    <div
+      className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${avatarToneFor(row.id)}`}
+    >
       {displayName.charAt(0).toUpperCase()}
     </div>
   );
