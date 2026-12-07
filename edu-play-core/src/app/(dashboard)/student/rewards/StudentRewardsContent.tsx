@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
 import { Icon } from '@/shared/components/ui/Icon';
@@ -134,6 +135,11 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
       : { kind: 'locked' as const, index }
   })
 
+  const [selectedSlotIndex, setSelectedSlotIndex] = useState(0)
+  const selectedSlot = shellSlots[selectedSlotIndex] ?? shellSlots[0]
+  const albumPercent =
+    shellSlots.length > 0 ? Math.round((completedGames.length / shellSlots.length) * 100) : 0
+
   return (
     <DashboardShell
       variant="student"
@@ -154,21 +160,53 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
         className="flex flex-col gap-6"
       >
         <motion.section variants={fadeInUp}>
-          <div className="clay bg-surface-container-lowest p-0">
-            <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
-              <div>
-                <p className="text-[18px] font-semibold text-on-surface-variant">
+          <div className="relative overflow-hidden rounded-2xl bg-gold p-5 text-on-gold md:p-6">
+            <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0 flex-1">
+                <p className="text-[18px] font-bold text-on-surface">
                   Premiile mele
                 </p>
                 <h1 className="mt-1 font-headline text-3xl font-bold text-on-surface">
                   Colecționează stickere și deblochează surprize
                 </h1>
-                <p className="mt-2 max-w-3xl text-[18px] text-on-surface-variant">
+                <p className="mt-2 max-w-2xl text-[18px] font-medium text-on-surface">
                   Fiecare joc finalizat adaugă un sticker în albumul tău.
                 </p>
+                <div className="mt-4 max-w-md rounded-xl bg-surface-container-lowest/85 px-4 py-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[18px] font-bold leading-tight text-on-surface">
+                    <span>Albumul clasei</span>
+                    <span className="tabular-nums text-on-surface-variant">
+                      {completedGames.length} / {shellSlots.length} ({albumPercent}%)
+                    </span>
+                  </div>
+                  <div
+                    className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-container"
+                    role="progressbar"
+                    aria-label="Progres album stickere"
+                    aria-valuenow={completedGames.length}
+                    aria-valuemin={0}
+                    aria-valuemax={shellSlots.length}
+                  >
+                    <div
+                      className="h-full rounded-full bg-primary transition-all duration-300"
+                      style={{ width: `${Math.max(6, albumPercent)}%` }}
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="clay rounded-full bg-gold-soft px-5 py-3 font-headline text-[20px] font-bold text-gold-deep">
-                {formatCount(completedGames.length, RO_FORMS.sticker)}
+              <div className="flex items-center gap-4">
+                <div className="clay rounded-full bg-surface-container-lowest px-5 py-3 font-headline text-[20px] font-bold tabular-nums text-on-surface">
+                  {formatCount(completedGames.length, RO_FORMS.sticker)}
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/juice/landing/character-jump.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={96}
+                  height={136}
+                  className="pointer-events-none hidden lg:block"
+                />
               </div>
             </div>
           </div>
@@ -215,71 +253,156 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
               </Link>
             </div>
 
-            <div
-              className={`grid gap-4 ${
-                ageBand === '3-6'
-                  ? 'grid-cols-2 md:grid-cols-3'
-                  : 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4'
-              }`}
-            >
-              {shellSlots.map((slot, index) =>
-                slot.kind === 'unlocked' ? (
-                  <KidReveal key={slot.id} index={index}>
-                  <article
-                    aria-label={`Sticker deblocat · ${slot.category.label} · ${slot.title} · ${slot.score}% · ${slot.stars} ${
-                      slot.stars === 1 ? 'stea' : 'stele'
-                    }`}
-                    className="clay bg-surface-container-lowest"
-                  >
-                    <div className="p-5 text-center">
-                      <div
-                        className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary-wash"
-                        aria-hidden="true"
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+              <div
+                className={`grid gap-4 ${
+                  ageBand === '3-6'
+                    ? 'grid-cols-2 md:grid-cols-3'
+                    : 'grid-cols-2 md:grid-cols-3'
+                }`}
+              >
+                {shellSlots.map((slot, index) => {
+                  const isSelected = selectedSlotIndex === index
+                  return slot.kind === 'unlocked' ? (
+                    <KidReveal key={slot.id} index={index}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSlotIndex(index)}
+                        aria-pressed={isSelected}
+                        aria-label={`Sticker deblocat · ${slot.category.label} · ${slot.title} · ${slot.score}% · ${slot.stars} ${
+                          slot.stars === 1 ? 'stea' : 'stele'
+                        }`}
+                        className={`clay clay-press focus-ring w-full text-center transition-colors ${
+                          isSelected
+                            ? 'border-primary bg-primary-wash'
+                            : 'bg-surface-container-lowest'
+                        }`}
                       >
-                        <Icon name={slot.icon} size={32} weight="fill" style={{ color: slot.category.color }} aria-hidden />
-                      </div>
-                      <div className="mb-3 inline-block rounded-full bg-primary px-3 py-1 text-base font-bold text-on-primary">
-                        {slot.isNewlyUnlocked && hasNewSticker && !reduceMotion ? (
-                          <SparklesText
-                            className="text-base font-bold"
-                            colors={SPARKLE_COLORS}
-                            sparklesCount={6}
+                        <div className="p-4 text-center">
+                          <div
+                            className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gold-soft"
+                            aria-hidden="true"
                           >
-                            Sticker nou
-                          </SparklesText>
-                        ) : slot.isNewlyUnlocked ? (
-                          'Sticker nou'
-                        ) : (
-                          'Sticker'
-                        )}
+                            <Icon name={slot.icon} size={30} weight="fill" style={{ color: slot.category.color }} aria-hidden />
+                          </div>
+                          <div className="mb-2 inline-block rounded-full bg-primary px-3 py-0.5 text-sm font-bold text-on-primary">
+                            {slot.isNewlyUnlocked && hasNewSticker && !reduceMotion ? (
+                              <SparklesText
+                                className="text-sm font-bold"
+                                colors={SPARKLE_COLORS}
+                                sparklesCount={6}
+                              >
+                                Sticker nou
+                              </SparklesText>
+                            ) : slot.isNewlyUnlocked ? (
+                              'Sticker nou'
+                            ) : (
+                              'Sticker'
+                            )}
+                          </div>
+                          <p className="font-headline text-lg font-bold text-on-surface line-clamp-2">{slot.title}</p>
+                          <div className="mt-2 flex justify-center gap-1" aria-hidden="true">
+                            {Array.from({ length: slot.stars }).map((_, starIndex) => (
+                              <Icon
+                                key={`${slot.id}-${starIndex}`}
+                                name="Star"
+                                weight="fill"
+                                size={16}
+                                className="text-gold-deep"
+                              />
+                            ))}
+                          </div>
+                          <p className="mt-1.5 text-base font-semibold tabular-nums text-on-surface-variant">
+                            {slot.score}%
+                          </p>
+                        </div>
+                      </button>
+                    </KidReveal>
+                  ) : (
+                    <button
+                      key={`locked-${index}`}
+                      type="button"
+                      onClick={() => setSelectedSlotIndex(index)}
+                      aria-pressed={isSelected}
+                      aria-label={`Sticker încă neobținut ${index + 1}`}
+                      className={`focus-ring flex min-h-36 flex-col items-center justify-center gap-2 rounded-clay border-[3px] border-dashed p-4 transition-colors ${
+                        isSelected
+                          ? 'border-primary bg-primary-wash'
+                          : 'border-outline-variant bg-surface-container hover:border-outline-strong'
+                      }`}
+                    >
+                      <Icon name="Lock" size={28} className="text-on-surface-variant" aria-hidden />
+                      <span className="text-base font-bold text-on-surface-variant">Blocat</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Interactive Sticker Inspector */}
+              {selectedSlot ? (
+                <aside
+                  aria-label="Detalii sticker selectat"
+                  className="clay flex flex-col justify-between gap-4 self-start bg-surface-container-lowest p-5 lg:sticky lg:top-5"
+                >
+                  {selectedSlot.kind === 'unlocked' ? (
+                    <>
+                      <div className="rounded-2xl bg-gold-soft p-4">
+                        <span className="inline-block rounded-full bg-surface-container-lowest px-3 py-1 text-sm font-bold text-on-surface">
+                          {selectedSlot.category.label}
+                        </span>
+                        <h3 className="mt-2 font-headline text-2xl font-bold text-on-surface">
+                          {selectedSlot.title}
+                        </h3>
+                        <p className="mt-1.5 text-[18px] text-on-surface-variant">
+                          Sticker câștigat în colecția ta! Rejoacă pentru un scor și mai mare.
+                        </p>
                       </div>
-                      <p className="font-headline text-lg font-bold text-on-surface line-clamp-2">{slot.title}</p>
-                      <p className="text-base text-on-surface-variant mt-2">{slot.category.label}</p>
-                      <div className="flex justify-center gap-1 mt-4" aria-hidden="true">
-                        {Array.from({ length: slot.stars }).map((_, starIndex) => (
-                          <Icon
-                            key={`${slot.id}-${starIndex}`}
-                            name="Star"
-                            weight="fill"
-                            size={16}
-                            className="text-gold"
-                          />
-                        ))}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="rounded-xl bg-surface-container px-3.5 py-3">
+                          <p className="text-sm font-semibold text-on-surface-variant">Cel mai bun scor</p>
+                          <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+                            {selectedSlot.score}%
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-surface-container px-3.5 py-3">
+                          <p className="text-sm font-semibold text-on-surface-variant">Stele</p>
+                          <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+                            {selectedSlot.stars} / 3
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-base text-on-surface-variant mt-3">Scor: {slot.score}%</p>
-                    </div>
-                  </article>
-                  </KidReveal>
-                ) : (
-                  <article
-                    key={`locked-${index}`}
-                    aria-label="Sticker încă neobținut"
-                    className="flex min-h-32 items-center justify-center rounded-clay border-[3px] border-dashed border-outline-variant bg-surface-container"
-                  >
-                    <Icon name="Diamond" size={40} className="text-outline-variant" aria-hidden />
-                  </article>
-                ),
-              )}
+                      <Link
+                        href={ROUTES.PLAY.ACTIVITY(selectedSlot.id)}
+                        className="clay clay-press focus-ring inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-headline text-[18px] font-bold text-on-primary hover:bg-primary-dim"
+                      >
+                        <Icon name="Play" weight="fill" size={18} />
+                        Rejoacă jocul
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <div className="rounded-2xl bg-surface-container p-4">
+                        <span className="inline-block rounded-full bg-surface-container-lowest px-3 py-1 text-sm font-bold text-on-surface-variant">
+                          Loc liber #{selectedSlot.index + 1}
+                        </span>
+                        <h3 className="mt-2 font-headline text-2xl font-bold text-on-surface">
+                          Sticker surpriză
+                        </h3>
+                        <p className="mt-1.5 text-[18px] text-on-surface-variant">
+                          Finalizează un joc nou din lista de aventuri ca să deblochezi acest sticker.
+                        </p>
+                      </div>
+                      <Link
+                        href={ROUTES.STUDENT.ACTIVITIES}
+                        className="clay clay-press focus-ring inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-headline text-[18px] font-bold text-on-primary hover:bg-primary-dim"
+                      >
+                        <Icon name="RocketLaunch" size={18} />
+                        Alege un joc nou
+                      </Link>
+                    </>
+                  )}
+                </aside>
+              ) : null}
             </div>
           </div>
         </motion.section>

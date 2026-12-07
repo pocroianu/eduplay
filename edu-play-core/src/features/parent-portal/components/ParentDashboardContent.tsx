@@ -119,6 +119,27 @@ interface OverviewStat {
   variant: StatBlockVariant;
 }
 
+function buildDailyRhythm(recentActivity: ActivityItemForFeed[]) {
+  const dayNames = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'] as const;
+  const buckets: Array<{ key: string; label: string; count: number }> = [];
+  const today = new Date();
+  for (let offset = 4; offset >= 0; offset -= 1) {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    buckets.push({ key, label: dayNames[date.getDay()] ?? '', count: 0 });
+  }
+  const byKey = new Map(buckets.map((b) => [b.key, b]));
+  for (const item of recentActivity) {
+    if (!item.timestamp) continue;
+    const d = new Date(item.timestamp);
+    if (Number.isNaN(d.getTime())) continue;
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const bucket = byKey.get(key);
+    if (bucket) bucket.count += 1;
+  }
+  return buckets;
+}
+
 export function ParentDashboardContent({
   linkedChildren,
   recentActivity,
@@ -133,6 +154,8 @@ export function ParentDashboardContent({
   const childOptions = linkedChildren.map((c) => ({ id: c.id, name: c.name }));
   const filteredChildName =
     linkedChildren.find((c) => c.id === activeChildId)?.name ?? null;
+  const dailyRhythm = buildDailyRhythm(recentActivity);
+  const maxRhythmCount = Math.max(1, ...dailyRhythm.map((d) => d.count));
 
   const statCards: OverviewStat[] = [
     {
@@ -171,7 +194,10 @@ export function ParentDashboardContent({
           }
         />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <section
+          aria-label="Rezumat familie"
+          className="grid grid-cols-1 gap-4 rounded-2xl bg-gold-soft p-4 md:grid-cols-3"
+        >
           {statCards.map((card) => (
             <div key={card.label} data-testid="parent-overview-card">
               <StatBlock
@@ -183,7 +209,7 @@ export function ParentDashboardContent({
               />
             </div>
           ))}
-        </div>
+        </section>
 
         {hasChildren ? (
           <div
@@ -242,10 +268,14 @@ export function ParentDashboardContent({
             </section>
 
             <aside className="order-3 flex flex-col gap-4">
-              <Card data-testid="parent-detail-card" padding="sm">
+              <Card
+                data-testid="parent-detail-card"
+                padding="sm"
+                className="border-primary/20 bg-primary-wash"
+              >
                 <div className="mb-2 flex items-center gap-2">
-                  <Icon name="Lightbulb" size={18} className="text-primary" aria-hidden />
-                  <p className="text-sm font-bold text-on-surface-variant">
+                  <Icon name="Lightbulb" size={18} className="text-primary-deep" aria-hidden />
+                  <p className="text-sm font-bold text-primary-deep">
                     {t('dashboard.recommendation.label')}
                   </p>
                 </div>
@@ -265,19 +295,70 @@ export function ParentDashboardContent({
                   </h3>
                 </div>
                 <dl className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-surface px-3 py-2">
+                  <div className="rounded-lg bg-surface-container px-3 py-2">
                     <dt className="text-xs font-medium text-on-surface-variant">Timp total</dt>
                     <dd className="mt-1 text-lg font-bold tabular-nums text-on-surface">
                       {formatPlayTime(aggregateStats.totalPlayTime)}
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-surface px-3 py-2">
+                  <div className="rounded-lg bg-surface-container px-3 py-2">
                     <dt className="text-xs font-medium text-on-surface-variant">Activități</dt>
                     <dd className="mt-1 text-lg font-bold tabular-nums text-on-surface">
                       {recentActivity.length}
                     </dd>
                   </div>
                 </dl>
+                <div className="mt-3">
+                  <svg
+                    viewBox="0 0 240 84"
+                    className="h-[84px] w-full"
+                    role="img"
+                    aria-label="Activitate zilnică în ultimele 5 zile"
+                  >
+                    <line x1="8" y1="62" x2="232" y2="62" stroke="var(--color-outline)" strokeWidth="1" />
+                    {dailyRhythm.map((day, idx) => {
+                      const slotW = 224 / dailyRhythm.length;
+                      const barW = 26;
+                      const cx = 8 + slotW * idx + slotW / 2;
+                      const barH =
+                        day.count > 0 ? Math.max(10, Math.round((day.count / maxRhythmCount) * 44)) : 5;
+                      const y = 62 - barH;
+                      const isPeak = day.count > 0 && day.count === maxRhythmCount;
+                      return (
+                        <g key={day.key}>
+                          <rect
+                            x={cx - barW / 2}
+                            y={y}
+                            width={barW}
+                            height={barH}
+                            rx={5}
+                            fill={isPeak ? 'var(--color-primary)' : 'var(--color-outline)'}
+                          />
+                          <text
+                            x={cx}
+                            y={Math.max(11, y - 4)}
+                            textAnchor="middle"
+                            fontSize="10"
+                            fontWeight="700"
+                            fill={isPeak ? 'var(--color-primary-deep)' : 'var(--color-on-surface-variant)'}
+                          >
+                            {day.count}
+                          </text>
+                          <text
+                            x={cx}
+                            y="76"
+                            textAnchor="middle"
+                            fontSize="10"
+                            fontWeight={isPeak ? '700' : '500'}
+                            fill="var(--color-on-surface-variant)"
+                          >
+                            {day.label}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </svg>
+                </div>
               </Card>
 
               <Card data-testid="parent-detail-card" padding="sm">

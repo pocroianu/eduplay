@@ -99,6 +99,14 @@ export function PreschoolDashboard({
   >
 
   const dailyStarProgress = Math.min(totalStars, dailyStarGoal)
+  const dailyStarPercent =
+    dailyStarGoal > 0 ? Math.round((dailyStarProgress / dailyStarGoal) * 100) : 0
+  const preschoolTileTones = [
+    'bg-gold-wash',
+    'bg-blue-wash',
+    'bg-accent-wash',
+    'bg-primary-wash',
+  ] as const
 
   return (
     <>
@@ -150,6 +158,15 @@ export function PreschoolDashboard({
                   )}
                 </span>
               </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/juice/landing/character-jump.webp"
+                alt=""
+                aria-hidden="true"
+                width={132}
+                height={186}
+                className="pointer-events-none absolute -bottom-2 right-5 hidden sm:block"
+              />
             </Link>
           </motion.div>
 
@@ -166,38 +183,53 @@ export function PreschoolDashboard({
                 {t('preschool.dailyMission.subtitle', { count: dailyStarGoal })}
               </p>
             </div>
-            <div className="z-10 mt-5 flex flex-wrap items-end justify-between gap-3">
-              <motion.div
-                variants={staggerContainer}
-                initial="initial"
-                animate="animate"
-                className="flex flex-wrap gap-1"
+            <div className="z-10 mt-5 space-y-3">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <motion.div
+                  variants={staggerContainer}
+                  initial="initial"
+                  animate="animate"
+                  className="flex flex-wrap gap-1.5"
+                >
+                  {Array.from({ length: dailyStarGoal }).map((_, i) => {
+                    const isFilled = i < dailyStarProgress
+                    return (
+                      <motion.div
+                        key={i}
+                        variants={isFilled ? fadeInUp : staggerItem}
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                          isFilled
+                            ? 'bg-gold shadow-soft-sm'
+                            : 'bg-surface-container-lowest/80'
+                        }`}
+                      >
+                        <Icon
+                          name="Star"
+                          weight="fill"
+                          size={20}
+                          className={isFilled ? 'text-gold-deep' : 'text-outline'}
+                        />
+                      </motion.div>
+                    )
+                  })}
+                </motion.div>
+                <span className="font-headline text-3xl font-bold tabular-nums text-on-surface">
+                  {dailyStarProgress}/{dailyStarGoal}
+                </span>
+              </div>
+              <div
+                className="h-3 w-full overflow-hidden rounded-full bg-surface-container-lowest/85"
+                role="progressbar"
+                aria-label={t('preschool.dailyMission.title')}
+                aria-valuenow={dailyStarProgress}
+                aria-valuemin={0}
+                aria-valuemax={dailyStarGoal}
               >
-                {Array.from({ length: dailyStarGoal }).map((_, i) => {
-                  const isFilled = i < dailyStarProgress
-                  return (
-                    <motion.div
-                      key={i}
-                      variants={isFilled ? fadeInUp : staggerItem}
-                      className={`flex h-9 w-9 items-center justify-center min-[360px]:h-10 min-[360px]:w-10 rounded-full ${
-                        isFilled
-                          ? 'bg-gold-soft shadow-soft-sm'
-                          : 'bg-surface-container-high'
-                      }`}
-                    >
-                      <Icon
-                        name="Star"
-                        weight="fill"
-                        size={18}
-                        className={isFilled ? 'text-gold-deep' : 'text-outline'}
-                      />
-                    </motion.div>
-                  )
-                })}
-              </motion.div>
-              <span className="font-headline text-3xl font-bold tabular-nums text-on-surface">
-                {dailyStarProgress}/{dailyStarGoal}
-              </span>
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  style={{ width: `${Math.max(8, dailyStarPercent)}%` }}
+                />
+              </div>
             </div>
           </motion.div>
         </motion.section>
@@ -225,43 +257,48 @@ export function PreschoolDashboard({
             animate="animate"
             className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
           >
-            {newGames.map((game) => (
-              <motion.div key={game.id} variants={staggerItem}>
-                <Link href={ROUTES.PLAY.ACTIVITY(game.id)} className="block rounded-clay focus-ring">
-                  <motion.div
-                    className="group clay clay-press flex min-h-16 cursor-pointer flex-col items-center bg-surface-container-lowest p-4 text-center"
-                  >
-                    <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-surface-container">
-                      {game.thumbnail_url ? (
-                        <Image
-                          src={game.thumbnail_url}
-                          alt={game.title}
-                          fill
-                          sizes="(max-width: 1024px) 50vw, 25vw"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <Icon
-                            name="GameController"
-                            size={40}
-                            className="text-on-surface-variant/40"
+            {newGames.map((game, index) => {
+              const cat = game.category ? getCategoryConfig(game.category) : null
+              const tileBg = preschoolTileTones[index % preschoolTileTones.length]
+              return (
+                <motion.div key={game.id} variants={staggerItem}>
+                  <Link href={ROUTES.PLAY.ACTIVITY(game.id)} className="block rounded-clay focus-ring">
+                    <motion.div
+                      className={`group clay clay-press flex min-h-16 cursor-pointer flex-col items-center p-4 text-center ${tileBg}`}
+                    >
+                      <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-surface-container-lowest/85">
+                        {game.thumbnail_url ? (
+                          <Image
+                            src={game.thumbnail_url}
+                            alt={game.title}
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 25vw"
+                            className="object-cover"
                           />
-                        </div>
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center">
+                            <Icon
+                              name={cat?.icon ?? 'GameController'}
+                              weight="fill"
+                              size={48}
+                              style={{ color: cat?.color ?? 'var(--color-primary)' }}
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <h3 className="font-bold text-on-surface text-lg leading-tight line-clamp-2">
+                        {game.title}
+                      </h3>
+                      {cat && (
+                        <span className="mt-1 text-lg text-on-surface-variant">
+                          {cat.label}
+                        </span>
                       )}
-                    </div>
-                    <h3 className="font-bold text-on-surface text-lg leading-tight line-clamp-2">
-                      {game.title}
-                    </h3>
-                    {game.category && (
-                      <span className="mt-1 text-lg text-on-surface-variant">
-                        {getCategoryConfig(game.category).label}
-                      </span>
-                    )}
-                  </motion.div>
-                </Link>
-              </motion.div>
-            ))}
+                    </motion.div>
+                  </Link>
+                </motion.div>
+              )
+            })}
           </motion.div>
         </section>
 
