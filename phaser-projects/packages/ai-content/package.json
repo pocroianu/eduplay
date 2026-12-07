@@ -59,7 +59,7 @@
     "eslint": "9.39.2",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
-    "vitest": "1.6.1"
+    "vitest": "4.1.11"
   },
   "engines": {
     "node": ">=24.12.0"
