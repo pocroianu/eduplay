@@ -1,9 +1,23 @@
+/*
+ * EduPlay Global Stylesheet — Section Index
+ * 1. Tailwind v4 layers & imports
+ * 2. Utilities (pb-bottom-nav, focus-ring, lift-on-hover)
+ * 3. Mantine focus override
+ * 4. @theme static design tokens (EduPlay / Juice visual system)
+ * 5. Semantic / shadcn variable bridge (@theme static inline)
+ * 6. Clay & kid interaction helpers (clay, lift-press, clay-press)
+ * 7. Base reset, preflight & reduced-motion
+ * 8. Components & animations (@layer components)
+ */
+
+/* === 1. TAILWIND V4 LAYERS & IMPORTS === */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @custom-variant dark (&:is(.dark *));
 
+/* === 2. UTILITIES === */
 /* Clears the fixed mobile bottom nav (plus the device safe-area inset) so the
    last row of page content is never covered. Pair with `md:pb-0`. */
 @utility pb-bottom-nav {
@@ -36,6 +50,7 @@
   }
 }
 
+/* === 3. MANTINE FOCUS OVERRIDE === */
 /* Mantine's `focusRing: 'auto'` ring, pinned to the `focus-ring` utility above so
    Mantine and kit/Tailwind controls show an identical keyboard focus. Unlayered on
    purpose: Mantine's stylesheet is unlayered too, and `html` raises specificity. */
@@ -44,6 +59,7 @@ html .mantine-focus-auto:focus-visible {
   outline-offset: 2px;
 }
 
+/* === 4. @THEME STATIC DESIGN TOKENS === */
 /* EduPlay design tokens (Juice visual system). `static` keeps every token in the
    output even when no utility uses it, because CSS modules and inline styles read
    them via var(). Crisp white canvas (#FFFFFF), whisper well (#FAF8F8), butter yellow
@@ -229,6 +245,7 @@ html .mantine-focus-auto:focus-visible {
   --color-on-tertiary-container: var(--color-primary-deep);
 }
 
+/* === 5. SEMANTIC / SHADCN VARIABLE BRIDGE === */
 /* shadcn/ui variable layer, mapped onto EduPlay tokens (references, never copies).
    Components copied from shadcn/Magic UI live in src/shared/components/ui/shadcn/.
    Deliberate deviation: shadcn `accent` (a hover surface) is NOT exported to Tailwind,
@@ -285,6 +302,7 @@ html .mantine-focus-auto:focus-visible {
   --color-chart-5: var(--chart-5);
 }
 
+/* === 6. CLAY & KID INTERACTION HELPERS === */
 /* Clay: soft 3D surface for KID routes (student, /login/elev, games shell, rewards).
    Adults use plain flat-soft shadows (shadow-soft*) instead. */
 @utility clay {
@@ -314,6 +332,7 @@ html .mantine-focus-auto:focus-visible {
   }
 }
 
+/* === 7. BASE RESET, PREFLIGHT & REDUCED-MOTION === */
 /* Preflight + EduPlay base rules (kept from the previous stylesheet). */
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
@@ -621,6 +640,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* === 8. COMPONENTS & ANIMATIONS === */
 @layer components {
   .ep-interactive {
     cursor: pointer;

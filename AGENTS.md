@@ -12,6 +12,10 @@ Use the five default triage labels. See `docs/agents/triage-labels.md`.
 
 Single-context: root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
 
+### Coding standards
+
+Review-time engineering standards (architecture, UI, DB, security, testing) live in `CODING_STANDARDS.md`.
+
 ### UI visual verification
 
-For any UI, styling, or design change, always capture before/after screenshots and show side-by-side comparison PNGs to the user in your response (see `edu-play-core/AGENTS.md` under **UI And Copy Rules** and `.claude/skills/ui-polish-pass/scripts/compare.py`).
+For any UI, styling, or design change, capture before/after screenshots and show side-by-side comparison PNGs in your response (see `.claude/skills/ui-polish-pass/SKILL.md` and `capture.mjs --routes ... --compare ...`).

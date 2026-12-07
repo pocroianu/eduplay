@@ -96,6 +96,11 @@ export const eduPlayMantineTheme = createTheme({
       defaultProps: {
         radius: 'md',
       },
+      vars: () => ({
+        wrapper: {
+          '--input-bd-focus': 'var(--color-outline-strong)',
+        },
+      }),
     },
     InputWrapper: {
       styles: {

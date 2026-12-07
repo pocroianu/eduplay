@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+set -e
+
+# Clear Git's hook env vars so workspace sub-commands (e.g. npm --workspace) resolve the worktree root cleanly.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
+
+npm run check:agent-guardrails
+npm run check:css-classes --workspace=edu-play-core
+
+CHANGED_FILES=""
+if git rev-parse --verify origin/main >/dev/null 2>&1; then
+  CHANGED_FILES=$(git diff --name-only origin/main...HEAD 2>/dev/null || true)
+elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+  CHANGED_FILES=$(git diff --name-only HEAD~1...HEAD 2>/dev/null || true)
+fi
+
+if printf '%s\n' "$CHANGED_FILES" | grep -qE 'globals\.css|mantine-theme|public/locales/|src/shared/theme/'; then
+  npm run test:unit --workspace=edu-play-core
+elif git rev-parse --verify origin/main >/dev/null 2>&1; then
+  npx --workspace=edu-play-core vitest run --changed origin/main --passWithNoTests
+else
+  npm run typecheck --workspace=edu-play-core
+fi

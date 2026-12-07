@@ -6,6 +6,7 @@ metadata:
   author: Google Gemini
   origin: gemini-original
   version: "1.0.0"
+disable-model-invocation: true
 ---
 
 # Gemini Frontend Design

@@ -1,6 +1,7 @@
 ---
 name: tanstack-form
 description: Headless, performant, and type-safe form state management for TS/JS, React, Vue, Angular, Solid, Lit, and Svelte.
+disable-model-invocation: true
 ---
 
 

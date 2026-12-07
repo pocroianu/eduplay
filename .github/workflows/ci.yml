@@ -36,5 +36,6 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run check:agent-guardrails
+      - run: npm run check:css-classes --workspace=edu-play-core
       - run: npm test
       - run: npm run build

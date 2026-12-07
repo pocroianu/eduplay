@@ -566,6 +566,11 @@ function checkRawUiTokens(file: FileSnapshot, violations: GuardrailViolation[]):
   const lines = file.content.split('\n');
 
   lines.forEach((line, index) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) {
+      return;
+    }
+
     if (rawTokenRegex.test(line)) {
       addViolationOnChangedLine(
         file,

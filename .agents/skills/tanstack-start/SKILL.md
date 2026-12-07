@@ -1,6 +1,7 @@
 ---
 name: tanstack-start
 description: Full-stack React framework powered by TanStack Router with SSR, streaming, server functions, and deployment to any hosting provider.
+disable-model-invocation: true
 ---
 
 # TanStack Start Skills

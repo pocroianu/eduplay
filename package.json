@@ -43,6 +43,8 @@
     "test:e2e": "npm --workspace=edu-play-core run test:e2e && npm --prefix phaser-projects run test:e2e",
     "verify:agent": "npm run verify:agent --workspace=edu-play-core && npm run test:games",
     "check:agent-guardrails": "npm run check:agent-guardrails --workspace=edu-play-core",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks || true",
     "test:games": "npm --prefix phaser-projects run test:validation && npm --prefix phaser-projects run test:game-core && npm --prefix phaser-projects run test:config-validation",
     "db:start": "npm run dev:full --workspace=edu-play-core -- --skip-next",
     "db:setup": "npm run db:start && npm run db:seed",

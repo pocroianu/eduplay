@@ -1,6 +1,7 @@
 ---
 name: tanstack-table
 description: Headless UI for building powerful tables & datagrids for TS/JS, React, Vue, Solid, Svelte, Qwik, Angular, and Lit.
+disable-model-invocation: true
 ---
 
 
