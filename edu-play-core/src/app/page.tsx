@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     siteName: 'EduPlay',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/mascot/vulpita.png', alt: 'Vulpița, mascota EduPlay' }],
+    images: [{ url: '/mascot/pufi-happy.webp', alt: 'Pufi, mascota EduPlay' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/mascot/vulpita.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/mascot/pufi-happy.webp'] },
 }
 
 export default async function Home() {

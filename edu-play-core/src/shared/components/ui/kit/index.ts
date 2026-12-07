@@ -164,7 +164,7 @@ export type {
   BackgroundGlyphKind,
   BackgroundGlyphTone,
 } from './BackgroundGlyph';
-export { Vulpita } from './Vulpita';
+export { Pufi, Vulpita } from './Vulpita';
 export type { VulpitaProps, VulpitaMood, VulpitaBandana } from './Vulpita';
 export { RewardModal } from './RewardModal';
 export type { RewardModalProps, RewardItem, RewardTone } from './RewardModal';

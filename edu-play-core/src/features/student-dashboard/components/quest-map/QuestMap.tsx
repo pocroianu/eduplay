@@ -222,15 +222,6 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
               />
             </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/juice/landing/character-jump.webp"
-            alt=""
-            aria-hidden="true"
-            width={110}
-            height={156}
-            className="pointer-events-none absolute -bottom-3 right-4 hidden opacity-90 xl:block"
-          />
         </header>
 
         <div className="relative rounded-2xl bg-surface-container p-4 md:p-6">

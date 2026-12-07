@@ -196,7 +196,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByText(/Vulpița spune:/)).toHaveClass('text-[18px]')
+    expect(screen.getByText(/Pufi spune:/)).toHaveClass('text-[18px]')
     expect(screen.getByText(/Hai să alegem împreună o lecție/)).toHaveClass(
       'text-[18px]',
     )
@@ -311,7 +311,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByText(/Vulpița spune:/)).toBeInTheDocument()
+    expect(screen.getByText(/Pufi spune:/)).toBeInTheDocument()
     expect(screen.getByText(/Hai să continuăm!/)).toBeInTheDocument()
     expect(screen.getByText(/2 lecții ca să-ți ții streak-ul/)).toBeInTheDocument()
   })
@@ -326,7 +326,7 @@ describe('QuestMap', () => {
       />,
     )
 
-    expect(screen.getByRole('img', { name: /Vulpița, vulpea EduPlay/ })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /Pufi, mascota EduPlay/ })).toHaveAttribute(
       'width',
       '160',
     )

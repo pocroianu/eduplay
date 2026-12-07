@@ -200,15 +200,19 @@ export function StudentRewardsContent({ profile, ageBand, games }: StudentReward
                   </div>
                 </div>
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/juice/landing/character-jump.webp"
-                alt=""
+              <span
                 aria-hidden="true"
-                width={108}
-                height={152}
-                className="pointer-events-none hidden shrink-0 lg:block"
-              />
+                className="clay hidden h-32 w-32 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest p-2 shadow-soft lg:flex"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/mascot/pufi-trophy.webp"
+                  alt=""
+                  width={120}
+                  height={120}
+                  className="h-full w-full rounded-full object-contain"
+                />
+              </span>
             </div>
           </div>
         </motion.section>

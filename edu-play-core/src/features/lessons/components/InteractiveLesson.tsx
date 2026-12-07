@@ -481,7 +481,7 @@ export function InteractiveLesson({
                   <Vulpita mood="think" size={56} />
                 </div>
                 <div>
-                  <p className="text-base font-bold text-on-surface-variant">Sfat de la Vulpița:</p>
+                  <p className="text-base font-bold text-on-surface-variant">Sfat de la Pufi:</p>
                   <p className="text-lg font-medium">
                     Pasul {currentStepIndex + 1} din {totalSteps}. {ENCOURAGEMENTS[currentStepIndex % ENCOURAGEMENTS.length]}
                   </p>

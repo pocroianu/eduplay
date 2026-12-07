@@ -158,15 +158,19 @@ export function PreschoolDashboard({
                   )}
                 </span>
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/juice/landing/character-jump.webp"
-                alt=""
+              <span
                 aria-hidden="true"
-                width={132}
-                height={186}
-                className="pointer-events-none absolute -bottom-2 right-5 hidden sm:block"
-              />
+                className="clay pointer-events-none absolute right-6 bottom-5 hidden h-32 w-32 items-center justify-center rounded-full bg-surface-container-lowest p-2 shadow-soft sm:flex"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/mascot/pufi-happy.webp"
+                  alt=""
+                  width={120}
+                  height={120}
+                  className="h-full w-full rounded-full object-contain"
+                />
+              </span>
             </Link>
           </motion.div>
 

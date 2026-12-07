@@ -29,7 +29,7 @@
       "startNow": "Start now"
     },
     "vulpita": {
-      "title": "Vulpița says:",
+      "title": "Pufi says:",
       "cheer_one": "\"Let's keep going! You have {{count}} lesson left to keep your streak today.\"",
       "cheer_other": "\"Let's keep going! You have {{count}} lessons left to keep your streak today.\"",
       "happy": "\"Great job! You finished everything today. Ready for a new adventure?\"",

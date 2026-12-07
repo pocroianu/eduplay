@@ -68,8 +68,8 @@
     "close": "Close"
   },
   "coach": {
-    "open": "Tips from Vulpița",
-    "byline": "Tip from Vulpița:"
+    "open": "Tips from Pufi",
+    "byline": "Tip from Pufi:"
   },
   "helper": {
     "fresh": "Take your time. The game will guide you through what matters.",
@@ -92,7 +92,7 @@
   },
   "emptyState": {
     "title": "Almost ready!",
-    "subtitle": "This game is still being prepared. Vulpița is getting it ready with care.",
+    "subtitle": "This game is still being prepared. Pufi is getting it ready with care.",
     "coachQuote": "\"In the meantime, pick another game from the collection — there are many adventures waiting for you!\""
   },
   "saving": {
