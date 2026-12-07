@@ -405,6 +405,7 @@ export function TeacherDashboardContent({
   classes: teacherClasses,
   countByClass,
   libraryActivities,
+  stats,
 }: TeacherDashboardContentProps) {
   const { t } = useTranslation('teacher')
   const libraryHeadingId = useId()
@@ -480,6 +481,31 @@ export function TeacherDashboardContent({
           title={t('dashboard.home.actions.title')}
           description={t('dashboard.home.actions.description')}
         />
+
+        {/* Juice Anchor 2 warm butter-yellow summary strip with crisp white stat tiles */}
+        <section
+          aria-label="Rezumat"
+          className="grid grid-cols-1 gap-3 rounded-2xl bg-gold-soft p-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Clase active</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {stats.classCount}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Elevi înscriși</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {stats.studentCount}
+            </p>
+          </div>
+          <div className="rounded-xl bg-surface-container-lowest px-4 py-3.5 shadow-soft-sm">
+            <p className="text-xs font-medium text-on-surface-variant">Activități disponibile</p>
+            <p className="mt-1 font-headline text-2xl font-bold tabular-nums text-on-surface">
+              {stats.gameCount}
+            </p>
+          </div>
+        </section>
 
         <section aria-label={t('dashboard.home.actions.ariaLabel')}>
           <div className={classes.actionGrid}>

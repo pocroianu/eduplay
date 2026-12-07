@@ -2,18 +2,20 @@
 version: alpha
 name: EduPlay Design System
 description: >
-  Single-system design spec for EduPlay product UI (Romanian primary-school
-  learning platform): Baloo 2 + Nunito, learning blue / play amber / fun pink,
-  flat-soft adult surfaces and soft-3D clay kid surfaces, WCAG 2.1 AA floor.
+  Single-system design spec for EduPlay product UI (Juice visual system):
+  Roboto typography, crisp white page ground (#FFFFFF), warm whisper-gray
+  sidebar and wells (#FAF8F8), butter yellow (#FFF4B3) and sunny gold (#FFDC55)
+  highlight bands, emerald play green (#00B578), ink dark CTAs (#222222),
+  and joyful yellow/blue/pink board accents.
 ---
 
 # DESIGN.md — EduPlay Design System
 
-> Single-system spec for EduPlay product UI. Teacher, parent, admin, public,
-> auth, student, play, and game surfaces use the EduPlay system:
-> Baloo 2 + Nunito, learning blue / play amber / fun pink, classroom-white cards,
-> quiet blue-grey canvas surfaces, clay (kid) and flat-soft (adult) elevation,
-> and gentle `motion/react` animation.
+> Single-system spec for EduPlay product UI (Juice anchors: Landing
+> `gen_9pF-lZvAXpG1K2WkmHZjmPE_`, Teacher `gen_XsKtmFhS2ux1ZEfYYlACqulI`,
+> Student `gen_RYN1jhzBgiGIfRTPsvSYRqFL`). Crisp white ground, warm whisper
+> sidebar/wells (`#FAF8F8`), butter & sunny yellow banners (`#FFF4B3` / `#FFDC55`),
+> emerald play green (`#00B578`), ink dark CTAs (`#222222`), and `Roboto`.
 
 ## Design Direction
 
@@ -134,23 +136,25 @@ classes, unresolved custom properties, and declaration drift.
 
 ```yaml
 colors:
-  primary: "#2563EB"
-  primary-dim: "#1D4ED8"
-  primary-deep: "#1E3A8A"
-  primary-soft: "#DBEAFE"
-  primary-wash: "#EFF6FF"
+  primary: "#00B578"
+  primary-dim: "#009B65"
+  primary-deep: "#007A4F"
+  primary-soft: "#E6F7F0"
+  primary-wash: "#F2FBF7"
   on-primary: "#FFFFFF"
-  gold: "#F59E0B"
-  gold-dim: "#D97706"
-  gold-deep: "#92400E"
-  gold-soft: "#FEF3C7"
-  gold-wash: "#FFFBEB"
-  on-gold: "#0F172A"
-  blue: "#0369A1"
-  blue-dim: "#0EA5E9"
-  blue-deep: "#0C4A6E"
-  blue-soft: "#E0F2FE"
-  blue-wash: "#F0F9FF"
+  btn-dark: "#222222"
+  btn-dark-hover: "#111111"
+  gold: "#FFDC55"
+  gold-dim: "#F4D03F"
+  gold-deep: "#7A5C00"
+  gold-soft: "#FFF4B3"
+  gold-wash: "#FFFBE6"
+  on-gold: "#202020"
+  blue: "#4C9EF7"
+  blue-dim: "#32A1D8"
+  blue-deep: "#1D5CA8"
+  blue-soft: "#EAF3FF"
+  blue-wash: "#F4F9FF"
   coral: "#D63B3B"
   coral-dim: "#B83C3C"
   coral-deep: "#7A1F1F"
@@ -158,42 +162,42 @@ colors:
   coral-wash: "#FFF1F1"
   coral-bright: "#FF6B6B"
   on-coral: "#FFFFFF"
-  success: "#15803D"
-  success-dim: "#166534"
-  success-deep: "#14532D"
-  success-soft: "#DCFCE7"
+  success: "#42A544"
+  success-dim: "#338B35"
+  success-deep: "#1E6420"
+  success-soft: "#E8F6E8"
   on-success: "#FFFFFF"
-  accent: "#EC4899"
-  accent-dim: "#DB2777"
-  accent-deep: "#9D174D"
-  accent-soft: "#FCE7F3"
-  accent-wash: "#FDF2F8"
-  on-accent: "#0F172A"
+  accent: "#ECA8C7"
+  accent-dim: "#F88CC5"
+  accent-deep: "#8C2D5A"
+  accent-soft: "#FDF0F6"
+  accent-wash: "#FEF7FA"
+  on-accent: "#202020"
   error: "#DC2626"
   error-container: "#FEE2E2"
   on-error: "#FFFFFF"
   on-error-container: "#991B1B"
-  surface: "#F1F5FB"
-  surface-alt: "#E8EEF8"
-  surface-kid: "#EFF6FF"
+  surface: "#FFFFFF"
+  surface-alt: "#FAF8F8"
+  surface-kid: "#FFFFFF"
   surface-container-lowest: "#FFFFFF"
-  surface-container: "#F5F8FD"
-  surface-container-high: "#E7EEF8"
-  surface-hover: "#E2EAF6"
-  on-surface: "#0F172A"
-  on-surface-variant: "#334155"
-  on-surface-muted: "#475569"
-  on-surface-faint: "#94A3B8"
-  outline: "#D3DDEF"
-  outline-strong: "#64748B"
-  outline-variant: "#E2E9F5"
+  surface-container: "#FAF8F8"
+  surface-container-high: "#F7F6F7"
+  surface-hover: "#F2F2F2"
+  on-surface: "#202020"
+  on-surface-variant: "#666666"
+  on-surface-muted: "#666666"
+  on-surface-faint: "#999999"
+  outline: "#ECECEC"
+  outline-strong: "#CCCCCC"
+  outline-variant: "#ECECEC"
   vulpita-fur: "#FF8C42"
   vulpita-fur-light: "#F89A5E"
   vulpita-cream: "#FFE1CC"
   vulpita-mouth: "#BC2C2C"
-  status-done: "#22C55E"
-  status-active: "#F59E0B"
-  status-locked: "#CBD5E1"
+  status-done: "#42A544"
+  status-active: "#FFDC55"
+  status-locked: "#DCDCDC"
 ```
 
 ### Typography

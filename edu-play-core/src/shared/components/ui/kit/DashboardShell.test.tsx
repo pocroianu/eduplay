@@ -117,7 +117,7 @@ describe('DashboardShell', () => {
     )
 
     expect(screen.getByRole('complementary')).toHaveStyle({
-      background: 'var(--color-surface-container-lowest)',
+      background: 'var(--color-surface-container)',
     })
     expect(screen.getByRole('banner', { name: /panou profesor/i })).toHaveClass('h-[72px]')
     expect(screen.getByTestId('dashboard-shell-content')).toHaveClass('bg-surface')

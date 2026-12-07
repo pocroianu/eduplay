@@ -5,15 +5,15 @@ import { describe, expect, it } from 'vitest';
 const globalsCss = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8');
 
 describe('global design tokens', () => {
-  it('uses the EduPlay token spine for standard surfaces', () => {
-    expect(globalsCss).toContain('--color-primary:       #2563EB;');
+  it('uses the EduPlay Juice token spine for standard surfaces', () => {
+    expect(globalsCss).toContain('--color-primary:       #00B578;');
     expect(globalsCss).toContain('--ep-purple-600: var(--color-primary);');
     expect(globalsCss).toContain('--color-success-journal: #166534;');
-    expect(globalsCss).toContain('--font-body:    var(--font-nunito), "Nunito"');
+    expect(globalsCss).toContain('--font-body:    var(--font-roboto), "Roboto"');
   });
 
-  it('keeps the primary spine blue instead of retired primary colors', () => {
-    expect(globalsCss).toContain('--color-fun-green:       #15803D;');
+  it('keeps the primary spine on Juice emerald instead of retired primary colors', () => {
+    expect(globalsCss).toContain('--color-fun-green:       #00B578;');
     expect(globalsCss).not.toContain('--color-primary:       #22C55E;');
     expect(globalsCss).not.toContain('--color-primary:       #0E7C8C;');
     expect(globalsCss).not.toContain('--ep-teal-600: var(--color-primary);');

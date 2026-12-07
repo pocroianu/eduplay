@@ -32,7 +32,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        'focus-ring rounded-sm font-semibold text-primary underline-offset-4 hover:text-primary-deep hover:underline',
+        'focus-ring rounded-sm font-semibold text-on-surface underline-offset-4 hover:text-primary-deep hover:underline',
         'motion-safe:transition-colors motion-safe:duration-150 motion-reduce:transition-none',
         isSection
           ? 'inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap text-sm'

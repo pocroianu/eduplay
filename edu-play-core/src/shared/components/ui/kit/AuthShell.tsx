@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/utils/cn";
 
 import { Vulpita } from "./Vulpita";
+import { EduPlayLogo } from "./EduPlayLogo";
 
 type AuthShellMode = "standard" | "kid";
 
@@ -99,7 +100,7 @@ function StandardAuthShell({
   return (
     <div
       className={cn(
-        "relative min-h-screen overflow-x-hidden bg-primary-wash px-4 py-8 md:px-8 md:py-10",
+        "relative min-h-screen overflow-x-hidden bg-surface px-4 py-8 md:px-8 md:py-10",
 
         className,
       )}
@@ -109,9 +110,7 @@ function StandardAuthShell({
           href="/"
           className="mb-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full focus-ring"
         >
-          <span className="font-headline text-3xl font-semibold tracking-tight text-primary">
-            EduPlay
-          </span>
+          <EduPlayLogo label="EduPlay" size="md" />
         </Link>
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
@@ -150,12 +149,12 @@ function StandardAuthShell({
 
 function DefaultStandardHero() {
   return (
-    <div className="rounded-xl bg-primary-soft p-5 text-primary-deep">
-      <p className="font-headline text-2xl font-semibold leading-tight tracking-tight">
+    <div className="rounded-2xl bg-gold-soft p-6 text-on-surface">
+      <p className="font-headline text-2xl font-bold leading-tight tracking-tight">
         Învățăm împreună, prin joacă.
       </p>
 
-      <p className="mt-2 text-lg leading-relaxed">
+      <p className="mt-2 text-base leading-relaxed text-on-surface-variant">
         Jocuri sigure pentru copii și instrumente clare pentru adulții care îi
         susțin.
       </p>

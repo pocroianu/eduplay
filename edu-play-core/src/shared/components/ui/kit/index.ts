@@ -172,3 +172,5 @@ export type { DuoTooltipProps } from './DuoTooltip';
 export { MantineBoundary } from './MantineBoundary';
 export { TextLink } from './TextLink';
 export type { TextLinkProps } from './TextLink';
+export { EduPlayLogo } from './EduPlayLogo';
+export type { EduPlayLogoProps } from './EduPlayLogo';

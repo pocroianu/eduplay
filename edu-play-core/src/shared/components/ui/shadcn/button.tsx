@@ -48,11 +48,11 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      // standard variants
-      { mode: "standard", variant: "primary", class: "bg-primary text-on-primary shadow-soft-sm hover:bg-primary-dim" },
-      { mode: "standard", variant: "secondary", class: "border border-outline bg-surface-container-lowest text-on-surface shadow-soft-sm hover:bg-primary-soft hover:text-primary-deep" },
-      { mode: "standard", variant: "ghost", class: "bg-transparent text-on-surface-variant hover:bg-primary-soft hover:text-primary-deep" },
-      { mode: "standard", variant: "icon", class: "border border-outline bg-surface-container-lowest text-on-surface-variant shadow-soft-sm hover:bg-primary-soft hover:text-primary" },
+      // standard variants (Juice system: dark ink primary CTA for adult actions, crisp white secondary)
+      { mode: "standard", variant: "primary", class: "bg-btn-dark text-on-primary shadow-soft-sm hover:bg-btn-dark-hover" },
+      { mode: "standard", variant: "secondary", class: "border border-outline bg-surface-container-lowest text-on-surface shadow-soft-sm hover:bg-surface-container hover:text-ink" },
+      { mode: "standard", variant: "ghost", class: "bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface" },
+      { mode: "standard", variant: "icon", class: "border border-outline bg-surface-container-lowest text-on-surface-variant shadow-soft-sm hover:bg-surface-container hover:text-on-surface" },
       { mode: "standard", variant: "destructive", class: "border border-error bg-surface-container-lowest text-error shadow-soft-sm hover:bg-error-soft hover:text-on-error-container" },
       // standard sizes
       { mode: "standard", size: "sm", class: "min-h-11 px-3 text-sm" },

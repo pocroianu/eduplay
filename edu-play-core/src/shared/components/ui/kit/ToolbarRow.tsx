@@ -98,7 +98,7 @@ export function ToolbarRow<TKey extends string = string>({
           <div
             role="group"
             aria-label={filtersLabel}
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap items-center gap-5 border-b border-outline"
           >
             {filters!.map((filter) => {
               const selected = filter.key === activeFilterKey;
@@ -110,20 +110,18 @@ export function ToolbarRow<TKey extends string = string>({
                   aria-pressed={selected}
                   onClick={() => onFilterChange?.(filter.key)}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-body text-sm font-semibold transition-colors",
-
+                    "relative -mb-px inline-flex min-h-11 items-center gap-2 border-b-2 px-1 py-2 font-body text-sm font-semibold transition-colors",
                     "focus-ring",
-
                     selected
-                      ? "border-primary bg-primary-soft text-primary-deep"
-                      : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
+                      ? "border-ink text-primary-deep"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface",
                   )}
                 >
                   {filter.label}
 
                   {typeof filter.count === "number" ? (
-              <CountBadge count={filter.count} selected={selected} />
-            ) : null}
+                    <CountBadge count={filter.count} selected={selected} />
+                  ) : null}
                 </button>
               );
             })}
@@ -150,11 +148,9 @@ export function ToolbarRow<TKey extends string = string>({
               onChange={search!.onChange}
               classNames={{
                 input: cn(
-                  "min-h-11 w-full rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 pl-10 pr-4 shadow-soft-sm",
-
+                  "min-h-11 w-full rounded-lg border border-outline bg-surface-container py-2.5 pl-10 pr-4",
                   "text-sm font-medium text-on-surface placeholder:font-normal placeholder:text-on-surface-muted",
-
-                  "focus:border-primary focus-ring",
+                  "focus:border-ink focus:bg-surface-container-lowest focus-ring",
                 ),
               }}
             />

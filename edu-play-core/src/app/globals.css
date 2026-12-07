@@ -44,10 +44,10 @@ html .mantine-focus-auto:focus-visible {
   outline-offset: 2px;
 }
 
-/* EduPlay design tokens. `static` keeps every token in the output even when no
-   utility uses it, because CSS modules and inline styles read them via var().
-   Identity (v2): learning blue + play amber + fun pink, Baloo 2 + Nunito.
-   Kid surfaces use the clay tokens; adult surfaces use the flat-soft shadows. */
+/* EduPlay design tokens (Juice visual system). `static` keeps every token in the
+   output even when no utility uses it, because CSS modules and inline styles read
+   them via var(). Crisp white canvas (#FFFFFF), whisper well (#FAF8F8), butter yellow
+   (#FFF4B3 / #FFDC55), emerald green (#00B578), ink dark (#222222), Roboto. */
 @theme static {
     --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
@@ -66,32 +66,32 @@ html .mantine-focus-auto:focus-visible {
     --radius-2xl: 20px;
     --radius-clay: 22px;
     --radius-pill: 999px;
-    --default-font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+    --default-font-family: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
     --default-mono-font-family: var(--font-mono);
 
-    /* Primary: learning blue (white text 5.17:1). */
-    --color-primary:       #2563EB;
+    /* Primary: EduPlay Juice emerald green (#00B578). */
+    --color-primary:       #00B578;
     --ep-purple-600: var(--color-primary);
-    --color-primary-dim: #1D4ED8;
-    --color-primary-deep: #1E3A8A;
-    --color-primary-soft: #DBEAFE;
-    --color-primary-wash: #EFF6FF;
+    --color-primary-dim: #009B65;
+    --color-primary-deep: #007A4F;
+    --color-primary-soft: #E6F7F0;
+    --color-primary-wash: #F2FBF7;
     --color-on-primary: #FFFFFF;
 
-    /* Secondary: play amber. Token names stay `gold` for compatibility. Text on the fill is slate-900. */
-    --color-gold: #F59E0B;
-    --color-gold-dim: #D97706;
-    --color-gold-deep: #92400E;
-    --color-gold-soft: #FEF3C7;
-    --color-gold-wash: #FFFBEB;
-    --color-on-gold: #0F172A;
+    /* Secondary: warm butter yellow & sunny hero gold. Token names stay `gold` for compatibility. */
+    --color-gold: #FFDC55;
+    --color-gold-dim: #F4D03F;
+    --color-gold-deep: #7A5C00;
+    --color-gold-soft: #FFF4B3;
+    --color-gold-wash: #FFFBE6;
+    --color-on-gold: #202020;
 
-    /* Info sky (distinct from the primary blue). */
-    --color-blue: #0369A1;
-    --color-blue-dim: #0EA5E9;
-    --color-blue-deep: #0C4A6E;
-    --color-blue-soft: #E0F2FE;
-    --color-blue-wash: #F0F9FF;
+    /* Board sky blue (game cards & active path states). */
+    --color-blue: #4C9EF7;
+    --color-blue-dim: #32A1D8;
+    --color-blue-deep: #1D5CA8;
+    --color-blue-soft: #EAF3FF;
+    --color-blue-wash: #F4F9FF;
 
     --color-coral: #D63B3B;
     --color-coral-dim: #B83C3C;
@@ -101,10 +101,10 @@ html .mantine-focus-auto:focus-visible {
     --color-coral-bright: #FF6B6B;
     --color-on-coral: #FFFFFF;
 
-    --color-success: #15803D;
-    --color-success-dim: #166534;
-    --color-success-deep: #14532D;
-    --color-success-soft: #DCFCE7;
+    --color-success: #42A544;
+    --color-success-dim: #338B35;
+    --color-success-deep: #1E6420;
+    --color-success-soft: #E8F6E8;
     --color-success-journal: #166534;
     --color-on-success: #FFFFFF;
 
@@ -115,85 +115,91 @@ html .mantine-focus-auto:focus-visible {
     --color-purple-soft: var(--color-primary-soft);
     --color-purple-wash: var(--color-primary-wash);
 
-    /* Accent: fun pink. Celebrations and highlights only, never the main CTA.
-       Text on the fill is slate-900 (5.06:1); white on pink only reaches 3.53:1. */
-    --color-pink: #EC4899;
-    --color-pink-dim: #DB2777;
-    --color-pink-deep: #9D174D;
-    --color-pink-soft: #FCE7F3;
-    --color-pink-wash: #FDF2F8;
+    /* Accent: playful board pink. */
+    --color-pink: #ECA8C7;
+    --color-pink-dim: #F88CC5;
+    --color-pink-deep: #8C2D5A;
+    --color-pink-soft: #FDF0F6;
+    --color-pink-wash: #FEF7FA;
     --color-accent: var(--color-pink);
     --color-accent-soft: var(--color-pink-soft);
     --color-accent-deep: var(--color-pink-deep);
-    --color-on-accent: #0F172A;
+    --color-on-accent: #202020;
+
+    /* Juice dark CTA & board tokens. */
+    --color-btn-dark: #222222;
+    --color-btn-dark-hover: #111111;
+    --color-board-yellow: #FDE036;
+    --color-board-blue: #4C9EF7;
+    --color-board-pink: #ECA8C7;
 
     --color-error: #DC2626;
-    --color-class-header: var(--color-primary-deep);
+    --color-class-header: #202020;
     --color-gold-container: var(--color-gold-soft);
     --color-gold-fixed: var(--color-gold);
     --color-warning: var(--color-gold-deep);
     --color-notification: var(--color-error);
 
-    /* Surfaces: calm blue-grey page, white cards, kid pages sit on primary-wash. */
-    --color-surface: #F1F5FB;
-    --color-surface-alt: #E8EEF8;
-    --color-surface-kid: #EFF6FF;
+    /* Surfaces: crisp white page ground, warm whisper-gray sidebar/wells (#FAF8F8), soft panel (#F7F6F7). */
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #FAF8F8;
+    --color-surface-kid: #FFFFFF;
     --color-surface-container-lowest: #FFFFFF;
-    --color-surface-container: #F5F8FD;
-    --color-surface-container-high: #E7EEF8;
-    --color-surface-hover: #E2EAF6;
-    --color-on-surface: #0F172A;
-    --color-on-surface-variant: #334155;
-    --color-on-surface-muted: #475569;
-    --color-on-surface-faint: #94A3B8;
-    --color-outline: #D3DDEF;
-    --color-outline-strong: #64748B;
-    --color-outline-variant: #E2E9F5;
-    --color-ink: #0F172A;
+    --color-surface-container: #FAF8F8;
+    --color-surface-container-high: #F7F6F7;
+    --color-surface-hover: #F2F2F2;
+    --color-on-surface: #202020;
+    --color-on-surface-variant: #666666;
+    --color-on-surface-muted: #666666;
+    --color-on-surface-faint: #999999;
+    --color-outline: #ECECEC;
+    --color-outline-strong: #CCCCCC;
+    --color-outline-variant: #ECECEC;
+    --color-ink: #111111;
 
     --color-vulpita-fur: #FF8C42;
     --color-vulpita-fur-light: #F89A5E;
     --color-vulpita-cream: #FFE1CC;
     --color-vulpita-mouth: #BC2C2C;
-    --color-status-done: #22C55E;
-    --color-status-active: #F59E0B;
-    --color-status-locked: #CBD5E1;
+    --color-status-done: #42A544;
+    --color-status-active: #FFDC55;
+    --color-status-locked: #DCDCDC;
 
-    --font-display: var(--font-baloo), "Baloo 2", system-ui, -apple-system, sans-serif;
-    --font-body:    var(--font-nunito), "Nunito", system-ui, -apple-system, sans-serif;
+    --font-display: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body:    var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
 
-    /* Flat-soft (adult) elevation: calm, single light shadows. */
-    --shadow-soft-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    /* Clean quiet elevation matching Juice's white-on-white + hairline border craft. */
+    --shadow-soft-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-soft-md: var(--shadow-soft);
-    --shadow-soft-lg: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
-    --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-soft-lg: 0 12px 32px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
     --shadow-modal: var(--shadow-soft-lg);
-    --shadow-inner-soft: inset 0 1px 3px color-mix(in srgb, var(--color-ink) 8%, transparent);
+    --shadow-inner-soft: inset 0 1px 2px rgba(0, 0, 0, 0.05);
 
-    /* Clay (kid) elevation: soft outer shadow + inner top highlight + inner bottom shade. */
-    --shadow-clay: 0 8px 20px rgba(30, 58, 138, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -4px 6px rgba(30, 58, 138, 0.10);
-    --shadow-clay-pressed: 0 2px 6px rgba(30, 58, 138, 0.14), inset 0 3px 6px rgba(30, 58, 138, 0.16), inset 0 -1px 2px rgba(255, 255, 255, 0.6);
-    --border-clay: 3px;
+    /* Kid card elevation: crisp tactile lift without muddy blue-tint halos. */
+    --shadow-clay: 0 6px 18px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-clay-pressed: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    --border-clay: 2px;
 
     --ease-standard: var(--motion-ease-standard);
-    --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --t-base: 240ms;
+    --t-base: 220ms;
     --layout-max: 1440px;
     --nav-rail: 64px;
-    --nav-rail-wide: 240px;
+    --nav-rail-wide: 248px;
     --color-primary-container: var(--color-primary-soft);
     --color-secondary: var(--color-gold);
     --color-secondary-container: var(--color-gold-soft);
     --color-tertiary-container: var(--color-success-soft);
-    --color-fun-pink: #EC4899;
+    --color-fun-pink: #ECA8C7;
     --color-fun-purple: var(--color-primary);
-    --color-fun-green:       #15803D;
+    --color-fun-green:       #00B578;
     --color-fun-yellow: var(--color-gold);
     --color-fun-orange: var(--color-coral);
     --font-headline: var(--font-display);
-    --gradient-celebration: linear-gradient(135deg, var(--color-status-active) 0%, var(--color-coral-bright) 50%, var(--color-pink) 100%);
+    --gradient-celebration: linear-gradient(135deg, var(--color-gold) 0%, var(--color-board-pink) 50%, var(--color-board-blue) 100%);
 }
 
 /* Values the previous compiled stylesheet baked into utilities but that had no

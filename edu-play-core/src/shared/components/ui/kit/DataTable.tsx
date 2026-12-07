@@ -102,7 +102,7 @@ export interface DataTableProps<T> {
 }
 
 const TABLE_SHELL_CLASS =
-  "overflow-hidden rounded-lg bg-surface-container-lowest shadow-soft-sm";
+  "overflow-hidden rounded-2xl border border-outline bg-surface-container-lowest";
 
 function isEmptyStateProps(value: unknown): value is EmptyStateProps {
   return (

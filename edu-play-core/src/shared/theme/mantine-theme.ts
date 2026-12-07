@@ -1,21 +1,20 @@
 import { createTheme, rem, type MantineColorsTuple } from '@mantine/core';
 import classes from './mantine-theme.module.css';
 
-const eduPlayBlue: MantineColorsTuple = [
-  // Keep this tuple aligned with the EduPlay learning-blue direction in
-  // src/app/globals.css (shade 6 = --color-primary #2563EB). Mantine requires
-  // concrete palette values at theme creation time, so CSS variables cannot be
-  // used for the color scale here.
-  '#F5F9FF',
-  '#EFF6FF',
-  '#DBEAFE',
-  '#BFDBFE',
-  '#93C5FD',
-  '#3B82F6',
-  '#2563EB',
-  '#1D4ED8',
-  '#1E40AF',
-  '#1E3A8A',
+const eduPlayEmerald: MantineColorsTuple = [
+  // Aligned with the Juice EduPlay emerald direction in src/app/globals.css
+  // (shade 6 = --color-primary #00B578). Mantine requires concrete palette
+  // values at theme creation time.
+  '#F2FBF7',
+  '#E6F7F0',
+  '#C2EDE0',
+  '#8CE0C5',
+  '#4DD0A6',
+  '#19C38C',
+  '#00B578',
+  '#009B65',
+  '#007A4F',
+  '#005B3B',
 ];
 
 export const eduPlayMantineTheme = createTheme({
@@ -33,9 +32,9 @@ export const eduPlayMantineTheme = createTheme({
   primaryShade: 6,
   respectReducedMotion: true,
   colors: {
-    blue: eduPlayBlue,
-    // Legacy name: many call sites still pass color="purple"; it resolves to the same blue scale.
-    purple: eduPlayBlue,
+    blue: eduPlayEmerald,
+    // Legacy name: many call sites still pass color="purple"; it resolves to the same emerald scale.
+    purple: eduPlayEmerald,
   },
   radius: {
     xs: 'var(--radius-sm)',

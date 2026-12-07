@@ -19,6 +19,7 @@ import {
 } from '@mantine/core';
 import { Icon } from '@/shared/components/ui/Icon';
 import type { IconName } from '@/shared/components/ui/Icon.registry';
+import { EduPlayLogo } from './EduPlayLogo';
 
 export interface SidebarRailProfile {
   name: string;
@@ -56,7 +57,7 @@ const railBaseStyle: CSSProperties = {
   height: '100%',
   minHeight: 0,
   flexDirection: 'column',
-  background: 'var(--color-surface-container-lowest)',
+  background: 'var(--color-surface-container)',
   borderRight: '1px solid var(--color-outline)',
   transition: 'var(--sidebar-rail-transition, opacity 160ms ease, transform 160ms ease)',
 };
@@ -114,22 +115,25 @@ const profileButtonCollapsedStyle: CSSProperties = {
 
 const navLinkBaseStyle: StyleWithVars = {
   minHeight: 44,
-  borderRadius: 12,
+  borderRadius: 10,
   color: 'var(--color-on-surface-variant)',
   fontWeight: 500,
-  '--nl-hover': 'var(--color-surface-container)',
+  '--nl-hover': 'var(--color-surface-hover)',
 };
 
 const navLinkActiveStyle: StyleWithVars = {
   ...navLinkBaseStyle,
-  color: 'var(--color-primary-deep)',
+  color: 'var(--color-on-surface)',
   fontWeight: 700,
-  '--nl-bg': 'var(--color-primary-soft)',
-  '--nl-color': 'var(--color-primary-deep)',
+  background: 'var(--color-surface-container-lowest)',
+  border: '1px solid var(--color-outline)',
+  boxShadow: 'var(--shadow-soft-sm)',
+  '--nl-bg': 'var(--color-surface-container-lowest)',
+  '--nl-color': 'var(--color-on-surface)',
 };
 
 const collapsedIconStyle: CSSProperties = {
-  borderRadius: 12,
+  borderRadius: 10,
   color: 'var(--color-on-surface-variant)',
   height: 44,
   padding: 0,
@@ -138,25 +142,27 @@ const collapsedIconStyle: CSSProperties = {
 
 const collapsedIconActiveStyle: CSSProperties = {
   ...collapsedIconStyle,
-  background: 'var(--color-primary-soft)',
-  color: 'var(--color-primary-deep)',
+  background: 'var(--color-surface-container-lowest)',
+  border: '1px solid var(--color-outline)',
+  boxShadow: 'var(--shadow-soft-sm)',
+  color: 'var(--color-primary)',
 };
 
 const avatarStyle: CSSProperties = {
-  background: 'var(--color-surface-container)',
+  background: 'var(--color-gold-soft)',
   color: 'var(--color-on-surface)',
-  fontWeight: 600,
+  fontWeight: 700,
 };
 
 const classAvatarStyle: CSSProperties = {
-  background: 'var(--color-primary-deep)',
-  color: 'var(--color-surface-container-lowest)',
-  fontWeight: 600,
+  background: 'var(--color-gold-soft)',
+  color: 'var(--color-on-surface)',
+  fontWeight: 700,
 };
 
 const badgeStyle: CSSProperties = {
-  background: 'var(--color-gold)',
-  color: 'var(--color-on-gold)',
+  background: 'var(--color-primary-soft)',
+  color: 'var(--color-primary-deep)',
 };
 
 const sectionLabelStyle: CSSProperties = {
@@ -191,7 +197,9 @@ function ItemIcon({ item }: { item: SidebarRailItem }) {
       </Text>
     </ThemeIcon>
   ) : (
-    <Icon name={item.icon} size="md" weight={iconWeight(item.active)} aria-hidden />
+    <span style={item.active ? { color: 'var(--color-primary)', display: 'inline-flex' } : { display: 'inline-flex' }}>
+      <Icon name={item.icon} size="md" weight={iconWeight(item.active)} aria-hidden />
+    </span>
   );
 }
 
@@ -309,9 +317,9 @@ export function SidebarRail({
               </Text>
             </VisuallyHidden>
           ) : (
-            <Text component="h2" style={headingStyle}>
-              {brandLabel}
-            </Text>
+            <h2 style={{ margin: 0, lineHeight: 1 }}>
+              <EduPlayLogo label={brandLabel} size="sm" />
+            </h2>
           )}
           {onToggleCollapsed ? (
             <ActionIcon

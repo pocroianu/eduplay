@@ -114,9 +114,9 @@ export function PreschoolDashboard({
           <motion.div variants={fadeInUp} className="md:col-span-2">
             <Link
               href={featuredHref}
-              className="group clay clay-press relative block h-64 overflow-hidden bg-surface-container-lowest focus-ring md:h-80"
+              className="group clay clay-press relative block h-64 overflow-hidden bg-gold focus-ring md:h-80"
             >
-              <div className="absolute inset-0 bg-primary-soft" />
+              <div className="absolute inset-0 bg-gold" />
               {featuredGame?.thumbnail_url && (
                 <Image
                   src={featuredGame.thumbnail_url}
@@ -156,7 +156,7 @@ export function PreschoolDashboard({
           {/* Daily Mission Card */}
           <motion.div
             variants={staggerItem}
-            className="clay relative flex flex-col justify-between overflow-hidden bg-surface-container-lowest p-6 md:p-8"
+            className="clay relative flex flex-col justify-between overflow-hidden bg-gold-soft p-6 md:p-8"
           >
             <div className="z-10">
               <h3 className="font-headline text-2xl font-bold leading-tight text-on-surface">

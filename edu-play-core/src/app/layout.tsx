@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { baloo, nunito, mono } from "./fonts";
+import { baloo, nunito, mono, roboto } from "./fonts";
 import "./globals.css";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getServerLanguage, preloadNamespaces } from "@/lib/i18n/server";
@@ -24,7 +24,7 @@ export default async function RootLayout({
   const resources = await preloadNamespaces(lang, ["common"]);
 
   return (
-    <html lang={lang} className={`${baloo.variable} ${nunito.variable} ${mono.variable}`} {...mantineHtmlProps}>
+    <html lang={lang} className={`${roboto.variable} ${baloo.variable} ${nunito.variable} ${mono.variable}`} {...mantineHtmlProps}>
       <body className="antialiased">
         <MantineProvider theme={eduPlayMantineTheme}>
           <I18nProvider lang={lang} resources={resources}>

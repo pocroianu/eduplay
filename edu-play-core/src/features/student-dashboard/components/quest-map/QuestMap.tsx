@@ -134,48 +134,59 @@ export function QuestMap({ profile, stats, units, lessons, activities = [] }: Qu
         aria-labelledby="quest-map-heading"
         className="relative overflow-y-auto px-5 py-5 md:px-8 md:py-6"
       >
-        <header className="clay mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-surface-container-lowest p-4">
-          <div className="flex min-w-[min(100%,20rem)] flex-1 items-center gap-3">
-            <DuoAvatar name={profile.fullName} size={56} ring="var(--color-gold)" />
-            <div>
-              <h1 id="quest-map-heading" className="font-headline text-[26px] font-bold leading-tight tracking-tight">
-                {t('questMap.greeting', { name: profile.firstName })}
-              </h1>
-              <p className="text-[18px] font-semibold text-on-surface-variant">
-                {subtitle}
-              </p>
+        <header className="relative mb-6 overflow-hidden rounded-2xl bg-gold p-5 text-on-gold md:p-6">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div className="flex min-w-[min(100%,20rem)] flex-1 items-center gap-3.5">
+              <DuoAvatar name={profile.fullName} size={56} ring="var(--color-surface-container-lowest)" />
+              <div>
+                <h1 id="quest-map-heading" className="font-headline text-[28px] font-bold leading-tight tracking-tight text-on-surface">
+                  {t('questMap.greeting', { name: profile.firstName })}
+                </h1>
+                <p className="text-[18px] font-medium text-on-surface">
+                  {subtitle}
+                </p>
+              </div>
+            </div>
+            <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+              <StatBubble
+                tone="coral"
+                glyph="heart"
+                big={stats.lives}
+                small={t('questMap.stats.lives', { count: stats.lives })}
+                ariaLabel={`${stats.lives} ${t('questMap.stats.lives', {
+                  count: stats.lives,
+                })}`}
+              />
+              <StatBubble
+                tone="gold"
+                glyph="xp"
+                big={stats.weeklyXp}
+                small={t('questMap.stats.weeklyXp')}
+                ariaLabel={`${stats.weeklyXp} ${t('questMap.stats.weeklyXp')}`}
+              />
+              <StatBubble
+                tone="coral"
+                glyph="flame"
+                big={stats.streak}
+                small={t('questMap.stats.streak', { count: stats.streak })}
+                ariaLabel={`${stats.streak} ${t('questMap.stats.streak', {
+                  count: stats.streak,
+                })}`}
+              />
             </div>
           </div>
-          <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap">
-            <StatBubble
-              tone="coral"
-              glyph="heart"
-              big={stats.lives}
-              small={t('questMap.stats.lives', { count: stats.lives })}
-              ariaLabel={`${stats.lives} ${t('questMap.stats.lives', {
-                count: stats.lives,
-              })}`}
-            />
-            <StatBubble
-              tone="gold"
-              glyph="xp"
-              big={stats.weeklyXp}
-              small={t('questMap.stats.weeklyXp')}
-              ariaLabel={`${stats.weeklyXp} ${t('questMap.stats.weeklyXp')}`}
-            />
-            <StatBubble
-              tone="coral"
-              glyph="flame"
-              big={stats.streak}
-              small={t('questMap.stats.streak', { count: stats.streak })}
-              ariaLabel={`${stats.streak} ${t('questMap.stats.streak', {
-                count: stats.streak,
-              })}`}
-            />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/juice/landing/character-jump.webp"
+            alt=""
+            aria-hidden="true"
+            width={110}
+            height={156}
+            className="pointer-events-none absolute -bottom-3 right-4 hidden opacity-90 xl:block"
+          />
         </header>
 
-        <div className="relative">
+        <div className="relative rounded-2xl bg-surface-container p-4 md:p-6">
           <ol
             className="relative flex flex-col gap-[var(--quest-row-gap)] [--quest-shift:min(14%,3rem)] md:ml-[8%] md:[--quest-shift:min(26%,11rem)]"
             style={

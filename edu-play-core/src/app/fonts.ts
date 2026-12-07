@@ -1,6 +1,14 @@
-import { Baloo_2, JetBrains_Mono, Nunito } from "next/font/google";
+import { Baloo_2, JetBrains_Mono, Nunito, Roboto } from "next/font/google";
 
-/** Display / headings. Rounded, friendly; Romanian diacritics live in latin-ext. */
+/** Primary UI and display font (Juice EduPlay system); Romanian diacritics live in latin-ext. */
+export const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+/** Retained legacy exports for compatibility. */
 export const baloo = Baloo_2({
   variable: "--font-baloo",
   subsets: ["latin", "latin-ext"],
@@ -8,7 +16,6 @@ export const baloo = Baloo_2({
   display: "swap",
 });
 
-/** Body / UI text. */
 export const nunito = Nunito({
   variable: "--font-nunito",
   subsets: ["latin", "latin-ext"],

@@ -30,13 +30,13 @@ export function VulpitaPanel({ mood, remainingLessons }: VulpitaPanelProps) {
   }
 
   return (
-    <div className="rounded-clay bg-primary-soft p-4 text-center">
+    <div className="rounded-2xl bg-gold-soft p-5 text-center">
       <div className="flex flex-col items-center gap-2">
         <Vulpita size={160} mood={mood} />
-        <p className="font-headline text-[18px] font-bold text-primary-deep">
+        <p className="font-headline text-[18px] font-bold text-on-surface">
           {t('questMap.vulpita.title')}
         </p>
-        <p className="text-[18px] font-semibold leading-snug text-on-surface">
+        <p className="text-[18px] font-medium leading-snug text-on-surface-variant">
           {line}
         </p>
       </div>
