@@ -260,12 +260,20 @@ export function PreschoolDashboard({
             {newGames.map((game, index) => {
               const cat = game.category ? getCategoryConfig(game.category) : null
               const tileBg = preschoolTileTones[index % preschoolTileTones.length]
+              const gameProg = progressMap[game.id]
+              const isCompleted = gameProg?.status === 'completed'
               return (
                 <motion.div key={game.id} variants={staggerItem}>
                   <Link href={ROUTES.PLAY.ACTIVITY(game.id)} className="block rounded-clay focus-ring">
                     <motion.div
-                      className={`group clay clay-press flex min-h-16 cursor-pointer flex-col items-center p-4 text-center ${tileBg}`}
+                      className={`group clay clay-press relative flex min-h-16 cursor-pointer flex-col items-center p-4 text-center ${tileBg}`}
                     >
+                      {isCompleted ? (
+                        <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-on-primary">
+                          <Icon name="Star" weight="fill" size={12} aria-hidden />
+                          Jucat
+                        </span>
+                      ) : null}
                       <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-surface-container-lowest/85">
                         {game.thumbnail_url ? (
                           <Image

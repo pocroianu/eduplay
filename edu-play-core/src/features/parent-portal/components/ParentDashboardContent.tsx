@@ -155,7 +155,14 @@ export function ParentDashboardContent({
   const filteredChildName =
     linkedChildren.find((c) => c.id === activeChildId)?.name ?? null;
   const dailyRhythm = buildDailyRhythm(recentActivity);
+  const totalRhythmSessions = dailyRhythm.reduce((sum, day) => sum + day.count, 0);
   const maxRhythmCount = Math.max(1, ...dailyRhythm.map((d) => d.count));
+  const childAvatarTones = [
+    'bg-gold-soft text-on-gold',
+    'bg-blue-soft text-blue-deep',
+    'bg-accent-soft text-accent-deep',
+    'bg-primary-soft text-primary-deep',
+  ] as const;
 
   const statCards: OverviewStat[] = [
     {
@@ -224,13 +231,15 @@ export function ParentDashboardContent({
                   </h2>
                 </div>
                 <div className="divide-y divide-outline-variant">
-                  {linkedChildren.map((child) => (
+                  {linkedChildren.map((child, index) => (
                     <Link
                       key={child.id}
                       href={ROUTES.PARENT.CHILD(child.id)}
-                      className={`flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-surface ${FOCUS_RING_CLASS}`}
+                      className={`flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-container ${FOCUS_RING_CLASS}`}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-deep">
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${childAvatarTones[index % childAvatarTones.length]}`}
+                      >
                         {child.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -310,19 +319,28 @@ export function ParentDashboardContent({
                 </dl>
                 <div className="mt-3">
                   <svg
-                    viewBox="0 0 240 84"
-                    className="h-[84px] w-full"
+                    viewBox="0 0 240 68"
+                    className="h-[68px] w-full"
                     role="img"
                     aria-label="Activitate zilnică în ultimele 5 zile"
                   >
-                    <line x1="8" y1="62" x2="232" y2="62" stroke="var(--color-outline)" strokeWidth="1" />
+                    <line x1="8" y1="48" x2="232" y2="48" stroke="var(--color-outline)" strokeWidth="1" />
+                    <line
+                      x1="8"
+                      y1="24"
+                      x2="232"
+                      y2="24"
+                      stroke="var(--color-outline-variant)"
+                      strokeWidth="1"
+                      strokeDasharray="3 3"
+                    />
                     {dailyRhythm.map((day, idx) => {
                       const slotW = 224 / dailyRhythm.length;
                       const barW = 26;
                       const cx = 8 + slotW * idx + slotW / 2;
                       const barH =
-                        day.count > 0 ? Math.max(10, Math.round((day.count / maxRhythmCount) * 44)) : 5;
-                      const y = 62 - barH;
+                        day.count > 0 ? Math.max(10, Math.round((day.count / maxRhythmCount) * 32)) : 4;
+                      const y = 48 - barH;
                       const isPeak = day.count > 0 && day.count === maxRhythmCount;
                       return (
                         <g key={day.key}>
@@ -331,22 +349,24 @@ export function ParentDashboardContent({
                             y={y}
                             width={barW}
                             height={barH}
-                            rx={5}
+                            rx={4}
                             fill={isPeak ? 'var(--color-primary)' : 'var(--color-outline)'}
                           />
+                          {day.count > 0 ? (
+                            <text
+                              x={cx}
+                              y={Math.max(10, y - 4)}
+                              textAnchor="middle"
+                              fontSize="10"
+                              fontWeight="700"
+                              fill={isPeak ? 'var(--color-primary-deep)' : 'var(--color-on-surface-variant)'}
+                            >
+                              {day.count}
+                            </text>
+                          ) : null}
                           <text
                             x={cx}
-                            y={Math.max(11, y - 4)}
-                            textAnchor="middle"
-                            fontSize="10"
-                            fontWeight="700"
-                            fill={isPeak ? 'var(--color-primary-deep)' : 'var(--color-on-surface-variant)'}
-                          >
-                            {day.count}
-                          </text>
-                          <text
-                            x={cx}
-                            y="76"
+                            y="62"
                             textAnchor="middle"
                             fontSize="10"
                             fontWeight={isPeak ? '700' : '500'}
@@ -358,6 +378,11 @@ export function ParentDashboardContent({
                       );
                     })}
                   </svg>
+                  {totalRhythmSessions === 0 ? (
+                    <p className="mt-1 text-center text-xs font-medium text-on-surface-variant">
+                      Nicio sesiune nouă în ultimele 5 zile
+                    </p>
+                  ) : null}
                 </div>
               </Card>
 
