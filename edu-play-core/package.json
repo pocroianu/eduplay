@@ -106,7 +106,7 @@
     "eslint-config-next": "16.2.4",
     "jsdom": "27.4.0",
     "playwright": "1.59.1",
-    "postcss": "8.5.15",
+    "postcss": "8.5.23",
     "supabase": "2.98.0",
     "tailwindcss": "4.2.4",
     "tsx": "4.21.0",
