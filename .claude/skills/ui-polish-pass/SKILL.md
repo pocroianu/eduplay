@@ -5,7 +5,7 @@ description: Runs an evidence-driven, app-wide UI quality pass on EduPlay. It sc
 
 # UI polish pass
 
-Fix what screenshots and audits prove is wrong. Never restyle blind. Keep EduPlay's identity (tokens, Lexend, purple) unless the user asks for a new direction. Read `.impeccable.md` and `edu-play-core/DESIGN.md` first; they win over any outside guidance.
+Fix what screenshots and audits prove is wrong. Never restyle blind. Follow `edu-play-core/DESIGN.md` and `.impeccable.md` for EduPlay's visual tokens and rules. Read them first; they win over any outside guidance.
 
 ## Setup
 
@@ -20,6 +20,7 @@ Scripts live in `scripts/` (Node scripts resolve Playwright and axe from `edu-pl
 
 ```bash
 node .claude/skills/ui-polish-pass/scripts/capture.mjs <scratch>/before   # ONLY=teacher,student BASE_URL=...
+node .claude/skills/ui-polish-pass/scripts/capture.mjs <scratch>/after --serve --routes=/login/elev,/student,/student/rewards --before=<scratch>/before --compare=<scratch>/compare
 node .claude/skills/ui-polish-pass/scripts/audit.mjs   <scratch>/a11y-before.json
 ```
 
@@ -43,7 +44,7 @@ node .claude/skills/ui-polish-pass/scripts/audit.mjs   <scratch>/a11y-before.jso
    python .claude/skills/ui-polish-pass/scripts/compare.py <scratch>/before <scratch>/after <scratch>/compare [names...]
    ```
    This writes `*_compare.png` (BEFORE | AFTER, long pages cropped to 2400px). Show the user the strongest pairs inline with absolute paths.
-6. **Ship when asked.** Commit, then open the PR with the `pr` skill. See the gh account note in memory.
+6. **Ship when asked.** Commit, then open the PR with the `pr` skill.
 
 ## Gotchas
 
@@ -53,3 +54,4 @@ node .claude/skills/ui-polish-pass/scripts/audit.mjs   <scratch>/a11y-before.jso
 - The audit flags card links that use an `after:inset-0` overlay, and inputs with 44px+ labels. Check these by hand before changing them.
 - `nextjs-portal` (the dev "N" badge) is excluded from audits and isn't a bug.
 - Admin signs in through the teacher email form; its routes are in `surfaces.mjs`.
+- When generating multi-pose mascot or asset sets via `image-generator`, run calls sequentially (1 pose at a time) to avoid HTTP 503 capacity errors and preserve character consistency against the reference image.

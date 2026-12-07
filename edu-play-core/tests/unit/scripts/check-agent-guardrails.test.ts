@@ -62,6 +62,30 @@ describe('checkFiles', () => {
     ]);
   });
 
+  it('ignores raw hex colors in comment lines while still flagging them in UI code', () => {
+    const violations = checkFiles([
+      file(
+        'src/components/ExampleCard.tsx',
+        [
+          '/**',
+          ' * Warm #FFF4B3 canvas',
+          ' */',
+          '// Also mentions #FFF4B3',
+          'export function ExampleCard() {',
+          "  return <div className=\"bg-[#FFF4B3]\" style={{ color: '#FFF4B3' }} />;",
+          '}',
+        ].join('\n')
+      ),
+    ]);
+
+    expect(violations).toEqual([
+      expect.objectContaining({
+        rule: 'ui-no-raw-token-values',
+        line: 6,
+      }),
+    ]);
+  });
+
   it('flags raw API request JSON parsing regardless of parameter name', () => {
     const violations = checkFiles([
       file(
